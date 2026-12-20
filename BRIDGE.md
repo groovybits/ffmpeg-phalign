@@ -20,6 +20,8 @@ The [sequence recovery tests](SEQUENCE.md) compare bridge.7 with bridge.6 on com
 
 [After a blend](TAIL-CONTEXT.md), the same eleven decoded frames can have different match decisions when only their preceding pictures change. The study includes native PHAlign, PSNR and SSIM checks.
 
+[Varying blend strength and compression independently](BLEND-GRID.md) reversed which of two blend levels the matcher accepted more often. The 48-encode check uses the same clean positions for all conditions.
+
 ## Reproduce the build
 
 The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy, Make, a C compiler and a separate FFmpeg with FFV1, testsrc2 and libx264. From this branch of ffmpeg-phalign, use a new folder for each checkout.
