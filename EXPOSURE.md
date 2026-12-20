@@ -36,7 +36,7 @@ We raised the required share of residual energy explained by the neighboring pic
 
 ## Reproduce
 
-Build the pinned CLI and patched FFmpeg using [the bridge instructions](BRIDGE.md). Set `CLI` and `FF` to those binaries. Use another FFmpeg with FFV1, libx264 and mandelbrot on PATH, plus ffprobe and Python with NumPy. The comparison CLI uses the prior context revision. Use new destinations for the worktree and outputs.
+For these recorded results use [the bridge.4 instructions and adapter](https://github.com/groovybits/ffmpeg-phalign/blob/05ab6fb820fe2d04331a8bdc9d56bc983020feab/BRIDGE.md) pinned to Rust revision `e60505e6440f8f7fab278726466e25d9b87f99ba`. The [newer study](SPARSE.md) adds another screening step. Set `CLI` and `FF` to those binaries. Use another FFmpeg with FFV1, libx264 and mandelbrot on PATH, plus ffprobe and Python with NumPy. The comparison CLI uses the prior context revision. Use new destinations for the worktree and outputs.
 
 ```sh
 git -C ../framealign-core worktree add --detach ../framealign-before e794deb38888f806d0c6c35a91402205421cfd00

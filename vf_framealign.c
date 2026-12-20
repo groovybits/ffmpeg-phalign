@@ -38,6 +38,7 @@ typedef struct Input {
     int64_t pts_us[LIMIT];
     uint8_t *features;
     SwsContext *gray, *color;
+    AVFrame *thumbnail;
     int count, eof;
 } Input;
 
@@ -82,12 +83,39 @@ static int output_props(AVFilterLink *out)
     return 0;
 }
 
+// Match the CLI's scale=32:32:flags=area,format=gray. The legacy scaler
+// cannot see a tagged input matrix. The frame API can, including BT.709.
+static int gray_plane(Input *in, const AVFrame *f, uint8_t *dst)
+{
+    AVFrame *src = av_frame_clone(f);
+    AVFrame *out = in->thumbnail;
+    int ret;
+    if (!src)
+        return AVERROR(ENOMEM);
+    // vf_scale defaults to progressive scaling and unspecified input chroma
+    // location. Change only this reference, never the retained source frame.
+    src->flags &= ~AV_FRAME_FLAG_INTERLACED;
+    src->chroma_location = AVCHROMA_LOC_UNSPECIFIED;
+    out->color_primaries = src->color_primaries;
+    out->color_trc = src->color_trc;
+    out->colorspace = AVCOL_SPC_UNSPECIFIED;
+    out->color_range = AVCOL_RANGE_JPEG;
+    ret = sws_scale_frame(in->gray, out, src);
+    av_frame_free(&src);
+    if (ret < 0)
+        return ret;
+    for (int y = 0; y < 32; y++)
+        memcpy(dst + y * 32, out->data[0] + y * out->linesize[0], 32);
+    return 0;
+}
+
 static int collect(AVFilterContext *ctx, int k, AVFrame *f)
 {
     FrameAlignContext *s = ctx->priv;
     Input *in = &s->in[k];
     int64_t pixels = (int64_t)f->width * f->height;
     uint8_t *dst, *planes[4];
+    int ret;
     int strides[4] = {32, 32, 32, 0};
     if (in->count >= LIMIT || pixels > PIXEL_BUDGET - s->pixels) {
         av_log(ctx, AV_LOG_ERROR, "Batch limit exceeded. Trim both clips or use the file matcher.\n");
@@ -100,12 +128,17 @@ static int collect(AVFilterContext *ctx, int k, AVFrame *f)
     }
     if (!in->features) {
         in->features = av_mallocz(LIMIT * STRIDE + 64);
-        in->gray = sws_getContext(f->width, f->height, f->format, 32, 32,
-                                  AV_PIX_FMT_GRAY8, SWS_AREA, NULL, NULL, NULL);
+        in->gray = sws_alloc_context();
+        in->thumbnail = av_frame_alloc();
         in->color = sws_getContext(f->width, f->height, f->format, 32, 32,
                                    AV_PIX_FMT_YUV444P, SWS_AREA, NULL, NULL, NULL);
-        if (!in->features || !in->gray || !in->color)
+        if (!in->features || !in->gray || !in->color || !in->thumbnail)
             return AVERROR(ENOMEM);
+        in->gray->flags = SWS_AREA;
+        in->thumbnail->format = AV_PIX_FMT_GRAY8;
+        in->thumbnail->width = in->thumbnail->height = 32;
+        if ((ret = av_frame_get_buffer(in->thumbnail, 32)) < 0)
+            return ret;
     }
     dst = in->features + in->count * STRIDE;
     planes[0] = dst;
@@ -115,10 +148,8 @@ static int collect(AVFilterContext *ctx, int k, AVFrame *f)
     if (sws_scale(in->color, (const uint8_t *const *)f->data, f->linesize, 0,
                   f->height, planes, strides) != 32)
         return AVERROR_EXTERNAL;
-    planes[1] = planes[2] = NULL;
-    if (sws_scale(in->gray, (const uint8_t *const *)f->data, f->linesize, 0,
-                  f->height, planes, strides) != 32)
-        return AVERROR_EXTERNAL;
+    if ((ret = gray_plane(in, f, dst)) < 0)
+        return ret;
     s->pixels += pixels;
     in->pts_us[in->count] = f->pts == AV_NOPTS_VALUE ? AV_NOPTS_VALUE :
         av_rescale_q(f->pts, ctx->inputs[k]->time_base, AV_TIME_BASE_Q);
@@ -254,6 +285,7 @@ static av_cold void uninit(AVFilterContext *ctx)
         for (int n = 0; n < in->count; n++)
             av_frame_free(&in->frames[n]);
         av_freep(&in->features);
+        av_frame_free(&in->thumbnail);
         sws_freeContext(in->gray);
         sws_freeContext(in->color);
     }

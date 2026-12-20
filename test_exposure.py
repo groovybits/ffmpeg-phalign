@@ -9,6 +9,8 @@ import numpy as np
 
 import hidden_motion
 import confirm_motion
+import holdout_patches
+import verify_patches
 from test_motion_windows import check_filter, test_detail as fixture
 from test_paired_zoom import encode
 
@@ -16,7 +18,8 @@ SPANS = ((11, 25, 1), (33, 34, -1), (46, 69, -1))
 
 
 def cases(suite):
-    generator = {'fresh': hidden_motion, 'confirm': confirm_motion}.get(suite)
+    generator = {'fresh': hidden_motion, 'confirm': confirm_motion,
+                 'patches': holdout_patches, 'verify': verify_patches}.get(suite)
     names = generator.SCENES if generator else ('weave', 'shapes', 'zoom', 'spiral')
     for name in names:
         if generator:
@@ -58,15 +61,16 @@ def maps(cli, ff, left, right):
     assert len(direct) == len(fwd['pairs'])
     assert [(i, j) for i, j in direct if i in fwd['context_recovered_left']] == [
         (i, j) for i, j in direct if j in rev['context_recovered_left']]
-    flagged = {(i, j): d for i, j, d, tag in fwd['possible_mixtures'] if tag == 'neighbor_exposure'}
+    flagged = {(i, j): d for i, j, d, tag in fwd['possible_mixtures'] if tag in ('neighbor_exposure', 'sparse_motion')}
     return direct, flagged
 
 
 def compare(old, cli, ff, a, b, mixed, count):
     before, earlier = maps(old, None, a, b)
     after, withheld = maps(cli, ff, a, b)
-    assert not earlier and not (after.keys() & withheld.keys())
-    assert before == {**after, **withheld}, 'only the final screening step should change'
+    assert earlier.items() <= withheld.items() and not (after.keys() & withheld.keys())
+    added = {pair: d for pair, d in withheld.items() if pair not in earlier}
+    assert before == {**after, **added}, 'only the final screening step should change'
     truth = {(i, i) for i in range(count) if i not in mixed}
     previous, current = set(before), set(after)
     rejected = previous-current
@@ -103,7 +107,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('old', 'cli', 'ffmpeg', 'output'):
         parser.add_argument(arg, type=Path)
-    parser.add_argument('--suite', choices=('fixed', 'fresh', 'confirm'), default='fixed')
+    parser.add_argument('--suite', choices=('fixed', 'fresh', 'confirm', 'patches', 'verify'), default='fixed')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Choose a new output filename')

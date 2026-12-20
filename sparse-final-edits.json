@@ -1,0 +1,302 @@
+[
+  {
+    "scene": "shoal",
+    "case": "drops",
+    "crf": 20,
+    "eligible_ids": 73,
+    "correct_ids": 42,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "drops",
+    "crf": 31,
+    "eligible_ids": 73,
+    "correct_ids": 13,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "drops",
+    "crf": 39,
+    "eligible_ids": 73,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "repeated",
+    "crf": 20,
+    "eligible_ids": 79,
+    "correct_ids": 73,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "repeated",
+    "crf": 31,
+    "eligible_ids": 79,
+    "correct_ids": 32,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "repeated",
+    "crf": 39,
+    "eligible_ids": 79,
+    "correct_ids": 7,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "offset_excursion",
+    "crf": 20,
+    "eligible_ids": 78,
+    "correct_ids": 75,
+    "wrong_ids": 1,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "offset_excursion",
+    "crf": 31,
+    "eligible_ids": 78,
+    "correct_ids": 28,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "offset_excursion",
+    "crf": 39,
+    "eligible_ids": 78,
+    "correct_ids": 7,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "disjoint",
+    "crf": 20,
+    "eligible_ids": 0,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "disjoint",
+    "crf": 31,
+    "eligible_ids": 0,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "disjoint",
+    "crf": 39,
+    "eligible_ids": 0,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "spatial",
+    "crf": 20,
+    "eligible_ids": 80,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "spatial",
+    "crf": 31,
+    "eligible_ids": 80,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "shoal",
+    "case": "spatial",
+    "crf": 39,
+    "eligible_ids": 80,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "drops",
+    "crf": 20,
+    "eligible_ids": 73,
+    "correct_ids": 55,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "drops",
+    "crf": 31,
+    "eligible_ids": 73,
+    "correct_ids": 21,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "drops",
+    "crf": 39,
+    "eligible_ids": 73,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "repeated",
+    "crf": 20,
+    "eligible_ids": 79,
+    "correct_ids": 79,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "repeated",
+    "crf": 31,
+    "eligible_ids": 79,
+    "correct_ids": 50,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "repeated",
+    "crf": 39,
+    "eligible_ids": 79,
+    "correct_ids": 22,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "offset_excursion",
+    "crf": 20,
+    "eligible_ids": 78,
+    "correct_ids": 75,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "offset_excursion",
+    "crf": 31,
+    "eligible_ids": 78,
+    "correct_ids": 58,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "offset_excursion",
+    "crf": 39,
+    "eligible_ids": 78,
+    "correct_ids": 33,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "disjoint",
+    "crf": 20,
+    "eligible_ids": 0,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "disjoint",
+    "crf": 31,
+    "eligible_ids": 0,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "disjoint",
+    "crf": 39,
+    "eligible_ids": 0,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "spatial",
+    "crf": 20,
+    "eligible_ids": 80,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "spatial",
+    "crf": 31,
+    "eligible_ids": 80,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  },
+  {
+    "scene": "plotter",
+    "case": "spatial",
+    "crf": 39,
+    "eligible_ids": 80,
+    "correct_ids": 0,
+    "wrong_ids": 0,
+    "lost_ids": 0,
+    "removed_wrong": 0
+  }
+]

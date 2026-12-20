@@ -8,7 +8,9 @@ This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot est
 
 ## Rust-backed filter experiment
 
-[Weak blends and compression](EXPOSURE.md) covers the latest shared Rust check, two sets of new scenes and the first untouched picture after a blend.
+[Small moving regions and BT.709 conversion](SPARSE.md) covers the current shared matcher and paired filter.
+
+[Weak blends and compression](EXPOSURE.md) covers the earlier exposure check, two sets of new scenes and the first untouched picture after a blend.
 
 [Review accuracy across 142 generated comparisons](ACCURACY.md). The detail and blend checks remain optional.
 
