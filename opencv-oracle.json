@@ -1,0 +1,24 @@
+{
+  "flat": {
+    "total": 256,
+    "different": 0,
+    "differing_bits": 0
+  },
+  "random": {
+    "total": 4096,
+    "different": 0,
+    "differing_bits": 0
+  },
+  "linear": {
+    "total": 128,
+    "different": 0,
+    "differing_bits": 0
+  },
+  "area": {
+    "total": 128,
+    "different": 0,
+    "differing_bits": 0
+  },
+  "different_after_resize": 113,
+  "opencv": "4.14.0"
+}
