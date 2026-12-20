@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Recovering a deletion and a hold together
+
+[Timing experiment and rerun commands](https://github.com/groovybits/ffmpeg-phalign/blob/60fef29e008c274faa1ac2c10d29ec8ba1cdfd3c/COMPOUND.md) · [Counts](https://github.com/groovybits/ffmpeg-phalign/blob/60fef29e008c274faa1ac2c10d29ec8ba1cdfd3c/compound-totals.json) · [Verifier](https://github.com/groovybits/ffmpeg-phalign/blob/60fef29e008c274faa1ac2c10d29ec8ba1cdfd3c/verify_compound.py)
+
+In 260 generated comparisons, a bounded Rust diagnostic found 22 additional deletion events and resolved or withheld four wrong timing estimates. It located 159 of 1,046 events with zero observed wrong calls and no previously correct timing lost. The final 20 comparisons use one held-out scene. Exact picture matches and both filters are unchanged.
+
 ## December 20, 2026 · Hard cuts and repeated shots
 
 [Scene report and offline viewer](https://github.com/groovybits/framealign/blob/2babddc4444146a2c67f782b36a7a01033057fb1/SCENES.md) · [FFmpeg build and tests](https://github.com/groovybits/ffmpeg-phalign/blob/0f49e0b8e15001bdb869f0a24a6d7e1099afdd89/SCENES.md) · [Recorded counts](https://github.com/groovybits/ffmpeg-phalign/blob/0f49e0b8e15001bdb869f0a24a6d7e1099afdd89/scene-results.json) · [Generated edit lists](https://github.com/groovybits/ffmpeg-phalign/blob/0f49e0b8e15001bdb869f0a24a6d7e1099afdd89/scene_inputs.py)
