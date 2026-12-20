@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Withholding competing replays in bridge.9
+
+[Source prerelease](https://github.com/groovybits/framealign/releases/tag/v0.3.0-alpha.9-bridge.9) · [Rust code](https://github.com/groovybits/framealign/blob/ecd5b6006549ad84918df5dfd92e2050d0aef7ec/replay.rs) · [Paired FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/73609130235376b47df770274174287d3da5871e/BRIDGE.md) · [Study and test commands](https://github.com/groovybits/ffmpeg-phalign/blob/73609130235376b47df770274174287d3da5871e/REPLAYS.md) · [Edit maps](https://github.com/groovybits/ffmpeg-phalign/blob/73609130235376b47df770274174287d3da5871e/replay-results.json)
+
+Use `--guard-replays` or `guard_replays=1` to withhold a pair when either input contains a competing run. On 58 generated comparisons, the share of accepted pairs with a unique correct source rose from 93.88% to 99.17%. The check withheld 238 of 273 ambiguous pairs and kept all 4,187 correct ones. Both settings missed 81 of 4,268 unique pairs. Both input orders agreed on positions, distances, timestamps and cadence. The test also compared the decoded YUV bytes. Defaults and native PHAlign are unchanged.
+
 ## December 20, 2026 · Recovering a deletion and a hold together
 
 [Timing experiment and rerun commands](https://github.com/groovybits/ffmpeg-phalign/blob/60fef29e008c274faa1ac2c10d29ec8ba1cdfd3c/COMPOUND.md) · [Counts](https://github.com/groovybits/ffmpeg-phalign/blob/60fef29e008c274faa1ac2c10d29ec8ba1cdfd3c/compound-totals.json) · [Verifier](https://github.com/groovybits/ffmpeg-phalign/blob/60fef29e008c274faa1ac2c10d29ec8ba1cdfd3c/verify_compound.py)

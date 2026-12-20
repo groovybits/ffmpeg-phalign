@@ -12,7 +12,9 @@ This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot est
 
 ## In-process Rust experiment
 
-The [research branch](https://github.com/groovybits/ffmpeg-phalign/blob/a9029d655d65533cffab89d6cea2bc9bf91afb12/BRIDGE.md) adds a two-output `framealign` filter that uses the [bridge.7 Rust matcher](https://github.com/groovybits/framealign/releases/tag/v0.3.0-alpha.9-bridge.7). An [early gap test](https://github.com/groovybits/ffmpeg-phalign/blob/9c47a7cf8af4c06c9484a9a818614590d0d3aa20/BRIDGE.md) recovered the full sequence after a 1,200-frame insertion. In [192 generated comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/a9029d655d65533cffab89d6cea2bc9bf91afb12/SEQUENCE.md), the current CLI and the filter agreed on their frame maps, including the remaining mistakes.
+The [research branch](https://github.com/groovybits/ffmpeg-phalign/blob/73609130235376b47df770274174287d3da5871e/BRIDGE.md) adds a two-output `framealign` filter that uses the [bridge.9 Rust matcher](https://github.com/groovybits/framealign/releases/tag/v0.3.0-alpha.9-bridge.9). An [early gap test](https://github.com/groovybits/ffmpeg-phalign/blob/9c47a7cf8af4c06c9484a9a818614590d0d3aa20/BRIDGE.md) recovered the full sequence after a 1,200-frame insertion. In [192 generated comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/a9029d655d65533cffab89d6cea2bc9bf91afb12/SEQUENCE.md), the current CLI and the filter agreed on their frame maps, including the remaining mistakes.
+
+[Replay test and results](https://github.com/groovybits/ffmpeg-phalign/blob/73609130235376b47df770274174287d3da5871e/REPLAYS.md) · The optional replay check withholds ambiguous occurrences before quality scoring.
 
 The Rust filter waits for both inputs to end. Follow the linked research build instructions to try it. The commands below build native PHAlign.
 
