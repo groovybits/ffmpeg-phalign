@@ -1,0 +1,63 @@
+--- a/consensus.rs
++++ b/consensus.rs
+@@ -153,11 +153,21 @@
+         return false;
+     }
+     let sign = e.shift.signum();
++    // Existing classifier must agree first. Only then allow discounting
++    // a distant motion run separated by two low-offset observations.
+     let mut strong = 0;
++    let mut isolated = 0;
++    let mut remote_votes = 0;
++    let mut remote_weight = 0.;
++
+     let mut supported = 0;
+     let mut total = 0.0;
+     let mut samples = 0;
+     for inc in [-1isize, 1] {
++        let mut weak = false;
++        let mut split = false;
++        let mut streak = 0;
++        let mut weight = 0.0;
+         for d in 1..=6 {
+             let (Some(x), Some(y)) = (i.checked_add_signed(inc * d), j.checked_add_signed(inc * d))
+             else {
+@@ -171,6 +181,18 @@
+             if v.shift == 0.0 || signed < -0.045 {
+                 break;
+             }
++            if split && v.strong(sign) {
++                streak += 1;
++                weight += signed.min(0.3);
++            } else {
++                split = false;
++            }
++            if weak && v.raw.abs() < 0.045 && v.shift.abs() < 0.025 && v.correlation.abs() < 0.04 {
++                split = true;
++                streak = 0;
++                weight = 0.;
++            }
++            weak = v.raw.abs() < 0.045;
+             if signed >= 0.07
+                 && v.shift * sign >= 0.05
+                 && v.correlation * sign >= 0.08
+@@ -189,9 +211,16 @@
+                 strong += 1;
+             }
+         }
+-    }
+-    (strong >= 3 && e.raw.abs() >= 0.09 && e.shift.abs() > 0.07)
+-        || (supported >= 4 && total >= 0.105 * f64::from(samples))
++        if streak >= 3 {
++            isolated += streak;
++            remote_votes += streak;
++            remote_weight += weight;
++        }
++    }
++    let strong_center = e.raw.abs() >= 0.09 && e.shift.abs() > 0.07;
++    let threshold = 0.105 * f64::from(samples);
++    (strong - isolated >= 3 && strong_center)
++        || (supported - remote_votes >= 4 && total - remote_weight >= threshold)
+ }
+
+ #[cfg(test)]

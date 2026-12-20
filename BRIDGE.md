@@ -22,6 +22,8 @@ The [sequence recovery tests](SEQUENCE.md) compare bridge.7 with bridge.6 on com
 
 [Varying blend strength and compression independently](BLEND-GRID.md) reversed which of two blend levels the matcher accepted more often. The 48-encode check uses the same clean positions for all conditions.
 
+[A blend that starts again](RESTART.md) exposed eleven new false matches in a proposed fix. We rejected it. The same study adds even and odd frame controls for sequence recovery.
+
 ## Reproduce the build
 
 The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy, Make, a C compiler and a separate FFmpeg with FFV1, testsrc2 and libx264. From this branch of ffmpeg-phalign, use a new folder for each checkout.
