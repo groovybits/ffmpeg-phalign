@@ -6,6 +6,12 @@ By Christi Kennedy · 0.1.0-alpha.2
 
 This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot establish that two pictures are the same. A gap can mean a missing frame, an edit or insufficient evidence.
 
+[Source prerelease](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.2) · [FrameAlign research log](https://github.com/groovybits/framealign/blob/main/RESEARCH.md)
+
+## In-process Rust experiment
+
+The [research branch](https://github.com/groovybits/ffmpeg-phalign/blob/9c47a7cf8af4c06c9484a9a818614590d0d3aa20/BRIDGE.md) adds a two-output `framealign` filter that shares the standalone Rust matcher. It recovered the full sequence after a 1,200-frame insertion and preserved pair indices, timing steps and distances in the generated comparison. It requires both inputs to end before emitting pairs. See the linked instructions for the separate research build. The commands below build native PHAlign.
+
 ## Build
 
 The script verifies the FFmpeg source archive, adds the filters and builds a local `ffmpeg-phalign`. It leaves the system installation alone. Use a C compiler, Make, curl, patch and tar with XZ support. For VMAF, install libvmaf and pkg-config before configuring.
