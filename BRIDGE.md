@@ -1,0 +1,75 @@
+# A Rust matcher inside an FFmpeg graph
+
+This branch adds an experimental `framealign` filter alongside native `phalign`. Both take two video inputs and emit two video outputs. The new filter uses the [same Rust engine as the standalone CLI](https://github.com/groovybits/framealign/blob/795689021024ebe696d8d1747644d6ffc140ae19/FFMPEG.md).
+
+FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and original timestamps to Rust through a C interface. Rust returns a monotone list of matches and timing observations. FFmpeg passes the original matched pictures downstream. No subprocess, JSON exchange or second decoding pass is needed inside this filter.
+
+**Batch prototype.** Both inputs must reach EOF before output starts. Each input is limited to 2,048 frames. Together they can contain at most 268,435,456 pixels. At 1080p, two equal inputs fit about 64 frames each. Exceeding a limit fails the run. The adapter accepts fixed-size limited-range 8-bit YUV420P. Normalize the sources first. Use matching sizes for quality filters. The bridge targets short tests on a local patched FFmpeg 9.0.1 build. Native PHAlign remains available for bounded look-ahead.
+
+## Reproduce the build
+
+The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy, Make, a C compiler and a separate FFmpeg with FFV1, testsrc2 and libx264. From this branch of ffmpeg-phalign, use a new folder for each checkout.
+
+```sh
+git clone --branch research/ffmpeg-bridge https://github.com/groovybits/framealign.git ../framealign-core
+git -C ../framealign-core switch --detach 795689021024ebe696d8d1747644d6ffc140ae19
+cargo build --manifest-path ../framealign-core/Cargo.toml --offline --locked --release
+sh build-bridge.sh ../framealign-core
+```
+
+The script verifies the FFmpeg source archive and prints the path to an isolated executable. Set `FF` to that path. With libvmaf and pkg-config installed, add `--enable-libvmaf --enable-filter=libvmaf` to the build command for VMAF. No install step runs.
+
+```sh
+CLI=../framealign-core/target/release/framealign
+python3 ../framealign-core/motion.py "$CLI" --generate demo
+"$FF" -i demo/reference.mkv -i demo/edited.mp4 \
+  -filter_complex '[0:v][1:v]framealign=relock=1[r][c];[r]split[r1][r2];[c]split[c1][c2];[c1][r1]psnr=stats_file=psnr.txt[p];[c2][r2]ssim=stats_file=ssim.txt[s]' \
+  -map '[p]' -map '[s]' -f null -
+python3 test_bridge.py "$FF" "$CLI"
+```
+
+For side-by-side playback replace the graph with `[0:v][1:v]framealign=relock=1[r][c];[r][c]hstack[v]` and map `[v]` into a suitable video encoder. Output PTS counts pairs at the reference rate. Each output carries `lavfi.phalign.` metadata for the pair number, indices, distance, input PTS, input microseconds, reference and candidate steps, and step run. The original clocks govern cadence evidence. The common output clock is for analysis and does not preserve audio sync.
+
+## Distant sequence recovery and sampling
+
+Use `framealign=relock=1` or the CLI's `--relock` to enable distant search hints. The remaining Rust options for the equivalent profile are `--phash mean64 --temporal --sadd --check-mixes --recover-overlays`. A run of four strong matches can move the search center. Ambiguous and modified frames still have to pass the same checks. Clock agreement describes a pattern and cannot authorize a pair.
+
+| Generated fixture | Recovery off | Recovery on | Eligible |
+| --- | ---: | ---: | ---: |
+| 24-frame insertion | 120 | 120 | 120 |
+| 144-frame insertion | 40 | 120 | 120 |
+| 1,200-frame insertion, FFV1 | 40 | 120 | 120 |
+| 1,200-frame insertion, H.264 | 40 | 120 | 120 |
+| 600-frame leading offset | 0 | 120 | 120 |
+| 59.94 to 29.97 fps | 60 | 60 | 60 |
+| 60 to 24 fps | 48 | 48 | 48 |
+| 24 to 30 fps with repeated exposures | 72 | 72 | 72 |
+| Sampling change halfway through | 90 | 90 | 90 |
+| Even versus odd and unrelated controls | 0 | 0 | 0 |
+| **Total** | **510** | **870** | **870** |
+
+The 11 cases ran in both directions. No incorrect pairs or duplicate identities were accepted in this set. Index spans were 2 to 1, 5 to 2 and 4 to 5 in the three rate conversions. The 24 to 30 test excludes identities occurring more than once. The change halfway through drops every other source picture while keeping the output frame rate fixed.
+
+## Broader comparison
+
+```sh
+git clone --branch research/phase-check https://github.com/groovybits/framealign.git ../generated-cases
+git -C ../generated-cases switch --detach 778bdc4cd7fa1faefe0e7a07e7598dfe0fcca8cf
+python3 test_parity.py "$FF" "$CLI" ../generated-cases --json new-results.json
+```
+
+The phase branch supplies generated inputs only. The optional phase veto in draft PR #1 is separate from this experiment. [Recorded results](parity.json) cover 54 cases with edits, blends, overlays, heavy compression and negative controls. Each direction is checked and the forward mapping is counted once.
+
+| Path | Correct of 3,359 | Missed | False accepts |
+| --- | ---: | ---: | ---: |
+| Native PHAlign, window 8 and SADD | 2,406 | 953 | 210 |
+| Native PHAlign, window 32 and SADD | 2,659 | 700 | 208 |
+| Standalone Rust and in-process Rust filter | 2,673 | 686 | 99 |
+
+The CLI and filter agreed on every accepted index, distance and timing step. Both reproduced the same mistakes. In one 24-case subset native PHAlign recovered 719 true pairs and Rust recovered 702. The native window of 32 also accepted 85 wrong pairs in that subset, versus 51 for Rust. This test compares complete configurations, including their different search horizons, hash thresholds and buffering.
+
+In the 119-pair edit demo, the filter drove PSNR, SSIM and VMAF in one graph. The PSNR and SSIM records matched the two-pass helper byte for byte. Accurate metric calculation still requires correct input pairs.
+
+## Next engineering steps
+
+Track compact features in a rolling history and limit the number of retained full frames. Define a delay budget for live output and explicit gaps for expired frames. Verify timestamps, variable frame rates, partial final runs, repeated graphics, ambiguous cuts, telecine, interlaced sources and mixed resolutions before broader use. Keep the original per-input clocks and the pair clock separate.

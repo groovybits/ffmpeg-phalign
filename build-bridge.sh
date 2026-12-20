@@ -1,0 +1,34 @@
+#!/bin/sh
+# Research build for a separate, bounded Rust-backed filter. No install step.
+set -eu
+if [ "$#" -lt 1 ]; then echo "Usage: sh build-bridge.sh FRAMEALIGN_SOURCE [configure options]" >&2; exit 2; fi
+core=$(CDPATH='' cd "$1" && pwd)
+shift
+here=$(CDPATH='' cd "$(dirname "$0")" && pwd)
+build=$(mktemp -d "$here/build.XXXXXXXX")
+archive=${FFMPEG_ARCHIVE:-"$build/ffmpeg-9.0.1.tar.xz"}
+if [ -z "${FFMPEG_ARCHIVE:-}" ]; then
+    curl -fLSs https://ffmpeg.org/releases/ffmpeg-9.0.1.tar.xz -o "$archive"
+fi
+if command -v shasum >/dev/null; then
+    actual=$(shasum -a 256 < "$archive")
+else
+    actual=$(sha256sum < "$archive")
+fi
+test "${actual%% *}" = cf38e0e28c7e5605942c4a77755349b0145804a397af37eb1fb4c77cb237f635 || exit 1
+tar -xf "$archive" -C "$build"
+cd "$build/ffmpeg-9.0.1"
+rustc --edition=2021 --crate-type staticlib -O "$core/bridge.rs" -o libframealign.a
+patch -p1 < "$here/bridge.patch"
+cp "$here/vf_phalign.c" "$here/vf_framealign.c" libavfilter/
+./configure --extra-version=framealign-research --disable-doc --disable-debug \
+    --disable-shared --enable-static --disable-ffprobe --disable-ffplay \
+    --disable-autodetect --disable-avdevice --disable-everything --enable-ffmpeg \
+    --enable-protocol=file,pipe --enable-muxer=null,matroska,rawvideo \
+    --enable-demuxer=matroska,mov,rawvideo --enable-parser=h264 \
+    --enable-encoder=wrapped_avframe,rawvideo,ffv1 \
+    --enable-decoder=h264,ffv1,rawvideo,wrapped_avframe \
+    --enable-filter=framealign,phash,phalign,psnr,ssim,split,scale,format,showinfo,metadata,setpts,trim,select,null,nullsink,hstack,fps,aresample,anull "$@"
+make -j"${JOBS:-4}" ffmpeg EXTRALIBS-ffmpeg=libframealign.a
+./ffmpeg -hide_banner -filters | grep ' framealign '
+echo "Research executable: $PWD/ffmpeg"

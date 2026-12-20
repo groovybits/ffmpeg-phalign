@@ -1,0 +1,271 @@
+/*
+ * Copyright (c) 2026 Christi Kennedy
+ * SPDX-License-Identifier: LGPL-2.1-or-later
+ *
+ * Bounded FFmpeg adapter for a separately built Rust matcher. This experiment
+ * produces output only after EOF on both inputs. See BRIDGE.md for limitations.
+ */
+#include <inttypes.h>
+#include <stdint.h>
+#include <string.h>
+
+#include "libavutil/attributes.h"
+#include "libavutil/dict.h"
+#include "libavutil/mathematics.h"
+#include "libavutil/opt.h"
+#include "libavutil/mem.h"
+#include "libswscale/swscale.h"
+#include "avfilter.h"
+#include "filters.h"
+#include "video.h"
+
+#define LIMIT 2048
+#define PLANE (32 * 32)
+#define STRIDE (3 * PLANE)
+#define PIXEL_BUDGET (256LL * 1024 * 1024)
+
+typedef struct Match {
+    uint32_t reference, candidate, distance;
+    uint32_t left_step, right_step, run;
+} Match;
+
+extern int32_t framealign_batch_v1(const uint8_t *a, size_t na, const uint8_t *b,
+                                  size_t nb, const int64_t *apos, const int64_t *bpos,
+                                  uint32_t relock, Match *out, size_t capacity);
+
+typedef struct Input {
+    AVFrame *frames[LIMIT];
+    int64_t pts_us[LIMIT];
+    uint8_t *features;
+    SwsContext *gray, *color;
+    int count, eof;
+} Input;
+
+typedef struct FrameAlignContext {
+    const AVClass *class;
+    int relock;
+    Input in[2];
+    Match matches[LIMIT];
+    int prepared, count, next;
+    int64_t pixels;
+} FrameAlignContext;
+
+static const AVOption framealign_options[] = {
+    { "relock", "Use the Rust sequence index to recover distant offsets",
+      offsetof(FrameAlignContext, relock), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+    { NULL }
+};
+AVFILTER_DEFINE_CLASS(framealign);
+
+static int output_props(AVFilterLink *out)
+{
+    AVFilterContext *ctx = out->src;
+    AVFilterLink *in = ctx->inputs[out == ctx->outputs[1]];
+    AVRational rate = ff_filter_link(ctx->inputs[0])->frame_rate;
+    if (rate.num <= 0 || rate.den <= 0)
+        rate = (AVRational){25, 1};
+    ff_filter_link(out)->frame_rate = rate;
+    out->time_base = av_inv_q(rate);
+    out->w = in->w;
+    out->h = in->h;
+    out->sample_aspect_ratio = in->sample_aspect_ratio;
+    return 0;
+}
+
+static int collect(AVFilterContext *ctx, int k, AVFrame *f)
+{
+    FrameAlignContext *s = ctx->priv;
+    Input *in = &s->in[k];
+    int64_t pixels = (int64_t)f->width * f->height;
+    uint8_t *dst, *planes[4];
+    int strides[4] = {32, 32, 32, 0};
+    if (in->count >= LIMIT || pixels > PIXEL_BUDGET - s->pixels) {
+        av_log(ctx, AV_LOG_ERROR, "Batch limit exceeded. Trim both clips or use the file matcher.\n");
+        return AVERROR(E2BIG);
+    }
+    if (f->width != ctx->inputs[k]->w || f->height != ctx->inputs[k]->h ||
+        f->format != AV_PIX_FMT_YUV420P || f->color_range == AVCOL_RANGE_JPEG) {
+        av_log(ctx, AV_LOG_ERROR, "Use fixed-size limited-range yuv420p for this prototype.\n");
+        return AVERROR(EINVAL);
+    }
+    if (!in->features) {
+        in->features = av_mallocz(LIMIT * STRIDE + 64);
+        in->gray = sws_getContext(f->width, f->height, f->format, 32, 32,
+                                  AV_PIX_FMT_GRAY8, SWS_AREA, NULL, NULL, NULL);
+        in->color = sws_getContext(f->width, f->height, f->format, 32, 32,
+                                   AV_PIX_FMT_YUV444P, SWS_AREA, NULL, NULL, NULL);
+        if (!in->features || !in->gray || !in->color)
+            return AVERROR(ENOMEM);
+    }
+    dst = in->features + in->count * STRIDE;
+    planes[0] = dst;
+    planes[1] = dst + PLANE;
+    planes[2] = dst + 2 * PLANE;
+    planes[3] = NULL;
+    if (sws_scale(in->color, (const uint8_t *const *)f->data, f->linesize, 0,
+                  f->height, planes, strides) != 32)
+        return AVERROR_EXTERNAL;
+    planes[1] = planes[2] = NULL;
+    if (sws_scale(in->gray, (const uint8_t *const *)f->data, f->linesize, 0,
+                  f->height, planes, strides) != 32)
+        return AVERROR_EXTERNAL;
+    s->pixels += pixels;
+    in->pts_us[in->count] = f->pts == AV_NOPTS_VALUE ? AV_NOPTS_VALUE :
+        av_rescale_q(f->pts, ctx->inputs[k]->time_base, AV_TIME_BASE_Q);
+    in->frames[in->count++] = f;
+    return 0;
+}
+
+static int prepare(AVFilterContext *ctx)
+{
+    FrameAlignContext *s = ctx->priv;
+    Input *a = &s->in[0], *b = &s->in[1];
+    if (a->count && b->count)
+        s->count = framealign_batch_v1(a->features, a->count, b->features,
+                                       b->count, a->pts_us, b->pts_us, s->relock,
+                                       s->matches, LIMIT);
+    if (s->count < 0 || s->count > FFMIN(a->count, b->count))
+        return AVERROR_EXTERNAL;
+    for (int n = 0; n < s->count; n++) {
+        const Match *m = &s->matches[n];
+        if (m->reference >= a->count || m->candidate >= b->count || m->distance > 64 ||
+            (n && (m->reference <= m[-1].reference || m->candidate <= m[-1].candidate)))
+            return AVERROR_INVALIDDATA;
+    }
+    av_log(ctx, AV_LOG_INFO, "framealign reference_count=%d candidate_count=%d matched=%d\n",
+           a->count, b->count, s->count);
+    s->prepared = 1;
+    return 0;
+}
+
+static int emit_pair(AVFilterContext *ctx)
+{
+    FrameAlignContext *s = ctx->priv;
+    Match m = s->matches[s->next];
+    AVFrame **slot[2] = { &s->in[0].frames[m.reference], &s->in[1].frames[m.candidate] };
+    int ret;
+    for (int k = 0; k < 2; k++) {
+        AVDictionary **meta = &(*slot[k])->metadata;
+#define SET(name, val) do { ret = av_dict_set_int(meta, "lavfi.phalign." name, val, 0); if (ret < 0) return ret; } while (0)
+        SET("pair", s->next);
+        SET("reference", m.reference);
+        SET("candidate", m.candidate);
+        SET("reference_pts", (*slot[0])->pts);
+        SET("candidate_pts", (*slot[1])->pts);
+        SET("distance", m.distance);
+        SET("reference_us", s->in[0].pts_us[m.reference]);
+        SET("candidate_us", s->in[1].pts_us[m.candidate]);
+        SET("reference_step", m.left_step);
+        SET("candidate_step", m.right_step);
+        SET("step_run", m.run);
+#undef SET
+    }
+    av_log(ctx, AV_LOG_INFO, "pair=%d reference=%u candidate=%u distance=%u reference_pts=%"PRId64" candidate_pts=%"PRId64" steps=%u,%u,%u\n",
+           s->next, m.reference, m.candidate, m.distance, (*slot[0])->pts, (*slot[1])->pts,
+           m.left_step, m.right_step, m.run);
+    for (int k = 0; k < 2; k++) {
+        AVFrame *f = *slot[k];
+        *slot[k] = NULL;
+        f->pts = s->next;
+        f->duration = 1;
+        f->time_base = ctx->outputs[k]->time_base;
+        ret = ff_filter_frame(ctx->outputs[k], f);
+        if (ret < 0)
+            return ret;
+    }
+    s->next++;
+    return 0;
+}
+
+static int activate(AVFilterContext *ctx)
+{
+    FrameAlignContext *s = ctx->priv;
+    int ret;
+    for (int k = 0; k < 2; k++) {
+        int status = ff_outlink_get_status(ctx->outputs[k]);
+        if (status) {
+            for (int j = 0; j < 2; j++)
+                ff_inlink_set_status(ctx->inputs[j], status);
+            if (!ff_outlink_get_status(ctx->outputs[1-k]))
+                ff_outlink_set_status(ctx->outputs[1-k], status, s->next);
+            return 0;
+        }
+    }
+    if (!ff_outlink_frame_wanted(ctx->outputs[0]) && !ff_outlink_frame_wanted(ctx->outputs[1]))
+        return FFERROR_NOT_READY;
+    if (!s->prepared) {
+        for (int k = 0; k < 2; k++) {
+            AVFilterLink *link = ctx->inputs[k];
+            Input *in = &s->in[k];
+            int status;
+            int64_t pts;
+            AVFrame *f;
+            if (in->eof)
+                continue;
+            ret = ff_inlink_consume_frame(link, &f);
+            if (ret < 0)
+                return ret;
+            if (ret > 0) {
+                ret = collect(ctx, k, f);
+                if (ret < 0) {
+                    av_frame_free(&f);
+                    return ret;
+                }
+                ff_filter_set_ready(ctx, 100);
+            } else if (ff_inlink_acknowledge_status(link, &status, &pts)) {
+                if (status != AVERROR_EOF)
+                    return status;
+                in->eof = 1;
+            } else {
+                ff_inlink_request_frame(link);
+            }
+        }
+        if (!s->in[0].eof || !s->in[1].eof)
+            return 0;
+        ret = prepare(ctx);
+        if (ret < 0)
+            return ret;
+    }
+    if (s->next == s->count) {
+        for (int k = 0; k < 2; k++)
+            ff_outlink_set_status(ctx->outputs[k], AVERROR_EOF, s->next);
+        return 0;
+    }
+    ff_filter_set_ready(ctx, 100);
+    return emit_pair(ctx);
+}
+
+static av_cold void uninit(AVFilterContext *ctx)
+{
+    FrameAlignContext *s = ctx->priv;
+    for (int k = 0; k < 2; k++) {
+        Input *in = &s->in[k];
+        for (int n = 0; n < in->count; n++)
+            av_frame_free(&in->frames[n]);
+        av_freep(&in->features);
+        sws_freeContext(in->gray);
+        sws_freeContext(in->color);
+    }
+}
+
+static const AVFilterPad inputs[] = {
+    { .name = "reference", .type = AVMEDIA_TYPE_VIDEO },
+    { .name = "candidate", .type = AVMEDIA_TYPE_VIDEO },
+};
+static const AVFilterPad outputs[] = {
+    { .name = "reference", .type = AVMEDIA_TYPE_VIDEO, .config_props = output_props },
+    { .name = "candidate", .type = AVMEDIA_TYPE_VIDEO, .config_props = output_props },
+};
+
+const FFFilter ff_vf_framealign = {
+    .p.name = "framealign",
+    .p.description = NULL_IF_CONFIG_SMALL("Match two bounded video inputs using the FrameAlign Rust core."),
+    .p.priv_class = &framealign_class,
+    .priv_size = sizeof(FrameAlignContext),
+    .uninit = uninit,
+    FILTER_INPUTS(inputs),
+    FILTER_OUTPUTS(outputs),
+    FILTER_PIXFMTS(AV_PIX_FMT_YUV420P),
+    .activate = activate,
+};

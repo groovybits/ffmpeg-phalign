@@ -6,6 +6,10 @@ By Christi Kennedy · 0.1.0-alpha.2
 
 This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot establish that two pictures are the same. A gap can mean a missing frame, an edit or insufficient evidence.
 
+## Rust-backed filter experiment
+
+[Build and test the two-output framealign filter](BRIDGE.md) on this branch. It uses the same Rust matching code as the standalone program. The native PHAlign build below remains available separately.
+
 ## Build
 
 The script verifies the FFmpeg source archive, adds the filters and builds a local `ffmpeg-phalign`. It leaves the system installation alone. Use a C compiler, Make, curl, patch and tar with XZ support. For VMAF, install libvmaf and pkg-config before configuring.
