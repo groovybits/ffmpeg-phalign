@@ -58,7 +58,7 @@ typedef struct Input {
 
 typedef struct FrameAlignContext {
     const AVClass *class;
-    int relock, texture, blend_guard, context, scenes;
+    int relock, texture, blend_guard, context, scenes, guard_replays;
     Input in[2];
     Match matches[LIMIT];
     int prepared, count, next;
@@ -67,6 +67,9 @@ typedef struct FrameAlignContext {
 
 static const AVOption framealign_options[] = {
 #ifndef FRAMEALIGN_LEGACY_ABI
+    { "guard_replays", "Withhold pairs with a competing run in either input",
+      offsetof(FrameAlignContext, guard_replays), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
     { "scenes", "Report hard cuts and repeated shots on both inputs",
       offsetof(FrameAlignContext, scenes), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
@@ -180,7 +183,8 @@ static int prepare(AVFilterContext *ctx)
 {
     FrameAlignContext *s = ctx->priv;
     Input *a = &s->in[0], *b = &s->in[1];
-    const uint32_t flags = s->relock | (s->texture << 1) | (s->blend_guard << 2) | (s->context << 3);
+    const uint32_t flags = s->relock | (s->texture << 1) | (s->blend_guard << 2) |
+                           (s->context << 3) | (s->guard_replays << 4);
 #ifdef FRAMEALIGN_LEGACY_ABI
     if (a->count && b->count)
         s->count = framealign_batch_v1(a->features, a->count, b->features,
