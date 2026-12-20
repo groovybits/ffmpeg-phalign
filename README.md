@@ -1,6 +1,6 @@
 # phash and phalign for FFmpeg
 
-By Christi Kennedy
+By Christi Kennedy · 0.1.0-alpha.1
 
 `phash` adds a 64-bit perceptual hash to each picture. `phalign` takes a reference and a candidate video, looks for corresponding pictures and emits each accepted pair on the same timestamp. You can send the outputs to PSNR, SSIM, libvmaf or a side-by-side preview. Both filters run without OpenCV.
 
@@ -70,6 +70,8 @@ For seekable files the helper can run [FrameAlign](https://github.com/groovybits
 python3 compare.py "$(command -v ffmpeg)" source.mov encoded.mp4 review-rust \
   --framealign "$(command -v framealign)" --preview --vmaf
 ```
+
+With FrameAlign 0.3.0-alpha.3, add `--sadd` to the two-pass command to include mean absolute changes and signed shifts in Y, Cb and Cr beside each metric result. The Rust decoder uses the full FFmpeg on PATH. The native filter works independently.
 
 The two approaches have different matchers. FrameAlign uses a 63-bit median hash. Distances from the two modes are not interchangeable. In the generated test both returned the same source indices and identical per-pair PSNR, SSIM and VMAF results.
 

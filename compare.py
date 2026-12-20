@@ -6,9 +6,9 @@ import re
 import subprocess
 
 
-def rust_graph(binary, ref, test, out):
+def rust_graph(binary, ref, test, out, sadd):
     # Derive the map directly from the input paths used for the second pass.
-    run = subprocess.run([binary.resolve(strict=True), '--temporal', ref, test],
+    run = subprocess.run([binary.resolve(strict=True), '--temporal', *(['--sadd'] if sadd else []), ref, test],
                          capture_output=True)
     if run.returncode not in (0, 2):
         raise SystemExit('FrameAlign decode failed')
@@ -24,6 +24,10 @@ def rust_graph(binary, ref, test, out):
                 (a <= pairs[-1]['reference'] or b <= pairs[-1]['candidate']))):
             raise ValueError('Invalid or unordered pair')
         pairs.append(dict(pair=idx, reference=a, candidate=b, distance=bits))
+    if sadd:
+        for row, diff in zip(pairs, r['sadd']['pairs'], strict=True):
+            row['mean_abs_y_cb_cr'] = [v / 64 for v in diff[:3]]
+            row['shift_y_cb_cr'] = [v / 64 for v in diff[3:]]
     graph = []
     for side, name in enumerate(('reference', 'candidate')):
         key = ('left', 'right')[side]
@@ -51,10 +55,13 @@ def main():
     p.add_argument('candidate', type=Path)
     p.add_argument('output', type=Path, help='New directory')
     p.add_argument('--framealign', type=Path, help='Use a Rust FrameAlign binary for a two-pass comparison')
+    p.add_argument('--sadd', action='store_true', help='Include Y/Cb/Cr measurements with --framealign')
     p.add_argument('--vmaf', action='store_true')
     p.add_argument('--preview', action='store_true')
     p.add_argument('--window', type=int, choices=range(1, 33), default=8)
     args = p.parse_args()
+    if args.sadd and not args.framealign:
+        p.error('--sadd requires --framealign')
     ff, ref, test = [str(f.resolve(strict=True)) for f in
                      (args.ffmpeg, args.reference, args.candidate)]
     out = args.output
@@ -66,7 +73,7 @@ def main():
     graph = [f'[0:v:0][1:v:0]phalign=window={args.window}[r][c]']
     pairs, gaps, sections = [], [], []
     if args.framealign:
-        graph, pairs, gaps = rust_graph(args.framealign, ref, test, out)
+        graph, pairs, gaps = rust_graph(args.framealign, ref, test, out, args.sadd)
         if not pairs:
             raise SystemExit('No accepted pairs. See framealign.json.')
     for key in 'rc':

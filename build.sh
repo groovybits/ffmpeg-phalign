@@ -20,7 +20,8 @@ patch -p1 < "$here/register.patch"
 cp "$here/vf_phalign.c" libavfilter/
 echo "Source directory: $PWD"
 if [ "${1:-}" = --prepare-only ]; then exit 0; fi
-./configure --disable-doc --disable-debug --disable-ffprobe --disable-ffplay "$@"
+./configure --extra-version=phalign-0.1.0-alpha.1 --disable-doc --disable-debug --disable-ffprobe --disable-ffplay "$@"
 make -j"${JOBS:-4}" ffmpeg
-cp ffmpeg "$here/ffmpeg-phalign"
+cp ffmpeg "$here/ffmpeg-phalign-0.1.0-alpha.1"
+ln -sf ffmpeg-phalign-0.1.0-alpha.1 "$here/ffmpeg-phalign"
 "$here/ffmpeg-phalign" -hide_banner -h filter=phalign
