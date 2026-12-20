@@ -14,6 +14,25 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Timing a half-rate stream with a short window
+
+[Timing with nine groups](https://github.com/groovybits/ffmpeg-phalign/blob/f715e0875b7e16a528dbce3fc1d8b7ede6cd7287/PHASE-WINDOW.md) · [Rust code](https://github.com/groovybits/ffmpeg-phalign/blob/f715e0875b7e16a528dbce3fc1d8b7ede6cd7287/phase_window.rs) · [140 generated comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/f715e0875b7e16a528dbce3fc1d8b7ede6cd7287/test_phase_window.py) · [Recorded results](https://github.com/groovybits/ffmpeg-phalign/blob/f715e0875b7e16a528dbce3fc1d8b7ede6cd7287/phase-window.json)
+
+Which half of a 60 fps stream survived conversion to 30 fps? We ran both phases through the shared Rust matcher with four future groups. Comparing both center pictures removed three wrong timings at a cost of eight correct timings. The probe located 2,269/4,000 time positions, missed 1,731 and made zero timing errors among those proposals. It abstained on all 40 unrelated or incompatible-clock comparisons. Of the proposed times, 474 landed on blends.
+
+Both front ends agreed on their original frame maps. Across the 100 compatible comparisons the original matcher missed 2,823/3,180 eligible pairs and accepted 77 wrong out of 434. The timing diagnostic added and removed zero exact pairs. It remains outside the quality measurement path. The released filter still buffers both inputs.
+
+[Research commit](https://github.com/groovybits/ffmpeg-phalign/commit/f715e0875b7e16a528dbce3fc1d8b7ede6cd7287) · [Previous entry](https://github.com/groovybits/ffmpeg-phalign/commit/379d312d34e12ba99e51e5e7a12eb064a89e0845)
+
+Check the stored counts with Git and Python 3.10 or newer. The linked study includes the full build and rerun with Rust, NumPy, FFmpeg, ffprobe and libx264.
+
+```sh
+git clone https://github.com/groovybits/ffmpeg-phalign.git phase-window-tests
+git -C phase-window-tests switch --detach f715e0875b7e16a528dbce3fc1d8b7ede6cd7287
+cd phase-window-tests
+python3 -B verify_phase_window.py phase-window.json
+```
+
 ## December 20, 2026 · Searching both sampling phases
 
 [Two-to-one sampling](https://github.com/groovybits/ffmpeg-phalign/blob/c2f810a3024c70ba6ce21eda32f84e2c22c9a104/STRIDE.md) · [Motion across regions](https://github.com/groovybits/ffmpeg-phalign/blob/c2f810a3024c70ba6ce21eda32f84e2c22c9a104/TILE-MOTION.md) · [Compression and picture identity](https://github.com/groovybits/ffmpeg-phalign/blob/c2f810a3024c70ba6ce21eda32f84e2c22c9a104/RESIDUAL.md)
