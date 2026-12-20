@@ -1,6 +1,6 @@
 # phash and phalign for FFmpeg
 
-By Christi Kennedy · 0.1.0-alpha.1
+By Christi Kennedy · 0.1.0-alpha.2
 
 `phash` adds a 64-bit perceptual hash to each picture. `phalign` takes a reference and a candidate video, looks for corresponding pictures and emits each accepted pair on the same timestamp. You can send the outputs to PSNR, SSIM, libvmaf or a side-by-side preview. Both filters run without OpenCV.
 
@@ -12,6 +12,7 @@ The script verifies the FFmpeg source archive, adds the filters and builds a loc
 
 ```sh
 sh build.sh --enable-libvmaf
+./ffmpeg-phalign -version | head -1
 ./ffmpeg-phalign -hide_banner -h filter=phalign
 ```
 
@@ -62,6 +63,40 @@ The native filter retains the current picture, `window` future positions and two
 
 The default log lists each accepted pair and each skipped picture examined. Set `log=0` to silence the per-picture log when using the filter directly. Both outputs carry `lavfi.phalign.` metadata with suffixes `pair`, `reference`, `candidate`, `distance`, `reference_pts` and `candidate_pts`. Original PTS values use each input link's own time base. Output PTS counts pairs at the reference rate, falling back to 25 fps. Playback timing and audio synchronization are outside this analysis timeline. Processing ends at the shorter input after accounting for buffered frames. An unread tail is outside the map.
 
+## Inspect changes in luma and chroma
+
+The optional native `sadd=1` setting measures differences on an 8 by 8 grid for each of Y, Cb and Cr. The matching default is unchanged. To use it with the edited demo, run
+
+```sh
+python3 compare.py ./ffmpeg-phalign demo/reference.mkv demo/edited.mp4 color-review --sadd
+./ffmpeg-phalign -i demo/reference.mkv -i demo/edited.mp4 \
+  -filter_complex '[0:v][1:v]phalign=sadd=1[r][c];[c][r]psnr=stats_file=color-psnr.txt' \
+  -an -f null -
+```
+
+When multiple pictures have similar luma, a distinct chroma match can break the tie. The combined mean absolute Cb and Cr difference must be at most two code values, with a margin of at least two over the next choice. The mean absolute Y difference must also be at most two. The filter still checks luma detail, hash distance, agreement in both directions and a run of three pictures to establish a new alignment. Repeated identical pictures remain ambiguous.
+
+On a smooth color ramp, a fixed color shift can look like a one-frame trim. When both queues begin at the same index and there is no established run, the filter checks the buffered pictures at equal indices. If each chroma plane's signed changes span at most one code value across all cells and pictures, color alone cannot establish a new offset. This can leave a true trim unresolved. Compression or nonuniform changes can still cause false matches.
+
+In `color-review/map.json`, each accepted pair has these fields.
+
+| Field | Meaning |
+| --- | --- |
+| `sadd_match` | 1 when chroma broke a luma tie in either direction, 0 otherwise |
+| `mean_abs_y_cb_cr` | Mean absolute difference for each channel |
+| `shift_y_cb_cr` | Mean signed difference, candidate minus reference |
+
+Both output frames carry the same `sadd_match`, `abs_y`, `abs_cb`, `abs_cr`, `sum_y`, `sum_cb` and `sum_cr` fields under the `lavfi.phalign.` prefix. Divide the six integer sums by 64 for the means. The native report also gives each input's `observed` frame count and channel means, including skipped frames. These means can reveal a shift during a hold even when no pair qualifies. Different edits or durations can also change them. A report with no accepted pairs returns exit code 2.
+
+Measurements use the top eight bits of YUV samples, neutral chroma for grayscale and full-range BT.601 for packed RGB. Normalize the inputs before comparing material with different color ranges or matrices. The filter leaves the original samples unchanged.
+
+```sh
+python3 test_sadd.py ./ffmpeg-phalign
+python3 test_formats.py ./ffmpeg-phalign
+```
+
+The synthetic test recovers 23 pairs in both directions after dropping picture 10 from a 24-picture sequence with fixed luma and changing chroma. It rejects a false offset on a ramp shifted by +5 Cb and -3 Cr, the interleaved control and both static holds. One hold has measured shifts of +6, +8 and -4. The format test checks channel order and signs on 20 pixel formats.
+
 ## Use a Rust frame map
 
 For seekable files the helper can run [FrameAlign](https://github.com/groovybits/framealign) with `--temporal` and apply its pairs through standard FFmpeg filters. The second pass uses a shared 24 fps analysis clock and accepts up to 512 contiguous runs per side.
@@ -71,13 +106,13 @@ python3 compare.py "$(command -v ffmpeg)" source.mov encoded.mp4 review-rust \
   --framealign "$(command -v framealign)" --preview --vmaf
 ```
 
-With FrameAlign 0.3.0-alpha.3, add `--sadd` to the two-pass command to include mean absolute changes and signed shifts in Y, Cb and Cr beside each metric result. The Rust decoder uses the full FFmpeg on PATH. The native filter works independently.
+With FrameAlign 0.3.0-alpha.3, add `--sadd` to the two-pass command to include mean absolute changes and signed shifts in Y, Cb and Cr beside each metric result. The Rust decoder uses the full FFmpeg on PATH. The native filter works independently and can use a different color conversion.
 
-The two approaches have different matchers. FrameAlign uses a 63-bit median hash. Distances from the two modes are not interchangeable. In the generated test both returned the same source indices and identical per-pair PSNR, SSIM and VMAF results.
+The two approaches have different matchers. The two-pass command uses FrameAlign’s default 63-bit median pHash. FrameAlign 0.3.0-alpha.4 also offers `--phash mean64` directly. Its DCT and bit layout match FFmpeg phash on identical 32 by 32 thumbnails. Full-frame resizing and range conversion can still give different inputs to the hash. In the generated test both returned the same source indices and identical per-pair PSNR, SSIM and VMAF results.
 
 ## Limits
 
-The native matcher recovered 273 of 2,172 expected pairs across twelve edited, downscaled H.264 comparisons on six short local excerpts. Seven even-versus-odd controls yielded no pairs. The test set guided tuning. Static holds, heavy compression, repeated material and long trims can produce very low coverage. A short window can also accept a wrong picture. Check the map before interpreting a score. Skipping difficult pictures can bias averages upward, and joining unrelated intervals can affect temporal features in VMAF.
+The native matcher recovered 273 of 2,172 expected pairs across twelve edited, downscaled H.264 comparisons on six short local excerpts. SADD did not increase recovery on those excerpts. Their six even-versus-odd controls yielded no pairs. The test set guided tuning. Static holds, heavy compression, repeated material and long trims can produce very low coverage. A short window can also accept a wrong picture. Check the map before interpreting a score. Skipping difficult pictures can bias averages upward, and joining unrelated intervals can affect temporal features in VMAF.
 
 ## Development
 

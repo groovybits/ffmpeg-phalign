@@ -40,22 +40,29 @@
 
 #define SIDE 32
 #define BANDS 8
+#define CELLS (BANDS * BANDS)
 /** Source coverage of one thumbnail cell along one axis. */
 typedef struct Span {
     int first, last;           ///< Inclusive source sample indices.
     float left, middle, right; ///< Weights of the first, interior and last samples.
 } Span;
 
-typedef struct Sampler {
+typedef struct Plane {
     Span cols[SIDE], rows[SIDE];
+    int width, height, index;
+    int rgb, component, step, offset[3], shift, wide;
+} Plane;
+
+typedef struct Sampler {
+    Plane channel[3];
     double basis[BANDS][SIDE];
-    int rgb, step, offset[3], shift, wide;
 } Sampler;
 
 typedef struct Sample {
     uint64_t hash;
     uint8_t pixels[SIDE][SIDE];
     uint16_t grid[SIDE*SIDE/4];
+    uint8_t color[3][CELLS];
     int usable;
 } Sample;
 
@@ -72,11 +79,12 @@ typedef struct Lane {
     Sample previous[MAX_QUEUE];
     int count, past, next_past, eof;
     int64_t index;
+    int64_t totals[3];
 } Lane;
 
 typedef struct PHAlignContext {
     const AVClass *class;
-    int window, distance, log, streak;
+    int window, distance, log, streak, sadd;
     int64_t pairs;
     Lane lane[2];
 } PHAlignContext;
@@ -123,14 +131,30 @@ static int config_input(AVFilterLink *inlink)
     Sampler *s = &ctx->lane[inlink != inlink->dst->inputs[0]].sampler;
     const AVPixFmtDescriptor *desc = av_pix_fmt_desc_get(inlink->format);
 
-    s->rgb   = !!(desc->flags & AV_PIX_FMT_FLAG_RGB);
-    s->step  = desc->comp[0].step;
-    s->wide  = desc->comp[0].depth > 8;
-    s->shift = desc->comp[0].depth - 8 + desc->comp[0].shift;
-    for (int i = 0; i < (s->rgb ? 3 : 1); i++)
-        s->offset[i] = desc->comp[i].offset;
-    make_spans(s->cols, inlink->w);
-    make_spans(s->rows, inlink->h);
+    for (int k = 0; k < (ctx->sadd ? 3 : 1); k++) {
+        Plane *p = &s->channel[k];
+        const AVComponentDescriptor *comp = &desc->comp[k];
+
+        p->width = 0;
+        if (k >= desc->nb_components)
+            continue;
+        p->index = comp->plane;
+        p->rgb = !!(desc->flags & AV_PIX_FMT_FLAG_RGB);
+        p->component = k;
+        p->step = comp->step;
+        p->wide = comp->depth > 8;
+        p->shift = comp->depth - 8 + comp->shift;
+        if (p->rgb) {
+            for (int i = 0; i < 3; i++)
+                p->offset[i] = desc->comp[i].offset;
+        } else {
+            p->offset[0] = comp->offset;
+        }
+        p->width  = AV_CEIL_RSHIFT(inlink->w, k ? desc->log2_chroma_w : 0);
+        p->height = AV_CEIL_RSHIFT(inlink->h, k ? desc->log2_chroma_h : 0);
+        make_spans(p->cols, p->width);
+        make_spans(p->rows, p->height);
+    }
     for (int k = 0; k < BANDS; k++) {
         const double norm = sqrt((k ? 2.0 : 1.0) / SIDE);
         for (int i = 0; i < SIDE; i++)
@@ -139,18 +163,24 @@ static int config_input(AVFilterLink *inlink)
     return 0;
 }
 
-/** Read the top eight significant bits or convert packed RGB to full-range gray. */
-static av_always_inline unsigned sample_y(const Sampler *s,
-                                          const uint8_t *row, int x)
+/** Read the top eight bits or convert packed RGB to full-range BT.601. */
+static av_always_inline unsigned sample_byte(const Plane *s,
+                                           const uint8_t *row, int x)
 {
     const uint8_t *p = row + (ptrdiff_t)x * s->step;
 
-    if (s->rgb)
-        return (9798U * p[s->offset[0]] + 19235U * p[s->offset[1]] +
-                3735U * p[s->offset[2]] + 16384U) >> 15;
+    if (s->rgb) {
+        int r = p[s->offset[0]], g = p[s->offset[1]], b = p[s->offset[2]];
+        if (s->component == 1)
+            return av_clip_uint8(128 + ((-5529*r - 10855*g + 16384*b + 16384) >> 15));
+        if (s->component == 2)
+            return av_clip_uint8(128 + ((16384*r - 13720*g - 2664*b + 16384) >> 15));
+        return (9798*r + 19235*g + 3735*b + 16384) >> 15;
+    }
+    p += s->offset[0];
     if (s->wide)
         return (AV_RN16(p) >> s->shift) & 0xff;
-    return p[s->offset[0]];
+    return *p;
 }
 
 /** Use the full cell weight for a span contained in a single pixel. */
@@ -163,17 +193,17 @@ static av_always_inline float span_weight(const Span *s, int pos)
  * Integer shrink factors use one sum and one rounding step per cell.
  * For a 2x2 cell, add two before dividing the sum by four.
  */
-static void whole_cells(const Sampler *s, const AVFrame *pic,
+static void whole_cells(const Plane *s, const AVFrame *pic,
                         uint8_t dst[SIDE][SIDE])
 {
-    const int dx = pic->width / SIDE, dy = pic->height / SIDE;
+    const int dx = s->width / SIDE, dy = s->height / SIDE;
     const float scale = 1.f / ((int64_t)dx * dy);
 
     for (int y = 0; y < SIDE; y++) {
         uint64_t sums[SIDE] = { 0 };
 
         for (int j = y * dy; j < (y + 1) * dy; j++) {
-            const uint8_t *line = pic->data[0] + (ptrdiff_t)j * pic->linesize[0];
+            const uint8_t *line = pic->data[s->index] + (ptrdiff_t)j * pic->linesize[s->index];
             for (int x = 0; x < SIDE; x++) {
                 uint64_t sum = 0;
                 if (s->step == 1) {
@@ -181,7 +211,7 @@ static void whole_cells(const Sampler *s, const AVFrame *pic,
                         sum += line[i];
                 } else {
                     for (int i = x * dx; i < (x + 1) * dx; i++)
-                        sum += sample_y(s, line, i);
+                        sum += sample_byte(s, line, i);
                 }
                 sums[x] += sum;
             }
@@ -196,13 +226,13 @@ static void whole_cells(const Sampler *s, const AVFrame *pic,
  * Round each pass of the area resize separately. Contracting a multiply
  * and add can change a rounded byte.
  */
-static void thumbnail(const Sampler *s, const AVFrame *pic,
+static void thumbnail(const Plane *s, const AVFrame *pic,
                       uint8_t dst[SIDE][SIDE])
 {
 #ifdef __clang__
 #pragma clang fp contract(off)
 #endif
-    if (!(pic->width % SIDE) && !(pic->height % SIDE)) {
+    if (!(s->width % SIDE) && !(s->height % SIDE)) {
         whole_cells(s, pic, dst);
         return;
     }
@@ -211,7 +241,7 @@ static void thumbnail(const Sampler *s, const AVFrame *pic,
         float sum[SIDE] = { 0 };
 
         for (int j = v->first; j <= v->last; j++) {
-            const uint8_t *row = pic->data[0] + (ptrdiff_t)j * pic->linesize[0];
+            const uint8_t *row = pic->data[s->index] + (ptrdiff_t)j * pic->linesize[s->index];
             const float weight = span_weight(v, j);
 
             for (int x = 0; x < SIDE; x++) {
@@ -223,7 +253,7 @@ static void thumbnail(const Sampler *s, const AVFrame *pic,
                         acc += span_weight(h, i) * row[i];
                 } else {
                     for (int i = h->first; i <= h->last; i++)
-                        acc += span_weight(h, i) * sample_y(s, row, i);
+                        acc += span_weight(h, i) * sample_byte(s, row, i);
                 }
                 sum[x] += weight * acc;
             }
@@ -243,7 +273,7 @@ static uint64_t fingerprint(const Sampler *s, const AVFrame *pic, uint8_t block[
     float dct[BANDS][BANDS];
     uint64_t hash = 0;
 
-    thumbnail(s, pic, block);
+    thumbnail(&s->channel[0], pic, block);
     for (int y = 0; y < SIDE; y++) {
         for (int u = 0; u < BANDS; u++) {
             const double base = u ? block[y][0] : 0.;
@@ -274,8 +304,33 @@ static uint64_t fingerprint(const Sampler *s, const AVFrame *pic, uint8_t block[
 }
 
 
+static void color_cells(const Sampler *s, const AVFrame *f, Sample *sample)
+{
+    uint8_t tmp[SIDE][SIDE];
+
+    for (int k = 0; k < 3; k++) {
+        uint8_t (*block)[SIDE] = k ? tmp : sample->pixels;
+        if (!s->channel[k].width) {
+            memset(sample->color[k], 128, CELLS);
+            continue;
+        }
+        if (k)
+            thumbnail(&s->channel[k], f, tmp);
+        for (int y = 0; y < SIDE; y += 4) {
+            for (int x = 0; x < SIDE; x += 4) {
+                int sum = 0;
+                for (int j = y; j < y + 4; j++)
+                    for (int i = x; i < x + 4; i++)
+                        sum += block[j][i];
+                sample->color[k][y / 4 * BANDS + x / 4] = (sum + 8) / 16;
+            }
+        }
+    }
+}
+
 static int describe(AVFilterLink *in, Picture *p, Lane *lane)
 {
+    const PHAlignContext *ctx = in->dst->priv;
     char hex[17];
     int low = 255, high = 0;
     Sample *s = &p->sample;
@@ -285,6 +340,12 @@ static int describe(AVFilterLink *in, Picture *p, Lane *lane)
         return AVERROR(EINVAL);
     p->number = lane->index++;
     s->hash = fingerprint(&lane->sampler, f, s->pixels);
+    if (ctx->sadd) {
+        color_cells(&lane->sampler, f, s);
+        for (int k = 0; k < 3; k++)
+            for (int i = 0; i < CELLS; i++)
+                lane->totals[k] += s->color[k][i];
+    }
     for (int i = 0; i < SIDE; i++)
         for (int j = 0; j < SIDE; j++) {
             low = FFMIN(low, s->pixels[i][j]);
@@ -333,6 +394,7 @@ static const AVOption phalign_options[] = {
     { "window", "future frames per input", OFFSET(window), AV_OPT_TYPE_INT, {.i64=8}, 1, MAX_QUEUE-3, FLAGS },
     { "distance", "maximum different hash bits", OFFSET(distance), AV_OPT_TYPE_INT, {.i64=10}, 0, 64, FLAGS },
     { "log", "log each pair and skipped frame", OFFSET(log), AV_OPT_TYPE_BOOL, {.i64=1}, 0, 1, FLAGS },
+    { "sadd", "measure Y/Cb/Cr differences and break luma ties with chroma", OFFSET(sadd), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1, FLAGS },
     { NULL }
 };
 AVFILTER_DEFINE_CLASS(phalign);
@@ -361,9 +423,52 @@ static unsigned difference(const Sample *a, const Sample *b)
     return sum;
 }
 
+typedef struct ColorDelta {
+    int abs[3], sum[3];
+} ColorDelta;
+
+static ColorDelta color_delta(const Sample *a, const Sample *b)
+{
+    ColorDelta d = { 0 };
+    for (int k = 0; k < 3; k++) {
+        for (int i = 0; i < CELLS; i++) {
+            int delta = b->color[k][i] - a->color[k][i];
+            d.abs[k] += FFABS(delta);
+            d.sum[k] += delta;
+        }
+    }
+    return d;
+}
+
+// Break a luma tie only when chroma gives a distinct winner within two
+// code values per cell and the luma samples agree with that choice.
+static int color_choice(const Sample *a, const Lane *b, int limit)
+{
+    int best = INT_MAX, second = INT_MAX, winner = -1, luma = 0;
+    for (int i = 0; i < b->count + b->past; i++) {
+        const Sample *x = i < b->count ? &b->queue[i].sample : &b->previous[i-b->count];
+        ColorDelta d = color_delta(a, x);
+        int cost = d.abs[1] + d.abs[2];
+        if (cost < best) {
+            second = best;
+            best = cost;
+            winner = i;
+            luma = d.abs[0];
+        } else {
+            second = FFMIN(second, cost);
+        }
+    }
+    if (winner < 0 || winner >= b->count || best > 2 * CELLS || luma > 2 * CELLS ||
+        second == INT_MAX || second - best < 2 * CELLS ||
+        difference(a, &b->queue[winner].sample) > 6 * SIDE * SIDE ||
+        av_popcount64(a->hash ^ b->queue[winner].sample.hash) > limit)
+        return -1;
+    return winner;
+}
+
 // Previous pictures still compete so the last copy of a freeze cannot
 // become unique just because earlier copies left the queue.
-static int closest(const Sample *a, const Lane *b, int limit)
+static int closest(const Sample *a, const Lane *b, const PHAlignContext *s, int *color)
 {
     unsigned best = UINT_MAX, second = UINT_MAX;
     int winner = -1;
@@ -380,24 +485,58 @@ static int closest(const Sample *a, const Lane *b, int limit)
             second = FFMIN(second, d);
         }
     }
-    if (winner < 0 || winner >= b->count || best > 6 * SIDE * SIDE ||
-        second - best < FFMAX(320U, best / 2) ||
-        av_popcount64(a->hash ^ b->queue[winner].sample.hash) > limit)
+    if (winner < 0 || best > 6 * SIDE * SIDE)
+        return -1;
+    if (second - best < FFMAX(320U, best / 2)) {
+        if (!s->sadd)
+            return -1;
+        if (color)
+            *color = 1;
+        return color_choice(a, b, s->distance);
+    }
+    if (winner >= b->count ||
+        av_popcount64(a->hash ^ b->queue[winner].sample.hash) > s->distance)
         return -1;
     return winner;
 }
 
 // A weak spatial match needs a consecutive run on the same diagonal.
 // Do not extend a run across an edit or a missing picture.
-static int supported(const Lane *a, const Lane *b, int i, int j, int limit)
+static int supported(const PHAlignContext *s, int i, int j, int color)
 {
-    if (difference(&a->queue[i].sample, &b->queue[j].sample) == 0)
+    const Lane *a = &s->lane[0], *b = &s->lane[1];
+    if (!color && difference(&a->queue[i].sample, &b->queue[j].sample) == 0)
         return 1;
     for (int k = 1; k <= 2; k++) {
         if (i+k >= a->count || j+k >= b->count ||
-            closest(&a->queue[i+k].sample, b, limit) != j+k ||
-            closest(&b->queue[j+k].sample, a, limit) != i+k)
+            closest(&a->queue[i+k].sample, b, s, NULL) != j+k ||
+            closest(&b->queue[j+k].sample, a, s, NULL) != i+k)
             return 0;
+    }
+    return 1;
+}
+
+// A constant color shift on a ramp can look exactly like a trim. Without
+// an established run, do not infer an offset from that evidence alone.
+static int ambiguous_bias(const PHAlignContext *s)
+{
+    const Lane *a = &s->lane[0], *b = &s->lane[1];
+    const int n = FFMIN(a->count, b->count);
+    int lo[2] = { 255, 255 }, hi[2] = { -255, -255 };
+
+    if (s->streak || n < 3 || a->queue[0].number != b->queue[0].number)
+        return 0;
+    for (int i = 0; i < n; i++) {
+        const Sample *x = &a->queue[i].sample, *y = &b->queue[i].sample;
+        for (int k = 0; k < 2; k++) {
+            for (int c = 0; c < CELLS; c++) {
+                int delta = y->color[k+1][c] - x->color[k+1][c];
+                lo[k] = FFMIN(lo[k], delta);
+                hi[k] = FFMAX(hi[k], delta);
+                if (hi[k] - lo[k] > 1)
+                    return 0;
+            }
+        }
     }
     return 1;
 }
@@ -426,12 +565,21 @@ static void skip(AVFilterContext *ctx, int k)
     av_frame_free(&frame);
 }
 
-static int send_pair(AVFilterContext *ctx)
+static int send_pair(AVFilterContext *ctx, int color)
 {
     PHAlignContext *s = ctx->priv;
     Picture *a = s->lane[0].queue, *b = s->lane[1].queue;
     int bits = av_popcount64(a->sample.hash ^ b->sample.hash);
+    ColorDelta d = { 0 };
+    char measures[160] = "";
     int ret;
+    if (s->sadd) {
+        d = color_delta(&a->sample, &b->sample);
+        if (s->log)
+            snprintf(measures, sizeof(measures),
+                     " sadd_match=%d abs_y=%d abs_cb=%d abs_cr=%d sum_y=%d sum_cb=%d sum_cr=%d",
+                     color, d.abs[0], d.abs[1], d.abs[2], d.sum[0], d.sum[1], d.sum[2]);
+    }
     for (int k = 0; k < 2; k++) {
         AVDictionary **m = &s->lane[k].queue[0].frame->metadata;
 #define PUT(key, val) do { ret = av_dict_set_int(m, "lavfi.phalign." key, val, 0); if (ret < 0) return ret; } while (0)
@@ -441,11 +589,20 @@ static int send_pair(AVFilterContext *ctx)
         PUT("reference_pts", a->frame->pts);
         PUT("candidate_pts", b->frame->pts);
         PUT("distance", bits);
+        if (s->sadd) {
+            PUT("sadd_match", color);
+            PUT("abs_y", d.abs[0]);
+            PUT("abs_cb", d.abs[1]);
+            PUT("abs_cr", d.abs[2]);
+            PUT("sum_y", d.sum[0]);
+            PUT("sum_cb", d.sum[1]);
+            PUT("sum_cr", d.sum[2]);
+        }
 #undef PUT
     }
     if (s->log)
-        av_log(ctx, AV_LOG_INFO, "pair=%"PRId64" reference=%"PRId64" candidate=%"PRId64" distance=%d reference_pts=%"PRId64" candidate_pts=%"PRId64"\n",
-               s->pairs, a->number, b->number, bits, a->frame->pts, b->frame->pts);
+        av_log(ctx, AV_LOG_INFO, "pair=%"PRId64" reference=%"PRId64" candidate=%"PRId64" distance=%d reference_pts=%"PRId64" candidate_pts=%"PRId64"%s\n",
+               s->pairs, a->number, b->number, bits, a->frame->pts, b->frame->pts, measures);
     for (int k = 0; k < 2; k++) {
         AVFrame *frame = pop(&s->lane[k], s->window);
         frame->pts = s->pairs;
@@ -465,7 +622,7 @@ static int activate(AVFilterContext *ctx)
 {
     PHAlignContext *s = ctx->priv;
     Lane *a = &s->lane[0], *b = &s->lane[1];
-    int waiting = 0, ai = -1, bj = -1;
+    int waiting = 0, ai = -1, bj = -1, color = 0, bias;
     for (int k = 0; k < 2; k++) {
         int status = ff_outlink_get_status(ctx->outputs[k]);
         if (status) {
@@ -508,22 +665,32 @@ static int activate(AVFilterContext *ctx)
         return 0;
     if (!a->count || !b->count) {
         for (int k = 0; k < 2; k++) {
-            while (s->lane[k].count)
+            Lane *lane = &s->lane[k];
+            while (lane->count)
                 skip(ctx, k);
-            if (!s->lane[k].eof)
+            if (s->sadd && s->log && lane->index)
+                av_log(ctx, AV_LOG_INFO,
+                       "observed side=%s frames=%"PRId64" total_y=%"PRId64" total_cb=%"PRId64" total_cr=%"PRId64"\n",
+                       k ? "candidate" : "reference", lane->index,
+                       lane->totals[0], lane->totals[1], lane->totals[2]);
+            if (!lane->eof)
                 ff_inlink_set_status(ctx->inputs[k], AVERROR_EOF);
             ff_outlink_set_status(ctx->outputs[k], AVERROR_EOF, s->pairs);
         }
         return 0;
     }
+    bias = s->sadd && ambiguous_bias(s);
     // Select the earliest reciprocal pair. Ties prefer the smaller total skip.
     for (int i = 0; i < a->count && (ai < 0 || i < ai + bj); i++) {
-        int j = closest(&a->queue[i].sample, b, s->distance);
+        int used_color = 0;
+        int j = closest(&a->queue[i].sample, b, s, &used_color);
         if (j >= 0 && FFMAX(i,j) <= s->window && (ai < 0 || i+j < ai+bj) &&
-            closest(&b->queue[j].sample, a, s->distance) == i &&
-            ((!i && !j && s->streak >= 2) || supported(a, b, i, j, s->distance))) {
+            closest(&b->queue[j].sample, a, s, &used_color) == i &&
+            !(used_color && i != j && bias) &&
+            ((!i && !j && s->streak >= 2) || supported(s, i, j, used_color))) {
             ai = i;
             bj = j;
+            color = used_color;
         }
     }
     ff_filter_set_ready(ctx, 100);
@@ -536,7 +703,7 @@ static int activate(AVFilterContext *ctx)
         skip(ctx, 0);
     for (int j = 0; j < bj; j++)
         skip(ctx, 1);
-    return send_pair(ctx);
+    return send_pair(ctx, color);
 }
 
 static av_cold void uninit(AVFilterContext *ctx)

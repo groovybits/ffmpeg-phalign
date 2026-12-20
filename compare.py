@@ -55,13 +55,11 @@ def main():
     p.add_argument('candidate', type=Path)
     p.add_argument('output', type=Path, help='New directory')
     p.add_argument('--framealign', type=Path, help='Use a Rust FrameAlign binary for a two-pass comparison')
-    p.add_argument('--sadd', action='store_true', help='Include Y/Cb/Cr measurements with --framealign')
+    p.add_argument('--sadd', action='store_true', help='Use chroma to break luma ties and report Y/Cb/Cr changes')
     p.add_argument('--vmaf', action='store_true')
     p.add_argument('--preview', action='store_true')
     p.add_argument('--window', type=int, choices=range(1, 33), default=8)
     args = p.parse_args()
-    if args.sadd and not args.framealign:
-        p.error('--sadd requires --framealign')
     ff, ref, test = [str(f.resolve(strict=True)) for f in
                      (args.ffmpeg, args.reference, args.candidate)]
     out = args.output
@@ -70,8 +68,10 @@ def main():
     if args.vmaf:
         actions.append('libvmaf=log_fmt=json:log_path=vmaf.json:n_threads=2')
     n = len(actions) + int(args.preview)
-    graph = [f'[0:v:0][1:v:0]phalign=window={args.window}[r][c]']
+    mode = ':sadd=1' if args.sadd else ''
+    graph = [f'[0:v:0][1:v:0]phalign=window={args.window}{mode}[r][c]']
     pairs, gaps, sections = [], [], []
+    observed = {}
     if args.framealign:
         graph, pairs, gaps = rust_graph(args.framealign, ref, test, out, args.sadd)
         if not pairs:
@@ -91,11 +91,18 @@ def main():
     with subprocess.Popen(cmd, cwd=out, stderr=subprocess.PIPE, text=True,
                           errors='replace') as proc:
         for line in proc.stderr:
-            if re.match(r'^\[Parsed_phalign_\d+ @ [^]]+\] (pair=|gap )', line):
+            if re.match(r'^\[Parsed_phalign_\d+ @ [^]]+\] (pair=|gap |observed )', line):
                 fields = dict(re.findall(r'(\w+)=([a-z]+|-?\d+)', line))
                 event = {k: int(v) if k != 'side' else v for k, v in fields.items()}
                 if 'pair' in event:
+                    if args.sadd:
+                        for key, prefix in [('mean_abs_y_cb_cr', 'abs'), ('shift_y_cb_cr', 'sum')]:
+                            event[key] = [event.pop(f'{prefix}_{plane}') / 64 for plane in ('y', 'cb', 'cr')]
                     pairs.append(event)
+                elif 'frames' in event:
+                    count = event['frames']
+                    observed[event['side']] = dict(frames=count, mean_y_cb_cr=[
+                        event[f'total_{p}'] / (64 * count) for p in ('y', 'cb', 'cr')])
                 else:
                     gaps.append(event)
             elif 'Error' in line or 'failed' in line:
@@ -127,6 +134,8 @@ def main():
             for row, frame in zip(pairs, frames):
                 row['vmaf'] = frame['metrics']['vmaf']
     result = dict(matcher='framealign' if args.framealign else 'phalign', matched=len(pairs), gaps=gaps, sections=sections, pairs=pairs)
+    if observed:
+        result['observed'] = observed
     (out/'map.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
     print(f'{len(pairs)} pairs, {len(gaps)} skipped pictures, {len(sections)} sections')
     return 0 if pairs else 2
