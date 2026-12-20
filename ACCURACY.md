@@ -24,6 +24,10 @@ The final 48 comparisons use a fractal zoom and a rotating spiral generated afte
 
 **Decision.** Keep both checks optional. These scenes are now regression cases. They cannot establish an accuracy rate for arbitrary programming. The next independent test should include naturally filmed motion, weak blends and independently encoded clean controls.
 
+## What the clean control shows
+
+In a [paired zoom test](PAIRED-ZOOM.md), the matcher found all 23 clean pictures at either compression level. With 15% of the next picture added, it accepted 2 of 23 blends at CRF 27 and 22 of 23 at CRF 39. Every accepted pair had the right index. The remaining problem in that interval is deciding which pictures are safe to score.
+
 ## Reproduce
 
 Use the [research build](BRIDGE.md) and the generated-cases checkout specified there. Set `FF` to the patched FFmpeg and `CLI` to the matching Rust command. The separate FFmpeg on PATH generates inputs and needs libx264, FFV1, testsrc2 and mandelbrot. The measurements used FFmpeg 9.0.1, Python and NumPy. Run in a directory with fresh output names.
