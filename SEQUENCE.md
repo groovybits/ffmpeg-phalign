@@ -51,3 +51,21 @@ Each 80-frame pattern is tested at CRF 24 and 38 with 12 arrangements. They incl
 ## Live constraints
 
 The filter still waits for both inputs to end. The four-picture hint is a minimum run length. It does not establish a four-frame delay. Reciprocal choices, later duplicates and decisions from earlier passes can still change an apparent match. A streaming version should keep a provisional map, retain only a bounded queue of original pictures and emit a gap if a decision is still uncertain at its deadline. Keep that output separate from batch measurements.
+
+### A late replay changes all 80 earlier decisions
+
+Run the [late replay check](test_late_replay.py) with the paired build. It uses FFV1 on both sides.
+
+```sh
+python3 -B test_late_replay.py "$CLI" "$FF"
+```
+
+Both inputs begin with the same 80 pictures. They then diverge for 80 pictures. At position 160 the candidate replays the entire opening, while the reference continues with unrelated material. Both programs gave the same result in both input orders.
+
+| Available pictures per input | Accepted pairs |
+| ---: | ---: |
+| 80 | 80 |
+| 144 | 80 |
+| 240 | 0 |
+
+At 144 pictures, even the last match has 64 pictures of future context. The full replay makes every occurrence nonunique under the batch rule. A fixed delay alone cannot guarantee that a source identity will never reappear. A live mode needs to distinguish a match unique within the retained history from one proven unique across a completed file.
