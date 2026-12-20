@@ -1,0 +1,22 @@
+--- a/libavfilter/allfilters.c
++++ b/libavfilter/allfilters.c
+@@ -407,6 +407,8 @@
+ extern const FFFilter ff_vf_paletteuse;
+ extern const FFFilter ff_vf_perms;
+ extern const FFFilter ff_vf_perspective;
++extern const FFFilter ff_vf_phalign;
++extern const FFFilter ff_vf_phash;
+ extern const FFFilter ff_vf_phase;
+ extern const FFFilter ff_vf_photosensitivity;
+ extern const FFFilter ff_vf_pixdesctest;
+--- a/libavfilter/Makefile
++++ b/libavfilter/Makefile
+@@ -435,6 +435,8 @@
+ OBJS-$(CONFIG_PALETTEUSE_FILTER)             += vf_paletteuse.o framesync.o palette.o
+ OBJS-$(CONFIG_PERMS_FILTER)                  += f_perms.o
+ OBJS-$(CONFIG_PERSPECTIVE_FILTER)            += vf_perspective.o
++OBJS-$(CONFIG_PHALIGN_FILTER)               += vf_phalign.o
++OBJS-$(CONFIG_PHASH_FILTER)                 += vf_phalign.o
+ OBJS-$(CONFIG_PHASE_FILTER)                  += vf_phase.o
+ OBJS-$(CONFIG_PHOTOSENSITIVITY_FILTER)       += vf_photosensitivity.o
+ OBJS-$(CONFIG_PIXDESCTEST_FILTER)            += vf_pixdesctest.o

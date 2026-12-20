@@ -1,0 +1,26 @@
+#!/bin/sh
+# Build in a new directory and leave the installed FFmpeg unchanged.
+set -eu
+here=$(CDPATH='' cd "$(dirname "$0")" && pwd)
+build=$(mktemp -d "$here/build.XXXXXXXX")
+archive=${FFMPEG_ARCHIVE:-"$build/ffmpeg-9.0.1.tar.xz"}
+if [ -z "${FFMPEG_ARCHIVE:-}" ]; then
+    curl -fLSs https://ffmpeg.org/releases/ffmpeg-9.0.1.tar.xz -o "$archive"
+fi
+sha=cf38e0e28c7e5605942c4a77755349b0145804a397af37eb1fb4c77cb237f635
+if command -v shasum >/dev/null; then
+    actual=$(shasum -a 256 < "$archive")
+else
+    actual=$(sha256sum < "$archive")
+fi
+test "${actual%% *}" = "$sha" || { echo 'FFmpeg source checksum mismatch' >&2; exit 1; }
+tar -xf "$archive" -C "$build"
+cd "$build/ffmpeg-9.0.1"
+patch -p1 < "$here/register.patch"
+cp "$here/vf_phalign.c" libavfilter/
+echo "Source directory: $PWD"
+if [ "${1:-}" = --prepare-only ]; then exit 0; fi
+./configure --disable-doc --disable-debug --disable-ffprobe --disable-ffplay "$@"
+make -j"${JOBS:-4}" ffmpeg
+cp ffmpeg "$here/ffmpeg-phalign"
+"$here/ffmpeg-phalign" -hide_banner -h filter=phalign

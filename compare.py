@@ -1,0 +1,129 @@
+"""Compare two same-size local SDR videos using a patched FFmpeg."""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+
+
+def rust_graph(binary, ref, test, out):
+    # Derive the map directly from the input paths used for the second pass.
+    run = subprocess.run([binary.resolve(strict=True), '--temporal', ref, test],
+                         capture_output=True)
+    if run.returncode not in (0, 2):
+        raise SystemExit('FrameAlign decode failed')
+    r = json.loads(run.stdout)
+    if r.get('format') != 'framealign/1':
+        raise ValueError('Expected a FrameAlign report')
+    (out/'framealign.json').write_bytes(run.stdout)
+    pairs = []
+    gaps = []
+    for idx, (a, b, bits) in enumerate(r['pairs']):
+        if (type(a) != int or type(b) != int or not 0 <= a < r['left_count']
+                or not 0 <= b < r['right_count'] or (idx and
+                (a <= pairs[-1]['reference'] or b <= pairs[-1]['candidate']))):
+            raise ValueError('Invalid or unordered pair')
+        pairs.append(dict(pair=idx, reference=a, candidate=b, distance=bits))
+    graph = []
+    for side, name in enumerate(('reference', 'candidate')):
+        key = ('left', 'right')[side]
+        for n, reason in r[key + '_gaps']:
+            gaps.append(dict(side=name, index=n, reason=reason))
+        runs = []
+        for row in pairs:
+            i = row[name]
+            if runs and runs[-1][1] + 1 == i:
+                runs[-1][1] = i
+            else:
+                runs.append([i, i])
+        if len(runs) > 512:
+            raise ValueError('Too many sections. Compare a shorter interval.')
+        expr = '+'.join(f'between(n,{a},{b})' for a, b in runs) or '0'
+        graph.append(f"[{side}:v:0]select='{expr}',settb=expr=1/24,setpts=N[{name[0]}]")
+    return graph, pairs, gaps
+
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('ffmpeg', type=Path)
+    p.add_argument('reference', type=Path)
+    p.add_argument('candidate', type=Path)
+    p.add_argument('output', type=Path, help='New directory')
+    p.add_argument('--framealign', type=Path, help='Use a Rust FrameAlign binary for a two-pass comparison')
+    p.add_argument('--vmaf', action='store_true')
+    p.add_argument('--preview', action='store_true')
+    p.add_argument('--window', type=int, choices=range(1, 33), default=8)
+    args = p.parse_args()
+    ff, ref, test = [str(f.resolve(strict=True)) for f in
+                     (args.ffmpeg, args.reference, args.candidate)]
+    out = args.output
+    out.mkdir(mode=0o700)
+    actions = ['psnr=stats_file=psnr.txt', 'ssim=stats_file=ssim.txt']
+    if args.vmaf:
+        actions.append('libvmaf=log_fmt=json:log_path=vmaf.json:n_threads=2')
+    n = len(actions) + int(args.preview)
+    graph = [f'[0:v:0][1:v:0]phalign=window={args.window}[r][c]']
+    pairs, gaps, sections = [], [], []
+    if args.framealign:
+        graph, pairs, gaps = rust_graph(args.framealign, ref, test, out)
+        if not pairs:
+            raise SystemExit('No accepted pairs. See framealign.json.')
+    for key in 'rc':
+        graph.append(f'[{key}]split={n}' + ''.join(f'[{key}{i}]' for i in range(n)))
+    maps = []
+    for i, action in enumerate(actions):
+        graph.append(f'[c{i}][r{i}]{action}[score{i}]')
+        maps.extend(['-map', f'[score{i}]'])
+    maps.extend(['-f', 'null', '-'])
+    if args.preview:
+        graph.append(f'[r{n-1}][c{n-1}]hstack=inputs=2[view]')
+        maps.extend(['-map', '[view]', '-c:v', 'ffv1', 'side-by-side.mkv'])
+    cmd = [ff, '-nostdin', '-hide_banner', '-nostats', '-n', '-xerror',
+           '-i', ref, '-i', test, '-filter_complex', ';'.join(graph), *maps]
+    with subprocess.Popen(cmd, cwd=out, stderr=subprocess.PIPE, text=True,
+                          errors='replace') as proc:
+        for line in proc.stderr:
+            if re.match(r'^\[Parsed_phalign_\d+ @ [^]]+\] (pair=|gap )', line):
+                fields = dict(re.findall(r'(\w+)=([a-z]+|-?\d+)', line))
+                event = {k: int(v) if k != 'side' else v for k, v in fields.items()}
+                if 'pair' in event:
+                    pairs.append(event)
+                else:
+                    gaps.append(event)
+            elif 'Error' in line or 'failed' in line:
+                print(line.strip())
+        if proc.wait():
+            raise SystemExit('FFmpeg failed. Check dimensions, filters and input codecs.')
+    for idx, row in enumerate(pairs):
+        if row['pair'] != idx:
+            raise ValueError('Non-contiguous pair index')
+        r, c = row['reference'], row['candidate']
+        if not sections or r != sections[-1]['ref_last'] + 1 or c != sections[-1]['candidate_last'] + 1:
+            sections.append(dict(ref_first=r, candidate_first=c, offset=c-r))
+        sections[-1].update(ref_last=r, candidate_last=c)
+    if pairs:
+        for metric in ('psnr', 'ssim'):
+            lines = (out / (metric + '.txt')).read_text().splitlines()
+            if len(lines) != len(pairs):
+                raise ValueError('Metric count mismatch')
+            field = 'psnr_avg' if metric == 'psnr' else 'All'
+            for idx, line in enumerate(lines):
+                if not line.startswith(f'n:{idx+1} '):
+                    raise ValueError('Metric index mismatch')
+                value = re.search(r'\b' + field + r':(\S+)', line)[1]
+                pairs[idx][metric] = 'inf' if value == 'inf' else float(value)
+        if args.vmaf:
+            frames = json.loads((out/'vmaf.json').read_text())['frames']
+            if [f['frameNum'] for f in frames] != list(range(len(pairs))):
+                raise ValueError('VMAF index mismatch')
+            for row, frame in zip(pairs, frames):
+                row['vmaf'] = frame['metrics']['vmaf']
+    result = dict(matcher='framealign' if args.framealign else 'phalign', matched=len(pairs), gaps=gaps, sections=sections, pairs=pairs)
+    (out/'map.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+    print(f'{len(pairs)} pairs, {len(gaps)} skipped pictures, {len(sections)} sections')
+    return 0 if pairs else 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
