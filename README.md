@@ -108,7 +108,34 @@ python3 compare.py "$(command -v ffmpeg)" source.mov encoded.mp4 review-rust \
 
 With FrameAlign 0.3.0-alpha.3, add `--sadd` to the two-pass command to include mean absolute changes and signed shifts in Y, Cb and Cr beside each metric result. The Rust decoder uses the full FFmpeg on PATH. The native filter works independently and can use a different color conversion.
 
-The two approaches have different matchers. The two-pass command uses FrameAlign’s default 63-bit median pHash. FrameAlign 0.3.0-alpha.4 also offers `--phash mean64` directly. Its DCT and bit layout match FFmpeg phash on identical 32 by 32 thumbnails. Full-frame resizing and range conversion can still give different inputs to the hash. In the generated test both returned the same source indices and identical per-pair PSNR, SSIM and VMAF results.
+With no hash option, the helper leaves FrameAlign’s default in place. To select a method explicitly, use `--phash median63` or `--phash mean64`. The mean method uses the same DCT and bit layout as FFmpeg phash on identical 32 by 32 thumbnails. Resizing and range conversion can still change the input to the hash.
+
+### Review possible blends before scoring
+
+With FrameAlign 0.3.0-alpha.8 and the files from the generated demo, try the two experimental options together.
+
+```sh
+python3 compare.py ./ffmpeg-phalign demo/reference.mkv demo/edited.mp4 review-mixes \
+  --framealign ../framealign/target/release/framealign --phash mean64 \
+  --sadd --check-mixes --recover-overlays --vmaf
+```
+
+All three switches `--phash`, `--check-mixes` and `--recover-overlays` require `--framealign`. They leave the native filter unchanged. The helper records the selected FrameAlign settings in `map.json` and saves the original `framealign.json` beside it.
+
+- `--check-mixes` keeps suspected blends out of the preview and metric inputs. Each entry in `possible_mixtures` contains the zero-based reference index, candidate index, hash distance and reason. The field `possible_mixture_count` counts withheld pairs. A withheld pair can also appear as two skipped pictures in `gaps`.
+- `--recover-overlays` tests for a small fixed overlay and looks for additional matches using the area around it. The `overlay` field records the search result. Metrics still use the complete pictures.
+
+The helper scores only `pairs`. When any of these three switches is active and FrameAlign accepts no pairs, the helper saves the empty map, skips scoring and exits with status 2. Review the gaps and suspected blends before interpreting the scores. Compression can hide a blend or make a genuine picture look mixed.
+
+Run this check in a new directory with the two executables above. Omit `--vmaf` if the FFmpeg build lacks libvmaf.
+
+```sh
+python3 test_framealign.py ./ffmpeg-phalign ../framealign/target/release/framealign test-review --vmaf
+```
+
+In the generated edit test both matchers scored the same 119 pairs and skipped both gaps. PSNR, SSIM and VMAF agreed on every scored pair. In a separate lossless test the Rust pass withheld three 75/25 blends and scored the other 117 pairs in both input orders. These examples cover a single test pattern.
+
+Explore the [interactive frame map](https://ensomnia.net/lab/#framealign) or build [FrameAlign](https://github.com/groovybits/framealign) locally. For single-stream interruption checks, see [RogueDetect](https://github.com/groovybits/ffmpeg-roguedetect). The [HLS Video Gallery](https://github.com/groovybits/hls-video-gallery) shows how playback resolution affects quality comparisons.
 
 ## Limits
 

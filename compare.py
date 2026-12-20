@@ -6,16 +6,33 @@ import re
 import subprocess
 
 
-def rust_graph(binary, ref, test, out, sadd):
+def rust_graph(binary, ref, test, out, sadd, *, phash=None, check_mixes=False, recover_overlays=False):
     # Derive the map directly from the input paths used for the second pass.
-    run = subprocess.run([binary.resolve(strict=True), '--temporal', *(['--sadd'] if sadd else []), ref, test],
-                         capture_output=True)
+    flags = ['--temporal']
+    if sadd:
+        flags.append('--sadd')
+    if phash:
+        flags.extend(['--phash', phash])
+    if check_mixes:
+        flags.append('--check-mixes')
+    if recover_overlays:
+        flags.append('--recover-overlays')
+    run = subprocess.run([binary.resolve(strict=True), *flags, ref, test], capture_output=True)
     if run.returncode not in (0, 2):
-        raise SystemExit('FrameAlign decode failed')
+        raise SystemExit('FrameAlign failed. Check the binary version and input files.\n'
+                         + run.stderr.decode(errors='replace')[-500:])
     r = json.loads(run.stdout)
     if r.get('format') != 'framealign/1':
         raise ValueError('Expected a FrameAlign report')
     (out/'framealign.json').write_bytes(run.stdout)
+    info = {}
+    if phash or check_mixes or recover_overlays:
+        settings = r['settings']
+        if phash and settings.get('phash') != phash:
+            raise ValueError('Unexpected FrameAlign hash method')
+        info['settings'] = dict(settings, sadd=sadd)
+    if recover_overlays:
+        info['overlay'] = r['overlay']
     pairs = []
     gaps = []
     for idx, (a, b, bits) in enumerate(r['pairs']):
@@ -24,6 +41,18 @@ def rust_graph(binary, ref, test, out, sadd):
                 (a <= pairs[-1]['reference'] or b <= pairs[-1]['candidate']))):
             raise ValueError('Invalid or unordered pair')
         pairs.append(dict(pair=idx, reference=a, candidate=b, distance=bits))
+    if check_mixes:
+        # A withheld picture cannot participate in a second-pass metric.
+        left = {p['reference'] for p in pairs}
+        right = {p['candidate'] for p in pairs}
+        review = r['possible_mixtures']
+        for a, b, _, _ in review:
+            if (type(a) != int or type(b) != int or not 0 <= a < r['left_count']
+                    or not 0 <= b < r['right_count'] or a in left or b in right):
+                raise ValueError('Invalid or overlapping mixture review')
+            left.add(a)
+            right.add(b)
+        info.update(possible_mixtures=review, possible_mixture_count=len(review))
     if sadd:
         for row, diff in zip(pairs, r['sadd']['pairs'], strict=True):
             row['mean_abs_y_cb_cr'] = [v / 64 for v in diff[:3]]
@@ -44,7 +73,7 @@ def rust_graph(binary, ref, test, out, sadd):
             raise ValueError('Too many sections. Compare a shorter interval.')
         expr = '+'.join(f'between(n,{a},{b})' for a, b in runs) or '0'
         graph.append(f"[{side}:v:0]select='{expr}',settb=expr=1/24,setpts=N[{name[0]}]")
-    return graph, pairs, gaps
+    return graph, pairs, gaps, info
 
 
 
@@ -55,11 +84,16 @@ def main():
     p.add_argument('candidate', type=Path)
     p.add_argument('output', type=Path, help='New directory')
     p.add_argument('--framealign', type=Path, help='Use a Rust FrameAlign binary for a two-pass comparison')
+    p.add_argument('--phash', choices=('median63', 'mean64'), help='Select the FrameAlign hash method')
+    p.add_argument('--check-mixes', action='store_true', help='Withhold possible blends with FrameAlign')
+    p.add_argument('--recover-overlays', action='store_true', help='Try fixed overlay recovery with FrameAlign')
     p.add_argument('--sadd', action='store_true', help='Use chroma to break luma ties and report Y/Cb/Cr changes')
     p.add_argument('--vmaf', action='store_true')
     p.add_argument('--preview', action='store_true')
     p.add_argument('--window', type=int, choices=range(1, 33), default=8)
     args = p.parse_args()
+    if (args.phash or args.check_mixes or args.recover_overlays) and not args.framealign:
+        p.error('--phash, --check-mixes and --recover-overlays require --framealign')
     ff, ref, test = [str(f.resolve(strict=True)) for f in
                      (args.ffmpeg, args.reference, args.candidate)]
     out = args.output
@@ -72,10 +106,18 @@ def main():
     graph = [f'[0:v:0][1:v:0]phalign=window={args.window}{mode}[r][c]']
     pairs, gaps, sections = [], [], []
     observed = {}
+    info = {}
     if args.framealign:
-        graph, pairs, gaps = rust_graph(args.framealign, ref, test, out, args.sadd)
+        graph, pairs, gaps, info = rust_graph(
+            args.framealign, ref, test, out, args.sadd, phash=args.phash,
+            check_mixes=args.check_mixes, recover_overlays=args.recover_overlays)
         if not pairs:
-            raise SystemExit('No accepted pairs. See framealign.json.')
+            if not info:
+                raise SystemExit('No accepted pairs. See framealign.json.')
+            result = dict(matcher='framealign', matched=0, gaps=gaps, sections=[], pairs=[], **info)
+            (out/'map.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+            print('No accepted pairs. See map.json.')
+            return 2
     for key in 'rc':
         graph.append(f'[{key}]split={n}' + ''.join(f'[{key}{i}]' for i in range(n)))
     maps = []
@@ -133,7 +175,8 @@ def main():
                 raise ValueError('VMAF index mismatch')
             for row, frame in zip(pairs, frames):
                 row['vmaf'] = frame['metrics']['vmaf']
-    result = dict(matcher='framealign' if args.framealign else 'phalign', matched=len(pairs), gaps=gaps, sections=sections, pairs=pairs)
+    result = dict(matcher='framealign' if args.framealign else 'phalign', matched=len(pairs),
+                  gaps=gaps, sections=sections, pairs=pairs, **info)
     if observed:
         result['observed'] = observed
     (out/'map.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
