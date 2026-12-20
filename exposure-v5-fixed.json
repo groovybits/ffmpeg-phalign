@@ -1,0 +1,1539 @@
+{
+  "suite": "fixed",
+  "sha256": {
+    "previous": "460800583dbf2857cb7461c8ad4ac27a7c2dd8e1b1de50830a5754f3b03abe64",
+    "cli": "ecdc390e249c50be048d32376203ff0d88b66a9ffe856e95db8c16e439e8a8da",
+    "filter": "b911332faf3164ac660f32eb68ce56e3ec447a4276cfec2859bed7047ae8796a"
+  },
+  "totals": {
+    "0": {
+      "eligible": 960,
+      "altered": 0,
+      "before_correct": 834,
+      "before_wrong": 0,
+      "correct": 834,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0
+    },
+    "5": {
+      "eligible": 504,
+      "altered": 456,
+      "before_correct": 429,
+      "before_wrong": 381,
+      "correct": 429,
+      "wrong": 312,
+      "accepted_blends": 312,
+      "removed_wrong": 69,
+      "lost": 0
+    },
+    "10": {
+      "eligible": 504,
+      "altered": 456,
+      "before_correct": 424,
+      "before_wrong": 223,
+      "correct": 424,
+      "wrong": 180,
+      "accepted_blends": 180,
+      "removed_wrong": 43,
+      "lost": 0
+    },
+    "15": {
+      "eligible": 504,
+      "altered": 456,
+      "before_correct": 418,
+      "before_wrong": 71,
+      "correct": 418,
+      "wrong": 61,
+      "accepted_blends": 61,
+      "removed_wrong": 10,
+      "lost": 0
+    },
+    "25": {
+      "eligible": 504,
+      "altered": 456,
+      "before_correct": 401,
+      "before_wrong": 30,
+      "correct": 401,
+      "wrong": 27,
+      "accepted_blends": 27,
+      "removed_wrong": 3,
+      "lost": 0
+    }
+  },
+  "rows": [
+    {
+      "scene": "weave",
+      "weight": 0,
+      "crf": 20,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 80,
+      "before_wrong": 0,
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 0,
+      "crf": 31,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 80,
+      "before_wrong": 0,
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 0,
+      "crf": 39,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 40,
+      "before_wrong": 0,
+      "correct": 40,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 5,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 38,
+      "correct": 42,
+      "wrong": 2,
+      "accepted_blends": 2,
+      "removed_wrong": 36,
+      "lost": 0,
+      "rejected": [
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 5,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 38,
+      "correct": 42,
+      "wrong": 38,
+      "accepted_blends": 38,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 5,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 20,
+      "before_wrong": 10,
+      "correct": 20,
+      "wrong": 10,
+      "accepted_blends": 10,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 10,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 9,
+      "correct": 42,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 9,
+      "lost": 0,
+      "rejected": [
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          49,
+          49
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 10,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 27,
+      "correct": 42,
+      "wrong": 22,
+      "accepted_blends": 22,
+      "removed_wrong": 5,
+      "lost": 0,
+      "rejected": [
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 10,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 14,
+      "before_wrong": 1,
+      "correct": 14,
+      "wrong": 1,
+      "accepted_blends": 1,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 15,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 0,
+      "correct": 42,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 15,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 40,
+      "before_wrong": 6,
+      "correct": 40,
+      "wrong": 3,
+      "accepted_blends": 3,
+      "removed_wrong": 3,
+      "lost": 0,
+      "rejected": [
+        [
+          14,
+          14
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          47,
+          47
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 15,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 14,
+      "before_wrong": 0,
+      "correct": 14,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 25,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 0,
+      "correct": 42,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 25,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 37,
+      "before_wrong": 0,
+      "correct": 37,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "weave",
+      "weight": 25,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 11,
+      "before_wrong": 0,
+      "correct": 11,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 0,
+      "crf": 20,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 80,
+      "before_wrong": 0,
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 0,
+      "crf": 31,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 80,
+      "before_wrong": 0,
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 0,
+      "crf": 39,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 80,
+      "before_wrong": 0,
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 5,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 38,
+      "correct": 42,
+      "wrong": 28,
+      "accepted_blends": 28,
+      "removed_wrong": 10,
+      "lost": 0,
+      "rejected": [
+        [
+          19,
+          19
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          61,
+          61
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 5,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 38,
+      "correct": 42,
+      "wrong": 38,
+      "accepted_blends": 38,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 5,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 36,
+      "correct": 42,
+      "wrong": 36,
+      "accepted_blends": 36,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 10,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 21,
+      "correct": 42,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 21,
+      "lost": 0,
+      "rejected": [
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 10,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 31,
+      "correct": 42,
+      "wrong": 31,
+      "accepted_blends": 31,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 10,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 28,
+      "correct": 42,
+      "wrong": 28,
+      "accepted_blends": 28,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 15,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 0,
+      "correct": 42,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 15,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 3,
+      "correct": 42,
+      "wrong": 2,
+      "accepted_blends": 2,
+      "removed_wrong": 1,
+      "lost": 0,
+      "rejected": [
+        [
+          33,
+          33
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 15,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 39,
+      "before_wrong": 17,
+      "correct": 39,
+      "wrong": 17,
+      "accepted_blends": 17,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 25,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 0,
+      "correct": 42,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 25,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 39,
+      "before_wrong": 0,
+      "correct": 39,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "shapes",
+      "weight": 25,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 38,
+      "before_wrong": 1,
+      "correct": 38,
+      "wrong": 1,
+      "accepted_blends": 1,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 0,
+      "crf": 20,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 80,
+      "before_wrong": 0,
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 0,
+      "crf": 31,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 80,
+      "before_wrong": 0,
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 0,
+      "crf": 39,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 70,
+      "before_wrong": 0,
+      "correct": 70,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 5,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 38,
+      "correct": 42,
+      "wrong": 38,
+      "accepted_blends": 38,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 5,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 38,
+      "correct": 42,
+      "wrong": 38,
+      "accepted_blends": 38,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 5,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 31,
+      "before_wrong": 31,
+      "correct": 31,
+      "wrong": 31,
+      "accepted_blends": 31,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 10,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 18,
+      "correct": 42,
+      "wrong": 15,
+      "accepted_blends": 15,
+      "removed_wrong": 3,
+      "lost": 0,
+      "rejected": [
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          48,
+          48
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 10,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 31,
+      "correct": 42,
+      "wrong": 31,
+      "accepted_blends": 31,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 10,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 31,
+      "before_wrong": 29,
+      "correct": 31,
+      "wrong": 29,
+      "accepted_blends": 29,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 15,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 8,
+      "correct": 42,
+      "wrong": 2,
+      "accepted_blends": 2,
+      "removed_wrong": 6,
+      "lost": 0,
+      "rejected": [
+        [
+          61,
+          61
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 15,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 24,
+      "correct": 42,
+      "wrong": 24,
+      "accepted_blends": 24,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 15,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 27,
+      "before_wrong": 12,
+      "correct": 27,
+      "wrong": 12,
+      "accepted_blends": 12,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 25,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 6,
+      "correct": 42,
+      "wrong": 3,
+      "accepted_blends": 3,
+      "removed_wrong": 3,
+      "lost": 0,
+      "rejected": [
+        [
+          62,
+          62
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          66,
+          66
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 25,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 40,
+      "before_wrong": 11,
+      "correct": 40,
+      "wrong": 11,
+      "accepted_blends": 11,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "zoom",
+      "weight": 25,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 26,
+      "before_wrong": 12,
+      "correct": 26,
+      "wrong": 12,
+      "accepted_blends": 12,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 0,
+      "crf": 20,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 80,
+      "before_wrong": 0,
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 0,
+      "crf": 31,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 80,
+      "before_wrong": 0,
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 0,
+      "crf": 39,
+      "eligible": 80,
+      "altered": 0,
+      "before_correct": 4,
+      "before_wrong": 0,
+      "correct": 4,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 5,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 38,
+      "correct": 42,
+      "wrong": 15,
+      "accepted_blends": 15,
+      "removed_wrong": 23,
+      "lost": 0,
+      "rejected": [
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 5,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 38,
+      "correct": 42,
+      "wrong": 38,
+      "accepted_blends": 38,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 5,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 0,
+      "before_wrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 10,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 5,
+      "correct": 42,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 5,
+      "lost": 0,
+      "rejected": [
+        [
+          11,
+          11
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          68,
+          68
+        ]
+      ],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 10,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 23,
+      "correct": 42,
+      "wrong": 23,
+      "accepted_blends": 23,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 10,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 1,
+      "before_wrong": 0,
+      "correct": 1,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 15,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 0,
+      "correct": 42,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 15,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 1,
+      "correct": 42,
+      "wrong": 1,
+      "accepted_blends": 1,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 15,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 4,
+      "before_wrong": 0,
+      "correct": 4,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 25,
+      "crf": 20,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 0,
+      "correct": 42,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 25,
+      "crf": 31,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 42,
+      "before_wrong": 0,
+      "correct": 42,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    },
+    {
+      "scene": "spiral",
+      "weight": 25,
+      "crf": 39,
+      "eligible": 42,
+      "altered": 38,
+      "before_correct": 0,
+      "before_wrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "accepted_blends": 0,
+      "removed_wrong": 0,
+      "lost": 0,
+      "rejected": [],
+      "lost_pairs": []
+    }
+  ]
+}

@@ -8,6 +8,8 @@ This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot est
 
 ## Rust-backed filter experiment
 
+[Weak blends and compression](EXPOSURE.md) covers the latest shared Rust check, two sets of new scenes and the first untouched picture after a blend.
+
 [Review accuracy across 142 generated comparisons](ACCURACY.md). The detail and blend checks remain optional.
 
 [Build and test the two-output framealign filter](BRIDGE.md) on this branch. It uses the same Rust matching code as the standalone program. The native PHAlign build below remains available separately.
