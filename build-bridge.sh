@@ -21,6 +21,10 @@ cd "$build/ffmpeg-9.0.1"
 rustc --edition=2021 --crate-type staticlib -O "$core/bridge.rs" -o libframealign.a
 patch -p1 < "$here/bridge.patch"
 cp "$here/vf_phalign.c" "$here/vf_framealign.c" libavfilter/
+# Keep historical experiments pinned to their original v1 Rust core.
+if ! grep -q 'fn framealign_batch_v2(' "$core/bridge.rs"; then
+    set -- --extra-cflags=-DFRAMEALIGN_LEGACY_ABI "$@"
+fi
 ./configure --extra-version=framealign-research --disable-doc --disable-debug \
     --disable-shared --enable-static --disable-ffprobe --disable-ffplay \
     --disable-autodetect --disable-avdevice --disable-everything --enable-ffmpeg \

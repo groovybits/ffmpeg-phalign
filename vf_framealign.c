@@ -29,9 +29,22 @@ typedef struct Match {
     uint32_t left_step, right_step, run;
 } Match;
 
+typedef struct SceneMark {
+    uint32_t id, start, end;
+    int32_t repeat_of, peer;
+    uint32_t recurring;
+} SceneMark;
+
+#ifdef FRAMEALIGN_LEGACY_ABI
 extern int32_t framealign_batch_v1(const uint8_t *a, size_t na, const uint8_t *b,
                                   size_t nb, const int64_t *apos, const int64_t *bpos,
                                   uint32_t flags, Match *out, size_t capacity);
+#else
+extern int32_t framealign_batch_v2(const uint8_t *a, size_t na, const uint8_t *b,
+                                  size_t nb, const int64_t *apos, const int64_t *bpos,
+                                  uint32_t flags, Match *out, size_t capacity,
+                                  SceneMark *left_marks, SceneMark *right_marks);
+#endif
 
 typedef struct Input {
     AVFrame *frames[LIMIT];
@@ -39,12 +52,13 @@ typedef struct Input {
     uint8_t *features;
     SwsContext *gray, *color;
     AVFrame *thumbnail;
+    SceneMark *marks;
     int count, eof;
 } Input;
 
 typedef struct FrameAlignContext {
     const AVClass *class;
-    int relock, texture, blend_guard, context;
+    int relock, texture, blend_guard, context, scenes;
     Input in[2];
     Match matches[LIMIT];
     int prepared, count, next;
@@ -52,6 +66,11 @@ typedef struct FrameAlignContext {
 } FrameAlignContext;
 
 static const AVOption framealign_options[] = {
+#ifndef FRAMEALIGN_LEGACY_ABI
+    { "scenes", "Report hard cuts and repeated shots on both inputs",
+      offsetof(FrameAlignContext, scenes), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#endif
     { "relock", "Use the Rust sequence index to recover distant offsets",
       offsetof(FrameAlignContext, relock), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
@@ -161,11 +180,24 @@ static int prepare(AVFilterContext *ctx)
 {
     FrameAlignContext *s = ctx->priv;
     Input *a = &s->in[0], *b = &s->in[1];
+    const uint32_t flags = s->relock | (s->texture << 1) | (s->blend_guard << 2) | (s->context << 3);
+#ifdef FRAMEALIGN_LEGACY_ABI
     if (a->count && b->count)
         s->count = framealign_batch_v1(a->features, a->count, b->features,
                                        b->count, a->pts_us, b->pts_us,
-                                       s->relock | (s->texture << 1) | (s->blend_guard << 2) | (s->context << 3),
-                                       s->matches, LIMIT);
+                                       flags, s->matches, LIMIT);
+#else
+    if (s->scenes && a->count && b->count) {
+        a->marks = av_calloc(a->count, sizeof(*a->marks));
+        b->marks = av_calloc(b->count, sizeof(*b->marks));
+        if (!a->marks || !b->marks)
+            return AVERROR(ENOMEM);
+    }
+    if (a->count && b->count)
+        s->count = framealign_batch_v2(a->features, a->count, b->features,
+                                       b->count, a->pts_us, b->pts_us,
+                                       flags, s->matches, LIMIT, a->marks, b->marks);
+#endif
     if (s->count < 0 || s->count > FFMIN(a->count, b->count))
         return AVERROR_EXTERNAL;
     for (int n = 0; n < s->count; n++) {
@@ -176,6 +208,17 @@ static int prepare(AVFilterContext *ctx)
     }
     av_log(ctx, AV_LOG_INFO, "framealign reference_count=%d candidate_count=%d matched=%d\n",
            a->count, b->count, s->count);
+    for (int k = 0; k < 2; k++) {
+        const Input *in = &s->in[k];
+        for (int i = 0; in->marks && i < in->count; i++) {
+            const SceneMark *m = &in->marks[i];
+            if (m->start > i || m->end <= i || m->end > in->count)
+                return AVERROR_INVALIDDATA;
+            if (m->start == i)
+                av_log(ctx, AV_LOG_INFO, "scene side=%d id=%u start=%u end=%u repeat_of=%d peer=%d recurring=%u\n",
+                       k, m->id, m->start, m->end, m->repeat_of, m->peer, m->recurring);
+        }
+    }
     s->prepared = 1;
     return 0;
 }
@@ -200,6 +243,20 @@ static int emit_pair(AVFilterContext *ctx)
         SET("reference_step", m.left_step);
         SET("candidate_step", m.right_step);
         SET("step_run", m.run);
+        if (s->scenes) {
+            const SceneMark *left = &s->in[0].marks[m.reference];
+            const SceneMark *right = &s->in[1].marks[m.candidate];
+            SET("reference_scene", left->id);
+            SET("candidate_scene", right->id);
+            SET("reference_scene_start", left->start);
+            SET("candidate_scene_start", right->start);
+            SET("reference_recurring", left->recurring);
+            SET("candidate_recurring", right->recurring);
+            SET("reference_peer_scene", left->peer);
+            SET("candidate_peer_scene", right->peer);
+            SET("reference_repeat_of", left->repeat_of);
+            SET("candidate_repeat_of", right->repeat_of);
+        }
 #undef SET
     }
     av_log(ctx, AV_LOG_INFO, "pair=%d reference=%u candidate=%u distance=%u reference_pts=%"PRId64" candidate_pts=%"PRId64" steps=%u,%u,%u\n",
@@ -284,6 +341,7 @@ static av_cold void uninit(AVFilterContext *ctx)
         Input *in = &s->in[k];
         for (int n = 0; n < in->count; n++)
             av_frame_free(&in->frames[n]);
+        av_freep(&in->marks);
         av_freep(&in->features);
         av_frame_free(&in->thumbnail);
         sws_freeContext(in->gray);
