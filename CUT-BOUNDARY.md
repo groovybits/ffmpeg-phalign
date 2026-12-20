@@ -4,7 +4,7 @@ December 20, 2026 · [Rust timing probe](cut_boundary.rs) · [Generated experime
 
 A clip can be one frame shorter because three pictures disappeared and another picture played three times. A search that assumes a single cut can agree on the first missing picture and still get the length wrong.
 
-In our generated Plotter example, output followed source 39 with 43, 44, 44, 44, 45. The first estimate reported just frame 40 missing. Comparing the next two output pictures to an alternative two steps ahead contradicted that estimate. The final probe withheld the answer. It still needs a way to recover all three skips and the hold together.
+In our generated Plotter example, output followed source 39 with 43, 44, 44, 44, 45. The first estimate reported just frame 40 missing. Comparing the next two output pictures to an alternative two steps ahead contradicted that estimate. The final probe withheld the answer. The [subsequent two-edit experiment](COMPOUND.md) recovered all three skips and the hold together in this example.
 
 ## Measure events separately from matching pictures
 

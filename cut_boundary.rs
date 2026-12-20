@@ -8,7 +8,7 @@ const SIZE: usize = Y * 3;
 const LIMIT: usize = 33;
 type Image = [u8; SIZE];
 
-fn picture(a: &Image, b: &Image) -> [i32; 2] {
+pub(crate) fn picture(a: &Image, b: &Image) -> [i32; 2] {
     let mut cost = [0, 0];
     for i in 0..SIZE {
         cost[usize::from(i >= Y)] += a[i].abs_diff(b[i]).min(12) as i32;
@@ -16,7 +16,7 @@ fn picture(a: &Image, b: &Image) -> [i32; 2] {
     cost
 }
 
-fn motion(a: &Image, b: &Image, c: &Image, d: &Image) -> i32 {
+pub(crate) fn motion(a: &Image, b: &Image, c: &Image, d: &Image) -> i32 {
     (0..Y)
         .map(|i| {
             let change = (b[i] as i32 - a[i] as i32) - (d[i] as i32 - c[i] as i32);
@@ -27,7 +27,7 @@ fn motion(a: &Image, b: &Image, c: &Image, d: &Image) -> i32 {
 
 // Accept a boundary only when both neighbors beat every picture in the
 // proposed hole. Ignore samples that barely differ between the alternatives.
-fn evidence(neighbor: &Image, skipped: &Image, target: &Image) -> bool {
+pub(crate) fn evidence(neighbor: &Image, skipped: &Image, target: &Image) -> bool {
     let (mut count, mut span, mut margin) = (0, 0, 0);
     for i in 0..SIZE {
         let delta = neighbor[i].abs_diff(skipped[i]) as i32;
