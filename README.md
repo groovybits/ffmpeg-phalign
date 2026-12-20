@@ -8,6 +8,8 @@ This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot est
 
 ## Rust-backed filter experiment
 
+[Sequence recovery across four codecs](SEQUENCE.md) measures long interruptions, ambiguous copies and adjacent matches with the shared Rust engine.
+
 [Short holds and skips](EXCURSION.md) tests whether a repeated picture and a nearby deletion can fool both input orders.
 
 [Small moving regions and BT.709 conversion](SPARSE.md) covers the previous shared matcher and paired filter.

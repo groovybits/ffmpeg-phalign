@@ -1,6 +1,6 @@
 # A Rust matcher inside an FFmpeg graph
 
-This branch adds an experimental `framealign` filter alongside native `phalign`. Both take two video inputs and emit two video outputs. The new filter uses the [same Rust engine as the standalone CLI](https://github.com/groovybits/framealign/blob/ad7ccc64f85477c69cb983ea6348d89f459e7707/FFMPEG.md).
+This branch adds an experimental `framealign` filter alongside native `phalign`. Both take two video inputs and emit two video outputs. The new filter uses the [same Rust engine as the standalone CLI](https://github.com/groovybits/framealign/blob/4d86476f08d5eec51bcb75e60a303fe0d1d35a11/FFMPEG.md).
 
 FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and original timestamps to Rust through a C interface. Rust returns a monotone list of matches and timing observations. FFmpeg passes the original matched pictures downstream. No subprocess, JSON exchange or second decoding pass is needed inside this filter.
 
@@ -16,13 +16,15 @@ The [small-region study](SPARSE.md) adds a second check under the context option
 
 The [short hold and skip tests](EXCURSION.md) exercise a final context check in bridge.6. For the bridge.5 results use Rust revision `c46df51146070f40aafa4dcf42965feb8c00ad83` and adapter revision `f34b1c6a36cdf40c12db9820516f5b7e918d6871`.
 
+The [sequence recovery tests](SEQUENCE.md) compare bridge.7 with bridge.6 on compressed interruptions and replays. Both changes live in Rust. Rebuild the filter to pick them up. For bridge.6 use Rust revision `ad7ccc64f85477c69cb983ea6348d89f459e7707` and adapter revision `dff21f96d9a4e401f22357db84f49030d4476e78`.
+
 ## Reproduce the build
 
 The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy, Make, a C compiler and a separate FFmpeg with FFV1, testsrc2 and libx264. From this branch of ffmpeg-phalign, use a new folder for each checkout.
 
 ```sh
 git clone --branch research/ffmpeg-bridge https://github.com/groovybits/framealign.git ../framealign-core
-git -C ../framealign-core switch --detach ad7ccc64f85477c69cb983ea6348d89f459e7707
+git -C ../framealign-core switch --detach 4d86476f08d5eec51bcb75e60a303fe0d1d35a11
 cargo build --manifest-path ../framealign-core/Cargo.toml --offline --locked --release
 sh build-bridge.sh ../framealign-core
 ```
