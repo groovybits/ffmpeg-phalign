@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Predicting local shifts from neighboring frames
+
+[Experiment and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/017585e2346387c7a0eb0691ea671c30fceae502/LOCAL-DELAY.md) · [Rust probe](https://github.com/groovybits/ffmpeg-phalign/blob/017585e2346387c7a0eb0691ea671c30fceae502/local_delay.rs) · [Generator](https://github.com/groovybits/ffmpeg-phalign/blob/017585e2346387c7a0eb0691ea671c30fceae502/test_local_delay.py) · [Frame maps](https://github.com/groovybits/ffmpeg-phalign/blob/017585e2346387c7a0eb0691ea671c30fceae502/local-delay.json) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/017585e2346387c7a0eb0691ea671c30fceae502/verify_local_delay.py)
+
+The new Rust diagnostic estimates a local shift from two groups of neighboring frames and tests it on three separate groups. Requiring three consecutive warnings caught 34 of 1,194 incorrect full-length blend matches in 70 generated comparisons, including 16 on a new scene. It missed every 5% blend under that rule. No change to accepted pairs or defaults.
+
 ## December 20, 2026 · Testing a graphic that moves faster than the background
 
 [Study and test commands](https://github.com/groovybits/ffmpeg-phalign/blob/7c600142f78513a4097762068b7a434737da92bf/TWO-CLOCKS.md) · [Generator](https://github.com/groovybits/ffmpeg-phalign/blob/7c600142f78513a4097762068b7a434737da92bf/test_two_clocks.py) · [Source IDs and decisions](https://github.com/groovybits/ffmpeg-phalign/blob/7c600142f78513a4097762068b7a434737da92bf/two-clocks.json) · [Independent recount](https://github.com/groovybits/ffmpeg-phalign/blob/7c600142f78513a4097762068b7a434737da92bf/verify_two_clocks.py)
