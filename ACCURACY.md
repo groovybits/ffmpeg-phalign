@@ -2,6 +2,8 @@
 
 This branch adds two optional checks to the Rust-backed FFmpeg filter. The default matcher stays unchanged. The [build instructions](BRIDGE.md) pin the Rust implementation used here. The original native PHAlign filter remains available.
 
+See [the follow-up context measurements](CONTEXT.md) for the next experiment, including its losses.
+
 ## What failed
 
 A visual hash can lose the information that distinguishes fast, fine detail. In the initial 54 tests, 530 of the 686 misses involved a moving tile pattern. A corner graphic accounted for another 153. The 99 false accepts were a different problem. Each was a mixture that still looked close to the underlying picture.

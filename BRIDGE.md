@@ -1,6 +1,6 @@
 # A Rust matcher inside an FFmpeg graph
 
-This branch adds an experimental `framealign` filter alongside native `phalign`. Both take two video inputs and emit two video outputs. The new filter uses the [same Rust engine as the standalone CLI](https://github.com/groovybits/framealign/blob/ffb8a46edb94822c28f3c635c6d1a491dbb7300f/FFMPEG.md).
+This branch adds an experimental `framealign` filter alongside native `phalign`. Both take two video inputs and emit two video outputs. The new filter uses the [same Rust engine as the standalone CLI](https://github.com/groovybits/framealign/blob/e794deb38888f806d0c6c35a91402205421cfd00/FFMPEG.md).
 
 FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and original timestamps to Rust through a C interface. Rust returns a monotone list of matches and timing observations. FFmpeg passes the original matched pictures downstream. No subprocess, JSON exchange or second decoding pass is needed inside this filter.
 
@@ -8,7 +8,7 @@ FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and 
 
 ## Accuracy options
 
-See [the accuracy comparison](ACCURACY.md) for the experimental `texture` and `blend_guard` settings. Both default to off.
+See [the accuracy comparison](ACCURACY.md) for the experimental `texture` and `blend_guard` settings. Both default to off. The [before and after experiment](CONTEXT.md) adds an independent optional context pass. It reviews weak blends against surrounding motion and attempts to recover individual ambiguous pictures between verified matches.
 
 ## Reproduce the build
 
@@ -16,7 +16,7 @@ The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy,
 
 ```sh
 git clone --branch research/ffmpeg-bridge https://github.com/groovybits/framealign.git ../framealign-core
-git -C ../framealign-core switch --detach ffb8a46edb94822c28f3c635c6d1a491dbb7300f
+git -C ../framealign-core switch --detach e794deb38888f806d0c6c35a91402205421cfd00
 cargo build --manifest-path ../framealign-core/Cargo.toml --offline --locked --release
 sh build-bridge.sh ../framealign-core
 ```

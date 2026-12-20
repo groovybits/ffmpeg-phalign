@@ -1,0 +1,2727 @@
+{
+  "cli_sha256": "460800583dbf2857cb7461c8ad4ac27a7c2dd8e1b1de50830a5754f3b03abe64",
+  "filter_verified": true,
+  "reverse_verified": true,
+  "rows": [
+    {
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 25,
+      "eligible": 80,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 36,
+      "eligible": 80,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 43,
+      "eligible": 80,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 25,
+      "eligible": 53,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "eligible": 53,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 43,
+      "eligible": 53,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 25,
+      "eligible": 63,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 36,
+      "eligible": 63,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 43,
+      "eligible": 63,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 25,
+      "eligible": 79,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 36,
+      "eligible": 79,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 43,
+      "eligible": 79,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 25,
+      "eligible": 73,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 36,
+      "eligible": 73,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 43,
+      "eligible": 73,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 25,
+      "eligible": 79,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 36,
+      "eligible": 79,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 43,
+      "eligible": 79,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 25,
+      "eligible": 78,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 36,
+      "eligible": 78,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 43,
+      "eligible": 78,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 25,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 36,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 43,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "clean",
+      "crf": 25,
+      "eligible": 80,
+      "combined": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "clean",
+      "crf": 36,
+      "eligible": 80,
+      "combined": {
+        "correct": 11,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 11,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "clean",
+      "crf": 43,
+      "eligible": 80,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "blend_15_-1",
+      "crf": 25,
+      "eligible": 53,
+      "combined": {
+        "correct": 53,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 53,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "eligible": 53,
+      "combined": {
+        "correct": 13,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 13,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "blend_15_-1",
+      "crf": 43,
+      "eligible": 53,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "blend_20_1",
+      "crf": 25,
+      "eligible": 63,
+      "combined": {
+        "correct": 63,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 63,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "blend_20_1",
+      "crf": 36,
+      "eligible": 63,
+      "combined": {
+        "correct": 6,
+        "wrong": 16,
+        "accepted_blends": 16
+      },
+      "context": {
+        "correct": 6,
+        "wrong": 11,
+        "accepted_blends": 11
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 5
+    },
+    {
+      "scene": "waves",
+      "case": "blend_20_1",
+      "crf": 43,
+      "eligible": 63,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "blend_35_1",
+      "crf": 25,
+      "eligible": 79,
+      "combined": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "blend_35_1",
+      "crf": 36,
+      "eligible": 79,
+      "combined": {
+        "correct": 10,
+        "wrong": 1,
+        "accepted_blends": 1
+      },
+      "context": {
+        "correct": 10,
+        "wrong": 1,
+        "accepted_blends": 1
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "blend_35_1",
+      "crf": 43,
+      "eligible": 79,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "drops",
+      "crf": 25,
+      "eligible": 73,
+      "combined": {
+        "correct": 73,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 73,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "drops",
+      "crf": 36,
+      "eligible": 73,
+      "combined": {
+        "correct": 14,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 14,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "drops",
+      "crf": 43,
+      "eligible": 73,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "repeated",
+      "crf": 25,
+      "eligible": 79,
+      "combined": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "repeated",
+      "crf": 36,
+      "eligible": 79,
+      "combined": {
+        "correct": 21,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 21,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "repeated",
+      "crf": 43,
+      "eligible": 79,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "offset_excursion",
+      "crf": 25,
+      "eligible": 78,
+      "combined": {
+        "correct": 78,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 78,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "offset_excursion",
+      "crf": 36,
+      "eligible": 78,
+      "combined": {
+        "correct": 7,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 7,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "offset_excursion",
+      "crf": 43,
+      "eligible": 78,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "disjoint",
+      "crf": 25,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "disjoint",
+      "crf": 36,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "waves",
+      "case": "disjoint",
+      "crf": 43,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "unchanged",
+      "crf": 27,
+      "eligible": 80,
+      "combined": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "unchanged",
+      "crf": 39,
+      "eligible": 80,
+      "combined": {
+        "correct": 70,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 70,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "edits",
+      "crf": 27,
+      "eligible": 73,
+      "combined": {
+        "correct": 73,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 73,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "edits",
+      "crf": 39,
+      "eligible": 73,
+      "combined": {
+        "correct": 40,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 40,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "freeze",
+      "crf": 27,
+      "eligible": 79,
+      "combined": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "freeze",
+      "crf": 39,
+      "eligible": 79,
+      "combined": {
+        "correct": 63,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 63,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "badge",
+      "crf": 27,
+      "eligible": 80,
+      "combined": {
+        "correct": 37,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 37,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "badge",
+      "crf": 39,
+      "eligible": 80,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_1_25",
+      "crf": 27,
+      "eligible": 79,
+      "combined": {
+        "correct": 79,
+        "wrong": 1,
+        "accepted_blends": 1
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 1,
+        "accepted_blends": 1
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_1_25",
+      "crf": 39,
+      "eligible": 79,
+      "combined": {
+        "correct": 66,
+        "wrong": 1,
+        "accepted_blends": 1
+      },
+      "context": {
+        "correct": 66,
+        "wrong": 1,
+        "accepted_blends": 1
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_5_25",
+      "crf": 27,
+      "eligible": 75,
+      "combined": {
+        "correct": 75,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 75,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_5_25",
+      "crf": 39,
+      "eligible": 75,
+      "combined": {
+        "correct": 61,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 61,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_23_15",
+      "crf": 27,
+      "eligible": 57,
+      "combined": {
+        "correct": 57,
+        "wrong": 2,
+        "accepted_blends": 2
+      },
+      "context": {
+        "correct": 57,
+        "wrong": 2,
+        "accepted_blends": 2
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_23_15",
+      "crf": 39,
+      "eligible": 57,
+      "combined": {
+        "correct": 47,
+        "wrong": 22,
+        "accepted_blends": 22
+      },
+      "context": {
+        "correct": 47,
+        "wrong": 16,
+        "accepted_blends": 16
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 6
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_23_32",
+      "crf": 27,
+      "eligible": 57,
+      "combined": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_23_32",
+      "crf": 39,
+      "eligible": 57,
+      "combined": {
+        "correct": 41,
+        "wrong": 4,
+        "accepted_blends": 4
+      },
+      "context": {
+        "correct": 41,
+        "wrong": 2,
+        "accepted_blends": 2
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 2
+    },
+    {
+      "scene": "zoom",
+      "case": "badge_mix_15",
+      "crf": 27,
+      "eligible": 59,
+      "combined": {
+        "correct": 23,
+        "wrong": 2,
+        "accepted_blends": 2
+      },
+      "context": {
+        "correct": 23,
+        "wrong": 2,
+        "accepted_blends": 2
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "badge_mix_15",
+      "crf": 39,
+      "eligible": 59,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "badge_mix_35",
+      "crf": 27,
+      "eligible": 59,
+      "combined": {
+        "correct": 23,
+        "wrong": 2,
+        "accepted_blends": 2
+      },
+      "context": {
+        "correct": 23,
+        "wrong": 2,
+        "accepted_blends": 2
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "badge_mix_35",
+      "crf": 39,
+      "eligible": 59,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "all_mixed",
+      "crf": 27,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "all_mixed",
+      "crf": 39,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "even_odd",
+      "crf": 27,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "zoom",
+      "case": "even_odd",
+      "crf": 39,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "unchanged",
+      "crf": 27,
+      "eligible": 80,
+      "combined": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "unchanged",
+      "crf": 39,
+      "eligible": 80,
+      "combined": {
+        "correct": 4,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 4,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "edits",
+      "crf": 27,
+      "eligible": 73,
+      "combined": {
+        "correct": 73,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 73,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "edits",
+      "crf": 39,
+      "eligible": 73,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "freeze",
+      "crf": 27,
+      "eligible": 79,
+      "combined": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "freeze",
+      "crf": 39,
+      "eligible": 79,
+      "combined": {
+        "correct": 3,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 3,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "badge",
+      "crf": 27,
+      "eligible": 80,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "badge",
+      "crf": 39,
+      "eligible": 80,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_1_25",
+      "crf": 27,
+      "eligible": 79,
+      "combined": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_1_25",
+      "crf": 39,
+      "eligible": 79,
+      "combined": {
+        "correct": 8,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 8,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_5_25",
+      "crf": 27,
+      "eligible": 75,
+      "combined": {
+        "correct": 75,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 75,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_5_25",
+      "crf": 39,
+      "eligible": 75,
+      "combined": {
+        "correct": 5,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 5,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_23_15",
+      "crf": 27,
+      "eligible": 57,
+      "combined": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_23_15",
+      "crf": 39,
+      "eligible": 57,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_23_32",
+      "crf": 27,
+      "eligible": 57,
+      "combined": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_23_32",
+      "crf": 39,
+      "eligible": 57,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "badge_mix_15",
+      "crf": 27,
+      "eligible": 59,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "badge_mix_15",
+      "crf": 39,
+      "eligible": 59,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "badge_mix_35",
+      "crf": 27,
+      "eligible": 59,
+      "combined": {
+        "correct": 3,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 3,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "badge_mix_35",
+      "crf": 39,
+      "eligible": 59,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "all_mixed",
+      "crf": 27,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "all_mixed",
+      "crf": 39,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "even_odd",
+      "crf": 27,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "spiral",
+      "case": "even_odd",
+      "crf": 39,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "unchanged",
+      "crf": 27,
+      "eligible": 80,
+      "combined": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "unchanged",
+      "crf": 39,
+      "eligible": 80,
+      "combined": {
+        "correct": 40,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 40,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "edits",
+      "crf": 27,
+      "eligible": 73,
+      "combined": {
+        "correct": 73,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 73,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "edits",
+      "crf": 39,
+      "eligible": 73,
+      "combined": {
+        "correct": 42,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 42,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "freeze",
+      "crf": 27,
+      "eligible": 79,
+      "combined": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "freeze",
+      "crf": 39,
+      "eligible": 79,
+      "combined": {
+        "correct": 37,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 37,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "badge",
+      "crf": 27,
+      "eligible": 80,
+      "combined": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "badge",
+      "crf": 39,
+      "eligible": 80,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "blend_1_25",
+      "crf": 27,
+      "eligible": 79,
+      "combined": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "blend_1_25",
+      "crf": 39,
+      "eligible": 79,
+      "combined": {
+        "correct": 49,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 49,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "blend_5_25",
+      "crf": 27,
+      "eligible": 75,
+      "combined": {
+        "correct": 75,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 75,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "blend_5_25",
+      "crf": 39,
+      "eligible": 75,
+      "combined": {
+        "correct": 21,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 21,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "blend_23_15",
+      "crf": 27,
+      "eligible": 57,
+      "combined": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "blend_23_15",
+      "crf": 39,
+      "eligible": 57,
+      "combined": {
+        "correct": 28,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 28,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "blend_23_32",
+      "crf": 27,
+      "eligible": 57,
+      "combined": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "blend_23_32",
+      "crf": 39,
+      "eligible": 57,
+      "combined": {
+        "correct": 27,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 27,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "all_mixed",
+      "crf": 27,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "all_mixed",
+      "crf": 39,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "even_odd",
+      "crf": 27,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "weave",
+      "case": "even_odd",
+      "crf": 39,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "unchanged",
+      "crf": 27,
+      "eligible": 80,
+      "combined": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "unchanged",
+      "crf": 39,
+      "eligible": 80,
+      "combined": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 80,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "edits",
+      "crf": 27,
+      "eligible": 73,
+      "combined": {
+        "correct": 73,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 73,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "edits",
+      "crf": 39,
+      "eligible": 73,
+      "combined": {
+        "correct": 49,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 49,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "freeze",
+      "crf": 27,
+      "eligible": 79,
+      "combined": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "freeze",
+      "crf": 39,
+      "eligible": 79,
+      "combined": {
+        "correct": 72,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 72,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "badge",
+      "crf": 27,
+      "eligible": 80,
+      "combined": {
+        "correct": 72,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 72,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "badge",
+      "crf": 39,
+      "eligible": 80,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_1_25",
+      "crf": 27,
+      "eligible": 79,
+      "combined": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 79,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_1_25",
+      "crf": 39,
+      "eligible": 79,
+      "combined": {
+        "correct": 76,
+        "wrong": 1,
+        "accepted_blends": 1
+      },
+      "context": {
+        "correct": 76,
+        "wrong": 1,
+        "accepted_blends": 1
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_5_25",
+      "crf": 27,
+      "eligible": 75,
+      "combined": {
+        "correct": 75,
+        "wrong": 1,
+        "accepted_blends": 1
+      },
+      "context": {
+        "correct": 75,
+        "wrong": 1,
+        "accepted_blends": 1
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_5_25",
+      "crf": 39,
+      "eligible": 75,
+      "combined": {
+        "correct": 73,
+        "wrong": 2,
+        "accepted_blends": 2
+      },
+      "context": {
+        "correct": 72,
+        "wrong": 2,
+        "accepted_blends": 2
+      },
+      "gained": 0,
+      "lost": 1,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_23_15",
+      "crf": 27,
+      "eligible": 57,
+      "combined": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_23_15",
+      "crf": 39,
+      "eligible": 57,
+      "combined": {
+        "correct": 57,
+        "wrong": 12,
+        "accepted_blends": 12
+      },
+      "context": {
+        "correct": 57,
+        "wrong": 9,
+        "accepted_blends": 9
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 3
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_23_32",
+      "crf": 27,
+      "eligible": 57,
+      "combined": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 57,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_23_32",
+      "crf": 39,
+      "eligible": 57,
+      "combined": {
+        "correct": 52,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 52,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "all_mixed",
+      "crf": 27,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "all_mixed",
+      "crf": 39,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "even_odd",
+      "crf": 27,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    },
+    {
+      "scene": "shapes",
+      "case": "even_odd",
+      "crf": 39,
+      "eligible": 0,
+      "combined": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "context": {
+        "correct": 0,
+        "wrong": 0,
+        "accepted_blends": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "new_wrong": 0,
+      "removed_wrong": 0
+    }
+  ]
+}

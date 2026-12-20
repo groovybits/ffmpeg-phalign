@@ -1,0 +1,2240 @@
+{
+  "profiles": {
+    "pilot": [
+      0.7,
+      0.06,
+      0.08
+    ],
+    "candidate": [
+      0.7,
+      0.03,
+      0.1
+    ]
+  },
+  "reverse_verified": true,
+  "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "rows": [
+    {
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 25,
+      "eligible": 80,
+      "128x72": {
+        "pilot": {
+          "correct": 69,
+          "missed": 11,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 69
+          }
+        },
+        "candidate": {
+          "correct": 74,
+          "missed": 6,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 74
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 36,
+      "eligible": 80,
+      "128x72": {
+        "pilot": {
+          "correct": 3,
+          "missed": 77,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 3
+          }
+        },
+        "candidate": {
+          "correct": 20,
+          "missed": 60,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 20
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 43,
+      "eligible": 80,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 25,
+      "eligible": 53,
+      "128x72": {
+        "pilot": {
+          "correct": 40,
+          "missed": 13,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 40
+          }
+        },
+        "candidate": {
+          "correct": 45,
+          "missed": 8,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 45
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "eligible": 53,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 5,
+          "missed": 48,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 5
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 43,
+      "eligible": 53,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 25,
+      "eligible": 63,
+      "128x72": {
+        "pilot": {
+          "correct": 47,
+          "missed": 16,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 47
+          }
+        },
+        "candidate": {
+          "correct": 52,
+          "missed": 11,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 52
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 36,
+      "eligible": 63,
+      "128x72": {
+        "pilot": {
+          "correct": 4,
+          "missed": 59,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 4
+          }
+        },
+        "candidate": {
+          "correct": 12,
+          "missed": 51,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 12
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 43,
+      "eligible": 63,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 25,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 67,
+          "missed": 12,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 67
+          }
+        },
+        "candidate": {
+          "correct": 72,
+          "missed": 7,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 72
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 36,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 13,
+          "missed": 66,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 13
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 43,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 25,
+      "eligible": 73,
+      "128x72": {
+        "pilot": {
+          "correct": 57,
+          "missed": 16,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "4": 11,
+            "6": 24,
+            "7": 22
+          }
+        },
+        "candidate": {
+          "correct": 67,
+          "missed": 6,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "4": 13,
+            "6": 26,
+            "7": 28
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 36,
+      "eligible": 73,
+      "128x72": {
+        "pilot": {
+          "correct": 3,
+          "missed": 70,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "7": 3
+          }
+        },
+        "candidate": {
+          "correct": 14,
+          "missed": 59,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "6": 5,
+            "7": 9
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 43,
+      "eligible": 73,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 25,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 61,
+          "missed": 18,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 29,
+            "0": 32
+          }
+        },
+        "candidate": {
+          "correct": 65,
+          "missed": 14,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 31,
+            "0": 34
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 36,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 1,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 1
+          }
+        },
+        "candidate": {
+          "correct": 11,
+          "missed": 68,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 8,
+            "0": 3
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 43,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 25,
+      "eligible": 78,
+      "128x72": {
+        "pilot": {
+          "correct": 61,
+          "missed": 17,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 61
+          }
+        },
+        "candidate": {
+          "correct": 66,
+          "missed": 12,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 66
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 36,
+      "eligible": 78,
+      "128x72": {
+        "pilot": {
+          "correct": 1,
+          "missed": 77,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 1
+          }
+        },
+        "candidate": {
+          "correct": 17,
+          "missed": 61,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 17
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 43,
+      "eligible": 78,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 25,
+      "eligible": 0,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 36,
+      "eligible": 0,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 43,
+      "eligible": 0,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "clean",
+      "crf": 25,
+      "eligible": 80,
+      "128x72": {
+        "pilot": {
+          "correct": 77,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 77
+          }
+        },
+        "candidate": {
+          "correct": 78,
+          "missed": 2,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 78
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 76,
+          "missed": 4,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 76
+          }
+        },
+        "candidate": {
+          "correct": 77,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 77
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "clean",
+      "crf": 36,
+      "eligible": 80,
+      "128x72": {
+        "pilot": {
+          "correct": 45,
+          "missed": 35,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 45
+          }
+        },
+        "candidate": {
+          "correct": 52,
+          "missed": 28,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 52
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 26,
+          "missed": 54,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 26
+          }
+        },
+        "candidate": {
+          "correct": 35,
+          "missed": 45,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 35
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "clean",
+      "crf": 43,
+      "eligible": 80,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 80,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_15_-1",
+      "crf": 25,
+      "eligible": 53,
+      "128x72": {
+        "pilot": {
+          "correct": 51,
+          "missed": 2,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 51
+          }
+        },
+        "candidate": {
+          "correct": 51,
+          "missed": 2,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 51
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 50,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 50
+          }
+        },
+        "candidate": {
+          "correct": 51,
+          "missed": 2,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 51
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "eligible": 53,
+      "128x72": {
+        "pilot": {
+          "correct": 32,
+          "missed": 21,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 32
+          }
+        },
+        "candidate": {
+          "correct": 38,
+          "missed": 15,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 38
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 18,
+          "missed": 35,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 18
+          }
+        },
+        "candidate": {
+          "correct": 32,
+          "missed": 21,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 32
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_15_-1",
+      "crf": 43,
+      "eligible": 53,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_20_1",
+      "crf": 25,
+      "eligible": 63,
+      "128x72": {
+        "pilot": {
+          "correct": 60,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 60
+          }
+        },
+        "candidate": {
+          "correct": 61,
+          "missed": 2,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 61
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 57,
+          "missed": 6,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 57
+          }
+        },
+        "candidate": {
+          "correct": 60,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 60
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_20_1",
+      "crf": 36,
+      "eligible": 63,
+      "128x72": {
+        "pilot": {
+          "correct": 36,
+          "missed": 27,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 36
+          }
+        },
+        "candidate": {
+          "correct": 42,
+          "missed": 21,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 42
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 23,
+          "missed": 40,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 23
+          }
+        },
+        "candidate": {
+          "correct": 30,
+          "missed": 33,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 30
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_20_1",
+      "crf": 43,
+      "eligible": 63,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 63,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_35_1",
+      "crf": 25,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 76,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 76
+          }
+        },
+        "candidate": {
+          "correct": 77,
+          "missed": 2,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 77
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 73,
+          "missed": 6,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 73
+          }
+        },
+        "candidate": {
+          "correct": 76,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 76
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_35_1",
+      "crf": 36,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 44,
+          "missed": 35,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 44
+          }
+        },
+        "candidate": {
+          "correct": 50,
+          "missed": 29,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 50
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 26,
+          "missed": 53,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 26
+          }
+        },
+        "candidate": {
+          "correct": 36,
+          "missed": 43,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 36
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_35_1",
+      "crf": 43,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "drops",
+      "crf": 25,
+      "eligible": 73,
+      "128x72": {
+        "pilot": {
+          "correct": 71,
+          "missed": 2,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "4": 14,
+            "6": 27,
+            "7": 30
+          }
+        },
+        "candidate": {
+          "correct": 71,
+          "missed": 2,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "4": 14,
+            "6": 27,
+            "7": 30
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 68,
+          "missed": 5,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "4": 13,
+            "6": 25,
+            "7": 30
+          }
+        },
+        "candidate": {
+          "correct": 70,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "4": 14,
+            "6": 26,
+            "7": 30
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "drops",
+      "crf": 36,
+      "eligible": 73,
+      "128x72": {
+        "pilot": {
+          "correct": 44,
+          "missed": 29,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "4": 6,
+            "6": 17,
+            "7": 21
+          }
+        },
+        "candidate": {
+          "correct": 49,
+          "missed": 24,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "4": 7,
+            "6": 18,
+            "7": 24
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 29,
+          "missed": 44,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "4": 7,
+            "6": 11,
+            "7": 11
+          }
+        },
+        "candidate": {
+          "correct": 39,
+          "missed": 34,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "4": 9,
+            "6": 17,
+            "7": 13
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "drops",
+      "crf": 43,
+      "eligible": 73,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 73,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "repeated",
+      "crf": 25,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 76,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 37,
+            "0": 39
+          }
+        },
+        "candidate": {
+          "correct": 77,
+          "missed": 2,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 37,
+            "0": 40
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 75,
+          "missed": 4,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 37,
+            "0": 38
+          }
+        },
+        "candidate": {
+          "correct": 76,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 37,
+            "0": 39
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "repeated",
+      "crf": 36,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 44,
+          "missed": 35,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 25,
+            "0": 19
+          }
+        },
+        "candidate": {
+          "correct": 56,
+          "missed": 23,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 34,
+            "0": 22
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 28,
+          "missed": 51,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 17,
+            "0": 11
+          }
+        },
+        "candidate": {
+          "correct": 40,
+          "missed": 39,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-4": 22,
+            "0": 18
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "repeated",
+      "crf": 43,
+      "eligible": 79,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 79,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "offset_excursion",
+      "crf": 25,
+      "eligible": 78,
+      "128x72": {
+        "pilot": {
+          "correct": 75,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-1": 3,
+            "0": 72
+          }
+        },
+        "candidate": {
+          "correct": 76,
+          "missed": 2,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-1": 3,
+            "0": 73
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 74,
+          "missed": 4,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-1": 3,
+            "0": 71
+          }
+        },
+        "candidate": {
+          "correct": 75,
+          "missed": 3,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "-1": 3,
+            "0": 72
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "offset_excursion",
+      "crf": 36,
+      "eligible": 78,
+      "128x72": {
+        "pilot": {
+          "correct": 37,
+          "missed": 41,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 37
+          }
+        },
+        "candidate": {
+          "correct": 47,
+          "missed": 31,
+          "wrong": 1,
+          "wrong_pairs": [
+            [
+              39,
+              40
+            ]
+          ],
+          "accepted_blends": 0,
+          "offsets": {
+            "-1": 3,
+            "0": 45
+          }
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 16,
+          "missed": 62,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 16
+          }
+        },
+        "candidate": {
+          "correct": 27,
+          "missed": 51,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {
+            "0": 27
+          }
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "offset_excursion",
+      "crf": 43,
+      "eligible": 78,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 78,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "disjoint",
+      "crf": 25,
+      "eligible": 0,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "disjoint",
+      "crf": 36,
+      "eligible": 0,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    },
+    {
+      "scene": "orbit",
+      "case": "disjoint",
+      "crf": 43,
+      "eligible": 0,
+      "128x72": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      },
+      "32x32": {
+        "pilot": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        },
+        "candidate": {
+          "correct": 0,
+          "missed": 0,
+          "wrong": 0,
+          "wrong_pairs": [],
+          "accepted_blends": 0,
+          "offsets": {}
+        }
+      }
+    }
+  ]
+}

@@ -44,10 +44,12 @@ def fixtures():
     yield 'unrelated', ids, list(range(120, 240)), '60', '60', False
 
 
-def compare(ff, cli, left, right, relock, enhanced=False):
+def compare(ff, cli, left, right, relock, enhanced=False, context=False):
     flags = ['--phash', 'mean64', '--temporal', '--sadd', '--check-mixes', '--recover-overlays']
     if relock:
         flags.append('--relock')
+    if context:
+        flags.append('--context')
     if enhanced:
         flags.extend(['--texture', '--blend-guard'])
     p = subprocess.run([cli, *flags, left, right], capture_output=True, timeout=60)
@@ -55,6 +57,8 @@ def compare(ff, cli, left, right, relock, enhanced=False):
         raise RuntimeError(p.stderr[-500:])
     report = json.loads(p.stdout)
     extra = ':texture=1:blend_guard=1' if enhanced else ''
+    if context:
+        extra += ':context=1'
     graph = f'[0:v][1:v]framealign=relock={int(relock)}{extra}[a][b]'
     p = subprocess.run([ff, '-nostdin', '-xerror', '-nostats', '-hide_banner',
                         '-i', left, '-i', right, '-filter_complex', graph,
@@ -78,6 +82,7 @@ def main():
     parser.add_argument('ffmpeg', type=Path)
     parser.add_argument('framealign', type=Path)
     parser.add_argument('--enhanced', action='store_true', help='Enable texture recovery and blend guard in both paths')
+    parser.add_argument('--context', action='store_true', help='Check motion before and after a candidate')
     args = parser.parse_args()
     ff, cli = args.ffmpeg.resolve(strict=True), args.framealign.resolve(strict=True)
     media = list(clip(120, 1)) + list(clip(1200, 13))
@@ -91,8 +96,8 @@ def main():
             video(left, [media[i] for i in a], arate)
             video(right, [media[i] for i in b], brate, lossy)
             for relock in (False, True):
-                pairs, steps = compare(ff, cli, left, right, relock, args.enhanced)
-                rev, _ = compare(ff, cli, right, left, relock, args.enhanced)
+                pairs, steps = compare(ff, cli, left, right, relock, args.enhanced, args.context)
+                rev, _ = compare(ff, cli, right, left, relock, args.enhanced, args.context)
                 wrong = sum(a[i] != b[j] for i, j in pairs)
                 repeated = len(pairs - truth) - wrong
                 asym = len(pairs ^ {(j, i) for i, j in rev})

@@ -65,7 +65,7 @@ def score(report, labels, zone):
                 withheld_by_reason=dict(Counter(reviewed.values())))
 
 
-def run(binary, temp, ff):
+def run(binary, temp, ff, context=False):
     src = fixture.challenge('zoom')
     n = len(src)
     lookup = {frame.tobytes(): i for i, frame in enumerate(src)}
@@ -82,7 +82,10 @@ def run(binary, temp, ff):
         encoded = {'clean': temp/f'clean-{crf}.mkv', 'blend': temp/f'blend-{crf}.mkv'}
         encode(encoded['clean'], src, crf)
         encode(encoded['blend'], mixed, crf)
-        for mode in ('baseline', 'texture', 'combined'):
+        modes = ['baseline', 'texture', 'combined']
+        if context:
+            modes.append('context')
+        for mode in modes:
             row = dict(crf=crf, mode=mode)
             maps = {}
             for arm, path in encoded.items():
@@ -107,13 +110,16 @@ def main():
     p.add_argument('binary', type=Path)
     p.add_argument('output', type=Path)
     p.add_argument('--filter', type=Path, help='Compare each mode with the Rust-backed FFmpeg filter')
+    p.add_argument('--context', action='store_true', help='Include the two-sided context check')
     args = p.parse_args()
+    if args.context:
+        fixture.OPTIONS['context'] = [*fixture.OPTIONS['combined'], '--context']
     ff = args.filter.resolve(strict=True) if args.filter else None
     if args.output.exists():
         p.error('Provide a new output path')
     binary = args.binary.resolve(strict=True)
     with TemporaryDirectory(dir=args.output.parent) as folder:
-        rows = list(run(binary, Path(folder), ff))
+        rows = list(run(binary, Path(folder), ff, args.context))
     result = dict(scene='zoom', zero_based_inclusive=[29, 51], next_frame_percent=15,
                   fps=30, encoding='libx264 veryfast, 1 thread', reverse_verified=True,
                   filter_verified=ff is not None,

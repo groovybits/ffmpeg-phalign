@@ -43,7 +43,7 @@ typedef struct Input {
 
 typedef struct FrameAlignContext {
     const AVClass *class;
-    int relock, texture, blend_guard;
+    int relock, texture, blend_guard, context;
     Input in[2];
     Match matches[LIMIT];
     int prepared, count, next;
@@ -56,6 +56,9 @@ static const AVOption framealign_options[] = {
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
     { "texture", "Recover fine detail using reciprocal thumbnail sequences beyond the hash cutoff",
       offsetof(FrameAlignContext, texture), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+    { "context", "Use two-sided motion evidence to review ambiguous pairs and weak blends",
+      offsetof(FrameAlignContext, context), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
     { "blend_guard", "Withhold additional possible blends using regional motion evidence",
       offsetof(FrameAlignContext, blend_guard), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
@@ -130,7 +133,7 @@ static int prepare(AVFilterContext *ctx)
     if (a->count && b->count)
         s->count = framealign_batch_v1(a->features, a->count, b->features,
                                        b->count, a->pts_us, b->pts_us,
-                                       s->relock | (s->texture << 1) | (s->blend_guard << 2),
+                                       s->relock | (s->texture << 1) | (s->blend_guard << 2) | (s->context << 3),
                                        s->matches, LIMIT);
     if (s->count < 0 || s->count > FFMIN(a->count, b->count))
         return AVERROR_EXTERNAL;

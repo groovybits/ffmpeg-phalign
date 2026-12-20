@@ -108,6 +108,8 @@ def match(binary, extra, a, b):
 
 def check_filter(ff, mode, a, b, report):
     filt = 'framealign=relock=1'
+    if '--context' in OPTIONS[mode]:
+        filt += ':context=1'
     if '--texture' in OPTIONS[mode]:
         filt += ':texture=1'
     if '--blend-guard' in OPTIONS[mode]:

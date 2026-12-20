@@ -1,0 +1,862 @@
+{
+  "scene": "zoom",
+  "zero_based_inclusive": [
+    29,
+    51
+  ],
+  "next_frame_percent": 15,
+  "fps": 30,
+  "encoding": "libx264 veryfast, 1 thread",
+  "reverse_verified": true,
+  "filter_verified": true,
+  "binary_sha256": "460800583dbf2857cb7461c8ad4ac27a7c2dd8e1b1de50830a5754f3b03abe64",
+  "fixture_sha256": "7de9082807bd4e8519a94fc9cb107ce925764f2d8ef1d129a84332215dca9e81",
+  "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "profile": [
+    "--phash",
+    "mean64",
+    "--temporal",
+    "--sadd",
+    "--check-mixes",
+    "--recover-overlays",
+    "--relock"
+  ],
+  "options": {
+    "baseline": [],
+    "texture": [
+      "--texture"
+    ],
+    "combined": [
+      "--texture",
+      "--blend-guard"
+    ],
+    "context": [
+      "--texture",
+      "--blend-guard",
+      "--context"
+    ]
+  },
+  "rows": [
+    {
+      "crf": 27,
+      "mode": "baseline",
+      "clean": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 23,
+          "correct": 23,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 28,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        }
+      },
+      "blend": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 0,
+          "correct": 0,
+          "missed": 0,
+          "mixed_accepted": 23,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 28,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        }
+      },
+      "target_same_index_accepted": {
+        "both": 23,
+        "clean_only": 0,
+        "blend_only": 0,
+        "neither": 0
+      }
+    },
+    {
+      "crf": 27,
+      "mode": "texture",
+      "clean": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 23,
+          "correct": 23,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 28,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        }
+      },
+      "blend": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 0,
+          "correct": 0,
+          "missed": 0,
+          "mixed_accepted": 23,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 28,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        }
+      },
+      "target_same_index_accepted": {
+        "both": 23,
+        "clean_only": 0,
+        "blend_only": 0,
+        "neither": 0
+      }
+    },
+    {
+      "crf": 27,
+      "mode": "combined",
+      "clean": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 23,
+          "correct": 23,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 28,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        }
+      },
+      "blend": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 0,
+          "correct": 0,
+          "missed": 0,
+          "mixed_accepted": 2,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "gap_reasons": {
+            "possible_mix": 21
+          },
+          "withheld_by_reason": {
+            "motion_consensus": 21
+          }
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 28,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        }
+      },
+      "target_same_index_accepted": {
+        "both": 2,
+        "clean_only": 21,
+        "blend_only": 0,
+        "neither": 0
+      }
+    },
+    {
+      "crf": 27,
+      "mode": "context",
+      "clean": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 23,
+          "correct": 23,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 28,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        }
+      },
+      "blend": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 0,
+          "correct": 0,
+          "missed": 0,
+          "mixed_accepted": 2,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "gap_reasons": {
+            "possible_mix": 21
+          },
+          "withheld_by_reason": {
+            "motion_consensus": 21
+          }
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 28,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        }
+      },
+      "target_same_index_accepted": {
+        "both": 2,
+        "clean_only": 21,
+        "blend_only": 0,
+        "neither": 0
+      }
+    },
+    {
+      "crf": 39,
+      "mode": "baseline",
+      "clean": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 23,
+          "correct": 23,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 18,
+          "missed": 10,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "gap_reasons": {
+            "ambiguous": 10
+          },
+          "withheld_by_reason": {}
+        }
+      },
+      "blend": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 0,
+          "correct": 0,
+          "missed": 0,
+          "mixed_accepted": 22,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            49
+          ],
+          "gap_reasons": {
+            "ambiguous": 1
+          },
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 18,
+          "missed": 10,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "gap_reasons": {
+            "ambiguous": 10
+          },
+          "withheld_by_reason": {}
+        }
+      },
+      "target_same_index_accepted": {
+        "both": 22,
+        "clean_only": 1,
+        "blend_only": 0,
+        "neither": 0
+      }
+    },
+    {
+      "crf": 39,
+      "mode": "texture",
+      "clean": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 23,
+          "correct": 23,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 18,
+          "missed": 10,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "gap_reasons": {
+            "ambiguous": 10
+          },
+          "withheld_by_reason": {}
+        }
+      },
+      "blend": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 0,
+          "correct": 0,
+          "missed": 0,
+          "mixed_accepted": 22,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            49
+          ],
+          "gap_reasons": {
+            "ambiguous": 1
+          },
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 18,
+          "missed": 10,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "gap_reasons": {
+            "ambiguous": 10
+          },
+          "withheld_by_reason": {}
+        }
+      },
+      "target_same_index_accepted": {
+        "both": 22,
+        "clean_only": 1,
+        "blend_only": 0,
+        "neither": 0
+      }
+    },
+    {
+      "crf": 39,
+      "mode": "combined",
+      "clean": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 23,
+          "correct": 23,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 18,
+          "missed": 10,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "gap_reasons": {
+            "ambiguous": 10
+          },
+          "withheld_by_reason": {}
+        }
+      },
+      "blend": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 0,
+          "correct": 0,
+          "missed": 0,
+          "mixed_accepted": 22,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            49
+          ],
+          "gap_reasons": {
+            "ambiguous": 1
+          },
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 18,
+          "missed": 10,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "gap_reasons": {
+            "ambiguous": 10
+          },
+          "withheld_by_reason": {}
+        }
+      },
+      "target_same_index_accepted": {
+        "both": 22,
+        "clean_only": 1,
+        "blend_only": 0,
+        "neither": 0
+      }
+    },
+    {
+      "crf": 39,
+      "mode": "context",
+      "clean": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 23,
+          "correct": 23,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 18,
+          "missed": 10,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "gap_reasons": {
+            "ambiguous": 10
+          },
+          "withheld_by_reason": {}
+        }
+      },
+      "blend": {
+        "before": {
+          "eligible": 29,
+          "correct": 29,
+          "missed": 0,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [],
+          "gap_reasons": {},
+          "withheld_by_reason": {}
+        },
+        "target": {
+          "eligible": 0,
+          "correct": 0,
+          "missed": 0,
+          "mixed_accepted": 16,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            39,
+            43,
+            47,
+            48,
+            49,
+            50,
+            51
+          ],
+          "gap_reasons": {
+            "possible_mix": 6,
+            "ambiguous": 1
+          },
+          "withheld_by_reason": {
+            "context_shift": 6
+          }
+        },
+        "after": {
+          "eligible": 28,
+          "correct": 18,
+          "missed": 10,
+          "mixed_accepted": 0,
+          "wrong_index": 0,
+          "non_diagonal": [],
+          "unpaired": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "gap_reasons": {
+            "ambiguous": 10
+          },
+          "withheld_by_reason": {}
+        }
+      },
+      "target_same_index_accepted": {
+        "both": 16,
+        "clean_only": 7,
+        "blend_only": 0,
+        "neither": 0
+      }
+    }
+  ]
+}

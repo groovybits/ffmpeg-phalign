@@ -63,9 +63,12 @@ def filters(binary, graph, a, b):
     return [r[1:] for r in rows], p.stderr
 
 
-def measure(ff, cli, a, b, enhanced=False):
+def measure(ff, cli, a, b, enhanced=False, context=False):
     flags = ['--phash', 'mean64', '--temporal', '--sadd', '--check-mixes', '--recover-overlays', '--relock']
     graph = 'framealign=relock=1'
+    if context:
+        flags.append('--context')
+        graph += ':context=1'
     if enhanced:
         flags.extend(['--texture', '--blend-guard'])
         graph += ':texture=1:blend_guard=1'
@@ -92,6 +95,7 @@ def main():
     parser.add_argument('generated_cases', type=Path, help='FrameAlign phase branch containing phase_review.py')
     parser.add_argument('--json', type=Path)
     parser.add_argument('--enhanced', action='store_true', help='Enable texture recovery and blend guard in both paths')
+    parser.add_argument('--context', action='store_true', help='Check motion before and after a candidate')
     args = parser.parse_args()
     ff, cli = args.ffmpeg.resolve(strict=True), args.framealign.resolve(strict=True)
     sys.path.insert(0, str(args.generated_cases.resolve(strict=True)))
@@ -105,7 +109,7 @@ def main():
             for crf in levels:
                 dst = Path(tmp)/f'{crf}.mkv'
                 encode(dst, right, size, fps, crf)
-                forward, reverse = measure(ff, cli, ref, dst, args.enhanced), measure(ff, cli, dst, ref, args.enhanced)
+                forward, reverse = measure(ff, cli, ref, dst, args.enhanced, args.context), measure(ff, cli, dst, ref, args.enhanced, args.context)
                 row = dict(group=group, case=case, crf=crf, eligible=len(truth))
                 for mode, pairs in forward.items():
                     assert pairs == {(j, i) for i, j in reverse[mode]}, (case, crf, mode)

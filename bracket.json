@@ -1,0 +1,458 @@
+[
+  {
+    "case": "clean",
+    "eligible": 80,
+    "crf": 18,
+    "combined": {
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 80,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "clean",
+    "eligible": 80,
+    "crf": 27,
+    "combined": {
+      "correct": 75,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 76,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 1,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "clean",
+    "eligible": 80,
+    "crf": 36,
+    "combined": {
+      "correct": 11,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 11,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "blend_15_-1",
+    "eligible": 53,
+    "crf": 18,
+    "combined": {
+      "correct": 52,
+      "wrong": 18,
+      "accepted_blends": 18
+    },
+    "context": {
+      "correct": 52,
+      "wrong": 18,
+      "accepted_blends": 18
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "blend_15_-1",
+    "eligible": 53,
+    "crf": 27,
+    "combined": {
+      "correct": 49,
+      "wrong": 15,
+      "accepted_blends": 15
+    },
+    "context": {
+      "correct": 49,
+      "wrong": 15,
+      "accepted_blends": 15
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "blend_15_-1",
+    "eligible": 53,
+    "crf": 36,
+    "combined": {
+      "correct": 0,
+      "wrong": 4,
+      "accepted_blends": 4
+    },
+    "context": {
+      "correct": 0,
+      "wrong": 4,
+      "accepted_blends": 4
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "blend_20_1",
+    "eligible": 63,
+    "crf": 18,
+    "combined": {
+      "correct": 63,
+      "wrong": 12,
+      "accepted_blends": 12
+    },
+    "context": {
+      "correct": 63,
+      "wrong": 12,
+      "accepted_blends": 12
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "blend_20_1",
+    "eligible": 63,
+    "crf": 27,
+    "combined": {
+      "correct": 58,
+      "wrong": 10,
+      "accepted_blends": 10
+    },
+    "context": {
+      "correct": 59,
+      "wrong": 10,
+      "accepted_blends": 10
+    },
+    "gained": 1,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "blend_20_1",
+    "eligible": 63,
+    "crf": 36,
+    "combined": {
+      "correct": 4,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 4,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "blend_35_1",
+    "eligible": 79,
+    "crf": 18,
+    "combined": {
+      "correct": 79,
+      "wrong": 1,
+      "accepted_blends": 1
+    },
+    "context": {
+      "correct": 79,
+      "wrong": 1,
+      "accepted_blends": 1
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "blend_35_1",
+    "eligible": 79,
+    "crf": 27,
+    "combined": {
+      "correct": 74,
+      "wrong": 1,
+      "accepted_blends": 1
+    },
+    "context": {
+      "correct": 75,
+      "wrong": 1,
+      "accepted_blends": 1
+    },
+    "gained": 1,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "blend_35_1",
+    "eligible": 79,
+    "crf": 36,
+    "combined": {
+      "correct": 10,
+      "wrong": 1,
+      "accepted_blends": 1
+    },
+    "context": {
+      "correct": 10,
+      "wrong": 1,
+      "accepted_blends": 1
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "drops",
+    "eligible": 73,
+    "crf": 18,
+    "combined": {
+      "correct": 58,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 58,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "drops",
+    "eligible": 73,
+    "crf": 27,
+    "combined": {
+      "correct": 54,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 57,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 3,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "drops",
+    "eligible": 73,
+    "crf": 36,
+    "combined": {
+      "correct": 4,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 4,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "repeated",
+    "eligible": 79,
+    "crf": 18,
+    "combined": {
+      "correct": 72,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 72,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "repeated",
+    "eligible": 79,
+    "crf": 27,
+    "combined": {
+      "correct": 67,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 68,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 1,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "repeated",
+    "eligible": 79,
+    "crf": 36,
+    "combined": {
+      "correct": 13,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 13,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "offset_excursion",
+    "eligible": 78,
+    "crf": 18,
+    "combined": {
+      "correct": 73,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 74,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 1,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "offset_excursion",
+    "eligible": 78,
+    "crf": 27,
+    "combined": {
+      "correct": 70,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 72,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 2,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "offset_excursion",
+    "eligible": 78,
+    "crf": 36,
+    "combined": {
+      "correct": 9,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 9,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "disjoint",
+    "eligible": 0,
+    "crf": 18,
+    "combined": {
+      "correct": 0,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 0,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "disjoint",
+    "eligible": 0,
+    "crf": 27,
+    "combined": {
+      "correct": 0,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 0,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  },
+  {
+    "case": "disjoint",
+    "eligible": 0,
+    "crf": 36,
+    "combined": {
+      "correct": 0,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "context": {
+      "correct": 0,
+      "wrong": 0,
+      "accepted_blends": 0
+    },
+    "gained": 0,
+    "lost": 0,
+    "new_wrong": 0,
+    "removed_wrong": 0
+  }
+]
