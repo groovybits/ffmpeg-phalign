@@ -26,6 +26,8 @@ The two filters produce an analysis timeline. Use each input’s original timest
 
 ## Experimental Rust bridge
 
+[f85ff59](https://github.com/groovybits/ffmpeg-phalign/commit/f85ff59883edbbf613b57b2f65b81324f09eacbf) collected the native and adapter histories and test instructions here. The [bridge.7 source prerelease](https://github.com/groovybits/framealign/releases/tag/v0.3.0-alpha.9-bridge.7) uses the adapter at [a9029d6](https://github.com/groovybits/ffmpeg-phalign/blob/a9029d655d65533cffab89d6cea2bc9bf91afb12/BRIDGE.md). Rebuild to pick up the new matcher.
+
 The bridge numbers identify the **FrameAlign core** paired with each adapter revision. They are independent of the native PHAlign version. Each row links to the adapter change, the matching Rust source and its evidence.
 
 | Adapter | Rust core | What changed and what the tests found |
