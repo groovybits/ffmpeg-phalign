@@ -31,7 +31,7 @@ typedef struct Match {
 
 extern int32_t framealign_batch_v1(const uint8_t *a, size_t na, const uint8_t *b,
                                   size_t nb, const int64_t *apos, const int64_t *bpos,
-                                  uint32_t relock, Match *out, size_t capacity);
+                                  uint32_t flags, Match *out, size_t capacity);
 
 typedef struct Input {
     AVFrame *frames[LIMIT];
@@ -43,7 +43,7 @@ typedef struct Input {
 
 typedef struct FrameAlignContext {
     const AVClass *class;
-    int relock;
+    int relock, texture, blend_guard;
     Input in[2];
     Match matches[LIMIT];
     int prepared, count, next;
@@ -53,6 +53,12 @@ typedef struct FrameAlignContext {
 static const AVOption framealign_options[] = {
     { "relock", "Use the Rust sequence index to recover distant offsets",
       offsetof(FrameAlignContext, relock), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+    { "texture", "Recover fine detail using reciprocal thumbnail sequences beyond the hash cutoff",
+      offsetof(FrameAlignContext, texture), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+    { "blend_guard", "Withhold additional possible blends using regional motion evidence",
+      offsetof(FrameAlignContext, blend_guard), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
     { NULL }
 };
@@ -123,7 +129,8 @@ static int prepare(AVFilterContext *ctx)
     Input *a = &s->in[0], *b = &s->in[1];
     if (a->count && b->count)
         s->count = framealign_batch_v1(a->features, a->count, b->features,
-                                       b->count, a->pts_us, b->pts_us, s->relock,
+                                       b->count, a->pts_us, b->pts_us,
+                                       s->relock | (s->texture << 1) | (s->blend_guard << 2),
                                        s->matches, LIMIT);
     if (s->count < 0 || s->count > FFMIN(a->count, b->count))
         return AVERROR_EXTERNAL;

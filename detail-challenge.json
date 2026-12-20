@@ -1,0 +1,905 @@
+{
+  "binary_sha256": "0428dd9f7b40e13aa1728ec2846bd82e0d0dccb07f0650a1b77f2edab5d0db08",
+  "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "filter_verified": true,
+  "rows": [
+    {
+      "scene": "zoom",
+      "case": "unchanged",
+      "crf": 27,
+      "eligible": 80,
+      "baseline": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "unchanged",
+      "crf": 39,
+      "eligible": 80,
+      "baseline": {
+        "correct": 70,
+        "missed": 10,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 70,
+        "missed": 10,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "edits",
+      "crf": 27,
+      "eligible": 73,
+      "baseline": {
+        "correct": 73,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 73,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "edits",
+      "crf": 39,
+      "eligible": 73,
+      "baseline": {
+        "correct": 41,
+        "missed": 32,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 40,
+        "missed": 33,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "freeze",
+      "crf": 27,
+      "eligible": 79,
+      "baseline": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "freeze",
+      "crf": 39,
+      "eligible": 79,
+      "baseline": {
+        "correct": 68,
+        "missed": 11,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 63,
+        "missed": 16,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "badge",
+      "crf": 27,
+      "eligible": 80,
+      "baseline": {
+        "correct": 8,
+        "missed": 72,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 37,
+        "missed": 43,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "badge",
+      "crf": 39,
+      "eligible": 80,
+      "baseline": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_1_25",
+      "crf": 27,
+      "eligible": 79,
+      "baseline": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 1,
+        "types": {
+          "blend": 1
+        }
+      },
+      "combined": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 1,
+        "types": {
+          "blend": 1
+        }
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_1_25",
+      "crf": 39,
+      "eligible": 79,
+      "baseline": {
+        "correct": 66,
+        "missed": 13,
+        "wrong": 1,
+        "types": {
+          "blend": 1
+        }
+      },
+      "combined": {
+        "correct": 66,
+        "missed": 13,
+        "wrong": 1,
+        "types": {
+          "blend": 1
+        }
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_5_25",
+      "crf": 27,
+      "eligible": 75,
+      "baseline": {
+        "correct": 75,
+        "missed": 0,
+        "wrong": 3,
+        "types": {
+          "blend": 3
+        }
+      },
+      "combined": {
+        "correct": 75,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_5_25",
+      "crf": 39,
+      "eligible": 75,
+      "baseline": {
+        "correct": 62,
+        "missed": 13,
+        "wrong": 5,
+        "types": {
+          "blend": 5
+        }
+      },
+      "combined": {
+        "correct": 61,
+        "missed": 14,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_23_15",
+      "crf": 27,
+      "eligible": 57,
+      "baseline": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 23,
+        "types": {
+          "blend": 23
+        }
+      },
+      "combined": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 2,
+        "types": {
+          "blend": 2
+        }
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_23_15",
+      "crf": 39,
+      "eligible": 57,
+      "baseline": {
+        "correct": 47,
+        "missed": 10,
+        "wrong": 22,
+        "types": {
+          "blend": 22
+        }
+      },
+      "combined": {
+        "correct": 47,
+        "missed": 10,
+        "wrong": 22,
+        "types": {
+          "blend": 22
+        }
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_23_32",
+      "crf": 27,
+      "eligible": 57,
+      "baseline": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 9,
+        "types": {
+          "blend": 9
+        }
+      },
+      "combined": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "blend_23_32",
+      "crf": 39,
+      "eligible": 57,
+      "baseline": {
+        "correct": 41,
+        "missed": 16,
+        "wrong": 11,
+        "types": {
+          "blend": 11
+        }
+      },
+      "combined": {
+        "correct": 41,
+        "missed": 16,
+        "wrong": 4,
+        "types": {
+          "blend": 4
+        }
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "badge_mix_15",
+      "crf": 27,
+      "eligible": 59,
+      "baseline": {
+        "correct": 6,
+        "missed": 53,
+        "wrong": 2,
+        "types": {
+          "blend": 2
+        }
+      },
+      "combined": {
+        "correct": 23,
+        "missed": 36,
+        "wrong": 2,
+        "types": {
+          "blend": 2
+        }
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "badge_mix_15",
+      "crf": 39,
+      "eligible": 59,
+      "baseline": {
+        "correct": 0,
+        "missed": 59,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 59,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "badge_mix_35",
+      "crf": 27,
+      "eligible": 59,
+      "baseline": {
+        "correct": 6,
+        "missed": 53,
+        "wrong": 2,
+        "types": {
+          "blend": 2
+        }
+      },
+      "combined": {
+        "correct": 23,
+        "missed": 36,
+        "wrong": 2,
+        "types": {
+          "blend": 2
+        }
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "badge_mix_35",
+      "crf": 39,
+      "eligible": 59,
+      "baseline": {
+        "correct": 0,
+        "missed": 59,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 59,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "all_mixed",
+      "crf": 27,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "all_mixed",
+      "crf": 39,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "even_odd",
+      "crf": 27,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "zoom",
+      "case": "even_odd",
+      "crf": 39,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "unchanged",
+      "crf": 27,
+      "eligible": 80,
+      "baseline": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "unchanged",
+      "crf": 39,
+      "eligible": 80,
+      "baseline": {
+        "correct": 4,
+        "missed": 76,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 4,
+        "missed": 76,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "edits",
+      "crf": 27,
+      "eligible": 73,
+      "baseline": {
+        "correct": 73,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 73,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "edits",
+      "crf": 39,
+      "eligible": 73,
+      "baseline": {
+        "correct": 0,
+        "missed": 73,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 73,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "freeze",
+      "crf": 27,
+      "eligible": 79,
+      "baseline": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "freeze",
+      "crf": 39,
+      "eligible": 79,
+      "baseline": {
+        "correct": 3,
+        "missed": 76,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 3,
+        "missed": 76,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "badge",
+      "crf": 27,
+      "eligible": 80,
+      "baseline": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "badge",
+      "crf": 39,
+      "eligible": 80,
+      "baseline": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_1_25",
+      "crf": 27,
+      "eligible": 79,
+      "baseline": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_1_25",
+      "crf": 39,
+      "eligible": 79,
+      "baseline": {
+        "correct": 8,
+        "missed": 71,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 8,
+        "missed": 71,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_5_25",
+      "crf": 27,
+      "eligible": 75,
+      "baseline": {
+        "correct": 75,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 75,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_5_25",
+      "crf": 39,
+      "eligible": 75,
+      "baseline": {
+        "correct": 5,
+        "missed": 70,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 5,
+        "missed": 70,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_23_15",
+      "crf": 27,
+      "eligible": 57,
+      "baseline": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_23_15",
+      "crf": 39,
+      "eligible": 57,
+      "baseline": {
+        "correct": 0,
+        "missed": 57,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 57,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_23_32",
+      "crf": 27,
+      "eligible": 57,
+      "baseline": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "blend_23_32",
+      "crf": 39,
+      "eligible": 57,
+      "baseline": {
+        "correct": 0,
+        "missed": 57,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 57,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "badge_mix_15",
+      "crf": 27,
+      "eligible": 59,
+      "baseline": {
+        "correct": 0,
+        "missed": 59,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 59,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "badge_mix_15",
+      "crf": 39,
+      "eligible": 59,
+      "baseline": {
+        "correct": 0,
+        "missed": 59,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 59,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "badge_mix_35",
+      "crf": 27,
+      "eligible": 59,
+      "baseline": {
+        "correct": 3,
+        "missed": 56,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 3,
+        "missed": 56,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "badge_mix_35",
+      "crf": 39,
+      "eligible": 59,
+      "baseline": {
+        "correct": 0,
+        "missed": 59,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 59,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "all_mixed",
+      "crf": 27,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "all_mixed",
+      "crf": 39,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "even_odd",
+      "crf": 27,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "spiral",
+      "case": "even_odd",
+      "crf": 39,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    }
+  ]
+}

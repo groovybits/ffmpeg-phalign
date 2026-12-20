@@ -1,0 +1,999 @@
+{
+  "binary_sha256": "0428dd9f7b40e13aa1728ec2846bd82e0d0dccb07f0650a1b77f2edab5d0db08",
+  "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "filter_verified": true,
+  "rows": [
+    {
+      "scene": "weave",
+      "case": "unchanged",
+      "crf": 27,
+      "eligible": 80,
+      "baseline": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "unchanged",
+      "crf": 39,
+      "eligible": 80,
+      "baseline": {
+        "correct": 8,
+        "missed": 72,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 40,
+        "missed": 40,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 40,
+        "missed": 40,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "edits",
+      "crf": 27,
+      "eligible": 73,
+      "baseline": {
+        "correct": 73,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 73,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 73,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "edits",
+      "crf": 39,
+      "eligible": 73,
+      "baseline": {
+        "correct": 15,
+        "missed": 58,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 42,
+        "missed": 31,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 42,
+        "missed": 31,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "freeze",
+      "crf": 27,
+      "eligible": 79,
+      "baseline": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "freeze",
+      "crf": 39,
+      "eligible": 79,
+      "baseline": {
+        "correct": 8,
+        "missed": 71,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 37,
+        "missed": 42,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 37,
+        "missed": 42,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "badge",
+      "crf": 27,
+      "eligible": 80,
+      "baseline": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 79,
+        "missed": 1,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 79,
+        "missed": 1,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "badge",
+      "crf": 39,
+      "eligible": 80,
+      "baseline": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "blend_1_25",
+      "crf": 27,
+      "eligible": 79,
+      "baseline": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "blend_1_25",
+      "crf": 39,
+      "eligible": 79,
+      "baseline": {
+        "correct": 16,
+        "missed": 63,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 49,
+        "missed": 30,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 49,
+        "missed": 30,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "blend_5_25",
+      "crf": 27,
+      "eligible": 75,
+      "baseline": {
+        "correct": 75,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 75,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 75,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "blend_5_25",
+      "crf": 39,
+      "eligible": 75,
+      "baseline": {
+        "correct": 6,
+        "missed": 69,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 21,
+        "missed": 54,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 21,
+        "missed": 54,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "blend_23_15",
+      "crf": 27,
+      "eligible": 57,
+      "baseline": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "blend_23_15",
+      "crf": 39,
+      "eligible": 57,
+      "baseline": {
+        "correct": 10,
+        "missed": 47,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 28,
+        "missed": 29,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 28,
+        "missed": 29,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "blend_23_32",
+      "crf": 27,
+      "eligible": 57,
+      "baseline": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "blend_23_32",
+      "crf": 39,
+      "eligible": 57,
+      "baseline": {
+        "correct": 3,
+        "missed": 54,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 27,
+        "missed": 30,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 27,
+        "missed": 30,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "all_mixed",
+      "crf": 27,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "all_mixed",
+      "crf": 39,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "even_odd",
+      "crf": 27,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "weave",
+      "case": "even_odd",
+      "crf": 39,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "unchanged",
+      "crf": 27,
+      "eligible": 80,
+      "baseline": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "unchanged",
+      "crf": 39,
+      "eligible": 80,
+      "baseline": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 80,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "edits",
+      "crf": 27,
+      "eligible": 73,
+      "baseline": {
+        "correct": 73,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 73,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 73,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "edits",
+      "crf": 39,
+      "eligible": 73,
+      "baseline": {
+        "correct": 49,
+        "missed": 24,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 49,
+        "missed": 24,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 49,
+        "missed": 24,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "freeze",
+      "crf": 27,
+      "eligible": 79,
+      "baseline": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "freeze",
+      "crf": 39,
+      "eligible": 79,
+      "baseline": {
+        "correct": 75,
+        "missed": 4,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 75,
+        "missed": 4,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 72,
+        "missed": 7,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "badge",
+      "crf": 27,
+      "eligible": 80,
+      "baseline": {
+        "correct": 27,
+        "missed": 53,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 72,
+        "missed": 8,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 72,
+        "missed": 8,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "badge",
+      "crf": 39,
+      "eligible": 80,
+      "baseline": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 80,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_1_25",
+      "crf": 27,
+      "eligible": 79,
+      "baseline": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 79,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_1_25",
+      "crf": 39,
+      "eligible": 79,
+      "baseline": {
+        "correct": 78,
+        "missed": 1,
+        "wrong": 1,
+        "types": {
+          "blend": 1
+        }
+      },
+      "texture": {
+        "correct": 78,
+        "missed": 1,
+        "wrong": 1,
+        "types": {
+          "blend": 1
+        }
+      },
+      "combined": {
+        "correct": 76,
+        "missed": 3,
+        "wrong": 1,
+        "types": {
+          "blend": 1
+        }
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_5_25",
+      "crf": 27,
+      "eligible": 75,
+      "baseline": {
+        "correct": 75,
+        "missed": 0,
+        "wrong": 1,
+        "types": {
+          "blend": 1
+        }
+      },
+      "texture": {
+        "correct": 75,
+        "missed": 0,
+        "wrong": 1,
+        "types": {
+          "blend": 1
+        }
+      },
+      "combined": {
+        "correct": 75,
+        "missed": 0,
+        "wrong": 1,
+        "types": {
+          "blend": 1
+        }
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_5_25",
+      "crf": 39,
+      "eligible": 75,
+      "baseline": {
+        "correct": 74,
+        "missed": 1,
+        "wrong": 3,
+        "types": {
+          "blend": 3
+        }
+      },
+      "texture": {
+        "correct": 74,
+        "missed": 1,
+        "wrong": 3,
+        "types": {
+          "blend": 3
+        }
+      },
+      "combined": {
+        "correct": 73,
+        "missed": 2,
+        "wrong": 2,
+        "types": {
+          "blend": 2
+        }
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_23_15",
+      "crf": 27,
+      "eligible": 57,
+      "baseline": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 22,
+        "types": {
+          "blend": 22
+        }
+      },
+      "texture": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 22,
+        "types": {
+          "blend": 22
+        }
+      },
+      "combined": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_23_15",
+      "crf": 39,
+      "eligible": 57,
+      "baseline": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 23,
+        "types": {
+          "blend": 23
+        }
+      },
+      "texture": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 23,
+        "types": {
+          "blend": 23
+        }
+      },
+      "combined": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 12,
+        "types": {
+          "blend": 12
+        }
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_23_32",
+      "crf": 27,
+      "eligible": 57,
+      "baseline": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 57,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "blend_23_32",
+      "crf": 39,
+      "eligible": 57,
+      "baseline": {
+        "correct": 56,
+        "missed": 1,
+        "wrong": 11,
+        "types": {
+          "blend": 11
+        }
+      },
+      "texture": {
+        "correct": 56,
+        "missed": 1,
+        "wrong": 11,
+        "types": {
+          "blend": 11
+        }
+      },
+      "combined": {
+        "correct": 52,
+        "missed": 5,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "all_mixed",
+      "crf": 27,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "all_mixed",
+      "crf": 39,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "even_odd",
+      "crf": 27,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    },
+    {
+      "scene": "shapes",
+      "case": "even_odd",
+      "crf": 39,
+      "eligible": 0,
+      "baseline": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "texture": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      },
+      "combined": {
+        "correct": 0,
+        "missed": 0,
+        "wrong": 0,
+        "types": {}
+      }
+    }
+  ]
+}

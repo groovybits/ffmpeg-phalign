@@ -44,15 +44,18 @@ def fixtures():
     yield 'unrelated', ids, list(range(120, 240)), '60', '60', False
 
 
-def compare(ff, cli, left, right, relock):
+def compare(ff, cli, left, right, relock, enhanced=False):
     flags = ['--phash', 'mean64', '--temporal', '--sadd', '--check-mixes', '--recover-overlays']
     if relock:
         flags.append('--relock')
+    if enhanced:
+        flags.extend(['--texture', '--blend-guard'])
     p = subprocess.run([cli, *flags, left, right], capture_output=True, timeout=60)
     if p.returncode not in (0, 2):
         raise RuntimeError(p.stderr[-500:])
     report = json.loads(p.stdout)
-    graph = f'[0:v][1:v]framealign=relock={int(relock)}[a][b]'
+    extra = ':texture=1:blend_guard=1' if enhanced else ''
+    graph = f'[0:v][1:v]framealign=relock={int(relock)}{extra}[a][b]'
     p = subprocess.run([ff, '-nostdin', '-xerror', '-nostats', '-hide_banner',
                         '-i', left, '-i', right, '-filter_complex', graph,
                         '-map', '[a]', '-map', '[b]', '-f', 'null', '-'],
@@ -74,6 +77,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('ffmpeg', type=Path)
     parser.add_argument('framealign', type=Path)
+    parser.add_argument('--enhanced', action='store_true', help='Enable texture recovery and blend guard in both paths')
     args = parser.parse_args()
     ff, cli = args.ffmpeg.resolve(strict=True), args.framealign.resolve(strict=True)
     media = list(clip(120, 1)) + list(clip(1200, 13))
@@ -87,8 +91,8 @@ def main():
             video(left, [media[i] for i in a], arate)
             video(right, [media[i] for i in b], brate, lossy)
             for relock in (False, True):
-                pairs, steps = compare(ff, cli, left, right, relock)
-                rev, _ = compare(ff, cli, right, left, relock)
+                pairs, steps = compare(ff, cli, left, right, relock, args.enhanced)
+                rev, _ = compare(ff, cli, right, left, relock, args.enhanced)
                 wrong = sum(a[i] != b[j] for i, j in pairs)
                 repeated = len(pairs - truth) - wrong
                 asym = len(pairs ^ {(j, i) for i, j in rev})
