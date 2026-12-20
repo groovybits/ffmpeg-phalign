@@ -1,0 +1,2120 @@
+{
+  "totals": {
+    "weak": {
+      "encodes": 24,
+      "eligible": 984,
+      "prior": 848,
+      "wrong": 258,
+      "probes_true": 24,
+      "probes_true_pass": 17,
+      "probes_false": 24,
+      "probes_false_pass": 8,
+      "added_false": 17,
+      "added_false_pass": 6,
+      "added_true": 8,
+      "added_true_pass": 5
+    },
+    "mirror": {
+      "encodes": 24,
+      "eligible": 948,
+      "prior": 884,
+      "wrong": 312,
+      "probes_true": 24,
+      "probes_true_pass": 11,
+      "probes_false": 60,
+      "probes_false_pass": 2,
+      "added_false": 9,
+      "added_false_pass": 0,
+      "added_true": 5,
+      "added_true_pass": 1
+    }
+  },
+  "rows": [
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 1,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.03094565583397064,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.01156810122734183,
+          "passed": true
+        }
+      ],
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 2,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.023724536049607,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.018847637477764245,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.018847637477764245,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 3,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.03233784610517689,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.010999012001482561,
+          "passed": true
+        }
+      ],
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 4,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.027663063645996182,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.027954767759687724,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 30,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.027954767759687724,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.03376692388861094,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 6,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.023830874999213752,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.023619326522681547,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.023619326522681547,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 8,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.04135606953557133,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.013448946751637485,
+          "passed": true
+        }
+      ],
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.013448946751637485,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 1,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.007693233609697343,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.031030591460152985,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.031030591460152985,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 2,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.010980813625141698,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03020896873689897,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03020896873689897,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 3,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.010980813625141698,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03173561503946921,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 4,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.010980813625141698,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03589398237594931,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 6,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.013240098718392344,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.029465708340502817,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 8,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.018415023678254094,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.035653895731406884,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.018415023678254094,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.035653895731406884,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 5,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.016783160225269936,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.02587731122629239,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 37,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.02587731122629239,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.043011534143305254,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 10,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.019033422005822184,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.03047994057970148,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 36,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.03047994057970148,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.04226924473562479,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 15,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.023907666941467436,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.039642043136911324,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 37,
+      "wrong": 13,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 4,
+      "weight": 5,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.019203944146469445,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.02998091629349697,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.05749922099726154,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.0475225569514154,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.03444752258820847,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 36,
+      "wrong": 15,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.02998091629349697,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.05749922099726154,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 4,
+      "weight": 10,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.012813958491393586,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.027216809843068252,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.08086978886526244,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.05615385476298398,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.042515574040432554,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 34,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.027216809843068252,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.08086978886526244,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 4,
+      "weight": 15,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.016739818950270234,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.06290944871622035,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.1068246323517333,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.10199223705235548,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.06605612393696739,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 31,
+      "wrong": 13,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 5,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.011426766023206475,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.033310559524502355,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 14,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.011426766023206475,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 10,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.009158116246201848,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.042301029893543195,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 37,
+      "wrong": 13,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 15,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.020803850297304315,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.04311181527025306,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 37,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.020803850297304315,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.04311181527025306,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 4,
+      "weight": 5,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.009995315144899033,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.04472114726328175,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.05209097888351767,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.04467482817089929,
+          "passed": false
+        },
+        {
+          "i": 75,
+          "j": 75,
+          "clean": false,
+          "score": 0.04974212983629386,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 35,
+      "wrong": 14,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 4,
+      "weight": 10,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.01918716526443945,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.07779112828792444,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.07863704492189127,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.0488038840005859,
+          "passed": false
+        },
+        {
+          "i": 75,
+          "j": 75,
+          "clean": false,
+          "score": 0.0515074797227704,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 33,
+      "wrong": 13,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.01918716526443945,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.07779112828792444,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "dials",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 4,
+      "weight": 15,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.03666639046708336,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.09458557474011484,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.1071475501349612,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.10477894222749964,
+          "passed": false
+        },
+        {
+          "i": 75,
+          "j": 75,
+          "clean": false,
+          "score": 0.13157569702041402,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 32,
+      "wrong": 13,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 1,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.005342910404728694,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.012392300998498524,
+          "passed": true
+        }
+      ],
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.012392300998498524,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.010824548488672125,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 2,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.003539953851456919,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.015534192091300513,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.015534192091300513,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.005958202016236718,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 3,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.0036302245484265876,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.022285676266866356,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 8,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.022285676266866356,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 4,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.0030643286619892007,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.028207815420434948,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.028207815420434948,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.017628238799778696,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 6,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.002266196881121494,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.03563891604486607,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 9,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 8,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.010796936987871281,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.04607552091444778,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 1,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.006404043139242691,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0027198242318899795,
+          "passed": true
+        }
+      ],
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.006404043139242691,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0027198242318899795,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 2,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.00676293981799841,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.004223397769411989,
+          "passed": true
+        }
+      ],
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.00676293981799841,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.004223397769411989,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 3,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.00676293981799841,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.00578358632153717,
+          "passed": true
+        }
+      ],
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.00676293981799841,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.00578358632153717,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 4,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.0012947966894774857,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.013754494199105086,
+          "passed": true
+        }
+      ],
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 8,
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.013754494199105086,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 6,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.004388724864486022,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.019588045065109215,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.019588045065109215,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "weak",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 8,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.010853866832996497,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03128272193969951,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 8,
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03128272193969951,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 5,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.006079836735224998,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.023695534916726598,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 12,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 10,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.002252446602217209,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.03891272247669641,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 12,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 1,
+      "weight": 15,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.018211843760629447,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.029402363266676525,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 12,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 4,
+      "weight": 5,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.004357513690666415,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.032640872208266516,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03516272132884834,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.027834071778008052,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.008264042132398099,
+          "passed": true
+        }
+      ],
+      "eligible": 38,
+      "prior": 37,
+      "wrong": 15,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 4,
+      "weight": 10,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.010796959974012995,
+          "passed": true
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.08269909717869413,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.07908316826340374,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.06746715752621127,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.056510236190017875,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 36,
+      "wrong": 14,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 71,
+      "length": 4,
+      "weight": 15,
+      "step": -1,
+      "probes": [
+        {
+          "i": 70,
+          "j": 70,
+          "clean": true,
+          "score": 0.018828793499887666,
+          "passed": false
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.09650487274213623,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.12082527496672632,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.10644049088904195,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.07879747095211237,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 37,
+      "wrong": 11,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 5,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.0014192847120649886,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.04008613132857835,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 12,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 10,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.0019288065090596993,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.053397347118818564,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 12,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 1,
+      "weight": 15,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.006889909494204247,
+          "passed": true
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.053812392798232335,
+          "passed": false
+        }
+      ],
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 12,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 4,
+      "weight": 5,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.01538770983744958,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.02775910977722515,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.02702270908824913,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.010847325740080635,
+          "passed": true
+        },
+        {
+          "i": 75,
+          "j": 75,
+          "clean": false,
+          "score": 0.025596302201808484,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 37,
+      "wrong": 15,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 4,
+      "weight": 10,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.03003549401378643,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.06889414849463046,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.066662973457293,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.056601520607586456,
+          "passed": false
+        },
+        {
+          "i": 75,
+          "j": 75,
+          "clean": false,
+          "score": 0.08240973594898322,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 37,
+      "wrong": 13,
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "mirror",
+      "scene": "slats",
+      "crf": 31,
+      "force": true,
+      "mix": 15,
+      "first": 72,
+      "length": 4,
+      "weight": 15,
+      "step": -1,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.029321242166075064,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.11347060398996511,
+          "passed": false
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "clean": false,
+          "score": 0.10944375083629462,
+          "passed": false
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "clean": false,
+          "score": 0.0870795267889663,
+          "passed": false
+        },
+        {
+          "i": 75,
+          "j": 75,
+          "clean": false,
+          "score": 0.11955555197672042,
+          "passed": false
+        }
+      ],
+      "eligible": 38,
+      "prior": 37,
+      "wrong": 12,
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.11347060398996511,
+          "passed": false
+        }
+      ],
+      "removed": []
+    }
+  ]
+}

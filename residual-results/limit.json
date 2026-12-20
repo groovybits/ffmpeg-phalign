@@ -1,0 +1,2315 @@
+{
+  "totals": {
+    "fine": {
+      "encodes": 77,
+      "eligible": 3157,
+      "prior": 2730,
+      "wrong": 832,
+      "probes_false": 77,
+      "probes_false_pass": 7,
+      "added_false": 40,
+      "added_false_pass": 5,
+      "added_true": 39,
+      "added_true_pass": 1
+    }
+  },
+  "rows": [
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": -1,
+      "permille": 5,
+      "pixels": 56,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": -1,
+      "permille": 6,
+      "pixels": 1961,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.01473929829313962,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.01473929829313962,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": -1,
+      "permille": 7,
+      "pixels": 3140,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.015138622665419125,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.015138622665419125,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": -1,
+      "permille": 8,
+      "pixels": 3956,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.003957973536267761,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": -1,
+      "permille": 9,
+      "pixels": 4468,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.01154539658638323,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": -1,
+      "permille": 11,
+      "pixels": 5181,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.01156810122734183,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": -1,
+      "permille": 13,
+      "pixels": 5672,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.01156810122734183,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": -1,
+      "permille": 15,
+      "pixels": 6041,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.010273590056961785,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": -1,
+      "permille": 18,
+      "pixels": 6530,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.013431686753826198,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": 1,
+      "permille": 5,
+      "pixels": 60,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": 1,
+      "permille": 6,
+      "pixels": 1966,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.007422771073698138,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": 1,
+      "permille": 7,
+      "pixels": 3132,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.007324933136132261,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": 1,
+      "permille": 8,
+      "pixels": 3961,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.00777330646559714,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": 1,
+      "permille": 9,
+      "pixels": 4459,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.00471173295251931,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": 1,
+      "permille": 11,
+      "pixels": 5192,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.009571479365944303,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": 1,
+      "permille": 13,
+      "pixels": 5672,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.009315055577408051,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": 1,
+      "permille": 15,
+      "pixels": 6047,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.009060191649701014,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 71,
+      "step": 1,
+      "permille": 18,
+      "pixels": 6520,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.009307082955392053,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": -1,
+      "permille": 5,
+      "pixels": 69,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03747186619705996,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03747186619705996,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": -1,
+      "permille": 6,
+      "pixels": 1966,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.029844397965379996,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.029844397965379996,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": -1,
+      "permille": 7,
+      "pixels": 3132,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.030656247008086914,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.030656247008086914,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": -1,
+      "permille": 8,
+      "pixels": 3961,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.030822680789221592,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.030822680789221592,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": -1,
+      "permille": 9,
+      "pixels": 4459,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03338098756959282,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03338098756959282,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": -1,
+      "permille": 11,
+      "pixels": 5192,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0323405200986494,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0323405200986494,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": -1,
+      "permille": 13,
+      "pixels": 5672,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.029234251388783866,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": -1,
+      "permille": 15,
+      "pixels": 6047,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.02646001002785566,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": -1,
+      "permille": 18,
+      "pixels": 6520,
+      "eligible": 41,
+      "prior": 32,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.030357903441795092,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": 1,
+      "permille": 4,
+      "pixels": 1,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.023443370184157146,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": 1,
+      "permille": 5,
+      "pixels": 62,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.023665161382239643,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": 1,
+      "permille": 6,
+      "pixels": 1980,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.025048112623299763,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": 1,
+      "permille": 7,
+      "pixels": 3152,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.031242351536109315,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": 1,
+      "permille": 8,
+      "pixels": 3952,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.030257772968021877,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.030257772968021877,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": 1,
+      "permille": 9,
+      "pixels": 4421,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03123931052333853,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03123931052333853,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": 1,
+      "permille": 11,
+      "pixels": 5138,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03045959484890956,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": 1,
+      "permille": 13,
+      "pixels": 5628,
+      "eligible": 41,
+      "prior": 30,
+      "wrong": 13,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03221527288857542,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.03221527288857542,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": 1,
+      "permille": 15,
+      "pixels": 6017,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.029481706508917845,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "dials",
+      "first": 72,
+      "step": 1,
+      "permille": 18,
+      "pixels": 6497,
+      "eligible": 41,
+      "prior": 31,
+      "wrong": 14,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.023957504076604328,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.014042300479284571,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": -1,
+      "permille": 4,
+      "pixels": 632,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.006849990492884071,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.006849990492884071,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.007130529051880678,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": -1,
+      "permille": 5,
+      "pixels": 2157,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 9,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.008510689680570251,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.007137305182555829,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": -1,
+      "permille": 6,
+      "pixels": 3741,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.010301333346379426,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.010301333346379426,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.0069705820270634785,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": -1,
+      "permille": 7,
+      "pixels": 4917,
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.01106609600786767,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.01106609600786767,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.007762040832339775,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": -1,
+      "permille": 8,
+      "pixels": 5702,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.012198866281582932,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.012198866281582932,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.00925290757319833,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": -1,
+      "permille": 9,
+      "pixels": 6252,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.011874830290970627,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.011874830290970627,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.0081200801151032,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": -1,
+      "permille": 11,
+      "pixels": 7028,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.012994245721353652,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.012994245721353652,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.014458830096824924,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": -1,
+      "permille": 13,
+      "pixels": 7438,
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.012827941713906197,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.012827941713906197,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.010399978390548443,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": -1,
+      "permille": 15,
+      "pixels": 7630,
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.01401483867926056,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.01401483867926056,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.00756521277787772,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": -1,
+      "permille": 18,
+      "pixels": 7830,
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.015284542409639643,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.015284542409639643,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.007227383894814561,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": 1,
+      "permille": 4,
+      "pixels": 609,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.008736004244179316,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.008736004244179316,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.005928846085566792,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": 1,
+      "permille": 5,
+      "pixels": 2094,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.00753583664005345,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.00753583664005345,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.006971254916118233,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": 1,
+      "permille": 6,
+      "pixels": 3639,
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 9,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.006099997311348376,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": 1,
+      "permille": 7,
+      "pixels": 4809,
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.005643120205723867,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.005643120205723867,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": 1,
+      "permille": 8,
+      "pixels": 5588,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.005785442754274596,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.005785442754274596,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": true,
+          "score": 0.002479541289665385,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": 1,
+      "permille": 9,
+      "pixels": 6157,
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.004568518442562886,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.004568518442562886,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": 1,
+      "permille": 11,
+      "pixels": 6816,
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 9,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.004953754307915853,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": 1,
+      "permille": 13,
+      "pixels": 7226,
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 9,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.004196788988751475,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": 1,
+      "permille": 15,
+      "pixels": 7436,
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.0036636393920151155,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.0036636393920151155,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 71,
+      "step": 1,
+      "permille": 18,
+      "pixels": 7620,
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 9,
+      "probes": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": false,
+          "score": 0.0014216424397655095,
+          "passed": true
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": -1,
+      "permille": 4,
+      "pixels": 612,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.001672533813128856,
+          "passed": true
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.006404043139242691,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.001672533813128856,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": -1,
+      "permille": 5,
+      "pixels": 2107,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.007156895422719012,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": -1,
+      "permille": 6,
+      "pixels": 3639,
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.002777791378815043,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": -1,
+      "permille": 7,
+      "pixels": 4809,
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.005537059556246878,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": -1,
+      "permille": 8,
+      "pixels": 5588,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.006008721025516397,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": -1,
+      "permille": 9,
+      "pixels": 6157,
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.005537059556246878,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": -1,
+      "permille": 11,
+      "pixels": 6816,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0026649746567234535,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.006404043139242691,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0026649746567234535,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": -1,
+      "permille": 13,
+      "pixels": 7226,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0020383511297364806,
+          "passed": true
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.006404043139242691,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0020383511297364806,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": -1,
+      "permille": 15,
+      "pixels": 7436,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.002510354142586224,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.006404043139242691,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.002510354142586224,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": -1,
+      "permille": 18,
+      "pixels": 7620,
+      "eligible": 41,
+      "prior": 38,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0056558609716659556,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.00676293981799841,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0056558609716659556,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": 1,
+      "permille": 4,
+      "pixels": 600,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0016380874506017756,
+          "passed": true
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.006404043139242691,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0016380874506017756,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": 1,
+      "permille": 5,
+      "pixels": 2194,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0014072384430767896,
+          "passed": true
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.006404043139242691,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0014072384430767896,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": 1,
+      "permille": 6,
+      "pixels": 3746,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.00307528342848977,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.00676293981799841,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.00307528342848977,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": 1,
+      "permille": 7,
+      "pixels": 4892,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 9,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.002493617224347605,
+          "passed": true
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.00676293981799841,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": 1,
+      "permille": 8,
+      "pixels": 5716,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0019101715663407753,
+          "passed": true
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.00676293981799841,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.0019101715663407753,
+          "passed": true
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": 1,
+      "permille": 9,
+      "pixels": 6287,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.004286509469705829,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.006404043139242691,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.004286509469705829,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": 1,
+      "permille": 11,
+      "pixels": 6923,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 9,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.004402834155653443,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.00676293981799841,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": 1,
+      "permille": 13,
+      "pixels": 7294,
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.013269514248559128,
+          "passed": false
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": 1,
+      "permille": 15,
+      "pixels": 7511,
+      "eligible": 41,
+      "prior": 40,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.012347718683302394,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.012347718683302394,
+          "passed": false
+        }
+      ],
+      "removed": []
+    },
+    {
+      "group": "fine",
+      "scene": "slats",
+      "first": 72,
+      "step": 1,
+      "permille": 18,
+      "pixels": 7713,
+      "eligible": 41,
+      "prior": 39,
+      "wrong": 8,
+      "probes": [
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.006076719624797944,
+          "passed": false
+        }
+      ],
+      "added": [
+        {
+          "i": 71,
+          "j": 71,
+          "clean": true,
+          "score": 0.00676293981799841,
+          "passed": false
+        },
+        {
+          "i": 72,
+          "j": 72,
+          "clean": false,
+          "score": 0.006076719624797944,
+          "passed": false
+        }
+      ],
+      "removed": []
+    }
+  ]
+}

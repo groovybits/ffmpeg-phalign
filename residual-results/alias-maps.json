@@ -1,0 +1,90 @@
+{
+  "totals": {
+    "identical_maps": 9,
+    "released_accepts": 2,
+    "pause_accepts": 9
+  },
+  "rows": [
+    {
+      "source_sha256": "d7d263baa176714bbf1a9b209c4d7959a42208091b73fe6e804f4fceeafb41ae",
+      "scene": "dials",
+      "position": 71,
+      "released_accepts": false,
+      "pause_accepts": true,
+      "released_pairs": 45,
+      "pause_pairs": 46
+    },
+    {
+      "source_sha256": "0ee9d96b6117f5af6b150cb82cdd61bea7ae0ba7c3a3c5e605da962702f2f308",
+      "scene": "dials",
+      "position": 71,
+      "released_accepts": false,
+      "pause_accepts": true,
+      "released_pairs": 45,
+      "pause_pairs": 46
+    },
+    {
+      "source_sha256": "738af6d727d0eddabcf763e6f48d77ae6b5e8b2c61922f861ef9489dc13d2ef0",
+      "scene": "dials",
+      "position": 71,
+      "released_accepts": false,
+      "pause_accepts": true,
+      "released_pairs": 45,
+      "pause_pairs": 46
+    },
+    {
+      "source_sha256": "c2931633f8aaea7b97f6874c32b233df56946805944b1cdae7479ecf01c6b758",
+      "scene": "dials",
+      "position": 72,
+      "released_accepts": true,
+      "pause_accepts": true,
+      "released_pairs": 45,
+      "pause_pairs": 46
+    },
+    {
+      "source_sha256": "7c89a54633acae05a532cc0bed6214764de3a2e7a93e110a5029044e9f9e3e8f",
+      "scene": "dials",
+      "position": 72,
+      "released_accepts": true,
+      "pause_accepts": true,
+      "released_pairs": 45,
+      "pause_pairs": 46
+    },
+    {
+      "source_sha256": "8e58d29e2f13d7b0a2691c37f533fe4c01c141eb1400640daaef9b83c3ab525a",
+      "scene": "slats",
+      "position": 71,
+      "released_accepts": false,
+      "pause_accepts": true,
+      "released_pairs": 47,
+      "pause_pairs": 49
+    },
+    {
+      "source_sha256": "33037127262f4bb8953b2675ef6d665a2a4db44a4694f70d2187fff124ec6e78",
+      "scene": "slats",
+      "position": 71,
+      "released_accepts": false,
+      "pause_accepts": true,
+      "released_pairs": 47,
+      "pause_pairs": 49
+    },
+    {
+      "source_sha256": "0b172d9a3f89409c8c0f6389b3ffed7b37aea7463f3dfcf4f7f67e184d9e4fd3",
+      "scene": "slats",
+      "position": 72,
+      "released_accepts": false,
+      "pause_accepts": true,
+      "released_pairs": 47,
+      "pause_pairs": 49
+    },
+    {
+      "source_sha256": "77407a334ea46a5e1d4d2b083b82c3427ab388ecc1d485d04ba96af81d8b9c29",
+      "scene": "slats",
+      "position": 72,
+      "released_accepts": false,
+      "pause_accepts": true,
+      "released_pairs": 47,
+      "pause_pairs": 49
+    }
+  ]
+}
