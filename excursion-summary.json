@@ -1,0 +1,834 @@
+{
+  "comparisons": 648,
+  "scenes": {
+    "Original scenes": {
+      "eligible": 12648,
+      "prior_correct": 7097,
+      "prior_wrong": 6,
+      "prior_repeat": 1,
+      "correct": 7097,
+      "wrong": 1,
+      "repeat": 1,
+      "lost": 0,
+      "accepted": 7099,
+      "prior_accepted": 7104,
+      "miss": 5551
+    },
+    "Marble and arcade": {
+      "eligible": 12648,
+      "prior_correct": 8581,
+      "prior_wrong": 0,
+      "prior_repeat": 14,
+      "correct": 8581,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "accepted": 8581,
+      "prior_accepted": 8595,
+      "miss": 4067
+    },
+    "Leaves and spindle": {
+      "eligible": 12648,
+      "prior_correct": 8022,
+      "prior_wrong": 0,
+      "prior_repeat": 2,
+      "correct": 8022,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "accepted": 8022,
+      "prior_accepted": 8024,
+      "miss": 4626
+    },
+    "Sorter and canopy": {
+      "eligible": 12648,
+      "prior_correct": 8281,
+      "prior_wrong": 2,
+      "prior_repeat": 5,
+      "correct": 8281,
+      "wrong": 2,
+      "repeat": 3,
+      "lost": 0,
+      "accepted": 8286,
+      "prior_accepted": 8288,
+      "miss": 4367
+    },
+    "All eight scenes": {
+      "eligible": 50592,
+      "prior_correct": 31981,
+      "prior_wrong": 8,
+      "prior_repeat": 22,
+      "correct": 31981,
+      "wrong": 3,
+      "repeat": 4,
+      "lost": 0,
+      "accepted": 31988,
+      "prior_accepted": 32011,
+      "miss": 18611
+    }
+  },
+  "clean": {
+    "eligible": 1920,
+    "prior_correct": 1279,
+    "prior_wrong": 0,
+    "prior_repeat": 0,
+    "correct": 1279,
+    "wrong": 0,
+    "repeat": 0,
+    "lost": 0,
+    "accepted": 1279,
+    "prior_accepted": 1279,
+    "miss": 641
+  },
+  "edited": {
+    "eligible": 48672,
+    "prior_correct": 30702,
+    "prior_wrong": 8,
+    "prior_repeat": 22,
+    "correct": 30702,
+    "wrong": 3,
+    "repeat": 4,
+    "lost": 0,
+    "accepted": 30709,
+    "prior_accepted": 30732,
+    "miss": 17970
+  },
+  "changes_or_remaining_errors": [
+    {
+      "scene": "shoal",
+      "case": "hold_first_2",
+      "crf": 20,
+      "eligible": 78,
+      "prior_correct": 76,
+      "prior_wrong": 1,
+      "prior_repeat": 0,
+      "correct": 76,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          42,
+          42
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": []
+    },
+    {
+      "scene": "shoal",
+      "case": "drop_first_2",
+      "crf": 20,
+      "eligible": 78,
+      "prior_correct": 75,
+      "prior_wrong": 1,
+      "prior_repeat": 0,
+      "correct": 75,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          41,
+          41
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": []
+    },
+    {
+      "scene": "shoal",
+      "case": "hold_first_3",
+      "crf": 20,
+      "eligible": 78,
+      "prior_correct": 75,
+      "prior_wrong": 1,
+      "prior_repeat": 0,
+      "correct": 75,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          42,
+          42
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": []
+    },
+    {
+      "scene": "shoal",
+      "case": "drop_first_3",
+      "crf": 20,
+      "eligible": 78,
+      "prior_correct": 74,
+      "prior_wrong": 1,
+      "prior_repeat": 0,
+      "correct": 74,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          41,
+          41
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": []
+    },
+    {
+      "scene": "shoal",
+      "case": "hold_first_4",
+      "crf": 20,
+      "eligible": 78,
+      "prior_correct": 73,
+      "prior_wrong": 1,
+      "prior_repeat": 0,
+      "correct": 73,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          42,
+          42
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": []
+    },
+    {
+      "scene": "shoal",
+      "case": "27_drop_first_2",
+      "crf": 31,
+      "eligible": 78,
+      "prior_correct": 30,
+      "prior_wrong": 1,
+      "prior_repeat": 0,
+      "correct": 30,
+      "wrong": 1,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [],
+      "errors": [
+        [
+          27,
+          27
+        ]
+      ],
+      "ambiguous": [],
+      "prior_ambiguous": []
+    },
+    {
+      "scene": "plotter",
+      "case": "13_drop_first_2",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 35,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 35,
+      "wrong": 0,
+      "repeat": 1,
+      "lost": 0,
+      "withheld": [],
+      "errors": [],
+      "ambiguous": [
+        [
+          16,
+          16
+        ]
+      ],
+      "prior_ambiguous": [
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "hold_first_1",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 76,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 76,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          39,
+          39
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          39,
+          39
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "drop_first_1",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 77,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 77,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          42,
+          42
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          42,
+          42
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "hold_first_2",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 73,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 73,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          39,
+          39
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          39,
+          39
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "hold_first_3",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 70,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 70,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          39,
+          39
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          39,
+          39
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "hold_first_4",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 74,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 74,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          39,
+          39
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          39,
+          39
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "hold_first_6",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 70,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 70,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          39,
+          39
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          39,
+          39
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "13_hold_first_2",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 76,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 76,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          12,
+          12
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "13_hold_first_4",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 73,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 73,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          12,
+          12
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "27_hold_first_2",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 75,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 75,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          26,
+          26
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          26,
+          26
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "27_drop_first_2",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 75,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 75,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          30,
+          30
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          30,
+          30
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "27_hold_first_4",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 74,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 74,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          26,
+          26
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          26,
+          26
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "65_hold_first_2",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 75,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 75,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          64,
+          64
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          64,
+          64
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "65_hold_first_4",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 74,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 74,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          64,
+          64
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          64,
+          64
+        ]
+      ]
+    },
+    {
+      "scene": "arcade",
+      "case": "65_drop_first_4",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 74,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 74,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          70,
+          70
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          70,
+          70
+        ]
+      ]
+    },
+    {
+      "scene": "gust",
+      "case": "drop_first_3",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 75,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 75,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          44,
+          44
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          44,
+          44
+        ]
+      ]
+    },
+    {
+      "scene": "gust",
+      "case": "13_hold_first_4",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 73,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 73,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          12,
+          12
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "scene": "canopy",
+      "case": "drop_first_1",
+      "crf": 31,
+      "eligible": 78,
+      "prior_correct": 3,
+      "prior_wrong": 1,
+      "prior_repeat": 1,
+      "correct": 3,
+      "wrong": 1,
+      "repeat": 1,
+      "lost": 0,
+      "withheld": [],
+      "errors": [
+        [
+          40,
+          40
+        ]
+      ],
+      "ambiguous": [
+        [
+          42,
+          42
+        ]
+      ],
+      "prior_ambiguous": [
+        [
+          42,
+          42
+        ]
+      ]
+    },
+    {
+      "scene": "canopy",
+      "case": "drop_first_4",
+      "crf": 31,
+      "eligible": 78,
+      "prior_correct": 2,
+      "prior_wrong": 1,
+      "prior_repeat": 1,
+      "correct": 2,
+      "wrong": 1,
+      "repeat": 1,
+      "lost": 0,
+      "withheld": [],
+      "errors": [
+        [
+          40,
+          40
+        ]
+      ],
+      "ambiguous": [
+        [
+          45,
+          45
+        ]
+      ],
+      "prior_ambiguous": [
+        [
+          45,
+          45
+        ]
+      ]
+    },
+    {
+      "scene": "sorter",
+      "case": "13_hold_first_2",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 74,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 74,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          12,
+          12
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "scene": "sorter",
+      "case": "13_hold_first_4",
+      "crf": 39,
+      "eligible": 78,
+      "prior_correct": 72,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 72,
+      "wrong": 0,
+      "repeat": 0,
+      "lost": 0,
+      "withheld": [
+        [
+          12,
+          12
+        ]
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "prior_ambiguous": [
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "scene": "canopy",
+      "case": "54_drop_first_2",
+      "crf": 31,
+      "eligible": 78,
+      "prior_correct": 4,
+      "prior_wrong": 0,
+      "prior_repeat": 1,
+      "correct": 4,
+      "wrong": 0,
+      "repeat": 1,
+      "lost": 0,
+      "withheld": [],
+      "errors": [],
+      "ambiguous": [
+        [
+          57,
+          57
+        ]
+      ],
+      "prior_ambiguous": [
+        [
+          57,
+          57
+        ]
+      ]
+    }
+  ]
+}

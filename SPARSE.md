@@ -27,7 +27,7 @@ The 144 edited comparisons removed **166** additional false accepts with no corr
 
 The final two scenes were held back until the rule was fixed. They show the limit of the gain. The circuit board supplied both newly detected blends. The matcher found **zero** eligible pairs in the edited frosted window clips. A check that can only exclude pairs cannot help a scene with no starting match.
 
-[Thirty additional controls](sparse-final-edits.json) cover cuts, holds, alternating disjoint samples, a temporary offset change and a whole-picture translation. The translation controls yielded no matches in either version. Both versions made the same error when a repeat and a deletion restored the old offset. In the fish scene at CRF 20, candidate 42 contains source 41. Both chose source 42. This remains an open failure. The spatial control uses shared source IDs for eligibility even though the images are translated.
+[Thirty additional controls](sparse-final-edits.json) cover cuts, holds, alternating disjoint samples, a temporary offset change and a whole-picture translation. The translation controls yielded no matches in either version. Both versions made the same error when a repeat and a deletion restored the old offset. In the fish scene at CRF 20, candidate 42 contains source 41. Both chose source 42. The later [short edit study](EXCURSION.md) revisits this failure. The spatial control uses shared source IDs for eligibility even though the images are translated.
 
 The [54-case reference](parity-context.json) and native PHAlign comparisons retained the earlier counts. The Rust path found 3,248 of 3,359 eligible pairs and one false match. The 11 gap and cadence cases still found 870 of 870. All 119 PSNR and SSIM rows from the short demonstration were unchanged.
 
@@ -39,7 +39,7 @@ In a [generated color test](test_matrix.py) using the same Rust code, the previo
 
 ## Reproduce
 
-Use the [paired build instructions](BRIDGE.md) for the current version. Set `CLI` and `FF` to its binaries. These commands assume a fresh output directory for each checkout and no custom Cargo target path. A separate FFmpeg with FFV1, libx264, mandelbrot and testsrc2 is needed on PATH. The recorded runs used FFmpeg 9.0.1 and NumPy 2.5.2.
+Use the [bridge.5 instructions](https://github.com/groovybits/ffmpeg-phalign/blob/f34b1c6a36cdf40c12db9820516f5b7e918d6871/BRIDGE.md) with the adapter checked out at `f34b1c6a36cdf40c12db9820516f5b7e918d6871`. The historical test below expects every new rejection to be a mixture. Set `CLI` and `FF` to its binaries. These commands assume a fresh output directory for each checkout and no custom Cargo target path. A separate FFmpeg with FFV1, libx264, mandelbrot and testsrc2 is needed on PATH. The recorded runs used FFmpeg 9.0.1 and NumPy 2.5.2.
 
 ```sh
 git -C ../framealign-core worktree add --detach ../framealign-bridge4 e60505e6440f8f7fab278726466e25d9b87f99ba
