@@ -62,3 +62,5 @@ python3 -B study_local_bias.py bias-run.json
 ```
 
 In an existing graph the option is `[0:v][1:v]framealign=relock=1:texture=1:blend_guard=1:context=1[r][c]`. In CLI JSON, inspect `context_recovered_left` and `context_shift` in `possible_mixtures`. Quality filters receive the original frames of accepted pairs.
+
+The [motion-window follow-up](MOTION-WINDOWS.md) tests first matches in quiet scenes, dropped pictures and mixtures down to 5%. It records why the recovery rules remain experimental.

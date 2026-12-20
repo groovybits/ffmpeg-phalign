@@ -1,0 +1,581 @@
+{
+  "rule_sha256": "241ed534f5a5e601974d451aeb0eaca70f6c218312dbbfe714d8fbe976d0d9fa",
+  "input_sha256": "8857642cfab989b5bc426b8a86bafcd47e78444dbcf33a399e8257a054488a6a",
+  "totals": {
+    "32x32": {
+      "eligible": 3936,
+      "correct": 13,
+      "wrong": 0,
+      "blends": 0
+    },
+    "128x72": {
+      "eligible": 3936,
+      "correct": 15,
+      "wrong": 2,
+      "blends": 2
+    }
+  },
+  "rows_with_hints": [
+    {
+      "scene": "dial",
+      "case": "clean",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 2,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          28,
+          28
+        ],
+        [
+          52,
+          52
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "clean",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 2,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          13
+        ],
+        [
+          63,
+          63
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "cuts",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 5,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          17,
+          12
+        ],
+        [
+          46,
+          39
+        ],
+        [
+          58,
+          50
+        ],
+        [
+          59,
+          51
+        ],
+        [
+          62,
+          54
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "cuts",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "hold",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "hold",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 1,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          13
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "offset_excursion",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "offset_excursion",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 1,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          13
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "offset_excursion",
+      "crf": 36,
+      "size": "32x32",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "single_next_30",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 1,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          28,
+          28
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "single_next_30",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 1,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          13
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "short_prev_25",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "short_prev_25",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 3,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          13
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          67,
+          67
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "long_next_15",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 4,
+      "wrong": 2,
+      "blends": 2,
+      "proposals": [
+        [
+          28,
+          28
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "errors": [
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ]
+      ]
+    },
+    {
+      "scene": "dial",
+      "case": "long_next_15",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 2,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          13
+        ],
+        [
+          67,
+          67
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "edge_prev_20",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 2,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          28,
+          28
+        ],
+        [
+          52,
+          52
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "edge_prev_20",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 2,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          13
+        ],
+        [
+          63,
+          63
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "disjoint",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "disjoint",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "bracketed_disjoint",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 1,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          44,
+          44
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "dial",
+      "case": "bracketed_disjoint",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 1,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          13
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "clean",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "clean",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "cuts",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "cuts",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "hold",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "hold",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "offset_excursion",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "single_next_30",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "single_next_30",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "short_prev_25",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "short_prev_25",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "long_next_15",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "long_next_15",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "edge_prev_20",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "edge_prev_20",
+      "crf": 25,
+      "size": "32x32",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "disjoint",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "scene": "parallax",
+      "case": "bracketed_disjoint",
+      "crf": 25,
+      "size": "128x72",
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,7096 @@
+{
+  "sources_sha256": {
+    "trend.py": "746bda90f871940f47d79150e8de78e89c3b2f0436dfe5ce2127308adaf2eb3e",
+    "test_quiet_phase.py": "241ed534f5a5e601974d451aeb0eaca70f6c218312dbbfe714d8fbe976d0d9fa",
+    "test_quiet_timing.py": "8d7ded8f170bb3669efd2551f38ee240b6518145e42e7cdaacadd4a4adac89fc",
+    "test_trend.py": "a69ee71db57b7b4703b489d2eef6cecfdd7cd2364b03bd14fc4276945c32273a"
+  },
+  "totals": {
+    "fresh_128x72": {
+      "eligible": 3936,
+      "correct": 1,
+      "wrong": 2,
+      "blends": 2
+    },
+    "fresh_32x32": {
+      "eligible": 3936,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0
+    },
+    "fixed_32x32": {
+      "eligible": 6060,
+      "correct": 610,
+      "wrong": 0,
+      "blends": 0
+    },
+    "edits_32x32": {
+      "eligible": 3978,
+      "correct": 262,
+      "wrong": 0,
+      "blends": 0
+    }
+  },
+  "rows": [
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "clean",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "clean",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "clean",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "clean",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "clean",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "clean",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "cuts",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "cuts",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "cuts",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "cuts",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "cuts",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "cuts",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "hold",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "hold",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "hold",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "hold",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "hold",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "hold",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "offset_excursion",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "offset_excursion",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "offset_excursion",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "offset_excursion",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "offset_excursion",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "offset_excursion",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "single_next_30",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "single_next_30",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "single_next_30",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "single_next_30",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "single_next_30",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "single_next_30",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "short_prev_25",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "short_prev_25",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "short_prev_25",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "short_prev_25",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "short_prev_25",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "short_prev_25",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "long_next_15",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 59,
+      "correct": 1,
+      "wrong": 2,
+      "blends": 2,
+      "proposals": [
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "errors": [
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ]
+      ]
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "long_next_15",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "long_next_15",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "long_next_15",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "long_next_15",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "long_next_15",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "edge_prev_20",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "edge_prev_20",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "edge_prev_20",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "edge_prev_20",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "edge_prev_20",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "edge_prev_20",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "disjoint",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "disjoint",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "disjoint",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "disjoint",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "disjoint",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "disjoint",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "bracketed_disjoint",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "bracketed_disjoint",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "bracketed_disjoint",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "bracketed_disjoint",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "bracketed_disjoint",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "dial",
+      "case": "bracketed_disjoint",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "clean",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "clean",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "clean",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "clean",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "clean",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "clean",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "cuts",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "cuts",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "cuts",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "cuts",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "cuts",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "cuts",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "hold",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "hold",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "hold",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "hold",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "hold",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "hold",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "offset_excursion",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "offset_excursion",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "offset_excursion",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "offset_excursion",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "offset_excursion",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "offset_excursion",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "single_next_30",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "single_next_30",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "single_next_30",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "single_next_30",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "single_next_30",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "single_next_30",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "short_prev_25",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "short_prev_25",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "short_prev_25",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "short_prev_25",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "short_prev_25",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "short_prev_25",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "long_next_15",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "long_next_15",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "long_next_15",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "long_next_15",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "long_next_15",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "long_next_15",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 59,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "edge_prev_20",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "edge_prev_20",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "edge_prev_20",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "edge_prev_20",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "edge_prev_20",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "edge_prev_20",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 70,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "disjoint",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "disjoint",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "disjoint",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "disjoint",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "disjoint",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "disjoint",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "bracketed_disjoint",
+      "crf": 25,
+      "size": "128x72",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "bracketed_disjoint",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "bracketed_disjoint",
+      "crf": 36,
+      "size": "128x72",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "bracketed_disjoint",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "bracketed_disjoint",
+      "crf": 43,
+      "size": "128x72",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fresh",
+      "scene": "parallax",
+      "case": "bracketed_disjoint",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "clean",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 33,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          69,
+          69
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "clean",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "clean",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "blend_15_-1",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 20,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "blend_15_-1",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "blend_20_1",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 19,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          69,
+          69
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "blend_20_1",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "blend_20_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "blend_35_1",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 31,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          69,
+          69
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "blend_35_1",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "blend_35_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "drops",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 15,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          33,
+          27
+        ],
+        [
+          34,
+          28
+        ],
+        [
+          35,
+          29
+        ],
+        [
+          36,
+          30
+        ],
+        [
+          41,
+          35
+        ],
+        [
+          42,
+          36
+        ],
+        [
+          43,
+          37
+        ],
+        [
+          66,
+          59
+        ],
+        [
+          67,
+          60
+        ],
+        [
+          68,
+          61
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "drops",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "drops",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "repeated",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 21,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          46,
+          50
+        ],
+        [
+          47,
+          51
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          50,
+          54
+        ],
+        [
+          51,
+          55
+        ],
+        [
+          52,
+          56
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "repeated",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "repeated",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "offset_excursion",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 27,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          69,
+          69
+        ],
+        [
+          70,
+          70
+        ],
+        [
+          71,
+          71
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "offset_excursion",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "offset_excursion",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "disjoint",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "disjoint",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "marker",
+      "case": "disjoint",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "clean",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 64,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          38,
+          38
+        ],
+        [
+          39,
+          39
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          41,
+          41
+        ],
+        [
+          42,
+          42
+        ],
+        [
+          43,
+          43
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          69,
+          69
+        ],
+        [
+          70,
+          70
+        ],
+        [
+          71,
+          71
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "clean",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "clean",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "blend_15_-1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 36,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          69,
+          69
+        ],
+        [
+          70,
+          70
+        ],
+        [
+          71,
+          71
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "blend_15_-1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "blend_20_1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 47,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          69,
+          69
+        ],
+        [
+          70,
+          70
+        ],
+        [
+          71,
+          71
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "blend_20_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "blend_20_1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "blend_35_1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 63,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          38,
+          38
+        ],
+        [
+          39,
+          39
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          41,
+          41
+        ],
+        [
+          42,
+          42
+        ],
+        [
+          43,
+          43
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          69,
+          69
+        ],
+        [
+          70,
+          70
+        ],
+        [
+          71,
+          71
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "blend_35_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "blend_35_1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "drops",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 40,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          26,
+          20
+        ],
+        [
+          27,
+          21
+        ],
+        [
+          28,
+          22
+        ],
+        [
+          29,
+          23
+        ],
+        [
+          30,
+          24
+        ],
+        [
+          31,
+          25
+        ],
+        [
+          32,
+          26
+        ],
+        [
+          33,
+          27
+        ],
+        [
+          34,
+          28
+        ],
+        [
+          35,
+          29
+        ],
+        [
+          36,
+          30
+        ],
+        [
+          37,
+          31
+        ],
+        [
+          38,
+          32
+        ],
+        [
+          39,
+          33
+        ],
+        [
+          40,
+          34
+        ],
+        [
+          41,
+          35
+        ],
+        [
+          42,
+          36
+        ],
+        [
+          43,
+          37
+        ],
+        [
+          44,
+          38
+        ],
+        [
+          45,
+          39
+        ],
+        [
+          52,
+          45
+        ],
+        [
+          53,
+          46
+        ],
+        [
+          54,
+          47
+        ],
+        [
+          55,
+          48
+        ],
+        [
+          56,
+          49
+        ],
+        [
+          57,
+          50
+        ],
+        [
+          58,
+          51
+        ],
+        [
+          59,
+          52
+        ],
+        [
+          60,
+          53
+        ],
+        [
+          61,
+          54
+        ],
+        [
+          62,
+          55
+        ],
+        [
+          63,
+          56
+        ],
+        [
+          64,
+          57
+        ],
+        [
+          65,
+          58
+        ],
+        [
+          66,
+          59
+        ],
+        [
+          67,
+          60
+        ],
+        [
+          68,
+          61
+        ],
+        [
+          69,
+          62
+        ],
+        [
+          70,
+          63
+        ],
+        [
+          71,
+          64
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "drops",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "drops",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "repeated",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 55,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          46,
+          50
+        ],
+        [
+          47,
+          51
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          49,
+          53
+        ],
+        [
+          50,
+          54
+        ],
+        [
+          51,
+          55
+        ],
+        [
+          52,
+          56
+        ],
+        [
+          53,
+          57
+        ],
+        [
+          54,
+          58
+        ],
+        [
+          55,
+          59
+        ],
+        [
+          56,
+          60
+        ],
+        [
+          57,
+          61
+        ],
+        [
+          58,
+          62
+        ],
+        [
+          59,
+          63
+        ],
+        [
+          60,
+          64
+        ],
+        [
+          61,
+          65
+        ],
+        [
+          62,
+          66
+        ],
+        [
+          63,
+          67
+        ],
+        [
+          64,
+          68
+        ],
+        [
+          65,
+          69
+        ],
+        [
+          66,
+          70
+        ],
+        [
+          67,
+          71
+        ],
+        [
+          68,
+          72
+        ],
+        [
+          69,
+          73
+        ],
+        [
+          70,
+          74
+        ],
+        [
+          71,
+          75
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "repeated",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "repeated",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "offset_excursion",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 59,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          38,
+          38
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          69,
+          69
+        ],
+        [
+          70,
+          70
+        ],
+        [
+          71,
+          71
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "offset_excursion",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "offset_excursion",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "disjoint",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "disjoint",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "waves",
+      "case": "disjoint",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "clean",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 23,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          38,
+          38
+        ],
+        [
+          39,
+          39
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          66,
+          66
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "clean",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "clean",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "blend_15_-1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 4,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          50,
+          50
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          53,
+          53
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "blend_15_-1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 53,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "blend_20_1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 10,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          63,
+          63
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "blend_20_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "blend_20_1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 63,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "blend_35_1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 11,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          38,
+          38
+        ],
+        [
+          39,
+          39
+        ],
+        [
+          40,
+          40
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "blend_35_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "blend_35_1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "drops",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 12,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          37,
+          31
+        ],
+        [
+          38,
+          32
+        ],
+        [
+          39,
+          33
+        ],
+        [
+          40,
+          34
+        ],
+        [
+          56,
+          49
+        ],
+        [
+          57,
+          50
+        ],
+        [
+          58,
+          51
+        ],
+        [
+          59,
+          52
+        ],
+        [
+          60,
+          53
+        ],
+        [
+          64,
+          57
+        ],
+        [
+          65,
+          58
+        ],
+        [
+          66,
+          59
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "drops",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "drops",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 73,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "repeated",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 13,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          45,
+          49
+        ],
+        [
+          46,
+          50
+        ],
+        [
+          47,
+          51
+        ],
+        [
+          65,
+          69
+        ],
+        [
+          66,
+          70
+        ],
+        [
+          67,
+          71
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "repeated",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "repeated",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 79,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "offset_excursion",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 7,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "offset_excursion",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "offset_excursion",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 78,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "disjoint",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "disjoint",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "fixed",
+      "scene": "orbit",
+      "case": "disjoint",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 0,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_16_1",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 20,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          19,
+          14
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          16
+        ],
+        [
+          22,
+          17
+        ],
+        [
+          29,
+          24
+        ],
+        [
+          30,
+          25
+        ],
+        [
+          31,
+          26
+        ],
+        [
+          33,
+          28
+        ],
+        [
+          34,
+          29
+        ],
+        [
+          35,
+          30
+        ],
+        [
+          36,
+          31
+        ],
+        [
+          37,
+          32
+        ],
+        [
+          46,
+          41
+        ],
+        [
+          47,
+          42
+        ],
+        [
+          48,
+          43
+        ],
+        [
+          55,
+          50
+        ],
+        [
+          56,
+          51
+        ],
+        [
+          57,
+          52
+        ],
+        [
+          58,
+          53
+        ],
+        [
+          59,
+          54
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_16_1",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_16_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_16_2",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 21,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          20,
+          14
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          16
+        ],
+        [
+          24,
+          18
+        ],
+        [
+          25,
+          19
+        ],
+        [
+          26,
+          20
+        ],
+        [
+          27,
+          21
+        ],
+        [
+          28,
+          22
+        ],
+        [
+          39,
+          33
+        ],
+        [
+          40,
+          34
+        ],
+        [
+          41,
+          35
+        ],
+        [
+          47,
+          41
+        ],
+        [
+          48,
+          42
+        ],
+        [
+          49,
+          43
+        ],
+        [
+          50,
+          44
+        ],
+        [
+          66,
+          60
+        ],
+        [
+          67,
+          61
+        ],
+        [
+          68,
+          62
+        ],
+        [
+          69,
+          63
+        ],
+        [
+          70,
+          64
+        ],
+        [
+          71,
+          65
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_16_2",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_16_2",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_16_4",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 15,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          27,
+          19
+        ],
+        [
+          28,
+          20
+        ],
+        [
+          29,
+          21
+        ],
+        [
+          32,
+          24
+        ],
+        [
+          33,
+          25
+        ],
+        [
+          34,
+          26
+        ],
+        [
+          35,
+          27
+        ],
+        [
+          36,
+          28
+        ],
+        [
+          37,
+          29
+        ],
+        [
+          39,
+          31
+        ],
+        [
+          40,
+          32
+        ],
+        [
+          41,
+          33
+        ],
+        [
+          46,
+          38
+        ],
+        [
+          47,
+          39
+        ],
+        [
+          48,
+          40
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_16_4",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_16_4",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_23_1",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 13,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          33,
+          28
+        ],
+        [
+          34,
+          29
+        ],
+        [
+          35,
+          30
+        ],
+        [
+          36,
+          31
+        ],
+        [
+          37,
+          32
+        ],
+        [
+          56,
+          51
+        ],
+        [
+          57,
+          52
+        ],
+        [
+          58,
+          53
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_23_1",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_23_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_23_2",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 13,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          33,
+          27
+        ],
+        [
+          34,
+          28
+        ],
+        [
+          35,
+          29
+        ],
+        [
+          36,
+          30
+        ],
+        [
+          37,
+          31
+        ],
+        [
+          56,
+          50
+        ],
+        [
+          57,
+          51
+        ],
+        [
+          58,
+          52
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_23_2",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_23_2",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_23_4",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 26,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          33,
+          25
+        ],
+        [
+          34,
+          26
+        ],
+        [
+          35,
+          27
+        ],
+        [
+          36,
+          28
+        ],
+        [
+          37,
+          29
+        ],
+        [
+          38,
+          30
+        ],
+        [
+          39,
+          31
+        ],
+        [
+          40,
+          32
+        ],
+        [
+          41,
+          33
+        ],
+        [
+          42,
+          34
+        ],
+        [
+          43,
+          35
+        ],
+        [
+          46,
+          38
+        ],
+        [
+          47,
+          39
+        ],
+        [
+          48,
+          40
+        ],
+        [
+          49,
+          41
+        ],
+        [
+          51,
+          43
+        ],
+        [
+          52,
+          44
+        ],
+        [
+          53,
+          45
+        ],
+        [
+          54,
+          46
+        ],
+        [
+          65,
+          57
+        ],
+        [
+          66,
+          58
+        ],
+        [
+          67,
+          59
+        ],
+        [
+          68,
+          60
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_23_4",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 4,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          39,
+          31
+        ],
+        [
+          40,
+          32
+        ],
+        [
+          41,
+          33
+        ],
+        [
+          42,
+          34
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_23_4",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_54_1",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 23,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          16
+        ],
+        [
+          21,
+          17
+        ],
+        [
+          22,
+          18
+        ],
+        [
+          29,
+          25
+        ],
+        [
+          30,
+          26
+        ],
+        [
+          31,
+          27
+        ],
+        [
+          33,
+          29
+        ],
+        [
+          34,
+          30
+        ],
+        [
+          35,
+          31
+        ],
+        [
+          36,
+          32
+        ],
+        [
+          37,
+          33
+        ],
+        [
+          64,
+          59
+        ],
+        [
+          65,
+          60
+        ],
+        [
+          66,
+          61
+        ],
+        [
+          67,
+          62
+        ],
+        [
+          68,
+          63
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_54_1",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_54_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_54_2",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 23,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          16
+        ],
+        [
+          21,
+          17
+        ],
+        [
+          22,
+          18
+        ],
+        [
+          29,
+          25
+        ],
+        [
+          30,
+          26
+        ],
+        [
+          31,
+          27
+        ],
+        [
+          33,
+          29
+        ],
+        [
+          34,
+          30
+        ],
+        [
+          35,
+          31
+        ],
+        [
+          36,
+          32
+        ],
+        [
+          37,
+          33
+        ],
+        [
+          64,
+          58
+        ],
+        [
+          65,
+          59
+        ],
+        [
+          66,
+          60
+        ],
+        [
+          67,
+          61
+        ],
+        [
+          68,
+          62
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_54_2",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_54_2",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_54_4",
+      "crf": 18,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 23,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          16
+        ],
+        [
+          21,
+          17
+        ],
+        [
+          22,
+          18
+        ],
+        [
+          29,
+          25
+        ],
+        [
+          30,
+          26
+        ],
+        [
+          31,
+          27
+        ],
+        [
+          33,
+          29
+        ],
+        [
+          34,
+          30
+        ],
+        [
+          35,
+          31
+        ],
+        [
+          36,
+          32
+        ],
+        [
+          37,
+          33
+        ],
+        [
+          64,
+          56
+        ],
+        [
+          65,
+          57
+        ],
+        [
+          66,
+          58
+        ],
+        [
+          67,
+          59
+        ],
+        [
+          68,
+          60
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_54_4",
+      "crf": 27,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "marker",
+      "case": "cut_54_4",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_16_1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 10,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          23,
+          18
+        ],
+        [
+          24,
+          19
+        ],
+        [
+          25,
+          20
+        ],
+        [
+          48,
+          43
+        ],
+        [
+          49,
+          44
+        ],
+        [
+          50,
+          45
+        ],
+        [
+          51,
+          46
+        ],
+        [
+          60,
+          55
+        ],
+        [
+          61,
+          56
+        ],
+        [
+          62,
+          57
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_16_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_16_1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_16_2",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 7,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          44,
+          38
+        ],
+        [
+          45,
+          39
+        ],
+        [
+          46,
+          40
+        ],
+        [
+          59,
+          53
+        ],
+        [
+          60,
+          54
+        ],
+        [
+          61,
+          55
+        ],
+        [
+          62,
+          56
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_16_2",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_16_2",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_16_4",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 7,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          38,
+          30
+        ],
+        [
+          39,
+          31
+        ],
+        [
+          40,
+          32
+        ],
+        [
+          43,
+          35
+        ],
+        [
+          44,
+          36
+        ],
+        [
+          45,
+          37
+        ],
+        [
+          46,
+          38
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_16_4",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_16_4",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_23_1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 3,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_23_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_23_1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_23_2",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 6,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          48,
+          42
+        ],
+        [
+          49,
+          43
+        ],
+        [
+          50,
+          44
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_23_2",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_23_2",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_23_4",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 15,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          38,
+          30
+        ],
+        [
+          39,
+          31
+        ],
+        [
+          40,
+          32
+        ],
+        [
+          41,
+          33
+        ],
+        [
+          48,
+          40
+        ],
+        [
+          49,
+          41
+        ],
+        [
+          50,
+          42
+        ],
+        [
+          51,
+          43
+        ],
+        [
+          59,
+          51
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          61,
+          53
+        ],
+        [
+          62,
+          54
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_23_4",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_23_4",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_54_1",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 13,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          23,
+          19
+        ],
+        [
+          24,
+          20
+        ],
+        [
+          25,
+          21
+        ],
+        [
+          43,
+          39
+        ],
+        [
+          44,
+          40
+        ],
+        [
+          45,
+          41
+        ],
+        [
+          46,
+          42
+        ],
+        [
+          48,
+          44
+        ],
+        [
+          49,
+          45
+        ],
+        [
+          50,
+          46
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_54_1",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_54_1",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 75,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_54_2",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 10,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          23,
+          19
+        ],
+        [
+          24,
+          20
+        ],
+        [
+          25,
+          21
+        ],
+        [
+          43,
+          39
+        ],
+        [
+          44,
+          40
+        ],
+        [
+          45,
+          41
+        ],
+        [
+          46,
+          42
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_54_2",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_54_2",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 74,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_54_4",
+      "crf": 25,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 10,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          23,
+          19
+        ],
+        [
+          24,
+          20
+        ],
+        [
+          25,
+          21
+        ],
+        [
+          43,
+          39
+        ],
+        [
+          44,
+          40
+        ],
+        [
+          45,
+          41
+        ],
+        [
+          46,
+          42
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_54_4",
+      "crf": 36,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    },
+    {
+      "suite": "edits",
+      "scene": "orbit",
+      "case": "cut_54_4",
+      "crf": 43,
+      "size": "32x32",
+      "eligible": 72,
+      "correct": 0,
+      "wrong": 0,
+      "blends": 0,
+      "proposals": [],
+      "errors": []
+    }
+  ]
+}

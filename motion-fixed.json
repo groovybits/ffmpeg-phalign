@@ -1,0 +1,1865 @@
+{
+  "sources_sha256": {
+    "motion_windows.py": "16aa135f16b4024710f5feaf291e3e815d9f64a309778028da72bd640c022f90",
+    "quiet_scenes.py": "ded9b8f115f6c25f19c60c8bf07b7ebc56cf1e6c29a66d87457016d6954011a9",
+    "check_anchors.py": "d59209e0b29cf36e2363938eb0ccd9db34a27539240415768dd1f6601e1da2d2",
+    "test_motion_windows.py": "dfab1598cc71d7fe8ef91f00b43e347fe74f8a2f01d996fc7b7eeda3d0be4e70",
+    "test_detail.py": "7de9082807bd4e8519a94fc9cb107ce925764f2d8ef1d129a84332215dca9e81",
+    "test_bracket.py": "07c130f24e522ac4216eaf0a46129a2f759715c30f3334bdf43d58f115702076",
+    "test_context.py": "3af4363ec28f851acf5f3d21a4ec82406fef0a2ed3ac813aeaa3ff57da16a040",
+    "test_local_patch.py": "d19c55b401c938be3458b1d45704279ff0f4d4b300cc883f89f9f3adbc0b9e6a",
+    "test_paired_zoom.py": "7c79e0d86750aca7432973fd97661434f2b9087430c30bd677492a44494b180b"
+  },
+  "filter_sha256": "67c2dd2a0d1cc714ef4489a25221b75b16b35ed48e56f29c9f9210c1395e8fb5",
+  "cli_sha256": "460800583dbf2857cb7461c8ad4ac27a7c2dd8e1b1de50830a5754f3b03abe64",
+  "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "suite": "fixed",
+  "numpy": "2.5.2",
+  "baseline_filter_verified": true,
+  "reverse_verified": true,
+  "totals": {
+    "eligible": 6060,
+    "previous_correct": 2305,
+    "previous_wrong": 140,
+    "gained": 63,
+    "new_wrong": 1,
+    "new_blends": 0,
+    "guarded_gain": 3,
+    "guarded_wrong": 0
+  },
+  "rows": [
+    {
+      "scene": "marker",
+      "case": "clean",
+      "crf": 18,
+      "eligible": 80,
+      "previous_correct": 80,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "clean",
+      "crf": 27,
+      "eligible": 80,
+      "previous_correct": 76,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "clean",
+      "crf": 36,
+      "eligible": 80,
+      "previous_correct": 11,
+      "previous_wrong": 0,
+      "gained": 2,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          8,
+          8
+        ],
+        [
+          73,
+          73
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "blend_15_-1",
+      "crf": 18,
+      "eligible": 53,
+      "previous_correct": 52,
+      "previous_wrong": 18,
+      "gained": 1,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 1,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          70,
+          70
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": [
+        [
+          70,
+          70
+        ]
+      ]
+    },
+    {
+      "scene": "marker",
+      "case": "blend_15_-1",
+      "crf": 27,
+      "eligible": 53,
+      "previous_correct": 49,
+      "previous_wrong": 15,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "eligible": 53,
+      "previous_correct": 0,
+      "previous_wrong": 4,
+      "gained": 2,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          8,
+          8
+        ],
+        [
+          73,
+          73
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "blend_20_1",
+      "crf": 18,
+      "eligible": 63,
+      "previous_correct": 63,
+      "previous_wrong": 12,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "blend_20_1",
+      "crf": 27,
+      "eligible": 63,
+      "previous_correct": 59,
+      "previous_wrong": 10,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "blend_20_1",
+      "crf": 36,
+      "eligible": 63,
+      "previous_correct": 4,
+      "previous_wrong": 0,
+      "gained": 3,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          8,
+          8
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          73,
+          73
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "blend_35_1",
+      "crf": 18,
+      "eligible": 79,
+      "previous_correct": 79,
+      "previous_wrong": 1,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "blend_35_1",
+      "crf": 27,
+      "eligible": 79,
+      "previous_correct": 75,
+      "previous_wrong": 1,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "blend_35_1",
+      "crf": 36,
+      "eligible": 79,
+      "previous_correct": 10,
+      "previous_wrong": 1,
+      "gained": 2,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          8,
+          8
+        ],
+        [
+          73,
+          73
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "drops",
+      "crf": 18,
+      "eligible": 73,
+      "previous_correct": 58,
+      "previous_wrong": 0,
+      "gained": 9,
+      "new_wrong": 1,
+      "new_blends": 0,
+      "guarded_gain": 1,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          12,
+          8
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          22,
+          16
+        ],
+        [
+          23,
+          17
+        ],
+        [
+          25,
+          19
+        ],
+        [
+          26,
+          20
+        ],
+        [
+          46,
+          40
+        ],
+        [
+          51,
+          44
+        ],
+        [
+          52,
+          45
+        ],
+        [
+          53,
+          46
+        ]
+      ],
+      "false_additions": [
+        [
+          19,
+          15
+        ]
+      ],
+      "guarded_additions": [
+        [
+          12,
+          8
+        ]
+      ]
+    },
+    {
+      "scene": "marker",
+      "case": "drops",
+      "crf": 27,
+      "eligible": 73,
+      "previous_correct": 57,
+      "previous_wrong": 0,
+      "gained": 4,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          24,
+          18
+        ],
+        [
+          25,
+          19
+        ],
+        [
+          26,
+          20
+        ],
+        [
+          46,
+          40
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "drops",
+      "crf": 36,
+      "eligible": 73,
+      "previous_correct": 4,
+      "previous_wrong": 0,
+      "gained": 7,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          8,
+          4
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          46,
+          40
+        ],
+        [
+          53,
+          46
+        ],
+        [
+          55,
+          48
+        ],
+        [
+          62,
+          55
+        ],
+        [
+          73,
+          66
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "repeated",
+      "crf": 18,
+      "eligible": 79,
+      "previous_correct": 72,
+      "previous_wrong": 0,
+      "gained": 3,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          37,
+          37
+        ],
+        [
+          42,
+          46
+        ],
+        [
+          44,
+          48
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "repeated",
+      "crf": 27,
+      "eligible": 79,
+      "previous_correct": 68,
+      "previous_wrong": 0,
+      "gained": 2,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          37,
+          37
+        ],
+        [
+          44,
+          48
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "repeated",
+      "crf": 36,
+      "eligible": 79,
+      "previous_correct": 13,
+      "previous_wrong": 0,
+      "gained": 2,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          8,
+          8
+        ],
+        [
+          73,
+          77
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "offset_excursion",
+      "crf": 18,
+      "eligible": 78,
+      "previous_correct": 74,
+      "previous_wrong": 0,
+      "gained": 1,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 1,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          70,
+          70
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": [
+        [
+          70,
+          70
+        ]
+      ]
+    },
+    {
+      "scene": "marker",
+      "case": "offset_excursion",
+      "crf": 27,
+      "eligible": 78,
+      "previous_correct": 72,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "offset_excursion",
+      "crf": 36,
+      "eligible": 78,
+      "previous_correct": 9,
+      "previous_wrong": 0,
+      "gained": 2,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          8,
+          8
+        ],
+        [
+          73,
+          73
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "disjoint",
+      "crf": 18,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "disjoint",
+      "crf": 27,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "marker",
+      "case": "disjoint",
+      "crf": 36,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 25,
+      "eligible": 80,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 36,
+      "eligible": 80,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "clean",
+      "crf": 43,
+      "eligible": 80,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 25,
+      "eligible": 53,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "eligible": 53,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_15_-1",
+      "crf": 43,
+      "eligible": 53,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 25,
+      "eligible": 63,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 36,
+      "eligible": 63,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_20_1",
+      "crf": 43,
+      "eligible": 63,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 25,
+      "eligible": 79,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 36,
+      "eligible": 79,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "blend_35_1",
+      "crf": 43,
+      "eligible": 79,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 25,
+      "eligible": 73,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 36,
+      "eligible": 73,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "drops",
+      "crf": 43,
+      "eligible": 73,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 25,
+      "eligible": 79,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 36,
+      "eligible": 79,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "repeated",
+      "crf": 43,
+      "eligible": 79,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 25,
+      "eligible": 78,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 36,
+      "eligible": 78,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "offset_excursion",
+      "crf": 43,
+      "eligible": 78,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 25,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 36,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "ticks",
+      "case": "disjoint",
+      "crf": 43,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "clean",
+      "crf": 25,
+      "eligible": 80,
+      "previous_correct": 80,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "clean",
+      "crf": 36,
+      "eligible": 80,
+      "previous_correct": 11,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "clean",
+      "crf": 43,
+      "eligible": 80,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "blend_15_-1",
+      "crf": 25,
+      "eligible": 53,
+      "previous_correct": 53,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "eligible": 53,
+      "previous_correct": 13,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "blend_15_-1",
+      "crf": 43,
+      "eligible": 53,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "blend_20_1",
+      "crf": 25,
+      "eligible": 63,
+      "previous_correct": 63,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "blend_20_1",
+      "crf": 36,
+      "eligible": 63,
+      "previous_correct": 6,
+      "previous_wrong": 11,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "blend_20_1",
+      "crf": 43,
+      "eligible": 63,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "blend_35_1",
+      "crf": 25,
+      "eligible": 79,
+      "previous_correct": 79,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "blend_35_1",
+      "crf": 36,
+      "eligible": 79,
+      "previous_correct": 10,
+      "previous_wrong": 1,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "blend_35_1",
+      "crf": 43,
+      "eligible": 79,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "drops",
+      "crf": 25,
+      "eligible": 73,
+      "previous_correct": 73,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "drops",
+      "crf": 36,
+      "eligible": 73,
+      "previous_correct": 14,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "drops",
+      "crf": 43,
+      "eligible": 73,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "repeated",
+      "crf": 25,
+      "eligible": 79,
+      "previous_correct": 79,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "repeated",
+      "crf": 36,
+      "eligible": 79,
+      "previous_correct": 21,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "repeated",
+      "crf": 43,
+      "eligible": 79,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "offset_excursion",
+      "crf": 25,
+      "eligible": 78,
+      "previous_correct": 78,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "offset_excursion",
+      "crf": 36,
+      "eligible": 78,
+      "previous_correct": 7,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "offset_excursion",
+      "crf": 43,
+      "eligible": 78,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "disjoint",
+      "crf": 25,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "disjoint",
+      "crf": 36,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "waves",
+      "case": "disjoint",
+      "crf": 43,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "clean",
+      "crf": 25,
+      "eligible": 80,
+      "previous_correct": 80,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "clean",
+      "crf": 36,
+      "eligible": 80,
+      "previous_correct": 51,
+      "previous_wrong": 0,
+      "gained": 2,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          9,
+          9
+        ],
+        [
+          73,
+          73
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "clean",
+      "crf": 43,
+      "eligible": 80,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_15_-1",
+      "crf": 25,
+      "eligible": 53,
+      "previous_correct": 53,
+      "previous_wrong": 27,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_15_-1",
+      "crf": 36,
+      "eligible": 53,
+      "previous_correct": 27,
+      "previous_wrong": 10,
+      "gained": 1,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          9,
+          9
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_15_-1",
+      "crf": 43,
+      "eligible": 53,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_20_1",
+      "crf": 25,
+      "eligible": 63,
+      "previous_correct": 63,
+      "previous_wrong": 17,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_20_1",
+      "crf": 36,
+      "eligible": 63,
+      "previous_correct": 31,
+      "previous_wrong": 11,
+      "gained": 3,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          9,
+          9
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          36,
+          36
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_20_1",
+      "crf": 43,
+      "eligible": 63,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_35_1",
+      "crf": 25,
+      "eligible": 79,
+      "previous_correct": 79,
+      "previous_wrong": 1,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_35_1",
+      "crf": 36,
+      "eligible": 79,
+      "previous_correct": 48,
+      "previous_wrong": 0,
+      "gained": 1,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          9,
+          9
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "blend_35_1",
+      "crf": 43,
+      "eligible": 79,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "drops",
+      "crf": 25,
+      "eligible": 73,
+      "previous_correct": 49,
+      "previous_wrong": 0,
+      "gained": 12,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          44,
+          38
+        ],
+        [
+          45,
+          39
+        ],
+        [
+          51,
+          44
+        ],
+        [
+          52,
+          45
+        ],
+        [
+          53,
+          46
+        ],
+        [
+          54,
+          47
+        ],
+        [
+          56,
+          49
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "drops",
+      "crf": 36,
+      "eligible": 73,
+      "previous_correct": 21,
+      "previous_wrong": 0,
+      "gained": 1,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          9,
+          5
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "drops",
+      "crf": 43,
+      "eligible": 73,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "repeated",
+      "crf": 25,
+      "eligible": 79,
+      "previous_correct": 79,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "repeated",
+      "crf": 36,
+      "eligible": 79,
+      "previous_correct": 31,
+      "previous_wrong": 0,
+      "gained": 2,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          9,
+          9
+        ],
+        [
+          47,
+          51
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "repeated",
+      "crf": 43,
+      "eligible": 79,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "offset_excursion",
+      "crf": 25,
+      "eligible": 78,
+      "previous_correct": 75,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "offset_excursion",
+      "crf": 36,
+      "eligible": 78,
+      "previous_correct": 46,
+      "previous_wrong": 0,
+      "gained": 1,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [
+        [
+          9,
+          9
+        ]
+      ],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "offset_excursion",
+      "crf": 43,
+      "eligible": 78,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "disjoint",
+      "crf": 25,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "disjoint",
+      "crf": 36,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    },
+    {
+      "scene": "orbit",
+      "case": "disjoint",
+      "crf": 43,
+      "eligible": 0,
+      "previous_correct": 0,
+      "previous_wrong": 0,
+      "gained": 0,
+      "new_wrong": 0,
+      "new_blends": 0,
+      "guarded_gain": 0,
+      "guarded_wrong": 0,
+      "additions": [],
+      "false_additions": [],
+      "guarded_additions": []
+    }
+  ]
+}
