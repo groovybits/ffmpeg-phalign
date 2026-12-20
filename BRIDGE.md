@@ -34,6 +34,8 @@ The [sequence recovery tests](SEQUENCE.md) compare bridge.7 with bridge.6 on com
 
 [Frame rate and depth changes](SAMPLE-RELATIONS.md) traces individual skips and repeats through a 10-bit to 8-bit conversion. A separate optional test checks Rust fingerprints against OpenCV.
 
+[A missing frame or a hold?](CUT-BOUNDARY.md) tests the position and length of skips between observed matches. The timing probe leaves quality scoring untouched.
+
 ## Reproduce the build
 
 The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy, Make, a C compiler and a separate FFmpeg with FFV1, testsrc2 and libx264. From this branch of ffmpeg-phalign, use a new folder for each checkout.
