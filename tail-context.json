@@ -1,0 +1,3180 @@
+{
+  "ffmpeg": "9.0.1",
+  "numpy": "2.5.2",
+  "sha256": {
+    "cli": "e6aa515199b52465d0c03f55fac7003f62a561d3acc14df314884b79283559e4",
+    "filter": "43169e582f635c8d4e189a3bc06dd43dbcff38259e16c4787f6d2fab7f9ece72"
+  },
+  "totals": {
+    "fixed": {
+      "ordinary": {
+        "cases": 3,
+        "tail_positions": 33,
+        "decoded_different": 33,
+        "prefix_changes": 2,
+        "tail_changes": 2,
+        "both": 2,
+        "lost": 2,
+        "gained": 0,
+        "CC": {
+          "eligible": 240,
+          "correct": 237,
+          "missed": 3,
+          "accepted": 237,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": 33,
+          "tail_wrong": 0,
+          "tail_absent": 0
+        },
+        "MM": {
+          "eligible": 126,
+          "correct": 124,
+          "missed": 2,
+          "accepted": 167,
+          "wrong": 43,
+          "wrong_on_blends": 43,
+          "tail_hits": 31,
+          "tail_wrong": 0,
+          "tail_absent": 2
+        }
+      },
+      "forced": {
+        "cases": 3,
+        "tail_positions": 33,
+        "decoded_different": 0,
+        "prefix_changes": 0,
+        "tail_changes": 0,
+        "both": 0,
+        "lost": 0,
+        "gained": 0,
+        "CC": {
+          "eligible": 240,
+          "correct": 237,
+          "missed": 3,
+          "accepted": 237,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": 33,
+          "tail_wrong": 0,
+          "tail_absent": 0
+        },
+        "MM": {
+          "eligible": 126,
+          "correct": 126,
+          "missed": 0,
+          "accepted": 169,
+          "wrong": 43,
+          "wrong_on_blends": 43,
+          "tail_hits": 33,
+          "tail_wrong": 0,
+          "tail_absent": 0
+        }
+      }
+    },
+    "new": {
+      "ordinary": {
+        "cases": 8,
+        "tail_positions": 88,
+        "decoded_different": 88,
+        "prefix_changes": 11,
+        "tail_changes": 11,
+        "both": 6,
+        "lost": 14,
+        "gained": 0,
+        "CC": {
+          "eligible": 640,
+          "correct": 404,
+          "missed": 236,
+          "accepted": 404,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": 53,
+          "tail_wrong": 0,
+          "tail_absent": 35
+        },
+        "MM": {
+          "eligible": 336,
+          "correct": 195,
+          "missed": 141,
+          "accepted": 266,
+          "wrong": 71,
+          "wrong_on_blends": 71,
+          "tail_hits": 39,
+          "tail_wrong": 0,
+          "tail_absent": 49
+        }
+      },
+      "forced": {
+        "cases": 8,
+        "tail_positions": 88,
+        "decoded_different": 0,
+        "prefix_changes": 3,
+        "tail_changes": 0,
+        "both": 0,
+        "lost": 3,
+        "gained": 0,
+        "CC": {
+          "eligible": 640,
+          "correct": 388,
+          "missed": 252,
+          "accepted": 388,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": 45,
+          "tail_wrong": 0,
+          "tail_absent": 43
+        },
+        "MM": {
+          "eligible": 336,
+          "correct": 198,
+          "missed": 138,
+          "accepted": 263,
+          "wrong": 65,
+          "wrong_on_blends": 65,
+          "tail_hits": 42,
+          "tail_wrong": 0,
+          "tail_absent": 46
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": "fixed",
+      "scene": "courtyard",
+      "percent": 15,
+      "crf": 20,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          11
+        ],
+        "Cb": [
+          67,
+          11
+        ],
+        "Cr": [
+          68,
+          11
+        ],
+        "any": [
+          68,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 48,
+          "wrong": 6,
+          "wrong_on_blends": 6,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 48,
+          "wrong": 6,
+          "wrong_on_blends": 6,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "fixed",
+      "scene": "courtyard",
+      "percent": 15,
+      "crf": 20,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          0
+        ],
+        "Cb": [
+          67,
+          0
+        ],
+        "Cr": [
+          68,
+          0
+        ],
+        "any": [
+          68,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 48,
+          "wrong": 6,
+          "wrong_on_blends": 6,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 48,
+          "wrong": 6,
+          "wrong_on_blends": 6,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "fixed",
+      "scene": "weave",
+      "percent": 15,
+      "crf": 31,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          67,
+          11
+        ],
+        "Cb": [
+          64,
+          11
+        ],
+        "Cr": [
+          67,
+          11
+        ],
+        "any": [
+          67,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 45,
+          "wrong": 3,
+          "wrong_on_blends": 3,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 40,
+          "missed": 2,
+          "accepted": 43,
+          "wrong": 3,
+          "wrong_on_blends": 3,
+          "tail_hits": [
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70
+          ]
+        }
+      },
+      "prefix_changes": [
+        69,
+        70
+      ],
+      "tail_changes": [
+        69,
+        70
+      ],
+      "both": [
+        69,
+        70
+      ],
+      "lost": [
+        69,
+        70
+      ],
+      "gained": []
+    },
+    {
+      "group": "fixed",
+      "scene": "weave",
+      "percent": 15,
+      "crf": 31,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          67,
+          0
+        ],
+        "Cb": [
+          64,
+          0
+        ],
+        "Cr": [
+          67,
+          0
+        ],
+        "any": [
+          67,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 45,
+          "wrong": 3,
+          "wrong_on_blends": 3,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 45,
+          "wrong": 3,
+          "wrong_on_blends": 3,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "fixed",
+      "scene": "sorter",
+      "percent": 5,
+      "crf": 39,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          66,
+          11
+        ],
+        "Cb": [
+          66,
+          11
+        ],
+        "Cr": [
+          66,
+          11
+        ],
+        "any": [
+          66,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 77,
+          "missed": 3,
+          "accepted": 77,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 77,
+          "missed": 3,
+          "accepted": 77,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 76,
+          "wrong": 34,
+          "wrong_on_blends": 34,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 76,
+          "wrong": 34,
+          "wrong_on_blends": 34,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "fixed",
+      "scene": "sorter",
+      "percent": 5,
+      "crf": 39,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          66,
+          0
+        ],
+        "Cb": [
+          66,
+          0
+        ],
+        "Cr": [
+          66,
+          0
+        ],
+        "any": [
+          66,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 77,
+          "missed": 3,
+          "accepted": 77,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 77,
+          "missed": 3,
+          "accepted": 77,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 76,
+          "wrong": 34,
+          "wrong_on_blends": 34,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 42,
+          "missed": 0,
+          "accepted": 76,
+          "wrong": 34,
+          "wrong_on_blends": 34,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "dials-straight",
+      "percent": 15,
+      "crf": 31,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          11
+        ],
+        "Cb": [
+          68,
+          11
+        ],
+        "Cr": [
+          68,
+          11
+        ],
+        "any": [
+          68,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 59,
+          "missed": 21,
+          "accepted": 59,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 59,
+          "missed": 21,
+          "accepted": 59,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 31,
+          "missed": 11,
+          "accepted": 44,
+          "wrong": 13,
+          "wrong_on_blends": 13,
+          "tail_hits": [
+            69,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            70,
+            71
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 29,
+          "missed": 13,
+          "accepted": 42,
+          "wrong": 13,
+          "wrong_on_blends": 13,
+          "tail_hits": [
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72
+          ]
+        }
+      },
+      "prefix_changes": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "tail_changes": [
+        69,
+        72
+      ],
+      "both": [
+        69,
+        72
+      ],
+      "lost": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "dials-straight",
+      "percent": 15,
+      "crf": 31,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          0
+        ],
+        "Cb": [
+          68,
+          0
+        ],
+        "Cr": [
+          68,
+          0
+        ],
+        "any": [
+          68,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 60,
+          "missed": 20,
+          "accepted": 60,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 60,
+          "missed": 20,
+          "accepted": 60,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 32,
+          "missed": 10,
+          "accepted": 45,
+          "wrong": 13,
+          "wrong_on_blends": 13,
+          "tail_hits": [
+            69,
+            70,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            71
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 32,
+          "missed": 10,
+          "accepted": 45,
+          "wrong": 13,
+          "wrong_on_blends": 13,
+          "tail_hits": [
+            69,
+            70,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            71
+          ]
+        }
+      },
+      "prefix_changes": [
+        71
+      ],
+      "tail_changes": [],
+      "both": [],
+      "lost": [
+        71
+      ],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "dials-straight",
+      "percent": 5,
+      "crf": 39,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          11
+        ],
+        "Cb": [
+          68,
+          11
+        ],
+        "Cr": [
+          68,
+          11
+        ],
+        "any": [
+          68,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 38,
+          "missed": 42,
+          "accepted": 38,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            72,
+            75,
+            76,
+            77,
+            78
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            73,
+            74,
+            79
+          ]
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 35,
+          "missed": 45,
+          "accepted": 35,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            75,
+            78
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            76,
+            77,
+            79
+          ]
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 19,
+          "missed": 23,
+          "accepted": 23,
+          "wrong": 4,
+          "wrong_on_blends": 4,
+          "tail_hits": [
+            75,
+            76,
+            77,
+            78
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            79
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 17,
+          "missed": 25,
+          "accepted": 21,
+          "wrong": 4,
+          "wrong_on_blends": 4,
+          "tail_hits": [
+            75,
+            78
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            76,
+            77,
+            79
+          ]
+        }
+      },
+      "prefix_changes": [
+        72
+      ],
+      "tail_changes": [
+        72,
+        76,
+        77
+      ],
+      "both": [
+        72
+      ],
+      "lost": [
+        72,
+        76,
+        77
+      ],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "dials-straight",
+      "percent": 5,
+      "crf": 39,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          0
+        ],
+        "Cb": [
+          68,
+          0
+        ],
+        "Cr": [
+          68,
+          0
+        ],
+        "any": [
+          68,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 35,
+          "missed": 45,
+          "accepted": 35,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 35,
+          "missed": 45,
+          "accepted": 35,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 17,
+          "missed": 25,
+          "accepted": 20,
+          "wrong": 3,
+          "wrong_on_blends": 3,
+          "tail_hits": [
+            69,
+            70
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 17,
+          "missed": 25,
+          "accepted": 20,
+          "wrong": 3,
+          "wrong_on_blends": 3,
+          "tail_hits": [
+            69,
+            70
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "dials-turn",
+      "percent": 15,
+      "crf": 31,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          11
+        ],
+        "Cb": [
+          68,
+          11
+        ],
+        "Cr": [
+          68,
+          11
+        ],
+        "any": [
+          68,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 60,
+          "missed": 20,
+          "accepted": 60,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 60,
+          "missed": 20,
+          "accepted": 60,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 33,
+          "missed": 9,
+          "accepted": 47,
+          "wrong": 14,
+          "wrong_on_blends": 14,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 33,
+          "missed": 9,
+          "accepted": 47,
+          "wrong": 14,
+          "wrong_on_blends": 14,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "dials-turn",
+      "percent": 15,
+      "crf": 31,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          0
+        ],
+        "Cb": [
+          68,
+          0
+        ],
+        "Cr": [
+          68,
+          0
+        ],
+        "any": [
+          68,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 58,
+          "missed": 22,
+          "accepted": 58,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            77,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            76,
+            78
+          ]
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 58,
+          "missed": 22,
+          "accepted": 58,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            77,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            76,
+            78
+          ]
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 31,
+          "missed": 11,
+          "accepted": 45,
+          "wrong": 14,
+          "wrong_on_blends": 14,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            77,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            76,
+            78
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 31,
+          "missed": 11,
+          "accepted": 45,
+          "wrong": 14,
+          "wrong_on_blends": 14,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            77,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            76,
+            78
+          ]
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "dials-turn",
+      "percent": 5,
+      "crf": 39,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          11
+        ],
+        "Cb": [
+          68,
+          11
+        ],
+        "Cr": [
+          68,
+          11
+        ],
+        "any": [
+          68,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 32,
+          "missed": 48,
+          "accepted": 32,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 33,
+          "missed": 47,
+          "accepted": 33,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 15,
+          "missed": 27,
+          "accepted": 18,
+          "wrong": 3,
+          "wrong_on_blends": 3,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 15,
+          "missed": 27,
+          "accepted": 18,
+          "wrong": 3,
+          "wrong_on_blends": 3,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        }
+      },
+      "prefix_changes": [
+        69
+      ],
+      "tail_changes": [
+        69
+      ],
+      "both": [
+        69
+      ],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "dials-turn",
+      "percent": 5,
+      "crf": 39,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          0
+        ],
+        "Cb": [
+          68,
+          0
+        ],
+        "Cr": [
+          68,
+          0
+        ],
+        "any": [
+          68,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 27,
+          "missed": 53,
+          "accepted": 27,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 27,
+          "missed": 53,
+          "accepted": 27,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 15,
+          "missed": 27,
+          "accepted": 18,
+          "wrong": 3,
+          "wrong_on_blends": 3,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 15,
+          "missed": 27,
+          "accepted": 18,
+          "wrong": 3,
+          "wrong_on_blends": 3,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "slats-straight",
+      "percent": 15,
+      "crf": 31,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          11
+        ],
+        "Cb": [
+          68,
+          11
+        ],
+        "Cr": [
+          68,
+          11
+        ],
+        "any": [
+          68,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 38,
+          "missed": 4,
+          "accepted": 46,
+          "wrong": 8,
+          "wrong_on_blends": 8,
+          "tail_hits": [
+            69,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            70,
+            71,
+            72
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 38,
+          "missed": 4,
+          "accepted": 46,
+          "wrong": 8,
+          "wrong_on_blends": 8,
+          "tail_hits": [
+            69,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            70,
+            71,
+            72
+          ]
+        }
+      },
+      "prefix_changes": [
+        70,
+        71,
+        72
+      ],
+      "tail_changes": [],
+      "both": [],
+      "lost": [
+        70,
+        71,
+        72
+      ],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "slats-straight",
+      "percent": 15,
+      "crf": 31,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          0
+        ],
+        "Cb": [
+          68,
+          0
+        ],
+        "Cr": [
+          68,
+          0
+        ],
+        "any": [
+          68,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 39,
+          "missed": 3,
+          "accepted": 47,
+          "wrong": 8,
+          "wrong_on_blends": 8,
+          "tail_hits": [
+            69,
+            70,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            71,
+            72
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 39,
+          "missed": 3,
+          "accepted": 47,
+          "wrong": 8,
+          "wrong_on_blends": 8,
+          "tail_hits": [
+            69,
+            70,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            71,
+            72
+          ]
+        }
+      },
+      "prefix_changes": [
+        71,
+        72
+      ],
+      "tail_changes": [],
+      "both": [],
+      "lost": [
+        71,
+        72
+      ],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "slats-straight",
+      "percent": 5,
+      "crf": 39,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          65,
+          11
+        ],
+        "Cb": [
+          65,
+          11
+        ],
+        "Cr": [
+          65,
+          11
+        ],
+        "any": [
+          65,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 33,
+          "missed": 47,
+          "accepted": 33,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            72,
+            73
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            71,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 30,
+          "missed": 50,
+          "accepted": 30,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            71
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            70,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 15,
+          "missed": 27,
+          "accepted": 26,
+          "wrong": 11,
+          "wrong_on_blends": 11,
+          "tail_hits": [
+            69,
+            70,
+            72,
+            73
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            71,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 11,
+          "missed": 31,
+          "accepted": 22,
+          "wrong": 11,
+          "wrong_on_blends": 11,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        }
+      },
+      "prefix_changes": [
+        69,
+        71
+      ],
+      "tail_changes": [
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "both": [
+        69,
+        71
+      ],
+      "lost": [
+        69,
+        70,
+        72,
+        73
+      ],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "slats-straight",
+      "percent": 5,
+      "crf": 39,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          65,
+          0
+        ],
+        "Cb": [
+          65,
+          0
+        ],
+        "Cr": [
+          65,
+          0
+        ],
+        "any": [
+          65,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 28,
+          "missed": 52,
+          "accepted": 28,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 28,
+          "missed": 52,
+          "accepted": 28,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 12,
+          "missed": 30,
+          "accepted": 20,
+          "wrong": 8,
+          "wrong_on_blends": 8,
+          "tail_hits": [
+            69
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 12,
+          "missed": 30,
+          "accepted": 20,
+          "wrong": 8,
+          "wrong_on_blends": 8,
+          "tail_hits": [
+            69
+          ],
+          "tail_wrong": [],
+          "tail_absent": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "slats-turn",
+      "percent": 15,
+      "crf": 31,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          11
+        ],
+        "Cb": [
+          68,
+          11
+        ],
+        "Cr": [
+          68,
+          11
+        ],
+        "any": [
+          68,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 80,
+          "missed": 0,
+          "accepted": 80,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 41,
+          "missed": 1,
+          "accepted": 53,
+          "wrong": 12,
+          "wrong_on_blends": 12,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 41,
+          "missed": 1,
+          "accepted": 53,
+          "wrong": 12,
+          "wrong_on_blends": 12,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "slats-turn",
+      "percent": 15,
+      "crf": 31,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          68,
+          0
+        ],
+        "Cb": [
+          68,
+          0
+        ],
+        "Cr": [
+          68,
+          0
+        ],
+        "any": [
+          68,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 79,
+          "missed": 1,
+          "accepted": 79,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 79,
+          "missed": 1,
+          "accepted": 79,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 41,
+          "missed": 1,
+          "accepted": 51,
+          "wrong": 10,
+          "wrong_on_blends": 10,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 41,
+          "missed": 1,
+          "accepted": 51,
+          "wrong": 10,
+          "wrong_on_blends": 10,
+          "tail_hits": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "tail_wrong": [],
+          "tail_absent": []
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "slats-turn",
+      "percent": 5,
+      "crf": 39,
+      "force": false,
+      "keys": {
+        "C": [
+          0
+        ],
+        "M": [
+          0
+        ]
+      },
+      "different": {
+        "Y": [
+          65,
+          11
+        ],
+        "Cb": [
+          65,
+          11
+        ],
+        "Cr": [
+          65,
+          11
+        ],
+        "any": [
+          65,
+          11
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 22,
+          "missed": 58,
+          "accepted": 22,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 22,
+          "missed": 58,
+          "accepted": 22,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 11,
+          "missed": 31,
+          "accepted": 17,
+          "wrong": 6,
+          "wrong_on_blends": 6,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 11,
+          "missed": 31,
+          "accepted": 17,
+          "wrong": 6,
+          "wrong_on_blends": 6,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "new",
+      "scene": "slats-turn",
+      "percent": 5,
+      "crf": 39,
+      "force": true,
+      "keys": {
+        "C": [
+          0,
+          69
+        ],
+        "M": [
+          0,
+          69
+        ]
+      },
+      "different": {
+        "Y": [
+          65,
+          0
+        ],
+        "Cb": [
+          65,
+          0
+        ],
+        "Cr": [
+          65,
+          0
+        ],
+        "any": [
+          65,
+          0
+        ]
+      },
+      "streams": {
+        "CC": {
+          "eligible": 80,
+          "correct": 21,
+          "missed": 59,
+          "accepted": 21,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "CM": {
+          "eligible": 80,
+          "correct": 21,
+          "missed": 59,
+          "accepted": 21,
+          "wrong": 0,
+          "wrong_on_blends": 0,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MC": {
+          "eligible": 42,
+          "correct": 11,
+          "missed": 31,
+          "accepted": 17,
+          "wrong": 6,
+          "wrong_on_blends": 6,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        "MM": {
+          "eligible": 42,
+          "correct": 11,
+          "missed": 31,
+          "accepted": 17,
+          "wrong": 6,
+          "wrong_on_blends": 6,
+          "tail_hits": [],
+          "tail_wrong": [],
+          "tail_absent": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        }
+      },
+      "prefix_changes": [],
+      "tail_changes": [],
+      "both": [],
+      "lost": [],
+      "gained": []
+    }
+  ]
+}

@@ -18,6 +18,8 @@ The [short hold and skip tests](EXCURSION.md) exercise a final context check in 
 
 The [sequence recovery tests](SEQUENCE.md) compare bridge.7 with bridge.6 on compressed interruptions and replays. Both changes live in Rust. Rebuild the filter to pick them up. For bridge.6 use Rust revision `ad7ccc64f85477c69cb983ea6348d89f459e7707` and adapter revision `dff21f96d9a4e401f22357db84f49030d4476e78`.
 
+[After a blend](TAIL-CONTEXT.md), the same eleven decoded frames can have different match decisions when only their preceding pictures change. The study includes native PHAlign, PSNR and SSIM checks.
+
 ## Reproduce the build
 
 The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy, Make, a C compiler and a separate FFmpeg with FFV1, testsrc2 and libx264. From this branch of ffmpeg-phalign, use a new folder for each checkout.

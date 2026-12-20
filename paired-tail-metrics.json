@@ -1,0 +1,83 @@
+{
+  "fixed-rust-forward": {
+    "eligible": 732,
+    "correct": 724,
+    "missed": 8,
+    "accepted": 810,
+    "wrong": 86,
+    "wrong_on_blends": 86
+  },
+  "new-rust-forward": {
+    "eligible": 1952,
+    "correct": 1185,
+    "missed": 767,
+    "accepted": 1321,
+    "wrong": 136,
+    "wrong_on_blends": 136
+  },
+  "fixed-rust-reverse": {
+    "eligible": 732,
+    "correct": 724,
+    "missed": 8,
+    "accepted": 810,
+    "wrong": 86,
+    "wrong_on_blends": 86
+  },
+  "new-rust-reverse": {
+    "eligible": 1952,
+    "correct": 1185,
+    "missed": 767,
+    "accepted": 1321,
+    "wrong": 136,
+    "wrong_on_blends": 136
+  },
+  "fixed-native-forward": {
+    "eligible": 732,
+    "correct": 728,
+    "missed": 4,
+    "accepted": 940,
+    "wrong": 212,
+    "wrong_on_blends": 212
+  },
+  "new-native-forward": {
+    "eligible": 1952,
+    "correct": 498,
+    "missed": 1454,
+    "accepted": 558,
+    "wrong": 60,
+    "wrong_on_blends": 60
+  },
+  "fixed-native-reverse": {
+    "eligible": 732,
+    "correct": 728,
+    "missed": 4,
+    "accepted": 940,
+    "wrong": 212,
+    "wrong_on_blends": 212
+  },
+  "new-native-reverse": {
+    "eligible": 1952,
+    "correct": 498,
+    "missed": 1454,
+    "accepted": 558,
+    "wrong": 60,
+    "wrong_on_blends": 60
+  },
+  "fixed-rust-only": {
+    "only_correct": 2,
+    "only_wrong": 8
+  },
+  "fixed-native-only": {
+    "only_correct": 6,
+    "only_wrong": 134
+  },
+  "new-rust-only": {
+    "only_correct": 777,
+    "only_wrong": 88
+  },
+  "new-native-only": {
+    "only_correct": 90,
+    "only_wrong": 12
+  },
+  "native_asymmetric_files": 0
+}
