@@ -14,6 +14,24 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · When blending starts again
+
+[Blend and compression study](https://github.com/groovybits/ffmpeg-phalign/blob/3e0dc3ecade02aa4b789c07ea9a50d34ef14d40e/BLEND-GRID.md) · [Restart and alternating-frame tests](https://github.com/groovybits/ffmpeg-phalign/blob/3e0dc3ecade02aa4b789c07ea9a50d34ef14d40e/RESTART.md) · [Per-pair evidence](https://github.com/groovybits/ffmpeg-phalign/blob/3e0dc3ecade02aa4b789c07ea9a50d34ef14d40e/blend-restart.json)
+
+The Rust CLI and FFmpeg adapter agreed in both orders. The 48-encode H.264 comparison varied blend strength independently from compression. With no blending, the matcher recovered 556/640 pictures at CRF 31 and 236/640 at CRF 39, with zero wrong pairs in both groups. The set includes 32 encodes from the earlier study.
+
+We traced three lost matches to motion votes from earlier blended pictures. Discounting those votes recovered the three pairs. When blending restarted after a pause, the experiment increased wrong acceptances from 22 to 33 of 60 restart positions. We rejected the change. In separate timing controls, bridge.7 accepted zero pairs in 30 opposite-phase comparisons and recovered 400/400 on ten positive controls. These are generated examples. No matcher or default changed.
+
+[48-encode comparison](https://github.com/groovybits/ffmpeg-phalign/commit/c4e5651867771b9bea4b216c09f1419588d92cdb) · [Restart controls](https://github.com/groovybits/ffmpeg-phalign/commit/3e0dc3ecade02aa4b789c07ea9a50d34ef14d40e) · [Previous research entry](https://github.com/groovybits/ffmpeg-phalign/commit/e98effddfa3a734dec4eca20027a754275ab5a4a)
+
+To reproduce, start with a clean directory and follow the build instructions in the two linked studies at the revision below.
+
+```sh
+git clone https://github.com/groovybits/ffmpeg-phalign.git pause-tests
+git -C pause-tests switch --detach 3e0dc3ecade02aa4b789c07ea9a50d34ef14d40e
+cd pause-tests
+```
+
 ## December 20, 2026 · Matches after a blend
 
 [441fe65](https://github.com/groovybits/ffmpeg-phalign/commit/441fe65f98d59943f50099389142d168e8704bca) added the [generated scenes](https://github.com/groovybits/ffmpeg-phalign/blob/441fe65f98d59943f50099389142d168e8704bca/tail_scenes.py), [decoded-frame controls](https://github.com/groovybits/ffmpeg-phalign/blob/441fe65f98d59943f50099389142d168e8704bca/test_tail_context.py) and [downstream quality checks](https://github.com/groovybits/ffmpeg-phalign/blob/441fe65f98d59943f50099389142d168e8704bca/test_tail_metrics.py). [48f2851](https://github.com/groovybits/ffmpeg-phalign/commit/48f2851a82cda5603b2c74a9327034781fa3c4d9) linked the earlier source prerelease to its paired build.
