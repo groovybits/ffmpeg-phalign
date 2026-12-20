@@ -14,6 +14,23 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Checking the location and length of a missing run
+
+[Did one frame disappear?](https://github.com/groovybits/ffmpeg-phalign/blob/42a6242e8ce08740cbab4c308ef83b34a915227e/CUT-BOUNDARY.md) · [Rust probe](https://github.com/groovybits/ffmpeg-phalign/blob/42a6242e8ce08740cbab4c308ef83b34a915227e/cut_boundary.rs) · [Generate tests](https://github.com/groovybits/ffmpeg-phalign/blob/42a6242e8ce08740cbab4c308ef83b34a915227e/test_cut_boundary.py) · [200 result maps](https://github.com/groovybits/ffmpeg-phalign/blob/42a6242e8ce08740cbab4c308ef83b34a915227e/cut-boundary.jsonl) · [Totals](https://github.com/groovybits/ffmpeg-phalign/blob/42a6242e8ce08740cbab4c308ef83b34a915227e/cut-totals.json)
+
+Three deleted pictures and two repeats can look like one deletion. On 992 generated events, adjacent matches located 108. Checking nearby alternatives kept 14 additional correct locations and rejected 32 wrong proposals at a cost of one correct location. In total 122 events were located, none misplaced and 870 left open. The Rust CLI and FFmpeg filter agreed in both orders, missing 6,681/14,312 eligible pairs and accepting 80 wrong among 7,711. The diagnostic changed no exact pairs and lost none. Keep it separate from quality scoring.
+
+[Research commit](https://github.com/groovybits/ffmpeg-phalign/commit/42a6242e8ce08740cbab4c308ef83b34a915227e) · [Previous entry](https://github.com/groovybits/ffmpeg-phalign/commit/6ef84b646ec87eb0d3725be4bb0593102aa053bc)
+
+Check the recorded results with Git and Python 3.10 or newer. The study includes full rerun commands and prerequisites for Rust, NumPy, FFmpeg, libx264 and ffprobe.
+
+```sh
+git clone https://github.com/groovybits/ffmpeg-phalign.git cut-boundary-tests
+git -C cut-boundary-tests switch --detach 42a6242e8ce08740cbab4c308ef83b34a915227e
+cd cut-boundary-tests
+python3 -B verify_cut_boundary.py cut-boundary.jsonl
+```
+
 ## December 20, 2026 · Tracing frame rate and bit depth through FFmpeg
 
 [Which pictures survived?](https://github.com/groovybits/ffmpeg-phalign/blob/2433a5d9196ecb3c1570cfa18d9c67aea194ab38/SAMPLE-RELATIONS.md) · [Rust comparator](https://github.com/groovybits/ffmpeg-phalign/blob/2433a5d9196ecb3c1570cfa18d9c67aea194ab38/sample_relation.rs) · [16 generated tests](https://github.com/groovybits/ffmpeg-phalign/blob/2433a5d9196ecb3c1570cfa18d9c67aea194ab38/test_sample_relation.py) · [Per-frame results](https://github.com/groovybits/ffmpeg-phalign/blob/2433a5d9196ecb3c1570cfa18d9c67aea194ab38/sample-relations.json) · [OpenCV check](https://github.com/groovybits/ffmpeg-phalign/blob/2433a5d9196ecb3c1570cfa18d9c67aea194ab38/test_opencv_hash.py)
