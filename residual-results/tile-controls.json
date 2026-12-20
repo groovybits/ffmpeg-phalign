@@ -1,0 +1,1408 @@
+{
+  "totals": {
+    "clips": 60,
+    "correct": 2577,
+    "wrong": 0,
+    "eligible": 4800,
+    "correct_flagged_at_five": 0
+  },
+  "rows": [
+    {
+      "group": "clean",
+      "scene": "courtyard",
+      "left_crf": null,
+      "right_crf": 35,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 71,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 5,
+          "j": 5,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 9,
+          "j": 9,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 12,
+          "j": 12,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 13,
+          "j": 13,
+          "correct": true,
+          "span": 3,
+          "sign": 1
+        },
+        {
+          "i": 14,
+          "j": 14,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 16,
+          "j": 16,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 17,
+          "j": 17,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 21,
+          "j": 21,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 23,
+          "j": 23,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 25,
+          "j": 25,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 26,
+          "j": 26,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 31,
+          "j": 31,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 34,
+          "j": 34,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 36,
+          "j": 36,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 39,
+          "j": 39,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 41,
+          "j": 41,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 50,
+          "j": 50,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 51,
+          "j": 51,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 57,
+          "j": 57,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 60,
+          "j": 60,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 61,
+          "j": 61,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 66,
+          "j": 66,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 68,
+          "j": 68,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 69,
+          "j": 69,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 70,
+          "j": 70,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "courtyard",
+      "left_crf": null,
+      "right_crf": 41,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 13,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 3,
+          "j": 3,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "courtyard",
+      "left_crf": 18,
+      "right_crf": 34,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 74,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 3,
+          "j": 3,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 7,
+          "j": 7,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 10,
+          "j": 10,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 11,
+          "j": 11,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 12,
+          "j": 12,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 17,
+          "j": 17,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 23,
+          "j": 23,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 25,
+          "j": 25,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 26,
+          "j": 26,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 34,
+          "j": 34,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 35,
+          "j": 35,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 36,
+          "j": 36,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 39,
+          "j": 39,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 41,
+          "j": 41,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 42,
+          "j": 42,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 43,
+          "j": 43,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 45,
+          "j": 45,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 49,
+          "j": 49,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 50,
+          "j": 50,
+          "correct": true,
+          "span": 3,
+          "sign": 1
+        },
+        {
+          "i": 51,
+          "j": 51,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 57,
+          "j": 57,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 60,
+          "j": 60,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 61,
+          "j": 61,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 66,
+          "j": 66,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 68,
+          "j": 68,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 70,
+          "j": 70,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 74,
+          "j": 74,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 76,
+          "j": 76,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "courtyard",
+      "left_crf": 22,
+      "right_crf": 38,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 70,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 9,
+          "j": 9,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 12,
+          "j": 12,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 16,
+          "j": 16,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 17,
+          "j": 17,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 20,
+          "j": 20,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 21,
+          "j": 21,
+          "correct": true,
+          "span": 3,
+          "sign": 1
+        },
+        {
+          "i": 22,
+          "j": 22,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 32,
+          "j": 32,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 34,
+          "j": 34,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 36,
+          "j": 36,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 37,
+          "j": 37,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 39,
+          "j": 39,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 41,
+          "j": 41,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 42,
+          "j": 42,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 49,
+          "j": 49,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 51,
+          "j": 51,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 67,
+          "j": 67,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 68,
+          "j": 68,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 70,
+          "j": 70,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 71,
+          "j": 71,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "courtyard",
+      "left_crf": 26,
+      "right_crf": 40,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 35,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 5,
+          "j": 5,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 36,
+          "j": 36,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        },
+        {
+          "i": 39,
+          "j": 39,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "courtyard",
+      "left_crf": 30,
+      "right_crf": 42,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 6,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "glider",
+      "left_crf": null,
+      "right_crf": 35,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 50,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "glider",
+      "left_crf": null,
+      "right_crf": 41,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "glider",
+      "left_crf": 18,
+      "right_crf": 34,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 61,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "glider",
+      "left_crf": 22,
+      "right_crf": 38,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 22,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "glider",
+      "left_crf": 26,
+      "right_crf": 40,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 5,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "glider",
+      "left_crf": 30,
+      "right_crf": 42,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 5,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "sorter",
+      "left_crf": null,
+      "right_crf": 35,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 80,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "sorter",
+      "left_crf": null,
+      "right_crf": 41,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 67,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "sorter",
+      "left_crf": 18,
+      "right_crf": 34,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 80,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "sorter",
+      "left_crf": 22,
+      "right_crf": 38,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 79,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "sorter",
+      "left_crf": 26,
+      "right_crf": 40,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 75,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "sorter",
+      "left_crf": 30,
+      "right_crf": 42,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 59,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "canopy",
+      "left_crf": null,
+      "right_crf": 35,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "canopy",
+      "left_crf": null,
+      "right_crf": 41,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "canopy",
+      "left_crf": 18,
+      "right_crf": 34,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "canopy",
+      "left_crf": 22,
+      "right_crf": 38,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "canopy",
+      "left_crf": 26,
+      "right_crf": 40,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "canopy",
+      "left_crf": 30,
+      "right_crf": 42,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "weave",
+      "left_crf": null,
+      "right_crf": 35,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 80,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "weave",
+      "left_crf": null,
+      "right_crf": 41,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 4,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "weave",
+      "left_crf": 18,
+      "right_crf": 34,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 80,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "weave",
+      "left_crf": 22,
+      "right_crf": 38,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 73,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "weave",
+      "left_crf": 26,
+      "right_crf": 40,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 35,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "weave",
+      "left_crf": 30,
+      "right_crf": 42,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "shapes",
+      "left_crf": null,
+      "right_crf": 35,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 80,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 20,
+          "j": 20,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 22,
+          "j": 22,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 32,
+          "j": 32,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 44,
+          "j": 44,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 45,
+          "j": 45,
+          "correct": true,
+          "span": 1,
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "shapes",
+      "left_crf": null,
+      "right_crf": 41,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 76,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "shapes",
+      "left_crf": 18,
+      "right_crf": 34,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 80,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 23,
+          "j": 23,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 62,
+          "j": 62,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 68,
+          "j": 68,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "shapes",
+      "left_crf": 22,
+      "right_crf": 38,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 80,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "shapes",
+      "left_crf": 26,
+      "right_crf": 40,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 77,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "shapes",
+      "left_crf": 30,
+      "right_crf": 42,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 60,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "zoom",
+      "left_crf": null,
+      "right_crf": 35,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 78,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "zoom",
+      "left_crf": null,
+      "right_crf": 41,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 51,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "zoom",
+      "left_crf": 18,
+      "right_crf": 34,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 80,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "zoom",
+      "left_crf": 22,
+      "right_crf": 38,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 79,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "zoom",
+      "left_crf": 26,
+      "right_crf": 40,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 50,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "zoom",
+      "left_crf": 30,
+      "right_crf": 42,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 38,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "spiral",
+      "left_crf": null,
+      "right_crf": 35,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 78,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "spiral",
+      "left_crf": null,
+      "right_crf": 41,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "spiral",
+      "left_crf": 18,
+      "right_crf": 34,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 80,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "spiral",
+      "left_crf": 22,
+      "right_crf": 38,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 41,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "spiral",
+      "left_crf": 26,
+      "right_crf": 40,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 6,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "spiral",
+      "left_crf": 30,
+      "right_crf": 42,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "dials",
+      "left_crf": null,
+      "right_crf": 35,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 44,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "dials",
+      "left_crf": null,
+      "right_crf": 41,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 11,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "dials",
+      "left_crf": 18,
+      "right_crf": 34,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 43,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "dials",
+      "left_crf": 22,
+      "right_crf": 38,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 39,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "dials",
+      "left_crf": 26,
+      "right_crf": 40,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 39,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 9,
+          "j": 9,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 37,
+          "j": 37,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 41,
+          "j": 41,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        },
+        {
+          "i": 73,
+          "j": 73,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "dials",
+      "left_crf": 30,
+      "right_crf": 42,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 8,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 69,
+          "j": 69,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "slats",
+      "left_crf": null,
+      "right_crf": 35,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 61,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "slats",
+      "left_crf": null,
+      "right_crf": 41,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 4,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 51,
+          "j": 51,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "slats",
+      "left_crf": 18,
+      "right_crf": 34,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 74,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "group": "clean",
+      "scene": "slats",
+      "left_crf": 22,
+      "right_crf": 38,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 53,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 28,
+          "j": 28,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "slats",
+      "left_crf": 26,
+      "right_crf": 40,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 34,
+      "wrong": 0,
+      "alerts": [
+        {
+          "i": 31,
+          "j": 31,
+          "correct": true,
+          "span": 1,
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "group": "clean",
+      "scene": "slats",
+      "left_crf": 30,
+      "right_crf": 42,
+      "keyframe": false,
+      "mix": 0,
+      "eligible": 80,
+      "correct": 9,
+      "wrong": 0,
+      "alerts": []
+    }
+  ]
+}

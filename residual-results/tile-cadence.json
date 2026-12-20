@@ -1,0 +1,570 @@
+{
+  "totals": {
+    "drop_fifth": {
+      "clips": 20,
+      "flagged_correct": 0,
+      "flagged_wrong": 0,
+      "eligible": 1280,
+      "correct": 786,
+      "wrong": 0
+    },
+    "even": {
+      "clips": 20,
+      "flagged_correct": 0,
+      "flagged_wrong": 0,
+      "eligible": 800,
+      "correct": 135,
+      "wrong": 0
+    },
+    "gap": {
+      "clips": 20,
+      "flagged_correct": 0,
+      "flagged_wrong": 0,
+      "eligible": 1040,
+      "correct": 876,
+      "wrong": 0
+    }
+  },
+  "rows": [
+    {
+      "scene": "courtyard",
+      "pattern": "drop_fifth",
+      "crf": 27,
+      "eligible": 64,
+      "correct": 53,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "courtyard",
+      "pattern": "drop_fifth",
+      "crf": 36,
+      "eligible": 64,
+      "correct": 11,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "courtyard",
+      "pattern": "even",
+      "crf": 27,
+      "eligible": 40,
+      "correct": 14,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "courtyard",
+      "pattern": "even",
+      "crf": 36,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "courtyard",
+      "pattern": "gap",
+      "crf": 27,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "courtyard",
+      "pattern": "gap",
+      "crf": 36,
+      "eligible": 52,
+      "correct": 47,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "glider",
+      "pattern": "drop_fifth",
+      "crf": 27,
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "glider",
+      "pattern": "drop_fifth",
+      "crf": 36,
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "glider",
+      "pattern": "even",
+      "crf": 27,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "glider",
+      "pattern": "even",
+      "crf": 36,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "glider",
+      "pattern": "gap",
+      "crf": 27,
+      "eligible": 52,
+      "correct": 44,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "glider",
+      "pattern": "gap",
+      "crf": 36,
+      "eligible": 52,
+      "correct": 11,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "sorter",
+      "pattern": "drop_fifth",
+      "crf": 27,
+      "eligible": 64,
+      "correct": 64,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "sorter",
+      "pattern": "drop_fifth",
+      "crf": 36,
+      "eligible": 64,
+      "correct": 64,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "sorter",
+      "pattern": "even",
+      "crf": 27,
+      "eligible": 40,
+      "correct": 21,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "sorter",
+      "pattern": "even",
+      "crf": 36,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "sorter",
+      "pattern": "gap",
+      "crf": 27,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "sorter",
+      "pattern": "gap",
+      "crf": 36,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "canopy",
+      "pattern": "drop_fifth",
+      "crf": 27,
+      "eligible": 64,
+      "correct": 27,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "canopy",
+      "pattern": "drop_fifth",
+      "crf": 36,
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "canopy",
+      "pattern": "even",
+      "crf": 27,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "canopy",
+      "pattern": "even",
+      "crf": 36,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "canopy",
+      "pattern": "gap",
+      "crf": 27,
+      "eligible": 52,
+      "correct": 49,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "canopy",
+      "pattern": "gap",
+      "crf": 36,
+      "eligible": 52,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "weave",
+      "pattern": "drop_fifth",
+      "crf": 27,
+      "eligible": 64,
+      "correct": 64,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "weave",
+      "pattern": "drop_fifth",
+      "crf": 36,
+      "eligible": 64,
+      "correct": 64,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "weave",
+      "pattern": "even",
+      "crf": 27,
+      "eligible": 40,
+      "correct": 22,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "weave",
+      "pattern": "even",
+      "crf": 36,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "weave",
+      "pattern": "gap",
+      "crf": 27,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "weave",
+      "pattern": "gap",
+      "crf": 36,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "shapes",
+      "pattern": "drop_fifth",
+      "crf": 27,
+      "eligible": 64,
+      "correct": 64,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "shapes",
+      "pattern": "drop_fifth",
+      "crf": 36,
+      "eligible": 64,
+      "correct": 55,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "shapes",
+      "pattern": "even",
+      "crf": 27,
+      "eligible": 40,
+      "correct": 39,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "shapes",
+      "pattern": "even",
+      "crf": 36,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "shapes",
+      "pattern": "gap",
+      "crf": 27,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "shapes",
+      "pattern": "gap",
+      "crf": 36,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "zoom",
+      "pattern": "drop_fifth",
+      "crf": 27,
+      "eligible": 64,
+      "correct": 60,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "zoom",
+      "pattern": "drop_fifth",
+      "crf": 36,
+      "eligible": 64,
+      "correct": 31,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "zoom",
+      "pattern": "even",
+      "crf": 27,
+      "eligible": 40,
+      "correct": 19,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "zoom",
+      "pattern": "even",
+      "crf": 36,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "zoom",
+      "pattern": "gap",
+      "crf": 27,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "zoom",
+      "pattern": "gap",
+      "crf": 36,
+      "eligible": 52,
+      "correct": 42,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "spiral",
+      "pattern": "drop_fifth",
+      "crf": 27,
+      "eligible": 64,
+      "correct": 64,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "spiral",
+      "pattern": "drop_fifth",
+      "crf": 36,
+      "eligible": 64,
+      "correct": 50,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "spiral",
+      "pattern": "even",
+      "crf": 27,
+      "eligible": 40,
+      "correct": 1,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "spiral",
+      "pattern": "even",
+      "crf": 36,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "spiral",
+      "pattern": "gap",
+      "crf": 27,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "spiral",
+      "pattern": "gap",
+      "crf": 36,
+      "eligible": 52,
+      "correct": 49,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "dials",
+      "pattern": "drop_fifth",
+      "crf": 27,
+      "eligible": 64,
+      "correct": 57,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "dials",
+      "pattern": "drop_fifth",
+      "crf": 36,
+      "eligible": 64,
+      "correct": 2,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "dials",
+      "pattern": "even",
+      "crf": 27,
+      "eligible": 40,
+      "correct": 12,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "dials",
+      "pattern": "even",
+      "crf": 36,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "dials",
+      "pattern": "gap",
+      "crf": 27,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "dials",
+      "pattern": "gap",
+      "crf": 36,
+      "eligible": 52,
+      "correct": 27,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "slats",
+      "pattern": "drop_fifth",
+      "crf": 27,
+      "eligible": 64,
+      "correct": 56,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "slats",
+      "pattern": "drop_fifth",
+      "crf": 36,
+      "eligible": 64,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "slats",
+      "pattern": "even",
+      "crf": 27,
+      "eligible": 40,
+      "correct": 7,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "slats",
+      "pattern": "even",
+      "crf": 36,
+      "eligible": 40,
+      "correct": 0,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "slats",
+      "pattern": "gap",
+      "crf": 27,
+      "eligible": 52,
+      "correct": 52,
+      "wrong": 0,
+      "alerts": []
+    },
+    {
+      "scene": "slats",
+      "pattern": "gap",
+      "crf": 36,
+      "eligible": 52,
+      "correct": 35,
+      "wrong": 0,
+      "alerts": []
+    }
+  ]
+}

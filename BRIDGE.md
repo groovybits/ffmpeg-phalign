@@ -26,6 +26,8 @@ The [sequence recovery tests](SEQUENCE.md) compare bridge.7 with bridge.6 on com
 
 [When compression erases a difference](RESIDUAL.md) compares clean and blended pictures across a whole decoded clip. It includes counterexamples to a proposed three-picture recovery rule.
 
+[Regional motion checks](TILE-MOTION.md) test warnings over several frames, including two lossy streams, changing cadence and a 28-picture gap.
+
 ## Reproduce the build
 
 The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy, Make, a C compiler and a separate FFmpeg with FFV1, testsrc2 and libx264. From this branch of ffmpeg-phalign, use a new folder for each checkout.
