@@ -8,6 +8,8 @@ FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and 
 
 ## Accuracy options
 
+[Two clocks in one picture](TWO-CLOCKS.md) documents false matches when graphics and the background update at different rates. The local motion check remains an experiment.
+
 [Replay screening](REPLAYS.md) · Enable `guard_replays=1` with bridge.9 to withhold ambiguous pairs before sending pictures downstream. The option is off by default. The earlier scene-only build used Rust revision `2babddc4444146a2c67f782b36a7a01033057fb1`.
 
 [Shot and repeat study](SCENES.md) · Enable `scenes=1` with bridge.8 to mark recurring shots and inspect possible extra segments. This preserves the frame map.
