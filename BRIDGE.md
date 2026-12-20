@@ -30,6 +30,8 @@ The [sequence recovery tests](SEQUENCE.md) compare bridge.7 with bridge.6 on com
 
 [Searching both sampling phases](STRIDE.md) improves the timing search in two-to-one clips. Blended controls rule out directly accepting the extra pairs.
 
+[A nine-group timing window](PHASE-WINDOW.md) compares the surviving phase at actual 60/30 timestamps. The Rust diagnostic leaves frame maps unchanged.
+
 ## Reproduce the build
 
 The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy, Make, a C compiler and a separate FFmpeg with FFV1, testsrc2 and libx264. From this branch of ffmpeg-phalign, use a new folder for each checkout.
