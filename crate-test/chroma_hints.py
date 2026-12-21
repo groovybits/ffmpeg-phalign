@@ -41,44 +41,66 @@ def residual(a, b):
     return int(np.abs(x-y).max()), gap
 
 
-def gates(raw, matches):
-    """Three independent rejection masks. At most seven neighboring residual maps."""
+def gates(raw, matches, *, temporal=False):
+    """Original and optional temporal checks on at most seven nearby pairs."""
     @lru_cache(maxsize=7)
     def masks(i, j):
         peak, gap = residual(raw[0][i], raw[1][j])
         wide = pool(np.pad(gap, ((0, 0), (6, 6), (6, 6)), mode='edge'), 13, np.maximum)
-        return peak, int(gap.max()), gap >= 8*9, wide
+        return peak, int(gap.max()), gap, wide
 
     rejected = dict(direct=set(), local=set(), track=set())
+    if temporal:
+        rejected.update(level=set(), peak=set(), both=set(), combined=set())
     order = sorted(matches)
     assert all(p < i and q < j for (p, q), (i, j) in zip(order, order[1:]))
     for k, (i, j) in enumerate(order):
-        peak, excursion, weak, _ = masks(i, j)
+        peak, excursion, gap, _ = masks(i, j)
         if peak >= 24*9:
             rejected['direct'].add((i, j))
         if excursion >= 18*9:
             rejected['local'].add((i, j))
         if excursion < 8*9:
             continue
+        weak = gap >= 8*9
         votes = np.zeros_like(weak, dtype=np.uint8)
+        if temporal:
+            before = np.zeros_like(gap)
+            after = np.zeros_like(gap)
         strong = np.zeros_like(weak)
         for p, q in order[max(0, k-3):k+4]:
             if max(abs(i-p), abs(j-q)) <= 3:
                 nearby = masks(p, q)[3]
+                if temporal and p != i:
+                    side = before if p < i else after
+                    np.maximum(side, nearby, out=side)
                 votes += nearby >= 14*9
                 strong |= nearby >= 18*9
-        if np.any(weak & strong & (votes >= 3)):
+        track = weak & strong & (votes >= 3)
+        if np.any(track):
             rejected['track'].add((i, j))
+        if temporal:
+            # Keep a strong isolated pulse. A weaker sustained mark needs a
+            # same-sign, same-plane vote on *each* side of this position.
+            level = gap >= 24*9
+            both = level | (track & (before >= 14*9) & (after >= 14*9))
+            # A local shoulder of a larger change can be coding residue.
+            # Use the value at the actual patch, not a spatially pooled center.
+            prominent = 3*gap >= 2*np.maximum(before, after)
+            for key, mask in [('level', level), ('peak', level & prominent),
+                              ('both', both), ('combined', both & prominent)]:
+                if np.any(mask):
+                    rejected[key].add((i, j))
     masks.cache_clear()
     return rejected
 
 
-def trial(args, case):
+def trial(args, case, *, temporal=False, gop=None, oracle=False):
     from test_replays import decode
     label, crf, left, right, ids, x, y, modified = case
     with TemporaryDirectory() as folder:
         root = Path(folder)
-        paths = [encode(root, 'a', left, x, 20), encode(root, 'b', right, y, crf)]
+        paths = [encode(root, 'a', left, x, 20), encode(root, 'b', right, y, crf, gop=gop)]
         raw = [decode(p) for p in paths]
         assert list(map(len, raw)) == [len(left), len(right)]
         rows, slots = measure(args, paths, raw, root/'f')
@@ -88,8 +110,8 @@ def trial(args, case):
             assert rows[key] == reverse(back[key]), (label, crf, key)
         fixed, extra = rows['rust'], rows['sound']
         assert not fixed & extra
-        flags = gates(raw, fixed | extra)
-        inverse = gates(raw[::-1], back['rust'] | back['sound'])
+        flags = gates(raw, fixed | extra, temporal=temporal)
+        inverse = gates(raw[::-1], back['rust'] | back['sound'], temporal=temporal)
         for key, rejects in flags.items():
             assert rejects == reverse(inverse[key]), (label, crf, key)
 
@@ -115,6 +137,17 @@ def trial(args, case):
         # Counterfactual only. Also quantify potential damage on the fixed map.
         out[key] = dict(remaining=count(extra-veto), rejected=count(extra & veto),
                         fixed_flagged=count(fixed & veto), lost_protected=len(losses & veto))
+    if oracle:
+        # An independent visibility check on *known* correspondences. Never
+        # feed these positions into the matcher or the proposal experiment.
+        full = {(i, j) for j, i in enumerate(ids)}
+        assert len(full) == len(gold) + len(modified)
+        visible = gates(raw, full, temporal=temporal)
+        mirrored = gates(raw[::-1], reverse(full), temporal=temporal)
+        out['known'] = {}
+        for key, veto in visible.items():
+            assert veto == reverse(mirrored[key])
+            out['known'][key] = count(veto)
     return out
 
 

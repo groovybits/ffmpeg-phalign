@@ -193,3 +193,58 @@ for rule in ('direct', 'local', 'track'):
     print(rule, kept[0], lost[0], lost[2], kept[2])
 PY
 ```
+
+## Distinguishing a color pulse from compression residue
+
+A small graphic can change one source picture while the compressed video shows differences in its neighbors too. Counting nearby changes can then flag an unedited picture and miss the actual pulse. This [experiment](pulse_hints.py) compares four additional rules with the earlier Track check. It leaves the Rust matcher, native filter and quality scores unchanged.
+
+Use Python 3.10 or newer with assertions enabled, NumPy, FFmpeg with libx264 and the [pinned programs above](#run-the-comparison). Set `CLI` to the FrameAlign executable and `FF` to the patched FFmpeg executable. Run from the repository root with a new output folder.
+
+```sh
+mkdir pulse-results
+for group in controls curved vertical phase fresh; do
+    python3 -B crate-test/pulse_hints.py ../test-filter "$CLI" "$FF" "$group" > "pulse-results/$group.jsonl" || exit 1
+done
+python3 -B crate-test/pulse_report.py pulse-results
+```
+
+[The report](pulse_report.py) checks nine rule boundaries, group sizes, reversals on the boundary cases and proposal counts. The generator independently checks both input orders, original timestamps, picture indices, hash distances, steps across gaps, gap hints and decoded picture bytes between the CLI and Rust-backed FFmpeg filter. Native PHAlign runs separately. Counts below use each comparison once. The same source is reused across encodes. The original pulse at the default GOP also appears in the vertical group, so the tables are separate.
+
+**What the detector sees.** Measure the [local chroma excursion](#can-nearby-color-changes-identify-a-small-overlay) at each 3 × 3 patch. Compare only excursions of the same sign and color plane, within six chroma samples along each axis and three pictures on both timelines. Store up to seven pairs of residual maps for this check. The test harness decodes the complete short clips.
+
+* **Level** requires an excursion of at least 24 code values.
+* **Peak** adds a prominence test. The current excursion must reach at least two thirds of the largest nearby excursion in another pair. This allows an isolated flash while suppressing weaker changes near it.
+* **Both** flags a Level excursion or a Track excursion with a vote of at least 14 codes on each side in time.
+* **Combined** applies the prominence test to Both.
+
+**Known positions.** Only after testing the observed map and proposals in both orders, repeat the color checks on the complete edit map. This isolates the detector from missing correspondences. The `known` vectors measure flags, including their false positives. No known positions feed the search.
+
+In the phase test the same 18 tiny Cb marks move one picture later. Both phases use the default H.264 GOP, a 12-picture limit and all-intra encoding at CRF 30. Across those six comparisons, Track caught 23/108 stamps and flagged 78/432 unmodified pictures. Level caught 108/108 with 15 false flags. Peak caught 108/108 with zero false flags. All-intra coding alone did not solve the problem. Track missed all 36 intra-coded stamps, while Peak found all of them.
+
+We froze the rules before testing a new low-motion scene with two crossing traces, a moving graphic shared by both versions and a six-picture deletion. Five variants at CRF 28 and 36 used the default GOP and a 15-picture limit. The graphic, stamp colors, locations, dimensions and spacing differ from the phase test.
+
+| Fresh cases at known positions | Modified | Track detected | Peak detected | Unmodified | Track false flags | Peak false flags |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strong isolated Cb or Cr pulses | 104 | 25 | 104 | 616 | 82 | 8 |
+| Weak isolated Cr pulses | 52 | 0 | 0 | 308 | 0 | 1 |
+| Sustained Cr mark | 132 | 132 | 123 | 228 | 4 | 0 |
+| Shared graphic alone | 0 | 0 | 0 | 360 | 0 | 1 |
+| All 20 fresh comparisons | 288 | 157 | 227 | 1,512 | 86 | 10 |
+
+All ten Peak false flags occurred at CRF 36. Level detected nine more marked pictures overall but flagged 22 unmodified pictures. On the earlier curved motion cases, Both caught 32 of 40 extra moving marks while Peak caught only 14. Prominence helps isolated pulses but can hide real changes within a sustained run.
+
+**Actual maps and proposed additions.** On the 20 fresh comparisons the Rust paths found 1,051/1,512 unique unmodified pairs, missing 461. Their 1,223 accepted pairs included 172 modified pictures at the correct time and zero wrong indices. Native PHAlign found 420 unique pairs, missed 1,092 and aligned 40 modified pictures with zero wrong indices in 460 accepted pairs. These are synthetic stress cases. Correct timing alone does not establish identical content.
+
+The [two-candidate search](#protecting-visual-matches-when-sound-edits-arrive-late) proposed another 271 unique unmodified pairs and 73 modified pictures. No proposal had a wrong index or ambiguous copy. Each row tests a separate rule on those same proposals.
+
+| Diagnostic | Correct proposals lost | Modified proposals caught | Modified proposals left | Correct pairs lost if also applied to the existing Rust map |
+| --- | ---: | ---: | ---: | ---: |
+| Track | 12 | 44 | 29 | 48 |
+| Level | 9 | 62 | 11 | 8 |
+| Peak | 6 | 61 | 12 | 3 |
+| Both | 14 | 62 | 11 | 26 |
+| Combined | 6 | 61 | 12 | 7 |
+
+Peak retained 265 correct additions, but eleven weak pulses and one sustained mark also survived. With the shipped map held fixed that would leave 196 missed unique pairs. None of the additions is admitted for scoring. On the earlier 66 comparisons Peak retained all 800 correct additions, including the two late-audio recoveries and the position immediately before the burst. It still left ambiguous copies and modified pictures.
+
+Use the report's `flagged` field for rejected additions and `fixed flagged` for the separate effect on shipped pairs. The [six vector fields](#protecting-visual-matches-when-sound-edits-arrive-late) keep ambiguity, changes and wrong timing distinct. Encoder versions can affect these counts.

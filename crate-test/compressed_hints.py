@@ -61,13 +61,14 @@ def cases(scene):
             yield label, splice, pcm, pcm[base[:cut] + base[cut+8:]]
 
 
-def encode(folder, name, frames, pcm, crf):
+def encode(folder, name, frames, pcm, crf, *, gop=None):
     from test_audioalign import wav, run
     path = folder/(name+'.mkv')
     audio = wav(folder/(name+'.wav'), pcm.ravel())
     run(['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-s', '256x144', '-pix_fmt',
          'yuv420p', '-r', '30', '-i', '-', '-i', audio, '-map', '0:v', '-map', '1:a',
          '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', str(crf),
+         *([] if gop is None else ['-g', str(gop), '-sc_threshold', '0']),
          '-c:a', 'pcm_s16le', path], frames.tobytes())
     return path
 
