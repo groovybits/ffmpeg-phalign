@@ -93,3 +93,34 @@ The script prints each proposal set separately from the shipped map. Triples cou
 Relative to video proposals alone, unrestricted sound gained 38 and displaced 238 correct candidates in the first group. Requiring support at both ends gained 17 and displaced two on confirmation. It left 437 misses. With a joint cut, the wait for a correct pair fell from 11 delivery positions to zero and one at the two compression levels. With a late sound cut the wait rose from 11 to 12 and 13. Both losses were there.
 
 With a moving ticker every frame was modified. Existing Rust and native paths respectively reported 125 and 124 time correspondences in the first group and 66 and 62 in confirmation. No extra verified proposals passed on these controls. These are related synthetic tests. No production matcher or scoring settings changed. Test preserving the visual proposal during disagreements before considering the shared core.
+
+## Protecting visual matches when sound edits arrive late
+
+Use the same pinned programs, full FFmpeg, Python and NumPy as the compressed comparison. In [the two-candidate test](dual_hints.py), the first command repeats the previous 24 diagonal cases with both new strategies. The second runs 22 generated challenges on a curved motion path. All inputs are temporary.
+
+```sh
+python3 -B crate-test/dual_hints.py ../test-filter "$CLI" "$FF"
+python3 -B crate-test/dual_hints.py ../test-filter "$CLI" "$FF" --fresh
+```
+
+Each direction keeps the first video choice. Where a distinct alternative fits, the video strategy tries the offset at the opposite locked picture or an unused adjacent position. The audio strategy gives that slot to a unique different acoustic hint when available. Both apply the same visual checks. Only reciprocal candidates that preserve the existing order and every verified first choice can be added. These are experimental proposals. The shipped CLI and FFmpeg scoring paths are unchanged.
+
+**Prior diagonal cases.** The earlier two losses were one position (A49/B41, zero-based) at CRF 31 and 37 when sound changed 12 pictures late. Both two-candidate strategies retained that position at both compression levels. The wait for a uniquely correct picture after the edit fell from 12 and 13 delivery positions under the previous substitution rule to zero and one. Across 22 ordinary comparisons, each strategy had 2,034 first and 2,020 second slots across both directions. Sound redirected 200 second slots and gained no correct pairs over the visual alternative. Both added 469 unique pairs with zero errors or first-choice losses. Neither added a pair on two additional moving ticker tests.
+
+| Measurement | Earlier diagonal cases | Fresh curved motion cases |
+|---|---:|---:|
+| Eligible unique pairs | 1,866 | 1,434 |
+| Native PHAlign correct | 682 | 522 |
+| Shipped Rust correct | 1,043 | 798 |
+| Rust plus one visual proposal | 1,414 | 1,048 |
+| Rust plus previous corroborated substitution | 1,429 | 1,063 |
+| Rust plus either two-candidate strategy | 1,512 | 1,073 |
+| Missed unique pairs with two candidates | 354 | 361 |
+
+**New challenges.** H.264 CRF 29 and 38 cover unmodified pictures, single and double cuts, late sound, 5% and 25% blends, a dissolve, exact loops in one or both streams, and small moving marks in luma or chroma. Each strategy had 2,204 first and 2,198 second slots. No acoustic proposal differed from the visual fallback in this group. The comparison therefore cannot establish a general benefit from audio. Candidate budgets exclude audio extraction cost.
+
+The two slots proposed 414 pairs beyond the shipped map. Of those, 275 were uniquely correct, 77 modified and 62 ambiguous. None had the wrong source time. The 77 modified proposals include 40 chroma marks, three luma marks, 14 weak blends, ten quarter blends and ten dissolves. All 62 repeated pictures were at the intended position but had indistinguishable copies. The original Rust and native maps also contained 169 and 116 modified correspondences respectively. Exclude these from exact-picture recall. No primary choices were lost, but 139/414 additions (33.57%) cannot be counted as exact. The second slot alone added 25 unique pairs and 16 modified pictures beyond the first slot. Those 16 of 41 additions (39.02%) keep the experiment outside quality scoring.
+
+Each JSON row gives separate counts for the installed paths and additional proposals. Each six-value array gives uniquely correct, wrong-time unmodified, modified, ambiguous, wrong copies within ambiguity, and shifted positions within modifications. Only the first four counts are disjoint. The slots array gives primary, additional and audio-redirected counts across both directions. Position counts include both compression levels and recurring footage across variants. Each input order counts once for parity and the pair totals count only one direction. The CLI and Rust-backed filter agreed on original indices, timestamps, distances, steps and decoded picture bytes in both directions. Native maps agreed across directions here.
+
+Next test a chroma residual check and repeated-content exclusion independently, then test weak blends against neighboring pictures. Require unchanged correct pairs and no extra modified, ambiguous or wrong-time matches before considering the shared core.
