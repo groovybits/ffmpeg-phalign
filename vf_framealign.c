@@ -46,6 +46,17 @@ extern int32_t framealign_batch_v2(const uint8_t *a, size_t na, const uint8_t *b
                                   SceneMark *left_marks, SceneMark *right_marks);
 #endif
 
+#ifdef FRAMEALIGN_TRACE
+typedef struct GapHint {
+    uint32_t reference, candidate, distance, tier, scene_peer, scope;
+    uint32_t left_step, right_step, run, phase_milli, center_sad, ring_sad;
+} GapHint;
+extern int32_t framealign_batch_v3(const uint8_t *a, size_t na, const uint8_t *b,
+                                  size_t nb, const int64_t *apos, const int64_t *bpos,
+                                  uint32_t flags, Match *out, size_t capacity,
+                                  SceneMark *left_marks, SceneMark *right_marks, GapHint *hints);
+#endif
+
 typedef struct Input {
     AVFrame *frames[LIMIT];
     int64_t pts_us[LIMIT];
@@ -59,6 +70,9 @@ typedef struct Input {
 typedef struct FrameAlignContext {
     const AVClass *class;
     int relock, texture, blend_guard, context, scenes, guard_replays, guard_chroma;
+#ifdef FRAMEALIGN_TRACE
+    int trace_gaps;
+#endif
     Input in[2];
     Match matches[LIMIT];
     int prepared, count, next;
@@ -68,6 +82,11 @@ typedef struct FrameAlignContext {
 static const AVOption framealign_options[] = {
 #ifndef FRAMEALIGN_LEGACY_ABI
 #ifndef FRAMEALIGN_NO_CHROMA
+#ifdef FRAMEALIGN_TRACE
+    { "trace_gaps", "Log unscored timing candidates for review without changing either output",
+      offsetof(FrameAlignContext, trace_gaps), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#endif
     { "guard_chroma", "Withhold persistent color timing conflicts",
       offsetof(FrameAlignContext, guard_chroma), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
@@ -202,6 +221,36 @@ static int prepare(AVFilterContext *ctx)
         if (!a->marks || !b->marks)
             return AVERROR(ENOMEM);
     }
+#ifdef FRAMEALIGN_TRACE
+    if (s->trace_gaps && a->count && b->count) {
+        const int capacity = FFMIN(a->count, b->count);
+        GapHint *hints = av_calloc(capacity, sizeof(*hints));
+        int n = 0;
+        if (!hints)
+            return AVERROR(ENOMEM);
+        s->count = framealign_batch_v3(a->features, a->count, b->features, b->count,
+                                       a->pts_us, b->pts_us, flags, s->matches, capacity,
+                                       a->marks, b->marks, hints);
+        for (; s->count >= 0 && n < capacity && hints[n].tier; n++) {
+            const GapHint *h = &hints[n];
+            if (h->reference >= a->count || h->candidate >= b->count ||
+                h->tier > 4 || h->distance > 8 || h->scope > 3 ||
+                (n && (h->reference <= h[-1].reference || h->candidate <= h[-1].candidate))) {
+                av_free(hints);
+                return AVERROR_INVALIDDATA;
+            }
+            av_log(ctx, AV_LOG_INFO, "gap_hint reference=%u candidate=%u distance=%u tier=%u "
+                   "scene_peer=%u scope=%u steps=%u,%u,%u phase_milli=%u center_sad=%u ring_sad=%u "
+                   "reference_pts=%"PRId64" candidate_pts=%"PRId64" scored=0\n",
+                   h->reference, h->candidate, h->distance, h->tier, h->scene_peer, h->scope,
+                   h->left_step, h->right_step, h->run, h->phase_milli, h->center_sad, h->ring_sad,
+                   a->frames[h->reference]->pts, b->frames[h->candidate]->pts);
+        }
+        av_free(hints);
+        if (s->count >= 0)
+            av_log(ctx, AV_LOG_INFO, "gap_hints=%d scored=0\n", n);
+    } else
+#endif
     if (a->count && b->count)
         s->count = framealign_batch_v2(a->features, a->count, b->features,
                                        b->count, a->pts_us, b->pts_us,

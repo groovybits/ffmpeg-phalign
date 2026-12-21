@@ -1,6 +1,6 @@
 # phash and phalign for FFmpeg
 
-By Christi Kennedy · FFmpeg source preview 0.1.0-alpha.3
+By Christi Kennedy · FFmpeg research source 0.1.0-alpha.4
 
 [Align before VMAF](VMAF-DEMO.md) · [Full changelog](https://github.com/groovybits/ffmpeg-phalign/blob/main/CHANGELOG.md) · [Rust helper 0.1.0-alpha.2](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.2) · [FrameAlign CLI and library](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.10)
 
@@ -9,6 +9,8 @@ By Christi Kennedy · FFmpeg source preview 0.1.0-alpha.3
 This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot establish that two pictures are the same. A gap can mean a missing frame, an edit or insufficient evidence.
 
 ## Rust-backed filter experiment
+
+[Review unscored timing hints](GAP-TRACE.md) · [Build the paired bridge.11 source](BRIDGE.md#reproduce-the-build) · [Recount the generated tests](verify_gap_trace.py)
 
 [Screen color timing conflicts](CHROMA-GUARD.md) · Bridge.10 adds the optional `guard_chroma=1` check before emitting matched pictures. It uses the same regional motion evidence as the CLI’s `--guard-chroma`.
 

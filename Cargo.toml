@@ -1,6 +1,6 @@
 [package]
 name = "ffmpeg-phalign"
-version = "0.1.0-alpha.2"
+version = "0.1.0-alpha.4"
 edition = "2021"
 rust-version = "1.75"
 description = "Build video alignment filter graphs for FFmpeg with PHAlign or the Rust FrameAlign adapter"

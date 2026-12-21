@@ -26,6 +26,8 @@ if ! grep -q 'fn framealign_batch_v2(' "$core/bridge.rs"; then
     set -- --extra-cflags=-DFRAMEALIGN_LEGACY_ABI "$@"
 elif ! grep -q 'guard_chroma' "$core/bridge.rs"; then
     set -- --extra-cflags=-DFRAMEALIGN_NO_CHROMA "$@"
+elif grep -q 'fn framealign_batch_v3(' "$core/bridge.rs"; then
+    set -- --extra-cflags=-DFRAMEALIGN_TRACE "$@"
 fi
 ./configure --extra-version=framealign-research --disable-doc --disable-debug \
     --disable-shared --enable-static --disable-ffprobe --disable-ffplay \
