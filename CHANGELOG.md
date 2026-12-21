@@ -16,7 +16,7 @@ The two filters produce an analysis timeline. Use each input’s original timest
 
 ## December 21, 2026 · Checking acoustic hints against known picture edits
 
-[Method and counts](crate-test/README.md#can-common-sound-locate-a-missed-picture) · [Generated test](crate-test/sound_hints.py) · [Previous changelog](https://github.com/groovybits/ffmpeg-phalign/commit/6a94b87e95f0fbf6b5585218a304c83343ef8624)
+[Method and counts](https://github.com/groovybits/ffmpeg-phalign/blob/087edd957d3e668007861a0616b4de3c3f27a4c8/crate-test/README.md#can-common-sound-locate-a-missed-picture) · [Generated test](https://github.com/groovybits/ffmpeg-phalign/blob/087edd957d3e668007861a0616b4de3c3f27a4c8/crate-test/sound_hints.py) · [Previous changelog](https://github.com/groovybits/ffmpeg-phalign/commit/6a94b87e95f0fbf6b5585218a304c83343ef8624)
 
 Acoustic hints plus video hints located 124 missed positions after independent picture checks, up from 104 with video hints alone. Audio proposed 49 incorrect offsets across the nine lossless controls. Full-picture lookup alone found all 191 misses. This experiment leaves the published scoring path unchanged.
 
