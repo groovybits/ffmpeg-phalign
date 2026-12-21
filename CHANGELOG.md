@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · What the scene report can tell us about possible breaks
+
+[Run three generated cases](https://github.com/groovybits/ffmpeg-phalign/blob/23586a3cfdd272e9ae98c240f732f3e75cbc4794/crate-test/break_sections.py) · [Results and commercial break research roadmap](https://github.com/groovybits/ffmpeg-phalign/blob/23586a3cfdd272e9ae98c240f732f3e75cbc4794/crate-test/README.md#what-can-we-see-at-a-possible-commercial-break)
+
+The CLI marked a one-sided insert as extra. A same-length replacement produced unlinked shots on both sides. A shared insert matched normally. The Rust-backed FFmpeg filter agreed with the CLI on the shot annotations and matched pairs in both input orders. These tests exercise alignment. Commercial classification remains a research goal.
+
 ## December 21, 2026 · Keeping both correct pictures when the sound cut is late
 
 [Run the experiment](https://github.com/groovybits/ffmpeg-phalign/blob/c9481825371d4d380d653bd1c9c04cdb00ccdc7a/crate-test/dual_hints.py) · [Counts, method and limits](https://github.com/groovybits/ffmpeg-phalign/blob/c9481825371d4d380d653bd1c9c04cdb00ccdc7a/crate-test/README.md#protecting-visual-matches-when-sound-edits-arrive-late)
