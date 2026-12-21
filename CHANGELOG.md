@@ -14,6 +14,14 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Weak blends and compression
+
+[Evidence and limits](https://github.com/groovybits/ffmpeg-phalign/blob/04e72def210b65b0f5606f8fc2000ff6fedf55ca/crate-test/BLENDS.md) · [Run the experiment](https://github.com/groovybits/ffmpeg-phalign/blob/04e72def210b65b0f5606f8fc2000ff6fedf55ca/crate-test/BLENDS.md#reproduce-the-checks) · [Rust neighborhood probe](https://github.com/groovybits/ffmpeg-phalign/blob/04e72def210b65b0f5606f8fc2000ff6fedf55ca/crate-test/blend_triplet.rs) · [Motion grid](https://github.com/groovybits/ffmpeg-phalign/blob/04e72def210b65b0f5606f8fc2000ff6fedf55ca/crate-test/blend_grid.py)
+
+Checked five decoded pictures per input with moving 3 × 3 patches and a nine-region motion check. On the 77 modified proposals from the replay study, 52 flags had supporting evidence, including two of 14 faint blends. Two additional alerts landed outside the edited area.
+
+Across 170 generated comparisons the final diagnostic flagged zero of 2,012 correct proposals and zero of 9,032 testable correct released matches. It identified only four of 97 proposals containing a 5% blend. We left the released programs, frame maps and quality scoring unchanged.
+
 ## December 21, 2026 · Replays and second takes
 
 [Results and limitations](https://github.com/groovybits/ffmpeg-phalign/blob/a5476f64d6c6c7a4b9a2839a28240beee4b56ff6/crate-test/REPEATS.md) · [Reproduce the checks](https://github.com/groovybits/ffmpeg-phalign/blob/a5476f64d6c6c7a4b9a2839a28240beee4b56ff6/crate-test/REPEATS.md#reproduce-the-checks) · [Rust scan](https://github.com/groovybits/ffmpeg-phalign/blob/a5476f64d6c6c7a4b9a2839a28240beee4b56ff6/crate-test/repeat_scan.rs) · [Local difference test](https://github.com/groovybits/ffmpeg-phalign/blob/a5476f64d6c6c7a4b9a2839a28240beee4b56ff6/crate-test/repeat_patch.rs)
