@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Testing regional fingerprints on ambiguous frames
+
+[Study and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/bd441a6b7c2097da49b62cae27e4f8afe9b2ea43/REGIONS.md) · [Rust diagnostic](https://github.com/groovybits/framealign/blob/6e242b4b6c9d9c277009b563738a4117262a961d/region_probe.rs) · [Generator](https://github.com/groovybits/ffmpeg-phalign/blob/bd441a6b7c2097da49b62cae27e4f8afe9b2ea43/test_regions.py) · [Votes and maps](https://github.com/groovybits/ffmpeg-phalign/blob/bd441a6b7c2097da49b62cae27e4f8afe9b2ea43/regions.json) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/bd441a6b7c2097da49b62cae27e4f8afe9b2ea43/verify_regions.py)
+
+The Rust filter and standalone maps agreed in both orders on 102 generated comparisons. Fixed corner and ticker boxes helped on a stationary background. Motion-selected regions followed a crossing subject better. Neither method safely excluded blends. No scored pairs, filters or defaults changed.
+
 ## December 20, 2026 · Testing recovery at the end of a clip
 
 [Experiment and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/40134d477c20a09a864c03676de7d8aac42e10c2/TAIL-PROBE.md) · [Rust diagnostic](https://github.com/groovybits/framealign/blob/7cc1d8e0787a41df809ddee0bb23630a57433065/tail_probe.rs) · [Generator](https://github.com/groovybits/ffmpeg-phalign/blob/40134d477c20a09a864c03676de7d8aac42e10c2/test_tail_probe.py) · [Frame maps](https://github.com/groovybits/ffmpeg-phalign/blob/40134d477c20a09a864c03676de7d8aac42e10c2/tail-probe.json) · [Decoded evidence](https://github.com/groovybits/ffmpeg-phalign/blob/40134d477c20a09a864c03676de7d8aac42e10c2/tail-visibility.json) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/40134d477c20a09a864c03676de7d8aac42e10c2/verify_tail_probe.py)
