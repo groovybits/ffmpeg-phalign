@@ -337,3 +337,51 @@ python3 -B crate-test/triplet_report.py "$out"
 [The generator](triplet_check.py) checks both input orders, CLI and filter correspondence, timestamps, distances, gap steps, gap hints and full decoded bytes. Swapping inputs must preserve the reported location and magnitude and reverse the signed difference. All generated Rust and proposed indices must be correct before interpreting a temporal signal. Native PHAlign runs separately.
 
 [The report](triplet_report.py) separates `alone` (shipped pairs only), `fixed` and `extra` (existing and proposed centers with neighbors from their combined map), and `known` (complete source positions for evaluation). An absent center is unreviewed. No proposed additions enter the shipped map. The 38 single-edit group rows include two clean controls. The two late-audio comparisons are regression checks. Both protected proposals survived. Only one had the two neighbors required for this test. The file `extra.jsonl` contains the final two independent scenes. Its row fields follow the same map conventions. Test counts reuse sources, and encoder builds can affect the output.
+
+## Following a color patch through a pan
+
+In the [earlier pan](#can-four-small-changes-help) the matcher placed every edit at the correct time. The thumbnail check localized only three of 40. We tested whether tracking the background helps distinguish a one-picture color change from ordinary motion.
+
+Each pan has two clean comparisons and four modified comparisons, with ten edits per modified delivery. We froze the new rule on the first pan before testing another texture in the opposite direction. The second pan also changes the color plane, sign, shared graphic, encoder settings and cut position. Each row counts the forward comparison once. The input swap is a consistency check.
+
+| Scene and method | Localized / 40 source edits | Localized / edited pictures that changed after encoding | False flags / 476 clean centers |
+| --- | ---: | ---: | ---: |
+| First pan, previous thumbnail Combined | 3 | 3/33 | 0 |
+| First pan, stationary 3 × 3 patch | 15 | 15/33 | 37 |
+| First pan, estimated motion | 12 | 12/33 | 0 |
+| Reverse pan, previous thumbnail Combined | 3 | 3/36 | 3 |
+| Reverse pan, stationary 3 × 3 patch | 21 | 21/36 | 69 |
+| Reverse pan, estimated motion | 14 | 14/36 | 8 |
+
+A changed picture differs in decoded YUV bytes from a clean encode at that time. Adjacent edits or encoder decisions can affect those bytes. Localization requires a winning patch in the edited plane overlapping the marked rectangle. Neither motion run flagged any of the eleven marked pictures that decoded exactly like the clean control. A stationary check flagged one such picture on each pan and pointed to the wrong location once on the first pan.
+
+The stationary and motion rows use the same full-resolution detector, which isolates the effect of following the background. Motion reduced false alarms and missed some real edits. It retained all six locations the thumbnail rule found across the two pans. The estimated vector agreed with the background translation on all 516 centers in each pan. Supplying the true vector on the first pan gave the same counts. All twelve first-pan detections came from the 26 changed patches off the moving band. All seven touching that band escaped detection.
+
+**Why this stays experimental.** The reverse pan at CRF 36 accounts for all eight motion false flags. They recur at only three delivery positions across reused encodes. The other chroma plane had a mean absolute error of 9.00–22.44 codes at those locations versus 2.22–5.22 at the six localized edits at that quality. This observation came after testing. The marks change only one plane, so it needs independent controls with both planes changed.
+
+**Timing and fidelity.** On each pan, the Rust CLI, Rust-backed FFmpeg filter and native PHAlign found 500/500 unique unmodified pairs with zero wrong indices among 540 accepted positions. The other 40 positions had source edits. The eight false flags on the second pan would remove eight correct pairs if used as a veto. We made no change to matching or scoring.
+
+On the held-background trace the Rust paths missed 255/500 eligible pairs with zero wrong indices in 267 accepted positions. Native PHAlign missed 392/500 with zero wrong in 120. With the Rust map alone the motion check localized five of 12 modified centers with both neighbors. In the joint map it caught four of 14 modified additions and flagged none of 229 correct additions. Only 11 modified and 175 correct additions had both neighbors. Both protected late-audio proposals survived the separate regression test. Only one had both neighbors.
+
+### Run the motion check
+
+Use the [same pinned programs](#reproduce-the-visibility-checks) and set `CLI` and `FF`. From the repository root run
+
+```sh
+set -e
+out=$(mktemp -d)
+rustc --edition 2021 -Dwarnings --test crate-test/pan_patch.rs -o "$out/tests"
+"$out/tests"
+rustc --edition 2021 -Dwarnings -O crate-test/pan_patch.rs -o "$out/pan"
+rustc --edition 2021 -Dwarnings -O crate-test/chroma_triplet.rs -o "$out/tile"
+for group in pan trace late reverse; do
+    python3 -B crate-test/pan_check.py ../test-filter "$CLI" "$FF" "$out/pan" "$group" > "$out/$group.jsonl"
+done
+python3 -B crate-test/pan_report.py ../test-filter "$out/tile" "$out/pan" "$out"
+```
+
+[The Rust probe](pan_patch.rs) keeps three consecutive matched pairs and clears its history on a gap. Each input estimates translation separately from the flanking luma pictures. It minimizes absolute differences clipped at 32 on a seven-pixel grid over integer shifts of up to six pixels per axis per frame. Ties and disagreements abstain. A half chroma sample uses linear interpolation along that axis.
+
+At each 3 × 3 chroma patch, take the smaller signed excursion from the two motion-adjusted neighbors, limited by the current difference between inputs. Subtract the opposite input’s largest change from its neighbors. Both this result and the distance beyond the opposite picture’s 7 × 7 local range must reach ten codes. Rank by the smaller margin, checking both sides. The probe leaves a three-sample border for motion.
+
+[The harness](pan_check.py) buffers the short generated clips, checks original times, indices, distances, steps, gap hints and picture bytes between the Rust front ends, and reverses both inputs. [The report](pan_report.py) checks the counts, compares the old and new locations and measures the other chroma plane for investigation. A missing counter means zero. The `alone`, `fixed`, `extra` and `known` views use the [previous map conventions](#reproduce-the-visibility-checks).
