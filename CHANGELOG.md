@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Checking accepted frames at a deletion
+
+* The [shared Rust check](https://github.com/groovybits/framealign/tree/7aed69bedfb1dadb0d930bfd1f3624b8c7aa4966) and [FFmpeg research build](https://github.com/groovybits/ffmpeg-phalign/tree/8bf4c24b1a9fcfcfa8f4a09f5efbe54fd90455b8) withheld 17 of 20 earlier errors and 3 of 6 in fresh controls. Both preserved all earlier correct positions. [Maps, limits and reproduction commands](benchmark/experiments/locked/) include the downstream PSNR, SSIM and VMAF NEG checks. This work remains opt-in.
+
 ## December 21, 2026 · Blends in accepted pairs
 
 * [Paired audit and offline diagnostic](benchmark/experiments/splice/) on 52 Bus and 14 Crew comparisons. Three known Bus errors were already present before regional recovery. The first diagnostic could not evaluate the Crew endpoints. Pooling detail across each picture and checking all three neighbors flagged 20 accepted blends while retaining the 29 correct endpoints tested. This is exploratory. No matcher or release changed.

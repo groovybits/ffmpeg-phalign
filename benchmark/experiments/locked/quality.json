@@ -1,0 +1,1 @@
+{"cases":[{"name":"bus.480.single.20.6.4.0.default","verified_pairs":32,"withheld":[20,20]},{"name":"bus.576.single.20.6.2.0.default","verified_pairs":37,"withheld":[20,20]},{"name":"bus.576.single.20.6.4.0.default","verified_pairs":33,"withheld":[20,20]}],"metrics":["PSNR","SSIM","VMAF NEG"]}
