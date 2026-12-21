@@ -13,7 +13,7 @@ typedef struct AudioHit {
 
 typedef struct AudioState {
     float *pcm[2];
-    int n[2], eof[2], next, prepared;
+    int n[2], eof[2], next, prepared, allow_unlocked;
     int64_t start[2], delay;
     AudioHit hit;
 } AudioState;

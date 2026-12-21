@@ -121,6 +121,16 @@ int ff_align_audio_input(AVFilterContext *ctx, AudioState *s)
     if (av_log_get_level() >= AV_LOG_VERBOSE && s->n[0] && s->n[1])
         log_anchors(ctx, s);
     if (!framealign_audio_v1(s->pcm[0], s->n[0], s->pcm[1], s->n[1], &s->hit)) {
+        if (s->allow_unlocked) {
+            /* No reliable constant lag. Never emit falsely synchronized PCM. */
+            for (int k = 0; k < 2; k++)
+                s->start[k] = av_rescale_q(s->start[k], (AVRational){1, RATE}, AV_TIME_BASE_Q);
+            s->prepared = 1;
+            s->hit = (AudioHit){ 0 };
+            s->delay = AV_NOPTS_VALUE;
+            av_log(ctx, AV_LOG_WARNING, "No reliable constant audio offset. Omitting PCM output, checking pictures independently.\n");
+            return 1;
+        }
         av_log(ctx, AV_LOG_ERROR, "No reliable constant audio offset\n");
         return AVERROR_INVALIDDATA;
     }

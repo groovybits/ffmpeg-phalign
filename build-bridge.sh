@@ -34,7 +34,11 @@ if ! grep -q 'fn framealign_batch_v2(' "$core/bridge.rs"; then
 elif ! grep -q 'guard_chroma' "$core/bridge.rs"; then
     set -- --extra-cflags=-DFRAMEALIGN_NO_CHROMA "$@"
 elif grep -q 'fn framealign_batch_v3(' "$core/bridge.rs"; then
-    set -- --extra-cflags=-DFRAMEALIGN_TRACE "$@"
+    if [ -f "$core/regional.rs" ] && grep -q 'fn framealign_regional_v1(' "$core/regional.rs"; then
+        set -- "--extra-cflags=-DFRAMEALIGN_TRACE -DFRAMEALIGN_REGIONAL" --enable-filter=xstack,vstack,extractplanes,settb,anullsink --enable-muxer=yuv4mpegpipe "$@"
+    else
+        set -- --extra-cflags=-DFRAMEALIGN_TRACE "$@"
+    fi
 fi
 ./configure --extra-version=framealign-research --disable-doc --disable-debug \
     --disable-shared --enable-static --disable-ffprobe --disable-ffplay \

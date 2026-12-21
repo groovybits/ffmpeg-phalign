@@ -13,14 +13,17 @@ FLAGS = '--phash mean64 --temporal --sadd --check-mixes --recover-overlays --tex
 PROFILE = 'texture=1:blend_guard=1:context=1:guard_chroma=1:guard_replays=1'
 
 
-def compare(cli, ff, a, b, mode):
+def compare(cli, ff, a, b, mode, regional=False):
     flags = {'local': [], 'eager': ['--relock'], 'file': ['--file-recovery']}[mode]
+    if regional and mode == 'file':
+        flags.append('--regional-recovery')
     p = subprocess.run([cli, *FLAGS, *flags, a, b], capture_output=True, timeout=60)
     if p.returncode not in (0, 2):
         raise RuntimeError(p.stderr[-500:])
     report = json.loads(p.stdout)
     if mode == 'file':
-        graph = f'[0:v][1:v]framealign=file_recovery=1:{PROFILE}[a][b]'
+        extra = ':regional_recovery=1' if regional else ''
+        graph = f'[0:v][1:v]framealign=file_recovery=1:{PROFILE}{extra}[a][b]'
         log = subprocess.run([ff, '-nostdin', '-xerror', '-nostats', '-hide_banner',
                               '-i', a, '-i', b, '-filter_complex', graph,
                               '-map', '[a]', '-map', '[b]', '-f', 'null', '-'],
@@ -95,7 +98,7 @@ def fixtures():
     yield from more_cases()
 
 
-def run(ff, cli):
+def run(ff, cli, regional=False):
     for name, ref, other, lossy, truth in fixtures():
         with TemporaryDirectory() as tmp:
             a, b = Path(tmp)/'a.mkv', Path(tmp)/'b.mkv'
@@ -103,8 +106,8 @@ def run(ff, cli):
             video(b, other, '30', lossy)
             rows = []
             for mode in ('local', 'eager', 'file'):
-                out, state = compare(cli, ff, a, b, mode)
-                rev, reverse_state = compare(cli, ff, b, a, mode)
+                out, state = compare(cli, ff, a, b, mode, regional)
+                rev, reverse_state = compare(cli, ff, b, a, mode, regional)
                 assert out == {(j, i, d) for i, j, d in rev}, (name, mode)
                 assert state == reverse_state
                 rows.append({(i, j) for i, j, _ in out})
@@ -124,7 +127,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('ff', 'cli'):
         parser.add_argument(key, type=lambda s: Path(s).resolve(strict=True))
+    parser.add_argument('--regional', action='store_true', help='Also enable regional recovery in file mode')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Run with assertions enabled')
-    run(args.ff, args.cli)
+    run(args.ff, args.cli, args.regional)

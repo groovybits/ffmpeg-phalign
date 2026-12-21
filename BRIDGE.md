@@ -1,5 +1,35 @@
 # A Rust matcher inside an FFmpeg graph
 
+## Regional recovery · research preview
+
+Build this branch against the [bridge.14 Rust branch](https://github.com/groovybits/framealign/tree/research/regional-rc). Neither the older native `phalign` filter nor ordinary filter calls turn this on. Use completed, bounded files. The CLI and the adapter call the same Rust picture search. Start with the picture-only pass and add guidance only if you have suitable audio or a verified common clock.
+
+```sh
+sh build-bridge.sh "$CORE"
+# Set FF to the executable printed by the build and CLI to the corresponding release-mode Rust build.
+export FRAMEALIGN_FFMPEG="$FF"
+"$FF" -nostdin -noauto_conversion_filters -i a.mkv -i b.mkv \
+  -filter_complex '[0:v][1:v]framealign=regional_recovery=1:file_recovery=1:trace_gaps=1[a][b]' \
+  -map '[a]' -map '[b]' -f null -
+"$FF" -nostdin -i a.mkv -i b.mkv \
+  -filter_complex '[0:v][1:v][0:a][1:a]avalign=regional_recovery=1:trace_gaps=1[a][b][l][r];[l]anullsink;[r]anullsink' \
+  -map '[a]' -map '[b]' -f null -
+python3 -B test_regional_bounds.py "$FF" "$CLI"
+python3 -B test_file_recovery.py "$FF" "$CLI" --regional
+```
+
+| Rust CLI | FFmpeg option | Second candidate |
+| --- | --- | --- |
+| `--regional-recovery` | `framealign=regional_recovery=1` | Picture evidence only |
+| `--regional-audio` | `avalign=regional_recovery=1` | Local audio fingerprints can redirect one guess |
+| `--regional-clock` | `framealign=regional_recovery=2` | Assumes both effective presentation clocks share an origin |
+
+All modes require reciprocal visual confirmation and screen proposed additions for competing occurrences, compact changes and prior blend or color vetoes. A proposal also needs nearby motion on the locked path, across quadrants or both chroma components. A directional residual check can withhold likely blended pictures. Existing matches remain locked, including any errors in the initial map. The option selects the full enhanced profile with relock. For conditional recovery, add `--file-recovery` and `:file_recovery=1` respectively. The log shows added and withheld counts (including `support_vetoes` and `phase_vetoes`), anchor count, mode and the final pair map. Inspect the CLI's `regional.added` array for individual additions. A match beyond the first-pass Hamming threshold is possible. See the [measurement and reproduction guide](https://github.com/groovybits/ffmpeg-phalign/blob/research/regional-checks/crate-test/REGIONAL-RC.md).
+
+Use equal even dimensions of at least 32, limited-range 8-bit YUV420p and increasing timestamps. Up to 2,048 frames and 134,217,728 decoded pixels per input are allowed. The filter buffers both video inputs and makes additional packed copies for the Rust pass. Use `-noauto_conversion_filters` for strict input-format checks. Otherwise FFmpeg may silently convert high-bit-depth or full-range video. For strict A/V graphs, explicitly convert the two audio inputs to 48 kHz mono float using `aresample` and `aformat`.
+
+The A/V path requires at most 12 seconds of sound per side. The second example consumes the audio output internally. A constant sound offset can be unavailable across edits even when local anchors are useful. In this regional mode the graph can still emit verified pictures, reports unknown A/V offset and emits no PCM in that case. Directly mapping empty audio outputs to encoders can cause an EOF error. Keep the sinks when scoring pictures. Map audio separately only after confirming a reliable lag. Ordinary `audioalign` and nonregional `avalign` retain their original refusal behavior.
+
 ## Conditional file recovery
 
 Use the matching [bridge.13 source](https://github.com/groovybits/framealign/tree/research/ffmpeg-bridge) and this alpha.6 adapter. For two **completed local files** the following graph asks for one conditional search after a gap. It reuses prepared features without decoding either file again.

@@ -78,7 +78,7 @@ typedef struct FrameAlignContext {
     const AVClass *class;
     int relock, file_recovery, texture, blend_guard, context, scenes, guard_replays, guard_chroma;
 #ifdef FRAMEALIGN_TRACE
-    int trace_gaps;
+    int trace_gaps, regional;
 #endif
     Input in[2];
     Match matches[LIMIT];
@@ -94,6 +94,11 @@ static const AVOption framealign_options[] = {
 #ifndef FRAMEALIGN_LEGACY_ABI
 #ifndef FRAMEALIGN_NO_CHROMA
 #ifdef FRAMEALIGN_TRACE
+#ifdef FRAMEALIGN_REGIONAL
+    { "regional_recovery", "Regional matches: 1 picture (audio with avalign), 2 shared clock",
+      offsetof(FrameAlignContext, regional), AV_OPT_TYPE_INT, {.i64=0}, 0, 2,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#endif
     { "trace_gaps", "Log unscored timing candidates for review without changing either output",
       offsetof(FrameAlignContext, trace_gaps), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
@@ -217,11 +222,89 @@ static int collect(AVFilterContext *ctx, int k, AVFrame *f)
     return 0;
 }
 
+#ifdef FRAMEALIGN_REGIONAL
+/* Keep the original AVFrames for output. Pack pixels only on explicit request
+ * and release these copies before emitting the first verified pair. */
+typedef struct RegionalDeck {
+    const uint8_t *pictures, *thumbnails;
+    const int64_t *times;
+    size_t count;
+    const float *pcm;
+    size_t samples;
+    int64_t origin;
+} RegionalDeck;
+
+extern int32_t framealign_regional_v1(const RegionalDeck *, size_t, size_t, uint32_t, Match *,
+                                      size_t, SceneMark *, SceneMark *, GapHint *, uint32_t *, uint32_t);
+
+static int regional(AVFilterContext *ctx, GapHint *hints, uint32_t flags, int capacity)
+{
+    FrameAlignContext *s = ctx->priv;
+    const int w = ctx->inputs[0]->w, h = ctx->inputs[0]->h;
+    const int64_t pixels = (int64_t)w * h;
+    RegionalDeck decks[2] = { 0 };
+    uint8_t *images[2] = { NULL, NULL };
+    uint32_t stats[7] = { 0 };
+    int count, ret = 0;
+    if (w < 32 || h < 32 || (w | h) & 1 || w != ctx->inputs[1]->w || h != ctx->inputs[1]->h ||
+        pixels > PIXEL_BUDGET / 2 / FFMAX(s->in[0].count, s->in[1].count)) {
+        av_log(ctx, AV_LOG_ERROR, "Regional recovery needs equal even sizes and at most 134217728 pixels per input.\n");
+        return AVERROR(EINVAL);
+    }
+    for (int k = 0; k < 2; k++) {
+        Input *in = &s->in[k];
+        size_t frame_size = pixels + pixels / 2;
+        uint8_t *dst = images[k] = av_malloc_array(in->count, frame_size);
+        if (!dst) {
+            ret = AVERROR(ENOMEM);
+            goto end;
+        }
+        for (int i = 0; i < in->count; i++) {
+            const AVFrame *f = in->frames[i];
+            for (int p = 0; p < 3; p++) {
+                const int cols = p ? w / 2 : w, rows = p ? h / 2 : h;
+                for (int y = 0; y < rows; y++) {
+                    memcpy(dst, f->data[p] + (ptrdiff_t)y * f->linesize[p], cols);
+                    dst += cols;
+                }
+            }
+        }
+        decks[k].pictures = images[k];
+        decks[k].thumbnails = in->features;
+        decks[k].times = in->pts_us;
+        decks[k].count = in->count;
+#ifdef HAVE_AVALIGN
+        if (s->regional == 1 && ctx->nb_inputs == 4 && s->audio.n[0] && s->audio.n[1]) {
+            decks[k].pcm = s->audio.pcm[k];
+            decks[k].samples = s->audio.n[k];
+            decks[k].origin = s->audio.start[k];
+        }
+#endif
+    }
+    count = framealign_regional_v1(decks, w, h, flags, s->matches, capacity,
+                                   s->in[0].marks, s->in[1].marks,
+                                   s->trace_gaps ? hints : NULL, stats, s->regional == 2);
+    if (count < 0 || count > capacity) {
+        av_log(ctx, AV_LOG_ERROR, "Regional comparison failed. Check input geometry and timestamps.\n");
+        ret = AVERROR_INVALIDDATA;
+        goto end;
+    }
+    av_log(ctx, AV_LOG_INFO, "regional_added=%u replay_vetoes=%u detail_vetoes=%u audio_anchors=%u prior_vetoes=%u mode=%s support_vetoes=%u phase_vetoes=%u\n",
+           stats[0], stats[1], stats[2], stats[3], stats[4],
+           s->regional == 2 ? "shared_clock" : ctx->nb_inputs == 4 ? "audio" : "picture", stats[5], stats[6]);
+    s->count = count;
+end:
+    av_free(images[0]);
+    av_free(images[1]);
+    return ret;
+}
+#endif
+
 static int prepare(AVFilterContext *ctx)
 {
     FrameAlignContext *s = ctx->priv;
     Input *a = &s->in[0], *b = &s->in[1];
-    const uint32_t flags = s->relock | (s->texture << 1) | (s->blend_guard << 2) |
+    uint32_t flags = s->relock | (s->texture << 1) | (s->blend_guard << 2) |
                            (s->context << 3) | (s->guard_replays << 4) | (s->guard_chroma << 5) |
                            (s->file_recovery << 6);
     if (s->relock && s->file_recovery) {
@@ -241,16 +324,27 @@ static int prepare(AVFilterContext *ctx)
             return AVERROR(ENOMEM);
     }
 #ifdef FRAMEALIGN_TRACE
-    if (s->trace_gaps && a->count && b->count) {
+    if (s->regional)
+        flags |= 62U | (s->file_recovery ? 0U : 1U);
+    if ((s->trace_gaps || s->regional) && a->count && b->count) {
         const int capacity = FFMIN(a->count, b->count);
         GapHint *hints = av_calloc(capacity, sizeof(*hints));
         int n = 0;
         if (!hints)
             return AVERROR(ENOMEM);
-        s->count = framealign_batch_v3(a->features, a->count, b->features, b->count,
-                                       a->pts_us, b->pts_us, flags, s->matches, capacity,
-                                       a->marks, b->marks, hints);
-        for (; s->count >= 0 && n < capacity && hints[n].tier; n++) {
+#ifdef FRAMEALIGN_REGIONAL
+        if (s->regional) {
+            int ret = regional(ctx, hints, flags, capacity);
+            if (ret < 0) {
+                av_free(hints);
+                return ret;
+            }
+        } else
+#endif
+            s->count = framealign_batch_v3(a->features, a->count, b->features, b->count,
+                                           a->pts_us, b->pts_us, flags, s->matches, capacity,
+                                           a->marks, b->marks, hints);
+        for (; s->trace_gaps && s->count >= 0 && n < capacity && hints[n].tier; n++) {
             const GapHint *h = &hints[n];
             if (h->reference >= a->count || h->candidate >= b->count ||
                 h->tier > 4 || h->distance > 8 || h->scope > 3 ||
@@ -266,7 +360,7 @@ static int prepare(AVFilterContext *ctx)
                    a->frames[h->reference]->pts, b->frames[h->candidate]->pts);
         }
         av_free(hints);
-        if (s->count >= 0)
+        if (s->trace_gaps && s->count >= 0)
             av_log(ctx, AV_LOG_INFO, "gap_hints=%d scored=0\n", n);
     } else
 #endif
@@ -390,6 +484,10 @@ static int read_video(AVFilterContext *ctx)
         }
         if (!s->in[0].eof || !s->in[1].eof)
             return 0;
+#if defined(FRAMEALIGN_REGIONAL) && defined(HAVE_AVALIGN)
+        if (s->regional && ctx->nb_inputs == 4 && !s->audio.prepared)
+            return 0;
+#endif
         ret = prepare(ctx);
         if (ret < 0)
             return ret;
@@ -484,7 +582,7 @@ static void compare_clocks(AVFilterContext *ctx)
         lo = FFMIN(lo, d);
         hi = FFMAX(hi, d);
     }
-    av = framealign_av_us(s->audio.delay, lo, hi, s->count);
+    av = s->audio.delay == AV_NOPTS_VALUE ? AV_NOPTS_VALUE : framealign_av_us(s->audio.delay, lo, hi, s->count);
     if (av == AV_NOPTS_VALUE)
         av_log(ctx, AV_LOG_INFO, "av_delta_us=unknown\n");
     else
@@ -511,9 +609,19 @@ static int activate_av(AVFilterContext *ctx)
     v = read_video(ctx);
     if (v < 0)
         return v;
+#ifdef FRAMEALIGN_REGIONAL
+    s->audio.allow_unlocked = s->regional;
+#endif
     a = ff_align_audio_input(ctx, &s->audio);
     if (a < 0)
         return a;
+#ifdef FRAMEALIGN_REGIONAL
+    if (s->regional && a && !v && s->in[0].eof && s->in[1].eof) {
+        v = read_video(ctx);
+        if (v < 0)
+            return v;
+    }
+#endif
     if (!v || !a)
         return 0;
     if (!s->reported)
