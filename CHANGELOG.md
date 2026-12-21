@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Which color changes survive encoding?
+
+[Run the generated comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/6cb5a5a3865b6623a8a30ec6a0fcd5f2d7d6c1e3/crate-test/triplet_check.py) · [Rust detector](https://github.com/groovybits/ffmpeg-phalign/blob/6cb5a5a3865b6623a8a30ec6a0fcd5f2d7d6c1e3/crate-test/chroma_triplet.rs) · [Results and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/6cb5a5a3865b6623a8a30ec6a0fcd5f2d7d6c1e3/crate-test/README.md#can-a-one-frame-color-change-disappear-during-encoding) · [Check the counts](https://github.com/groovybits/ffmpeg-phalign/blob/6cb5a5a3865b6623a8a30ec6a0fcd5f2d7d6c1e3/crate-test/triplet_report.py)
+
+Of 36 isolated edits on a generated scene, 17 produced byte-identical H.264 video streams to their clean controls. Adding a four-sample color check localized 10 of the 19 surviving edits with the shipped Rust map, up from six. With known timing it localized 17, up from 12. It added one false flag on an earlier test and found little on a new panning scene. The experiment leaves both matchers and scores unchanged.
+
 ## December 21, 2026 · Separating brief color changes from compression residue
 
 [Generate the pulse cases](https://github.com/groovybits/ffmpeg-phalign/blob/0fa7168209ced8dceac03d2bff66dd05264cc0e1/crate-test/pulse_hints.py) · [Check the results](https://github.com/groovybits/ffmpeg-phalign/blob/0fa7168209ced8dceac03d2bff66dd05264cc0e1/crate-test/pulse_report.py) · [Measurements and limits](https://github.com/groovybits/ffmpeg-phalign/blob/0fa7168209ced8dceac03d2bff66dd05264cc0e1/crate-test/README.md#distinguishing-a-color-pulse-from-compression-residue)
