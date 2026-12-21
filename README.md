@@ -1,6 +1,6 @@
 # phash and phalign for FFmpeg
 
-By Christi Kennedy · 0.1.0-alpha.2
+By Christi Kennedy · Native baseline 0.1.0-alpha.2
 
 [Full changelog](CHANGELOG.md) · [Reproduce the tests](CHANGELOG.md#reproduce-the-tests) · [All commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/)
 
@@ -8,9 +8,25 @@ By Christi Kennedy · 0.1.0-alpha.2
 
 This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot establish that two pictures are the same. A gap can mean a missing frame, an edit or insufficient evidence.
 
-[Source prerelease](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.2) · [FrameAlign research log](https://github.com/groovybits/framealign/blob/main/RESEARCH.md)
+[Native baseline source](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.2) · [FrameAlign research log](https://github.com/groovybits/framealign/blob/main/RESEARCH.md)
 
 [ffmpeg-phalign 0.1.0-alpha.2](https://github.com/groovybits/ffmpeg-phalign/blob/ef7ade0374f5eaa40db005c3d20a4abaebd1a085/CRATE.md) provides Rust helpers for both filters and includes their source and patches. Cargo leaves FFmpeg unchanged. [Check the packages against a known edit](crate-test/).
+
+## Cargo and the VMAF demo
+
+The [0.1.0-alpha.3 FFmpeg source preview](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) contains both filters and a runnable comparison. [ffmpeg-phalign 0.1.0-alpha.2](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.2) is the separate Rust library for composing filter graphs and parsing matches. The graph needs a patched FFmpeg with libvmaf.
+
+```sh
+cargo install framealign --version '=0.3.0-alpha.9-bridge.10' --locked --root ./demo-tools
+```
+
+```toml
+[dependencies]
+framealign = "=0.3.0-alpha.9-bridge.10"
+ffmpeg-phalign = "=0.1.0-alpha.2"
+```
+
+[framealign 0.3.0-alpha.9-bridge.10](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.10) provides the matching library and CLI. Cargo leaves your system FFmpeg unchanged. [Watch the demo and download both videos](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) or [run the comparison](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/VMAF-DEMO.md). The same 136 surviving delivery frames scored 44.80 by timestamp and 98.12 after matching. Eight source pictures were still missing.
 
 ## In-process Rust experiment
 

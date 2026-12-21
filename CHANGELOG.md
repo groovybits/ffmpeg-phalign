@@ -14,6 +14,14 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Aligning video before VMAF
+
+[Release with video and inputs](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) · [FFmpeg commands](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/VMAF-DEMO.md) · [Run the test](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/vmaf_demo.py) · [Frame map](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/vmaf-frames.csv) · [Scores](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/vmaf-summary.json)
+
+Christi Kennedy at Ensomnia Labs published [framealign 0.3.0-alpha.9-bridge.10](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.10) and [ffmpeg-phalign 0.1.0-alpha.2](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.2). A fresh registry consumer matched the standalone CLI and the Rust filter on the 119-pair test. All 12 graph runs passed, including native PHAlign and both input orders.
+
+The PHAlign 0.1.0-alpha.3 source preview adds a second, six-second test with a cut, eight missing pictures and two black inserts of four pictures each. Both filters found 136/136 shared pictures, with zero wrong pairs in both orders. Mean VMAF was 42.33 on all 144 timestamp pairs, 44.80 on the 136 surviving delivery frames by timestamp and 98.12 on those same pictures after alignment. Every aligned score agreed with the independent edit list. This release changes the demonstration and verification, leaving the matching rules unchanged.
+
 ## December 20, 2026 · Preliminary Rust packages
 
 [ffmpeg-phalign 0.1.0-alpha.2](https://github.com/groovybits/ffmpeg-phalign/blob/ef7ade0374f5eaa40db005c3d20a4abaebd1a085/CRATE.md) packages Rust filter graphs, a pair parser, C sources and registration patches for FFmpeg 9.0.1. Use a patched FFmpeg for the filters. [FrameAlign 0.3.0-alpha.9-bridge.10](https://github.com/groovybits/framealign/blob/f10a966443c61954730ba9eaac0fd1299277be08/CRATE.md) contains the matcher and CLI.
@@ -343,3 +351,20 @@ The bridge accepts fixed-size, limited-range 8-bit YUV420P inputs. Normalize res
 ## Credits and license
 
 Copyright © 2026 Christi Kennedy. [LGPL-2.1-or-later](https://github.com/groovybits/ffmpeg-phalign/blob/main/LICENSE). The [notices](https://github.com/groovybits/ffmpeg-phalign/blob/main/NOTICE) preserve the original FFmpeg licensing and the MIT attribution to GB. See the [development note](https://github.com/groovybits/ffmpeg-phalign/blob/main/README.md#development) and the [FrameAlign research log](https://github.com/groovybits/framealign/blob/main/RESEARCH.md).
+
+### December 20 documentation and test history
+
+- [`ac448bd`](https://github.com/groovybits/ffmpeg-phalign/commit/ac448bdcffb79c6ad68ec274d6be11864092269f) Verify both Rust packages against a known edit in both input orders
+- [`bf183b9`](https://github.com/groovybits/ffmpeg-phalign/commit/bf183b92bbd46962114505d55b02f2264ef056b7) Link the blend quality comparison and repeated brightness tests
+- [`455c816`](https://github.com/groovybits/ffmpeg-phalign/commit/455c8169b29199d1d0d60a3b9fae532f2006d851) Link the short-gap recovery study and compressed video evidence
+- [`15640e8`](https://github.com/groovybits/ffmpeg-phalign/commit/15640e81673855733b221cbc618bd84811244046) Document bridge.10 color timing results and link the reproducible comparison
+- [`d0a08a0`](https://github.com/groovybits/ffmpeg-phalign/commit/d0a08a001eb6b9040b841775a49933ec8c359b58) Link the chroma motion study and its single-plane limits
+- [`575c25a`](https://github.com/groovybits/ffmpeg-phalign/commit/575c25a1eed67a087d72220fd7c9b7c99ba8e0e0) Link color and combined fingerprint results with their limits
+- [`d4cebcf`](https://github.com/groovybits/ffmpeg-phalign/commit/d4cebcfcd0700828c1aba4e8c46890bfa39bbcfc) Link the regional fingerprint study and reproducible edit maps
+- [`a727ef7`](https://github.com/groovybits/ffmpeg-phalign/commit/a727ef70dbedfc616e43bfe10705185cb04fb012) Document Rust parity and end-blend counterexamples
+- [`c2bc609`](https://github.com/groovybits/ffmpeg-phalign/commit/c2bc6093f8ccba35b28fe53235ee1dca296992f0) Link the local delay diagnostic, generated blend controls and limits
+- [`aed0cdd`](https://github.com/groovybits/ffmpeg-phalign/commit/aed0cddf8b87f6e01d7e9ae5aef93e864b10570f) Link mixed-cadence measurements, limitations and reproducible tests
+- [`706befc`](https://github.com/groovybits/ffmpeg-phalign/commit/706befc6230aabb1f705e207c4263ae30d8a80f3) Link bridge.9, replay accuracy results and reproducible tests
+- [`baf2dc4`](https://github.com/groovybits/ffmpeg-phalign/commit/baf2dc46c03878986e4323c0da4975c1e2cb6c62) Link the two-edit timing study and its generated controls
+- [`fd4e186`](https://github.com/groovybits/ffmpeg-phalign/commit/fd4e1860dfe84a2f19be983d6a3e662c85cedd44) Index the bridge.8 scene tests and document the alternating-frame control
+- [`dc7132d`](https://github.com/groovybits/ffmpeg-phalign/commit/dc7132d5c6c4a3bcd06030b4d7b55a1da643154c) Index the single-cut probe and reproducible timing controls
