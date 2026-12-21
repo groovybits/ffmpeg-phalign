@@ -43,7 +43,9 @@ RAW = ["-fps_mode", "passthrough", "-threads", "1", "-c:v", "rawvideo",
        "-f", "rawvideo", "-fs", str(64 << 20)]
 
 
-def encode(src, path, case, edited, mixed=False):
+def encode(src, path, case, edited, mixed=False, *, kernel=None):
+    ensure(kernel in (None, 'lanczos', 'bilinear'), 'Unexpected scaler')
+    flags = ':flags='+kernel if kernel else ""
     _, h, crop, width, dar = case
     odd = crop % 2
     if mixed and not edited:
@@ -58,12 +60,12 @@ def encode(src, path, case, edited, mixed=False):
     vf = [f"trim=end_frame={N}"]
     if edited:
         vf.append(f"select='not(between(n,{START},{STOP-1}))'")
-    vf.extend([f"scale=720:{h}", f"format={fmt}"])
+    vf.extend([f"scale=720:{h}{flags}", f"format={fmt}"])
     apply_crop = edited or case[0] == "ntsc_crop_both"
     if apply_crop and crop < 720:
         vf.append(f"crop={crop}:{h-odd}:{(720-crop)//2}:0:exact=1")
     if width != (crop if apply_crop else 720):
-        vf.append(f"scale={width}:{h-odd}")
+        vf.append(f"scale={width}:{h-odd}{flags}")
     vf += [f"setdar={dar.replace(':','/')}:max=65535", "settb=1/90000", f"setpts=N*{step}"]
     progress = compare._invoke([
         "ffmpeg", "-nostdin", "-n", "-v", "error", "-xerror", "-filter_threads", "1",

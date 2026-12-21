@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Edge softness and deletion boundaries
+
+* [Study and runnable checks](benchmark/experiments/edges/) for the [Rust matcher](https://github.com/groovybits/framealign/tree/1129b93bf69688ea970d2f8f394c049558c925e1) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/3eeac912ebaf5682336e397498dbd1b99cf75cf1). Checking a wider area around edges and separating the three neighbors at a splice recovered five more pairs on NTSC Bus and three on the PAL variant. Both endpoints of the deletion returned. The 36 cut tests retained three pre-existing false matches. These targeted results apply to opt-in research builds. Beta 2 is unchanged.
+
 ## December 21, 2026 · Broadcast crop and edge sharpness
 
 * [Results and reproduction](benchmark/experiments/geometry/) for the [shared Rust matcher](https://github.com/groovybits/framealign/tree/724e9519f3a96e37a05c1d349cdfed4f2aeda8bc) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/9ce8aa657994e4164c7433cf1e83c36db0ba7105). A common-picture check restored 17 of 30 blocked pairs on Bus at 704×480 and 22 on the 704×576 variant. The 17 targeted comparisons lost no pairs and added no incorrect ones. All 397 benchmark maps stayed unchanged. Opt-in research only. Beta 2 is unchanged.
