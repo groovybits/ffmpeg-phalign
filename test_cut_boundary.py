@@ -16,12 +16,13 @@ from test_phase_window import SCALE
 from test_sequence import matches
 
 
-def encode(path, src, crf, rate):
+def encode(path, src, crf, rate, *, intra=False):
     subprocess.run([
         'ffmpeg', '-nostdin', '-v', 'error', '-n', '-filter_threads', '1',
         '-f', 'rawvideo', '-s', '256x144', '-pix_fmt', 'yuv420p',
         '-r', str(rate), '-i', '-', '-c:v', 'libx264', '-crf', str(crf),
-        '-preset', 'veryfast', '-threads', '1', '-fps_mode', 'passthrough', path,
+        '-preset', 'veryfast', '-threads', '1', *(['-g', '1'] if intra else []),
+        '-fps_mode', 'passthrough', path,
     ], input=src.tobytes(), check=True, timeout=60)
     probe = json.loads(subprocess.check_output([
         'ffprobe', '-v', 'error', '-select_streams', 'v:0',

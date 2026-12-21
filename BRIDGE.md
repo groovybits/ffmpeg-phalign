@@ -8,6 +8,8 @@ FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and 
 
 ## Accuracy options
 
+[Testing the ends of blended runs](NEIGHBOR-PHASE.md) · An offline half-rate experiment checks the two neighboring exposures and measures how long a false warning can persist after an edit.
+
 [Trace uncertain gaps](GAP-TRACE.md) · Bridge.11 adds `trace_gaps=1` for timing and cadence review. This leaves both output streams unchanged.
 
 [Scoring a blended conversion](BLEND-METRICS.md) compares the same delivery against three references. It also tests color recovery when brightness repeats.
