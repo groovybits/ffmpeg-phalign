@@ -6,6 +6,8 @@ The [previous experiment](SKIPPED.md) isolated seven assisted recovery errors wh
 
 [Results and fixture hashes](retained-results.json) · [Rust implementation](https://github.com/groovybits/framealign/blob/ea9bc7a2554d136e731d3229bd2f2c1be6ded9a7/regional/retained.rs) · [FFmpeg examples](https://github.com/groovybits/ffmpeg-phalign/blob/b2420d86b7636fb8050144a577f8007601c9e415/BRIDGE.md)
 
+[Next experiment reviewing initial matches](INITIAL.md)
+
 ## How it works
 
 A moving color feature can leave a weak copy in one picture and a stronger copy at its expected position in the next. A simple comparison with the skipped picture misses this case.

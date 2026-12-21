@@ -17,6 +17,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('bridge', 'base_cli', 'base_ff', 'cli', 'ff'):
         parser.add_argument(name, type=lambda s: Path(s).resolve(strict=True))
+    parser.add_argument('--initial', action='store_true',
+                        help='Compare the initial-pass hold and local controls')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Enable assertions')
@@ -27,7 +29,7 @@ def main():
              '[u]anullsink;[v]anullsink;'
              '[c][r]libvmaf=n_threads=1:log_fmt=json:log_path=quality.json[out]')
     for spec, video, sound in cadence_cases.cases():
-        if spec['case'] != 'splice':
+        if spec['case'] not in (('hold', 'local') if args.initial else ('splice',)):
             continue
         with TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
@@ -44,8 +46,9 @@ def main():
                     rows = json.loads((Path(d)/'quality.json').read_text())['frames']
                 assert [r['frameNum'] for r in rows] == list(range(len(pairs)))
                 results[label] = len(rows)
-            totals[spec['scene']] = results
-    assert len(totals) == 2
+            label = spec['scene'] + '-' + spec['case'] if args.initial else spec['scene']
+            totals[label] = results
+    assert len(totals) == (4 if args.initial else 2)
     print(json.dumps(totals, sort_keys=True))
 
 

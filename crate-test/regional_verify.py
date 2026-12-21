@@ -84,6 +84,8 @@ def check_graph(ff, paths, raw, report, assisted, out, file_mode=False, clock=Fa
     assert summary + f" prior_vetoes={reg['prior_vetoes']} mode={reg['mode']}" in log, (log[-700:], summary)
     assert f"phase_vetoes={reg['phase_vetoes']}" in log
     assert f"support_vetoes={reg['support_vetoes']}" in log
+    if 'initial_withheld' in reg:
+        assert re.findall(r'initial_withheld=(\d+)', log) == [str(len(reg['initial_withheld']))]
     if assisted:
         overlap = re.search(r'lag_samples=(-?\d+) overlap_samples=(\d+)', log)
         if not overlap:
