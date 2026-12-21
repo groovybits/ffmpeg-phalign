@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Cadence recovery and partial blends
+
+[Cadence results and commands](https://github.com/groovybits/ffmpeg-phalign/blob/328db492bc5449a6b9d03c755f1e0b125cb5d8e6/crate-test/CADENCE-RC.md) · [Single-picture controls and diagnostic](https://github.com/groovybits/ffmpeg-phalign/blob/3928a8e94405b3937ea34ff1a62eca919362e4be/crate-test/LOCAL-MIX.md)
+
+Assisted recovery in the opt-in Rust and FFmpeg research builds regained 27 of 37 targeted pairs. The independent cadence comparison still exposed 21 modified additions and one ambiguous occurrence. Changing only the target picture produced a decoded difference in all 21 restoration tests. No tested scalar threshold on the strongest regional projection could reject a modified addition while keeping every correct control. The diagnostic leaves the matcher unchanged.
+
 ## December 21, 2026 · Testing replay warnings
 
 [Results and commands](https://github.com/groovybits/ffmpeg-phalign/blob/fb43d3b21d7de5edb49e880e4ea4ec7396cae5e2/crate-test/ACTIVITY-REPLAY.md) · [Rust activity test](crate-test/activity_replay.rs) · [New fixtures](crate-test/activity_cases.py)
