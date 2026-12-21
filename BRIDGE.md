@@ -1,12 +1,14 @@
 # A Rust matcher inside an FFmpeg graph
 
-This branch adds an experimental `framealign` filter alongside native `phalign`. Both take two video inputs and emit two video outputs. The new filter uses the [same Rust engine as the standalone CLI](https://github.com/groovybits/framealign/blob/bd35e5d2eec6192c0db0a70baea6222651fa839d/FFMPEG.md).
+This branch adds an experimental `framealign` filter alongside native `phalign`. Both take two video inputs and emit two video outputs. The new filter uses the [same Rust engine as the standalone CLI](https://github.com/groovybits/framealign/blob/43bd22f5d0003c923c0f7919eaceef6b473cfd98/FFMPEG.md).
 
 FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and original timestamps to Rust through a C interface. Rust returns a monotone list of matches and timing observations. FFmpeg passes the original matched pictures downstream. No subprocess, JSON exchange or second decoding pass is needed inside this filter.
 
 **Batch prototype.** Both inputs must reach EOF before output starts. Each input is limited to 2,048 frames. Together they can contain at most 268,435,456 pixels. At 1080p, two equal inputs fit about 64 frames each. Exceeding a limit fails the run. The adapter accepts fixed-size limited-range 8-bit YUV420P. Normalize the sources first. Use matching sizes for quality filters. The bridge targets short tests on a local patched FFmpeg 9.0.1 build. Native PHAlign remains available for bounded look-ahead.
 
 ## Accuracy options
+
+[AudioAlign and AVAlign](AUDIO.md) · Bridge.12 adds two audio outputs, acoustic anchors and relative A/V timing in separate filters. The video-only graph is unchanged.
 
 [Testing the ends of blended runs](NEIGHBOR-PHASE.md) · An offline half-rate experiment checks the two neighboring exposures and measures how long a false warning can persist after an edit.
 
@@ -70,7 +72,7 @@ The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy,
 
 ```sh
 git clone --branch research/ffmpeg-bridge https://github.com/groovybits/framealign.git ../framealign-core
-git -C ../framealign-core switch --detach bd35e5d2eec6192c0db0a70baea6222651fa839d
+git -C ../framealign-core switch --detach 43bd22f5d0003c923c0f7919eaceef6b473cfd98
 cargo build --manifest-path ../framealign-core/Cargo.toml --offline --locked --release
 sh build-bridge.sh ../framealign-core
 ```

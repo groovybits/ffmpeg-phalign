@@ -1,0 +1,18 @@
+--- a/libavfilter/allfilters.c
++++ b/libavfilter/allfilters.c
+@@ -409,4 +409,6 @@
+ extern const FFFilter ff_vf_perspective;
+ extern const FFFilter ff_vf_framealign;
++extern const FFFilter ff_af_audioalign;
++extern const FFFilter ff_avf_avalign;
+ extern const FFFilter ff_vf_phalign;
+ extern const FFFilter ff_vf_phash;
+--- a/libavfilter/Makefile
++++ b/libavfilter/Makefile
+@@ -437,4 +437,6 @@
+ OBJS-$(CONFIG_PERSPECTIVE_FILTER)            += vf_perspective.o
+ OBJS-$(CONFIG_FRAMEALIGN_FILTER)          += vf_framealign.o
++OBJS-$(CONFIG_AUDIOALIGN_FILTER)          += af_audioalign.o
++OBJS-$(CONFIG_AVALIGN_FILTER)             += vf_framealign.o af_audioalign.o
+ OBJS-$(CONFIG_PHALIGN_FILTER)               += vf_phalign.o
+ OBJS-$(CONFIG_PHASH_FILTER)                 += vf_phalign.o

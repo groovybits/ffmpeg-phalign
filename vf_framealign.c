@@ -18,6 +18,13 @@
 #include "avfilter.h"
 #include "filters.h"
 #include "video.h"
+#include "config_components.h"
+#ifdef CONFIG_AVALIGN_FILTER
+#if CONFIG_AVALIGN_FILTER
+#define HAVE_AVALIGN 1
+#include "audioalign.h"
+#endif
+#endif
 
 #define LIMIT 2048
 #define PLANE (32 * 32)
@@ -77,6 +84,10 @@ typedef struct FrameAlignContext {
     Match matches[LIMIT];
     int prepared, count, next;
     int64_t pixels;
+#ifdef HAVE_AVALIGN
+    AudioState audio;
+    int reported;
+#endif
 } FrameAlignContext;
 
 static const AVOption framealign_options[] = {
@@ -323,6 +334,10 @@ static int emit_pair(AVFilterContext *ctx)
     for (int k = 0; k < 2; k++) {
         AVFrame *f = *slot[k];
         *slot[k] = NULL;
+        if (ff_outlink_get_status(ctx->outputs[k])) {
+            av_frame_free(&f);
+            continue;
+        }
         f->pts = s->next;
         f->duration = 1;
         f->time_base = ctx->outputs[k]->time_base;
@@ -334,22 +349,10 @@ static int emit_pair(AVFilterContext *ctx)
     return 0;
 }
 
-static int activate(AVFilterContext *ctx)
+static int read_video(AVFilterContext *ctx)
 {
     FrameAlignContext *s = ctx->priv;
     int ret;
-    for (int k = 0; k < 2; k++) {
-        int status = ff_outlink_get_status(ctx->outputs[k]);
-        if (status) {
-            for (int j = 0; j < 2; j++)
-                ff_inlink_set_status(ctx->inputs[j], status);
-            if (!ff_outlink_get_status(ctx->outputs[1-k]))
-                ff_outlink_set_status(ctx->outputs[1-k], status, s->next);
-            return 0;
-        }
-    }
-    if (!ff_outlink_frame_wanted(ctx->outputs[0]) && !ff_outlink_frame_wanted(ctx->outputs[1]))
-        return FFERROR_NOT_READY;
     if (!s->prepared) {
         for (int k = 0; k < 2; k++) {
             AVFilterLink *link = ctx->inputs[k];
@@ -383,6 +386,28 @@ static int activate(AVFilterContext *ctx)
         if (ret < 0)
             return ret;
     }
+    return 1;
+}
+
+static int activate(AVFilterContext *ctx)
+{
+    FrameAlignContext *s = ctx->priv;
+    int ret;
+    for (int k = 0; k < 2; k++) {
+        int status = ff_outlink_get_status(ctx->outputs[k]);
+        if (status) {
+            for (int j = 0; j < 2; j++)
+                ff_inlink_set_status(ctx->inputs[j], status);
+            if (!ff_outlink_get_status(ctx->outputs[1-k]))
+                ff_outlink_set_status(ctx->outputs[1-k], status, s->next);
+            return 0;
+        }
+    }
+    if (!ff_outlink_frame_wanted(ctx->outputs[0]) && !ff_outlink_frame_wanted(ctx->outputs[1]))
+        return FFERROR_NOT_READY;
+    ret = read_video(ctx);
+    if (ret <= 0)
+        return ret;
     if (s->next == s->count) {
         for (int k = 0; k < 2; k++)
             ff_outlink_set_status(ctx->outputs[k], AVERROR_EOF, s->next);
@@ -395,6 +420,9 @@ static int activate(AVFilterContext *ctx)
 static av_cold void uninit(AVFilterContext *ctx)
 {
     FrameAlignContext *s = ctx->priv;
+#ifdef HAVE_AVALIGN
+    ff_align_audio_free(&s->audio);
+#endif
     for (int k = 0; k < 2; k++) {
         Input *in = &s->in[k];
         for (int n = 0; n < in->count; n++)
@@ -427,3 +455,98 @@ const FFFilter ff_vf_framealign = {
     FILTER_PIXFMTS(AV_PIX_FMT_YUV420P),
     .activate = activate,
 };
+
+#ifdef HAVE_AVALIGN
+#define avalign_options framealign_options
+AVFILTER_DEFINE_CLASS(avalign);
+
+static void compare_clocks(AVFilterContext *ctx)
+{
+    FrameAlignContext *s = ctx->priv;
+    int64_t lo = INT64_MAX, hi = INT64_MIN, av;
+    for (int k = 0; k < s->count; k++) {
+        const Match *m = &s->matches[k];
+        const int64_t a = s->in[0].pts_us[m->reference], b = s->in[1].pts_us[m->candidate];
+        int64_t d = av_sat_sub64(b, a);
+        if (a == AV_NOPTS_VALUE || b == AV_NOPTS_VALUE ||
+            (k && (a <= s->in[0].pts_us[m[-1].reference] || b <= s->in[1].pts_us[m[-1].candidate]))) {
+            lo = AV_NOPTS_VALUE;
+            break;
+        }
+        lo = FFMIN(lo, d);
+        hi = FFMAX(hi, d);
+    }
+    av = framealign_av_us(s->audio.delay, lo, hi, s->count);
+    if (av == AV_NOPTS_VALUE)
+        av_log(ctx, AV_LOG_INFO, "av_delta_us=unknown\n");
+    else
+        av_log(ctx, AV_LOG_INFO, "av_delta_us=%"PRId64" video_delay_range_us=%"PRId64",%"PRId64"\n", av, lo, hi);
+    s->reported = 1;
+}
+
+static int activate_av(AVFilterContext *ctx)
+{
+    FrameAlignContext *s = ctx->priv;
+    int v, a, done = 1;
+    int video = ff_outlink_frame_wanted(ctx->outputs[0]) || ff_outlink_frame_wanted(ctx->outputs[1]);
+    int audio = ff_outlink_frame_wanted(ctx->outputs[2]) || ff_outlink_frame_wanted(ctx->outputs[3]);
+    for (int k = 0; k < 4; k++)
+        done &= !!ff_outlink_get_status(ctx->outputs[k]);
+    if (done) {
+        for (int k = 0; k < 4; k++)
+            ff_inlink_set_status(ctx->inputs[k], AVERROR_EOF);
+        return 0;
+    }
+    if (!video && !audio)
+        return FFERROR_NOT_READY;
+    // Keep requesting both media types. A demuxer can interleave all four.
+    v = read_video(ctx);
+    if (v < 0)
+        return v;
+    a = ff_align_audio_input(ctx, &s->audio);
+    if (a < 0)
+        return a;
+    if (!v || !a)
+        return 0;
+    if (!s->reported)
+        compare_clocks(ctx);
+    if (video) {
+        if (s->next == s->count) {
+            for (int k = 0; k < 2; k++)
+                if (!ff_outlink_get_status(ctx->outputs[k]))
+                    ff_outlink_set_status(ctx->outputs[k], AVERROR_EOF, s->next);
+        } else {
+            int ret = emit_pair(ctx);
+            if (ret < 0)
+                return ret;
+            ff_filter_set_ready(ctx, 100);
+        }
+    }
+    return audio ? ff_align_audio_output(ctx, &s->audio) : 0;
+}
+
+static const AVFilterPad av_inputs[] = {
+    { .name = "reference_video", .type = AVMEDIA_TYPE_VIDEO },
+    { .name = "candidate_video", .type = AVMEDIA_TYPE_VIDEO },
+    { .name = "reference_audio", .type = AVMEDIA_TYPE_AUDIO },
+    { .name = "candidate_audio", .type = AVMEDIA_TYPE_AUDIO },
+};
+static const AVFilterPad av_outputs[] = {
+    { .name = "reference_video", .type = AVMEDIA_TYPE_VIDEO, .config_props = output_props },
+    { .name = "candidate_video", .type = AVMEDIA_TYPE_VIDEO, .config_props = output_props },
+    { .name = "reference_audio", .type = AVMEDIA_TYPE_AUDIO, .config_props = ff_align_audio_props },
+    { .name = "candidate_audio", .type = AVMEDIA_TYPE_AUDIO, .config_props = ff_align_audio_props },
+};
+
+const FFFilter ff_avf_avalign = {
+    .p.name = "avalign",
+    .p.description = NULL_IF_CONFIG_SMALL("Measure independent video and audio alignment on two bounded inputs."),
+    .p.priv_class = &avalign_class,
+    .priv_size = sizeof(FrameAlignContext),
+    .uninit = uninit,
+    FILTER_INPUTS(av_inputs),
+    FILTER_OUTPUTS(av_outputs),
+    FILTER_QUERY_FUNC2(ff_align_formats),
+    .activate = activate_av,
+};
+#endif

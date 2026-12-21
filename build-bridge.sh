@@ -21,6 +21,13 @@ cd "$build/ffmpeg-9.0.1"
 rustc --edition=2021 --crate-type staticlib -O "$core/bridge.rs" -o libframealign.a
 patch -p1 < "$here/bridge.patch"
 cp "$here/vf_phalign.c" "$here/vf_framealign.c" libavfilter/
+if grep -q 'pub mod audio;' "$core/bridge.rs"; then
+    patch -p1 < "$here/audio.patch"
+    cp "$here/audioalign.h" "$here/af_audioalign.c" libavfilter/
+    set -- --enable-filter=audioalign,avalign,aformat,atrim,ashowinfo \
+        --enable-encoder=pcm_s16le,pcm_f32le --enable-decoder=pcm_s16le,pcm_f32le,aac \
+        --enable-demuxer=wav --enable-muxer=pcm_s16le,pcm_f32le,wav "$@"
+fi
 # Keep historical experiments pinned to their original v1 Rust core.
 if ! grep -q 'fn framealign_batch_v2(' "$core/bridge.rs"; then
     set -- --extra-cflags=-DFRAMEALIGN_LEGACY_ABI "$@"

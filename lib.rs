@@ -20,12 +20,27 @@ pub const NATIVE_PATCH: &str = include_str!("register.patch");
 /// Register native filters and the Rust adapter together, against FFmpeg 9.0.1.
 pub const BRIDGE_PATCH: &str = include_str!("bridge.patch");
 
+/// Sources for the optional audio and mixed media filters, built with bridge.12.
+pub const AUDIOALIGN_C: &str = include_str!("af_audioalign.c");
+pub const AUDIOALIGN_H: &str = include_str!("audioalign.h");
+/// Apply after BRIDGE_PATCH.
+pub const AUDIO_PATCH: &str = include_str!("audio.patch");
+
+/// Filter graph returning the common mono audio interval for sample comparison.
+pub const AUDIO_GRAPH: &str = "[0:a:0][1:a:0]audioalign[ar][ac]";
+
+/// Return independent video and mono audio analysis pairs on four outputs.
+pub fn av_graph() -> String {
+    let profile = Filter::FrameAlign.spec().trim_start_matches("framealign=");
+    format!("[0:v:0][1:v:0][0:a:0][1:a:0]avalign={profile}[vr][vc][ar][ac]")
+}
+
 /// Tested filter profiles. Both take reference video first and candidate second.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Filter {
     /// Native PHAlign with a 32-picture window and YUV differences.
     PhAlign,
-    /// Rust-backed bridge.10 with all six experimental checks.
+    /// Rust-backed bridge.12 with all six experimental checks.
     FrameAlign,
 }
 
@@ -131,6 +146,12 @@ mod tests {
 
     #[test]
     fn filter_sources_and_patches_agree() {
+        assert!(AUDIOALIGN_C.contains("ff_af_audioalign"));
+        assert!(AUDIOALIGN_H.contains("AudioHit"));
+        assert!(AUDIO_PATCH.contains("ff_avf_avalign"));
+        assert!(FRAMEALIGN_C.contains("ff_avf_avalign"));
+        assert!(av_graph().contains("avalign=relock=1"));
+        assert!(av_graph().ends_with("[vr][vc][ar][ac]"));
         assert!(PHALIGN_C.contains("ff_vf_phalign"));
         assert!(FRAMEALIGN_C.contains("ff_vf_framealign"));
         assert!(NATIVE_PATCH.contains("ff_vf_phalign"));

@@ -65,3 +65,11 @@ python3 -B verify_neighbor_phase.py new-phase.json
 ```
 
 Each evidence row stores fast and slow indices followed by signed phase in parts per million and support in thousandths for the small and fine grids. `changed_bytes` compares each decoded slow frame with its corresponding clean encode, where available. `alerts` records the separate five-position check. The `five` row of the recount allows combined support for comparison. Only `separate` requires every position to belong to the same list.
+
+## Follow-up on other motion
+
+[Twenty-four additional H.264 comparisons](test_phase_motion.py) use zoom, orbit and rippling motion, both sampling phases, CRF 25 and 36, clean controls and a 5% neighboring exposure added to 11 pictures per modified clip. The same five-position diagnostic warned on **zero of 59** modified positions admitted to scoring and zero of 258 correct ones. It missed all 43 modified timing proposals too. The earlier result on pans does not generalize here. This remains an offline diagnostic. Reuse the probe and paths above.
+
+```sh
+python3 -B test_phase_motion.py "$CLI" "$FF" ./phase
+```
