@@ -2,6 +2,8 @@
 
 **Alpha 3 research · December 21, 2026**
 
+**Follow-up.** [Restoring only the frame under test](RESTORE.md) left one of the four faint-blend alerts on a correct picture. The figures below use the earlier whole-interval control.
+
 Following a 3 × 3 patch across three pictures helped most with moving color marks. A 3 × 3 grid across the full picture helped protect good matches when compression followed a moving edge. Very faint blends still often look like an ordinary encode.
 
 The [previous replay experiment](REPEATS.md) left 1,204 correct and 77 modified proposals outside the released map. Our new diagnostic flagged 54 of those 77. Two flags pointed to the wrong location. **52 of 77 (67.5%) had supporting evidence**, including just two of 14 faint blends. No correct proposal was flagged. We keep the map and downstream quality scores unchanged.
