@@ -41,3 +41,24 @@ The standalone CLI calculates the map. With a libvmaf build that supports the re
 ```
 
 In the five-second example, every one of the 119 paired frames had all four metric families. VMAF model selection, pixel conversion and pooling affect values. A quality score applies only to the pictures that reached the metric.
+
+## Can common sound locate a missed picture?
+
+[Run the acoustic search experiment](sound_hints.py) from this directory's parent using the pinned research checkout above. Use NumPy, the published CLI and the patched FFmpeg. The test generates all media in a temporary directory.
+
+```sh
+python3 -B crate-test/sound_hints.py ../test-filter "$CLI" "$FF"
+```
+
+One generated 90-picture sequence contains a slowly moving 3 × 3 patch and six identical pictures. Nine lossless variants cover no edits, a common cut, a picture-only cut, a sound-only cut, a 100 ms audio shift, silence, a loop, replacement sound and a picture hold. The generated sound is seeded noise. Results count the two input orders once. The same scene recurs across variants. Each output triple gives uniquely correct, wrong-time and ambiguous or modified positions.
+
+| Result on nine variants | Correct | Wrong time | Ambiguous |
+|---|---:|---:|---:|
+| Rust map | 546 | 0 | 0 |
+| Native PHAlign map | 315 | 0 | 0 |
+| Video timing hints | 104 | 0 | 9 |
+| Acoustic timing hints | 58 | 49 | 13 |
+
+There were 737 eligible picture pairs. The Rust map missed 191. Acoustic hints require anchors on both sides within 90 ms and timing residuals within 6 ms. For a diagnostic only, we checked whether each proposed pair was unique and byte identical in decoded YUV and compatible with the existing order. This retained 104 video hints and 124 from the union of video and acoustic hints. All 20 additional candidates agreed with the source map. There were 67 misses left in that hypothetical union. No accepted picture was withdrawn or added to the actual filter.
+
+A full-picture lookup alone found all 191 missed pairs. Audio helped the restricted search over timing proposals, but there is no demonstrated benefit over an exhaustive lossless lookup. A tenth case added a moving mark to every delivered picture. Neither filter withheld all changed frames. Both returned 35 time correspondences. The independent byte check admitted zero new pairs there. The next test needs compression, where byte equality will no longer suffice.

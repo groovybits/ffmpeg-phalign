@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Checking acoustic hints against known picture edits
+
+[Method and counts](crate-test/README.md#can-common-sound-locate-a-missed-picture) · [Generated test](crate-test/sound_hints.py) · [Previous changelog](https://github.com/groovybits/ffmpeg-phalign/commit/6a94b87e95f0fbf6b5585218a304c83343ef8624)
+
+Acoustic hints plus video hints located 124 missed positions after independent picture checks, up from 104 with video hints alone. Audio proposed 49 incorrect offsets across the nine lossless controls. Full-picture lookup alone found all 191 misses. This experiment leaves the published scoring path unchanged.
+
 ## December 21, 2026 · Both audio-enabled crates are available
 
 [FrameAlign 0.3.0-alpha.9-bridge.12](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.12) · [FFmpeg PHAlign 0.1.0-alpha.5](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.5) · [CLI sources](https://github.com/groovybits/framealign/blob/7d5d48b832463943b547c349255408aec2ddcd09/CRATE.md) · [Filter sources](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/CRATE.md) · [Previous changelog](https://github.com/groovybits/ffmpeg-phalign/commit/8ab7f9fa82d900ae5e99c7f24022d018b560dd21)
