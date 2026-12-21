@@ -2,7 +2,7 @@
 
 ## Regional recovery · research preview
 
-Build this branch against the [tested bridge.14 Rust revision](https://github.com/groovybits/framealign/tree/a77210520a3f6bd250872fc99d82cb6aa789b011). Neither the older native `phalign` filter nor ordinary filter calls turn this on. Use completed, bounded files. The CLI and the adapter call the same Rust picture search. Start with the picture-only pass and add guidance only if you have suitable audio or a verified common clock.
+Build this branch against the [tested bridge.14 Rust revision](https://github.com/groovybits/framealign/tree/bf1836d051a37999611fb9af6cfc54f02fc61812). Neither the older native `phalign` filter nor ordinary filter calls turn this on. Use completed, bounded files. The CLI and the adapter call the same Rust picture search. Start with the picture-only pass and add guidance only if you have suitable audio or a verified common clock.
 
 ```sh
 sh build-bridge.sh "$CORE"
@@ -36,9 +36,9 @@ After the search, the initial-pair review checks steady intervals for compact mo
 
 On the 16 cadence comparisons the original single-region check withheld 38 of 209 ineligible initial pairs and kept all 486 correct initial ones. On 24 separately generated comparisons the effect was smaller, four of 648. A retained pair can still contain a blend.
 
-The current core adds a second check for dispersed motion. Rebuild both binaries and relink the static library. The FFmpeg options and ABI are unchanged. The review follows at least three independent motion tracks in a 4×4 grid for up to three delivered pictures on each side of a first-pass match. It maps relative timestamps to the faster clock and inspects adjacent source pictures, including exposures skipped by the delivery. It requires consistent neighboring matches and never inserts replacement pairs.
+The current core adds a second check for dispersed motion. Each suspect match needs a majority of the seven centers to agree on the donor direction, channel test and source deck. The supporting locks must span both sides of the picture. This prevents an isolated warning from changing the map. Rebuild both binaries and relink the static library. The FFmpeg options and ABI are unchanged. The review follows at least three independent motion tracks in a 4×4 grid for up to three delivered pictures on each side of a first-pass match. It maps relative timestamps to the faster clock and inspects adjacent source pictures, including exposures skipped by the delivery. It requires consistent neighboring matches and never inserts replacement pairs.
 
-On the same 24 comparisons this excluded 132 additional modified pairs, including 44 previously blocked by the timing check. Both filters and the CLI kept the earlier correct matches. The audio-assisted map still accepted 512 modified pairs. On 32 separately generated comparisons, the gain was 40 exclusions in just one delivery. These results describe the generated material. A clean transcode can also trigger a warning. Check coverage and inspect the gaps before interpreting VMAF.
+On the same 24 comparisons this excluded 103 additional modified pairs, including 35 previously blocked by the timing check. Both filters and the CLI kept the earlier correct matches. The audio-assisted map still accepted 541 modified pairs. On 32 separately generated comparisons, the gain was 17 exclusions in just one delivery. These results describe the generated material. A clean transcode can also trigger a warning. Check coverage and inspect the gaps before interpreting VMAF.
 
 Use equal even dimensions of at least 32, limited-range 8-bit YUV420p and increasing timestamps. Up to 2,048 frames and 134,217,728 decoded pixels per input are allowed. The filter buffers both video inputs and makes additional packed copies for the Rust pass. Use `-noauto_conversion_filters` for strict input-format checks. Otherwise FFmpeg may silently convert high-bit-depth or full-range video. For strict A/V graphs, explicitly convert the two audio inputs to 48 kHz mono float using `aresample` and `aformat`.
 
