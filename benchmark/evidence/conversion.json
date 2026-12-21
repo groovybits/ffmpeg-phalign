@@ -1,0 +1,3261 @@
+[
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 110,
+          "native_cli": "ok",
+          "native_graph_pairs": 110,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 27,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 27,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 110,
+          "native_cli": "ok",
+          "native_graph_pairs": 110,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 27,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 27,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 110,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 110,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 110,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 110,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          }
+        }
+      }
+    },
+    "hdr": {
+      "reference": {
+        "assumed_tags": [],
+        "destination": {
+          "active_height": 144,
+          "active_width": 256,
+          "chroma_location": "center",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "width": 256
+        },
+        "diffuse_white_nits": 203.0,
+        "fallback": null,
+        "frames": 48,
+        "luminance_nits": {
+          "max": 2555.8876953125,
+          "mean": 199.99600571575272,
+          "min": 0.0
+        },
+        "sdr_gain": 1.0,
+        "shoulder_start": 0.75,
+        "source": {
+          "bits": 10,
+          "color_primaries": "bt2020",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "height": 1080,
+          "pix_fmt": "yuv420p10le",
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 203.0,
+          "width": 1920
+        }
+      },
+      "tests": {
+        "common_light": {
+          "forward": {
+            "beta2": {
+              "accepted": 22,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 22,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 22,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 19,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 41,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 41,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 41,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 22,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 22,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 22,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 19,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 41,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 41,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 41,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        },
+        "mixed_domains": {
+          "forward": {
+            "beta2": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        },
+        "pq_codes": {
+          "forward": {
+            "beta2": {
+              "accepted": 45,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 45,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 45,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 45,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 45,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 45,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 45,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 45,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 45,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 45,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 45,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 45,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        }
+      },
+      "transcode": {
+        "assumed_tags": [],
+        "destination": {
+          "active_height": 144,
+          "active_width": 256,
+          "chroma_location": "center",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "width": 256
+        },
+        "diffuse_white_nits": 203.0,
+        "fallback": null,
+        "frames": 48,
+        "luminance_nits": {
+          "max": 2370.788818359375,
+          "mean": 194.04073123399635,
+          "min": 0.0
+        },
+        "sdr_gain": 1.0,
+        "shoulder_start": 0.75,
+        "source": {
+          "bits": 10,
+          "color_primaries": "bt2020",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "height": 540,
+          "pix_fmt": "yuv420p10le",
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 203.0,
+          "width": 960
+        }
+      }
+    },
+    "id": "landscape-active",
+    "split": "development",
+    "track": "crowd"
+  },
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 4,
+          "native_cli": "ok",
+          "native_graph_pairs": 4,
+          "native_vs_auto": {
+            "cli_only": 1,
+            "cli_pairs": 5,
+            "distance_differences": 1,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          },
+          "native_vs_forced": {
+            "cli_only": 1,
+            "cli_pairs": 5,
+            "distance_differences": 1,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 4,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 4,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 4,
+          "native_cli": "ok",
+          "native_graph_pairs": 4,
+          "native_vs_auto": {
+            "cli_only": 1,
+            "cli_pairs": 5,
+            "distance_differences": 1,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          },
+          "native_vs_forced": {
+            "cli_only": 1,
+            "cli_pairs": 5,
+            "distance_differences": 1,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 4,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 4,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 4,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 4,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 4,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 4,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 4,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 4,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 4,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 4,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 4,
+            "pts_differences": 0,
+            "shared": 4
+          }
+        }
+      }
+    },
+    "hdr": {
+      "reference": {
+        "assumed_tags": [],
+        "destination": {
+          "active_height": 144,
+          "active_width": 256,
+          "chroma_location": "center",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "width": 256
+        },
+        "diffuse_white_nits": 203.0,
+        "fallback": null,
+        "frames": 48,
+        "luminance_nits": {
+          "max": 1238.5390625,
+          "mean": 151.095822792798,
+          "min": 0.0
+        },
+        "sdr_gain": 1.0,
+        "shoulder_start": 0.75,
+        "source": {
+          "bits": 10,
+          "color_primaries": "bt2020",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "height": 1080,
+          "pix_fmt": "yuv420p10le",
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 203.0,
+          "width": 1920
+        }
+      },
+      "tests": {
+        "common_light": {
+          "forward": {
+            "beta2": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        },
+        "mixed_domains": {
+          "forward": {
+            "beta2": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        },
+        "pq_codes": {
+          "forward": {
+            "beta2": {
+              "accepted": 22,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 22,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 22,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 10,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 22,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 22,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 22,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 10,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 22,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 22,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 22,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 10,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 22,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 22,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 22,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 10,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        }
+      },
+      "transcode": {
+        "assumed_tags": [],
+        "destination": {
+          "active_height": 144,
+          "active_width": 256,
+          "chroma_location": "center",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "width": 256
+        },
+        "diffuse_white_nits": 203.0,
+        "fallback": null,
+        "frames": 48,
+        "luminance_nits": {
+          "max": 2157.75537109375,
+          "mean": 151.1181563522779,
+          "min": 0.0
+        },
+        "sdr_gain": 1.0,
+        "shoulder_start": 0.75,
+        "source": {
+          "bits": 10,
+          "color_primaries": "bt2020",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "height": 540,
+          "pix_fmt": "yuv420p10le",
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 203.0,
+          "width": 960
+        }
+      }
+    },
+    "id": "landscape-quiet",
+    "split": "evaluation",
+    "track": "crowd"
+  },
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 120,
+          "native_cli": "ok",
+          "native_graph_pairs": 120,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 22,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 22,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 120,
+          "native_cli": "ok",
+          "native_graph_pairs": 120,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 22,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 22,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 120,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 120,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 120,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 120,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          }
+        }
+      }
+    },
+    "hdr": {
+      "reference": {
+        "assumed_tags": [],
+        "destination": {
+          "active_height": 144,
+          "active_width": 80,
+          "chroma_location": "center",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "width": 256
+        },
+        "diffuse_white_nits": 203.0,
+        "fallback": null,
+        "frames": 48,
+        "luminance_nits": {
+          "max": 789.2535400390625,
+          "mean": 45.18365751560913,
+          "min": 3.424486749281641e-06
+        },
+        "sdr_gain": 1.0,
+        "shoulder_start": 0.75,
+        "source": {
+          "bits": 10,
+          "color_primaries": "bt2020",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "height": 1920,
+          "pix_fmt": "yuv420p10le",
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 203.0,
+          "width": 1080
+        }
+      },
+      "tests": {
+        "common_light": {
+          "forward": {
+            "beta2": {
+              "accepted": 45,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 45,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 45,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 45,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 45,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 45,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 45,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 45,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 45,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 45,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 45,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 45,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        },
+        "mixed_domains": {
+          "forward": {
+            "beta2": {
+              "accepted": 6,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 6,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 6,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 6,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 6,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 6,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 6,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 6,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 6,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 6,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 6,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 6,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        },
+        "pq_codes": {
+          "forward": {
+            "beta2": {
+              "accepted": 43,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 43,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 43,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 1,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 44,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 44,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 44,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 43,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 43,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 43,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 1,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 44,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 44,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 44,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 0,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        }
+      },
+      "transcode": {
+        "assumed_tags": [],
+        "destination": {
+          "active_height": 144,
+          "active_width": 80,
+          "chroma_location": "center",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "width": 256
+        },
+        "diffuse_white_nits": 203.0,
+        "fallback": null,
+        "frames": 48,
+        "luminance_nits": {
+          "max": 973.4513549804688,
+          "mean": 44.78454014069653,
+          "min": 0.01389550231397152
+        },
+        "sdr_gain": 1.0,
+        "shoulder_start": 0.75,
+        "source": {
+          "bits": 10,
+          "color_primaries": "bt2020",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "height": 960,
+          "pix_fmt": "yuv420p10le",
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 203.0,
+          "width": 540
+        }
+      }
+    },
+    "id": "portrait-active",
+    "split": "evaluation",
+    "track": "crowd"
+  },
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 106,
+          "native_cli": "ok",
+          "native_graph_pairs": 106,
+          "native_vs_auto": {
+            "cli_only": 6,
+            "cli_pairs": 111,
+            "distance_differences": 16,
+            "graph_only": 1,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 105
+          },
+          "native_vs_forced": {
+            "cli_only": 6,
+            "cli_pairs": 111,
+            "distance_differences": 16,
+            "graph_only": 1,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 105
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 106,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 106
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 106,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 106
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 106,
+          "native_cli": "ok",
+          "native_graph_pairs": 106,
+          "native_vs_auto": {
+            "cli_only": 6,
+            "cli_pairs": 111,
+            "distance_differences": 16,
+            "graph_only": 1,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 105
+          },
+          "native_vs_forced": {
+            "cli_only": 6,
+            "cli_pairs": 111,
+            "distance_differences": 16,
+            "graph_only": 1,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 105
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 106,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 106
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 106,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 106
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 106,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 106,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 106,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 106
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 106,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 106
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 106,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 106,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 106,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 106
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 106,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 106,
+            "pts_differences": 0,
+            "shared": 106
+          }
+        }
+      }
+    },
+    "hdr": {
+      "reference": {
+        "assumed_tags": [],
+        "destination": {
+          "active_height": 144,
+          "active_width": 80,
+          "chroma_location": "center",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "width": 256
+        },
+        "diffuse_white_nits": 203.0,
+        "fallback": null,
+        "frames": 48,
+        "luminance_nits": {
+          "max": 360.3287658691406,
+          "mean": 2.5887010112649405,
+          "min": 0.0
+        },
+        "sdr_gain": 1.0,
+        "shoulder_start": 0.75,
+        "source": {
+          "bits": 10,
+          "color_primaries": "bt2020",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "height": 1920,
+          "pix_fmt": "yuv420p10le",
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 203.0,
+          "width": 1080
+        }
+      },
+      "tests": {
+        "common_light": {
+          "forward": {
+            "beta2": {
+              "accepted": 32,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 32,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 32,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 1,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 32,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 32,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 32,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 1,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 32,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 32,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 32,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 1,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 32,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 32,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 32,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 1,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        },
+        "mixed_domains": {
+          "forward": {
+            "beta2": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 0,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 0,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 0,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 1,
+              "one_off": 0,
+              "relock": null,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        },
+        "pq_codes": {
+          "forward": {
+            "beta2": {
+              "accepted": 29,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 29,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 29,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 4,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 29,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 29,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 29,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 4,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          },
+          "reverse": {
+            "beta2": {
+              "accepted": 29,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 29,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 29,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 4,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            },
+            "delta": {
+              "added_other": 0,
+              "gained": 0,
+              "lost": 0,
+              "removed_other": 0
+            },
+            "regional": {
+              "accepted": 29,
+              "ambiguous": 0,
+              "ceiling": 45,
+              "correct": 29,
+              "eligible": 45,
+              "foreign": 0,
+              "foreign_accepted": 0,
+              "instants": 45,
+              "instants_found": 29,
+              "mixed": 0,
+              "mixed_accepted": 0,
+              "no_pairs": 0,
+              "one_off": 0,
+              "relock": 4,
+              "repeated_on_time": 0,
+              "wrong_time": 0
+            }
+          }
+        }
+      },
+      "transcode": {
+        "assumed_tags": [],
+        "destination": {
+          "active_height": 144,
+          "active_width": 80,
+          "chroma_location": "center",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "width": 256
+        },
+        "diffuse_white_nits": 203.0,
+        "fallback": null,
+        "frames": 48,
+        "luminance_nits": {
+          "max": 326.67437744140625,
+          "mean": 2.551834269515883,
+          "min": 0.0
+        },
+        "sdr_gain": 1.0,
+        "shoulder_start": 0.75,
+        "source": {
+          "bits": 10,
+          "color_primaries": "bt2020",
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "height": 960,
+          "pix_fmt": "yuv420p10le",
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 203.0,
+          "width": 540
+        }
+      }
+    },
+    "id": "portrait-quiet",
+    "split": "development",
+    "track": "crowd"
+  },
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 19,
+          "native_cli": "ok",
+          "native_graph_pairs": 19,
+          "native_vs_auto": {
+            "cli_only": 1,
+            "cli_pairs": 20,
+            "distance_differences": 10,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          },
+          "native_vs_forced": {
+            "cli_only": 1,
+            "cli_pairs": 20,
+            "distance_differences": 10,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 19,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 19,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 19,
+          "native_cli": "ok",
+          "native_graph_pairs": 19,
+          "native_vs_auto": {
+            "cli_only": 1,
+            "cli_pairs": 20,
+            "distance_differences": 10,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          },
+          "native_vs_forced": {
+            "cli_only": 1,
+            "cli_pairs": 20,
+            "distance_differences": 10,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 19,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 19,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 19,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 19,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 19,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 19,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 19,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 19,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 19,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 19,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 19,
+            "pts_differences": 0,
+            "shared": 19
+          }
+        }
+      }
+    },
+    "id": "akiyo",
+    "split": "development",
+    "track": "core"
+  },
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 120,
+          "native_cli": "ok",
+          "native_graph_pairs": 120,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 5,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 5,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 120,
+          "native_cli": "ok",
+          "native_graph_pairs": 120,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 5,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 5,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 120,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 120,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 120,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 120,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 120,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 120,
+            "pts_differences": 0,
+            "shared": 120
+          }
+        }
+      }
+    },
+    "id": "bus",
+    "split": "development",
+    "track": "core"
+  },
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 0,
+          "native_cli": "ok",
+          "native_graph_pairs": 0,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 0,
+          "native_cli": "ok",
+          "native_graph_pairs": 0,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 0,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 0,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 0,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 0,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 0,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 0,
+            "pts_differences": 0,
+            "shared": 0
+          }
+        }
+      }
+    },
+    "id": "container",
+    "split": "evaluation",
+    "track": "core"
+  },
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 118,
+          "native_cli": "ok",
+          "native_graph_pairs": 118,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 20,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 20,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 118,
+          "native_cli": "ok",
+          "native_graph_pairs": 118,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 20,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 20,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 118,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 118,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 118,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 118,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 118,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 118,
+            "pts_differences": 0,
+            "shared": 118
+          }
+        }
+      }
+    },
+    "id": "crew",
+    "split": "evaluation",
+    "track": "core"
+  },
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 110,
+          "native_cli": "ok",
+          "native_graph_pairs": 110,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 6,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 6,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 110,
+          "native_cli": "ok",
+          "native_graph_pairs": 110,
+          "native_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 6,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "native_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 6,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 110,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 110,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 110,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 110,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          }
+        }
+      }
+    },
+    "id": "foreman",
+    "split": "evaluation",
+    "track": "core"
+  },
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 110,
+          "native_cli": "ok",
+          "native_graph_pairs": 110,
+          "native_vs_auto": {
+            "cli_only": 6,
+            "cli_pairs": 116,
+            "distance_differences": 3,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "native_vs_forced": {
+            "cli_only": 6,
+            "cli_pairs": 116,
+            "distance_differences": 3,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 110,
+          "native_cli": "ok",
+          "native_graph_pairs": 110,
+          "native_vs_auto": {
+            "cli_only": 6,
+            "cli_pairs": 116,
+            "distance_differences": 3,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "native_vs_forced": {
+            "cli_only": 6,
+            "cli_pairs": 116,
+            "distance_differences": 3,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 110,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 110,
+            "pts_differences": 0,
+            "shared": 110
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 114,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 114,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 114,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 114,
+            "pts_differences": 0,
+            "shared": 114
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 114,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 114,
+            "pts_differences": 0,
+            "shared": 114
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 114,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 114,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 114,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 114,
+            "pts_differences": 0,
+            "shared": 114
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 114,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 114,
+            "pts_differences": 0,
+            "shared": 114
+          }
+        }
+      }
+    },
+    "id": "mobile",
+    "split": "development",
+    "track": "core"
+  },
+  {
+    "depth": {
+      "beta2": {
+        "forward": {
+          "forced_graph_pairs": 93,
+          "native_cli": "ok",
+          "native_graph_pairs": 93,
+          "native_vs_auto": {
+            "cli_only": 6,
+            "cli_pairs": 94,
+            "distance_differences": 6,
+            "graph_only": 5,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 88
+          },
+          "native_vs_forced": {
+            "cli_only": 6,
+            "cli_pairs": 94,
+            "distance_differences": 6,
+            "graph_only": 5,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 88
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 93,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 93
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 93,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 93
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "beta2",
+        "reverse": {
+          "forced_graph_pairs": 93,
+          "native_cli": "ok",
+          "native_graph_pairs": 93,
+          "native_vs_auto": {
+            "cli_only": 6,
+            "cli_pairs": 94,
+            "distance_differences": 6,
+            "graph_only": 5,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 88
+          },
+          "native_vs_forced": {
+            "cli_only": 6,
+            "cli_pairs": 94,
+            "distance_differences": 6,
+            "graph_only": 5,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 88
+          },
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 93,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 93
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 93,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 93
+          }
+        }
+      },
+      "regional": {
+        "forward": {
+          "forced_graph_pairs": 93,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 93,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 93,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 93
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 93,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 93
+          }
+        },
+        "inputs": [
+          {
+            "codec_name": "ffv1",
+            "pix_fmt": "yuv420p",
+            "time_base": "1/1000"
+          },
+          {
+            "codec_name": "hevc",
+            "pix_fmt": "yuv420p10le",
+            "time_base": "1/1000"
+          }
+        ],
+        "profile": "regional",
+        "reverse": {
+          "forced_graph_pairs": 93,
+          "native_cli": "requires_yuv420p",
+          "native_graph_pairs": 93,
+          "native_vs_auto": null,
+          "native_vs_forced": null,
+          "normalized_vs_auto": {
+            "cli_only": 0,
+            "cli_pairs": 93,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 93
+          },
+          "normalized_vs_forced": {
+            "cli_only": 0,
+            "cli_pairs": 93,
+            "distance_differences": 0,
+            "graph_only": 0,
+            "graph_pairs": 93,
+            "pts_differences": 0,
+            "shared": 93
+          }
+        }
+      }
+    },
+    "id": "news",
+    "split": "evaluation",
+    "track": "core"
+  }
+]

@@ -2,6 +2,8 @@
 
 By Christi Kennedy · Native baseline 0.1.0-alpha.2
 
+**[Alignment Benchmark 1.0](benchmark/README.md)** · [RC1 findings](benchmark/RESULTS.md) · [Per-case results](benchmark/evidence/cases.csv) · [Suite Beta 2](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.2)
+
 [Full changelog](CHANGELOG.md) · [Reproduce the tests](CHANGELOG.md#reproduce-the-tests) · [All commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/)
 
 **[Ensomnia Labs Beta 1](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.1)** · [Native build and commands](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.1/RELEASE.md#recover-pairs-in-completed-files) · [Frozen A/V research](https://github.com/groovybits/ffmpeg-phalign/blob/ff44b10ac50e455a1063efc868adc112aa92d015/crate-test/BETA-AV.md)

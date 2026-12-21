@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Benchmark 1.0
+
+* Publish the [frozen input groups, assembly tools and scoring protocol](benchmark/README.md) and [397-case comparison](benchmark/RESULTS.md) for Beta 2 and regional research. Link [case counts](benchmark/evidence/cases.csv) to the [source inventory](benchmark/sources.json). Keep footage out of Git.
+* Add separate [transport](benchmark/transport.py), [HDR and depth](benchmark/conversion.py) and [1080p quality](benchmark/quality.py) checks. Pin libvmaf 3.2.1 and explicit models in a [Docker and Podman build](benchmark/Dockerfile). No change to released binaries or tags.
+
 **December 20, 2026.** This project patches a local build of FFmpeg 9.0.1. Choose the path that fits the comparison.
 
 | Path | How it works | Important limit |
