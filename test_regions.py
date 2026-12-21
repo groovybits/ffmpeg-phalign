@@ -94,7 +94,7 @@ def inputs():
             yield 'sweep', case, crf, src[::2], target, left, ids
 
 
-def trial(args, scene, case, crf, src, target, left, right):
+def trial(args, scene, case, crf, src, target, left, right, runner=probe):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         paths = [root/'a.mkv', root/'b.mkv']
@@ -111,7 +111,7 @@ def trial(args, scene, case, crf, src, target, left, right):
             check(args.ff, files, report, raw[::direction], root)
             for n in ('ref.yuv', 'test.yuv'):
                 (root/n).unlink()
-            pairs, votes = probe(args.probe, blocks[0][0], blocks[1][0])
+            pairs, votes = runner(args.probe, blocks[0][0], blocks[1][0])
             assert pairs == report['pairs']
             if direction == 1:
                 forward = pairs, votes
