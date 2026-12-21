@@ -4,6 +4,8 @@ Ensomnia Labs · December 21, 2026 · Opt-in research for RC1
 
 [FrameAlign source](https://github.com/groovybits/framealign/tree/af41b18e48963e41108c8b245c71f23645575429) · [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/1e2709ddef3c8821150b4c63f0053752ffa89020) · [Machine-readable scores](regional-results.json) · [Beta 2 control](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.2)
 
+[Follow-up on the 37 withheld pairs and the new stress failures](CADENCE-RC.md)
+
 ## What transferred to both programs
 
 The frozen H.264 comparisons gained **107 unique, correct pairs** over the released map. That closes 29.6% of the 361 misses and raises coverage from 80.88% to 86.55%. Picture-only search accounts for 92 of the 107. Shared presentation times reproduced the remaining 15 exactly. These sources start on the same clock, so this test cannot isolate a benefit from sound.

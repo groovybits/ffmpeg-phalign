@@ -115,6 +115,10 @@ def evaluate(args, spec, paths, raw, out):
             clock = key == 'clock'
             data = comparison(args.cli, files, audio, clock, args.file_recovery)
             entries = set(map(tuple, data['pairs']))
+            if args.previous_regional:
+                prior = comparison(args.previous_regional, files, audio, clock, args.file_recovery)
+                earlier = set(map(tuple, prior['pairs']))
+                assert earlier <= entries, (spec['case'], key, 'lost regional pairs', earlier-entries)
             assert locked <= entries, (spec['scene'], spec['case'], key, locked - entries)
             mapped = {row[:2] for row in entries}
             assert len(mapped) == len(data['pairs'])
@@ -142,6 +146,8 @@ def main():
         parser.add_argument(field, type=lambda p: Path(p).resolve(strict=True))
     parser.add_argument('--group', choices=(*groups, 'all'), default='all')
     parser.add_argument('--file-recovery', action='store_true')
+    parser.add_argument('--previous-regional', type=lambda p: Path(p).resolve(strict=True),
+                        help='Also require all positions and distances from this earlier regional CLI')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Enable Python assertions')

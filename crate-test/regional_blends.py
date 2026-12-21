@@ -15,6 +15,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ('bridge', 'baseline', 'cli', 'ff'):
         parser.add_argument(field, type=lambda p: Path(p).resolve(strict=True))
+    parser.add_argument('--previous-regional', type=lambda p: Path(p).resolve(strict=True),
+                        help='Also require all positions and distances from this earlier regional CLI')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Enable assertions')

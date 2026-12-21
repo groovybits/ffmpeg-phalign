@@ -82,6 +82,9 @@ def measure(args, files, raw, expected_pts, root):
             report = comparison(args.cli, paths, audio, clock)
             assert report['regional']['mode'] == mode
             pairs = coordinates(report, pts)
+            if args.previous_regional:
+                prior = comparison(args.previous_regional, paths, audio, clock)
+                assert set(map(tuple, prior['pairs'])) <= set(map(tuple, report['pairs']))
             # Test complete baseline triples, including distance, and audit
             # reported additions. No substitution can pass on totals alone.
             assert set(map(tuple, original['pairs'])) <= set(map(tuple, report['pairs']))
@@ -153,6 +156,8 @@ def main():
     parser.add_argument('--graphs', type=existing, help='Also check all three .14 FFmpeg graphs')
     parser.add_argument('--smoke', action='store_true', help='Three cases only')
     parser.add_argument('--strict-baseline', action='store_true', help='Require original codec-dependent map digest')
+    parser.add_argument('--previous-regional', type=lambda p: Path(p).resolve(strict=True),
+                        help='Also require all positions and distances from this earlier regional CLI')
     args = parser.parse_args()
     if not __debug__ or args.smoke and args.strict_baseline:
         parser.error('Use assertions and reserve --strict-baseline for the complete matrix')

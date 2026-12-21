@@ -87,6 +87,9 @@ def measure(args, chroma, root, paths, times, saved):
             report = comparison(args.cli, files, False, clock)
             assert report['regional']['mode'] == ('shared_clock' if clock else 'picture')
             pairs = mapping(report, pts)
+            if args.previous_regional:
+                prior = comparison(args.previous_regional, files, False, clock)
+                assert set(map(tuple, prior['pairs'])) <= set(map(tuple, report['pairs']))
             if locked is not None:
                 assert locked <= set(map(tuple, report['pairs'])), (mode, 'changed baseline triple')
             added = pairs - fixed
@@ -145,6 +148,8 @@ def main():
     parser.add_argument('--group', choices=('original', 'same-origin', 'all'), default='all')
     parser.add_argument('--only', nargs=3, metavar=('SCENE', 'CASE', 'CRF'),
                         help='Filter by case, e.g. quiet mix5 28. Use --group to select one origin.')
+    parser.add_argument('--previous-regional', type=lambda p: Path(p).resolve(strict=True),
+                        help='Also require all positions and distances from this earlier regional CLI')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Enable Python assertions')

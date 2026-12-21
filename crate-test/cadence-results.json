@@ -1,0 +1,1834 @@
+{
+  "adapter": "158f5840d971992ee0e98e0b5bbaaefda6430e6c",
+  "blends": {
+    "assisted": {
+      "altered": 167,
+      "ambiguous": 0,
+      "correct": 621,
+      "different_from_clock": 0,
+      "eligible": 654,
+      "missed": 33,
+      "wrong_time": 0
+    },
+    "clock": {
+      "altered": 167,
+      "ambiguous": 0,
+      "correct": 621,
+      "eligible": 654,
+      "missed": 33,
+      "wrong_time": 0
+    },
+    "picture": {
+      "altered": 167,
+      "ambiguous": 0,
+      "correct": 621,
+      "eligible": 654,
+      "missed": 33,
+      "wrong_time": 0
+    },
+    "released": {
+      "altered": 167,
+      "ambiguous": 0,
+      "correct": 601,
+      "eligible": 654,
+      "missed": 53,
+      "wrong_time": 0
+    }
+  },
+  "chroma": {
+    "failed_cases": 0,
+    "totals": {
+      "original": {
+        "baseline_altered": 2422,
+        "baseline_correct": 3707,
+        "baseline_repeat": 78,
+        "baseline_wrong_time": 155,
+        "cases": 198,
+        "clock_altered": 0,
+        "clock_correct": 1,
+        "clock_graph_checks": 2,
+        "clock_repeat": 0,
+        "clock_wrong_time": 0,
+        "eligible": 6844,
+        "picture_altered": 0,
+        "picture_correct": 1,
+        "picture_graph_checks": 2,
+        "picture_repeat": 0,
+        "picture_wrong_time": 0
+      },
+      "same-origin": {
+        "baseline_altered": 2415,
+        "baseline_correct": 688,
+        "baseline_repeat": 0,
+        "baseline_wrong_time": 0,
+        "cases": 72,
+        "clock_altered": 0,
+        "clock_correct": 0,
+        "clock_graph_checks": 0,
+        "clock_repeat": 0,
+        "clock_wrong_time": 0,
+        "eligible": 900,
+        "picture_altered": 0,
+        "picture_correct": 0,
+        "picture_graph_checks": 0,
+        "picture_repeat": 0,
+        "picture_wrong_time": 0
+      }
+    }
+  },
+  "conditional_file_counts_equal": true,
+  "delivery": {
+    "baseline_matches": true,
+    "baseline_sha256": "146a1684dd7e13892b69ca1583a32a60da6f29f2c3761f35e77c0c109ff338f8",
+    "comparisons": 72,
+    "effects": {
+      "audio_clock_difference": 0,
+      "audio_over_picture": 49,
+      "lost_to_audio": 0
+    },
+    "fixture_sha256": "96fa8e0e51ccdf54a849243db24272012fc039caebd97867b4214a1046c1e47b",
+    "graphs": true,
+    "scores": {
+      "audio": {
+        "altered": 179,
+        "ambiguous": 40,
+        "correct": 6593,
+        "eligible": 8264,
+        "missed": 1671,
+        "shifted_altered": 0,
+        "wrong_time": 0
+      },
+      "picture": {
+        "altered": 179,
+        "ambiguous": 40,
+        "correct": 6544,
+        "eligible": 8264,
+        "missed": 1720,
+        "shifted_altered": 0,
+        "wrong_time": 0
+      },
+      "released": {
+        "altered": 179,
+        "ambiguous": 40,
+        "correct": 6462,
+        "eligible": 8264,
+        "missed": 1802,
+        "shifted_altered": 0,
+        "wrong_time": 0
+      },
+      "shared_clock": {
+        "altered": 179,
+        "ambiguous": 40,
+        "correct": 6593,
+        "eligible": 8264,
+        "missed": 1671,
+        "shifted_altered": 0,
+        "wrong_time": 0
+      }
+    }
+  },
+  "half_rate": {
+    "cases": 22,
+    "corrected": 0,
+    "eligible": 522,
+    "gained": 38,
+    "locked_good": 106,
+    "locked_wrong": 40,
+    "lost": 0,
+    "new_wrong": 0,
+    "previous_good": 136,
+    "previous_wrong": 68,
+    "retained_wrong": 68
+  },
+  "independent": {
+    "baseline": {
+      "assisted": {
+        "added": {
+          "accepted": 102,
+          "ambiguous": 1,
+          "correct": 80,
+          "modified": 21,
+          "wrong_time": 0
+        },
+        "total": {
+          "accepted": 797,
+          "ambiguous": 9,
+          "correct": 566,
+          "missed": 474,
+          "modified": 222,
+          "wrong_time": 0
+        }
+      },
+      "audio_clock_difference": 40,
+      "cli_sha256": "bc8f0a65da38e78b848a1afea62450eb547ba0d59e932310ec1eaf6f1a15fa28",
+      "clock": {
+        "added": {
+          "accepted": 62,
+          "ambiguous": 1,
+          "correct": 51,
+          "modified": 10,
+          "wrong_time": 0
+        },
+        "total": {
+          "accepted": 757,
+          "ambiguous": 9,
+          "correct": 537,
+          "missed": 503,
+          "modified": 211,
+          "wrong_time": 0
+        }
+      },
+      "ffmpeg_sha256": "90ecb689b759386265a8758aba0249f75fb80d805ceaf2b181793e9160a5985e",
+      "picture": {
+        "added": {
+          "accepted": 44,
+          "ambiguous": 1,
+          "correct": 33,
+          "modified": 10,
+          "wrong_time": 0
+        },
+        "total": {
+          "accepted": 739,
+          "ambiguous": 9,
+          "correct": 519,
+          "missed": 521,
+          "modified": 211,
+          "wrong_time": 0
+        }
+      }
+    },
+    "candidate": {
+      "assisted": {
+        "added": {
+          "accepted": 102,
+          "ambiguous": 1,
+          "correct": 80,
+          "modified": 21,
+          "wrong_time": 0
+        },
+        "gained_vs_baseline": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "correct": 0,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "lost_vs_baseline": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "correct": 0,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "total": {
+          "accepted": 797,
+          "ambiguous": 9,
+          "correct": 566,
+          "missed": 474,
+          "modified": 222,
+          "wrong_time": 0
+        }
+      },
+      "audio_clock_difference": 40,
+      "cli_sha256": "2fe055bc2ef7663dea8a056aa0afec7f98202ad1476a3ac0dc08230fbb8b4238",
+      "clock": {
+        "added": {
+          "accepted": 62,
+          "ambiguous": 1,
+          "correct": 51,
+          "modified": 10,
+          "wrong_time": 0
+        },
+        "gained_vs_baseline": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "correct": 0,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "lost_vs_baseline": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "correct": 0,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "total": {
+          "accepted": 757,
+          "ambiguous": 9,
+          "correct": 537,
+          "missed": 503,
+          "modified": 211,
+          "wrong_time": 0
+        }
+      },
+      "ffmpeg_sha256": "2061132725684ddb4f6b4cee5c46be5604248cbb8bcb8564c9be447a10748c3b",
+      "picture": {
+        "added": {
+          "accepted": 44,
+          "ambiguous": 1,
+          "correct": 33,
+          "modified": 10,
+          "wrong_time": 0
+        },
+        "gained_vs_baseline": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "correct": 0,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "lost_vs_baseline": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "correct": 0,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "total": {
+          "accepted": 739,
+          "ambiguous": 9,
+          "correct": 519,
+          "missed": 521,
+          "modified": 211,
+          "wrong_time": 0
+        }
+      }
+    },
+    "cases": [
+      {
+        "case": "switch",
+        "eligible": 77,
+        "original": {
+          "accepted": 25,
+          "ambiguous": 0,
+          "correct": 25,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 21,
+            "ambiguous": 0,
+            "correct": 21,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 21,
+            "ambiguous": 0,
+            "correct": 21,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 6,
+            "ambiguous": 0,
+            "correct": 6,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "contact"
+      },
+      {
+        "case": "inverse",
+        "eligible": 61,
+        "original": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "correct": 0,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "contact"
+      },
+      {
+        "case": "splice",
+        "eligible": 60,
+        "original": {
+          "accepted": 26,
+          "ambiguous": 0,
+          "correct": 26,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 29,
+            "ambiguous": 0,
+            "correct": 20,
+            "modified": 9,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "contact"
+      },
+      {
+        "case": "replay",
+        "eligible": 102,
+        "original": {
+          "accepted": 65,
+          "ambiguous": 2,
+          "correct": 63,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 4,
+            "ambiguous": 1,
+            "correct": 3,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 4,
+            "ambiguous": 1,
+            "correct": 3,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 4,
+            "ambiguous": 1,
+            "correct": 3,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "contact"
+      },
+      {
+        "case": "hold",
+        "eligible": 91,
+        "original": {
+          "accepted": 77,
+          "ambiguous": 0,
+          "correct": 68,
+          "modified": 9,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 17,
+            "ambiguous": 0,
+            "correct": 12,
+            "modified": 5,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 17,
+            "ambiguous": 0,
+            "correct": 12,
+            "modified": 5,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 17,
+            "ambiguous": 0,
+            "correct": 12,
+            "modified": 5,
+            "wrong_time": 0
+          }
+        },
+        "scene": "contact"
+      },
+      {
+        "case": "two_cuts",
+        "eligible": 54,
+        "original": {
+          "accepted": 17,
+          "ambiguous": 0,
+          "correct": 15,
+          "modified": 2,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "contact"
+      },
+      {
+        "case": "local",
+        "eligible": 23,
+        "original": {
+          "accepted": 96,
+          "ambiguous": 0,
+          "correct": 13,
+          "modified": 83,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 7,
+            "ambiguous": 0,
+            "correct": 5,
+            "modified": 2,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 7,
+            "ambiguous": 0,
+            "correct": 5,
+            "modified": 2,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 7,
+            "ambiguous": 0,
+            "correct": 5,
+            "modified": 2,
+            "wrong_time": 0
+          }
+        },
+        "scene": "contact"
+      },
+      {
+        "case": "ramp",
+        "eligible": 52,
+        "original": {
+          "accepted": 14,
+          "ambiguous": 0,
+          "correct": 14,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "contact"
+      },
+      {
+        "case": "switch",
+        "eligible": 77,
+        "original": {
+          "accepted": 33,
+          "ambiguous": 0,
+          "correct": 33,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 3,
+            "ambiguous": 0,
+            "correct": 3,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 3,
+            "ambiguous": 0,
+            "correct": 3,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "rollers"
+      },
+      {
+        "case": "inverse",
+        "eligible": 61,
+        "original": {
+          "accepted": 0,
+          "ambiguous": 0,
+          "correct": 0,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "rollers"
+      },
+      {
+        "case": "splice",
+        "eligible": 60,
+        "original": {
+          "accepted": 34,
+          "ambiguous": 0,
+          "correct": 31,
+          "modified": 3,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 14,
+            "ambiguous": 0,
+            "correct": 11,
+            "modified": 3,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 3,
+            "ambiguous": 0,
+            "correct": 2,
+            "modified": 1,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 3,
+            "ambiguous": 0,
+            "correct": 2,
+            "modified": 1,
+            "wrong_time": 0
+          }
+        },
+        "scene": "rollers"
+      },
+      {
+        "case": "replay",
+        "eligible": 102,
+        "original": {
+          "accepted": 83,
+          "ambiguous": 6,
+          "correct": 77,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "rollers"
+      },
+      {
+        "case": "hold",
+        "eligible": 91,
+        "original": {
+          "accepted": 77,
+          "ambiguous": 0,
+          "correct": 68,
+          "modified": 9,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 4,
+            "ambiguous": 0,
+            "correct": 3,
+            "modified": 1,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 4,
+            "ambiguous": 0,
+            "correct": 3,
+            "modified": 1,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 4,
+            "ambiguous": 0,
+            "correct": 3,
+            "modified": 1,
+            "wrong_time": 0
+          }
+        },
+        "scene": "rollers"
+      },
+      {
+        "case": "two_cuts",
+        "eligible": 54,
+        "original": {
+          "accepted": 26,
+          "ambiguous": 0,
+          "correct": 15,
+          "modified": 11,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "rollers"
+      },
+      {
+        "case": "local",
+        "eligible": 23,
+        "original": {
+          "accepted": 103,
+          "ambiguous": 0,
+          "correct": 19,
+          "modified": 84,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 3,
+            "ambiguous": 0,
+            "correct": 2,
+            "modified": 1,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 3,
+            "ambiguous": 0,
+            "correct": 2,
+            "modified": 1,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 3,
+            "ambiguous": 0,
+            "correct": 2,
+            "modified": 1,
+            "wrong_time": 0
+          }
+        },
+        "scene": "rollers"
+      },
+      {
+        "case": "ramp",
+        "eligible": 52,
+        "original": {
+          "accepted": 19,
+          "ambiguous": 0,
+          "correct": 19,
+          "modified": 0,
+          "wrong_time": 0
+        },
+        "recovered": {
+          "assisted": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "clock": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "picture": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "scene": "rollers"
+      }
+    ],
+    "clean_additions": false,
+    "comparisons": 16,
+    "fixture_sha256": "84903b869e872debe5dfa6395f4743d8668a2ec280cdfec3be5a5084a8089b9e",
+    "graph_checks": 192,
+    "original": {
+      "accepted": 695,
+      "ambiguous": 8,
+      "correct": 486,
+      "eligible": 1040,
+      "missed": 554,
+      "modified": 201,
+      "wrong_time": 0
+    },
+    "retained_baseline_correct": true
+  },
+  "isolated": {
+    "assisted": {
+      "candidate_total": {
+        "accepted": 1046,
+        "altered": 4,
+        "ambiguous": 0,
+        "correct": 1042,
+        "errors": 4,
+        "wrong_time": 0
+      },
+      "coverage": {
+        "comparisons": 18,
+        "comparisons_with_gains": 6,
+        "eligible": 1440,
+        "graph_checks": 72,
+        "regressions": 0
+      },
+      "gained": {
+        "accepted": 24,
+        "altered": 0,
+        "ambiguous": 0,
+        "correct": 24,
+        "errors": 0,
+        "wrong_time": 0
+      },
+      "original": {
+        "accepted": 848,
+        "altered": 0,
+        "ambiguous": 0,
+        "correct": 848,
+        "errors": 0,
+        "wrong_time": 0
+      },
+      "prior_recovery": {
+        "accepted": 174,
+        "altered": 4,
+        "ambiguous": 0,
+        "correct": 170,
+        "errors": 4,
+        "wrong_time": 0
+      },
+      "prior_total": {
+        "accepted": 1022,
+        "altered": 4,
+        "ambiguous": 0,
+        "correct": 1018,
+        "errors": 4,
+        "wrong_time": 0
+      }
+    },
+    "clock": {
+      "candidate_total": {
+        "accepted": 1046,
+        "altered": 4,
+        "ambiguous": 0,
+        "correct": 1042,
+        "errors": 4,
+        "wrong_time": 0
+      },
+      "coverage": {
+        "comparisons": 18,
+        "comparisons_with_gains": 6,
+        "eligible": 1440,
+        "graph_checks": 72,
+        "regressions": 0
+      },
+      "gained": {
+        "accepted": 24,
+        "altered": 0,
+        "ambiguous": 0,
+        "correct": 24,
+        "errors": 0,
+        "wrong_time": 0
+      },
+      "original": {
+        "accepted": 848,
+        "altered": 0,
+        "ambiguous": 0,
+        "correct": 848,
+        "errors": 0,
+        "wrong_time": 0
+      },
+      "prior_recovery": {
+        "accepted": 174,
+        "altered": 4,
+        "ambiguous": 0,
+        "correct": 170,
+        "errors": 4,
+        "wrong_time": 0
+      },
+      "prior_total": {
+        "accepted": 1022,
+        "altered": 4,
+        "ambiguous": 0,
+        "correct": 1018,
+        "errors": 4,
+        "wrong_time": 0
+      }
+    },
+    "picture": {
+      "candidate_total": {
+        "accepted": 1046,
+        "altered": 4,
+        "ambiguous": 0,
+        "correct": 1042,
+        "errors": 4,
+        "wrong_time": 0
+      },
+      "coverage": {
+        "comparisons": 18,
+        "comparisons_with_gains": 6,
+        "eligible": 1440,
+        "graph_checks": 72,
+        "regressions": 0
+      },
+      "gained": {
+        "accepted": 24,
+        "altered": 0,
+        "ambiguous": 0,
+        "correct": 24,
+        "errors": 0,
+        "wrong_time": 0
+      },
+      "original": {
+        "accepted": 848,
+        "altered": 0,
+        "ambiguous": 0,
+        "correct": 848,
+        "errors": 0,
+        "wrong_time": 0
+      },
+      "prior_recovery": {
+        "accepted": 174,
+        "altered": 4,
+        "ambiguous": 0,
+        "correct": 170,
+        "errors": 4,
+        "wrong_time": 0
+      },
+      "prior_total": {
+        "accepted": 1022,
+        "altered": 4,
+        "ambiguous": 0,
+        "correct": 1018,
+        "errors": 4,
+        "wrong_time": 0
+      }
+    }
+  },
+  "pressure": {
+    "beta_sha256": "690da72058c6c4c1d93f6da4513720ceb4f814b5c45e7d4415f9cc8233be5d60",
+    "binary_sha256": {
+      "baseline": {
+        "cli": "bc8f0a65da38e78b848a1afea62450eb547ba0d59e932310ec1eaf6f1a15fa28",
+        "ffmpeg": "90ecb689b759386265a8758aba0249f75fb80d805ceaf2b181793e9160a5985e"
+      },
+      "candidate": {
+        "cli": "2fe055bc2ef7663dea8a056aa0afec7f98202ad1476a3ac0dc08230fbb8b4238",
+        "ffmpeg": "2061132725684ddb4f6b4cee5c46be5604248cbb8bcb8564c9be447a10748c3b"
+      }
+    },
+    "clean_gains": true,
+    "distinct_cases": 116,
+    "groups": {
+      "burst72": {
+        "assisted": {
+          "candidate_total": {
+            "accepted": 3716,
+            "altered": 656,
+            "ambiguous": 0,
+            "correct": 3060,
+            "errors": 656,
+            "wrong_time": 0
+          },
+          "coverage": {
+            "comparisons": 72,
+            "comparisons_with_gains": 4,
+            "eligible": 3984,
+            "graph_checks": 16,
+            "regressions": 0
+          },
+          "gained": {
+            "accepted": 16,
+            "altered": 0,
+            "ambiguous": 0,
+            "correct": 16,
+            "errors": 0,
+            "wrong_time": 0
+          },
+          "original": {
+            "accepted": 3008,
+            "altered": 476,
+            "ambiguous": 0,
+            "correct": 2532,
+            "errors": 476,
+            "wrong_time": 0
+          },
+          "prior_recovery": {
+            "accepted": 692,
+            "altered": 180,
+            "ambiguous": 0,
+            "correct": 512,
+            "errors": 180,
+            "wrong_time": 0
+          },
+          "prior_total": {
+            "accepted": 3700,
+            "altered": 656,
+            "ambiguous": 0,
+            "correct": 3044,
+            "errors": 656,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate_total": {
+            "accepted": 3708,
+            "altered": 654,
+            "ambiguous": 0,
+            "correct": 3054,
+            "errors": 654,
+            "wrong_time": 0
+          },
+          "coverage": {
+            "comparisons": 72,
+            "comparisons_with_gains": 4,
+            "eligible": 3984,
+            "graph_checks": 16,
+            "regressions": 0
+          },
+          "gained": {
+            "accepted": 16,
+            "altered": 0,
+            "ambiguous": 0,
+            "correct": 16,
+            "errors": 0,
+            "wrong_time": 0
+          },
+          "original": {
+            "accepted": 3008,
+            "altered": 476,
+            "ambiguous": 0,
+            "correct": 2532,
+            "errors": 476,
+            "wrong_time": 0
+          },
+          "prior_recovery": {
+            "accepted": 684,
+            "altered": 178,
+            "ambiguous": 0,
+            "correct": 506,
+            "errors": 178,
+            "wrong_time": 0
+          },
+          "prior_total": {
+            "accepted": 3692,
+            "altered": 654,
+            "ambiguous": 0,
+            "correct": 3038,
+            "errors": 654,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate_total": {
+            "accepted": 3715,
+            "altered": 655,
+            "ambiguous": 0,
+            "correct": 3060,
+            "errors": 655,
+            "wrong_time": 0
+          },
+          "coverage": {
+            "comparisons": 72,
+            "comparisons_with_gains": 4,
+            "eligible": 3984,
+            "graph_checks": 16,
+            "regressions": 0
+          },
+          "gained": {
+            "accepted": 16,
+            "altered": 0,
+            "ambiguous": 0,
+            "correct": 16,
+            "errors": 0,
+            "wrong_time": 0
+          },
+          "original": {
+            "accepted": 3008,
+            "altered": 476,
+            "ambiguous": 0,
+            "correct": 2532,
+            "errors": 476,
+            "wrong_time": 0
+          },
+          "prior_recovery": {
+            "accepted": 691,
+            "altered": 179,
+            "ambiguous": 0,
+            "correct": 512,
+            "errors": 179,
+            "wrong_time": 0
+          },
+          "prior_total": {
+            "accepted": 3699,
+            "altered": 655,
+            "ambiguous": 0,
+            "correct": 3044,
+            "errors": 655,
+            "wrong_time": 0
+          }
+        }
+      },
+      "distinct": {
+        "assisted": {
+          "candidate_total": {
+            "accepted": 5572,
+            "altered": 931,
+            "ambiguous": 0,
+            "correct": 4641,
+            "errors": 931,
+            "wrong_time": 0
+          },
+          "coverage": {
+            "comparisons": 116,
+            "comparisons_with_gains": 10,
+            "eligible": 5920,
+            "graph_checks": 40,
+            "regressions": 0
+          },
+          "gained": {
+            "accepted": 36,
+            "altered": 0,
+            "ambiguous": 0,
+            "correct": 36,
+            "errors": 0,
+            "wrong_time": 0
+          },
+          "original": {
+            "accepted": 4595,
+            "altered": 715,
+            "ambiguous": 0,
+            "correct": 3880,
+            "errors": 715,
+            "wrong_time": 0
+          },
+          "prior_recovery": {
+            "accepted": 941,
+            "altered": 216,
+            "ambiguous": 0,
+            "correct": 725,
+            "errors": 216,
+            "wrong_time": 0
+          },
+          "prior_total": {
+            "accepted": 5536,
+            "altered": 931,
+            "ambiguous": 0,
+            "correct": 4605,
+            "errors": 931,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate_total": {
+            "accepted": 5563,
+            "altered": 929,
+            "ambiguous": 0,
+            "correct": 4634,
+            "errors": 929,
+            "wrong_time": 0
+          },
+          "coverage": {
+            "comparisons": 116,
+            "comparisons_with_gains": 10,
+            "eligible": 5920,
+            "graph_checks": 40,
+            "regressions": 0
+          },
+          "gained": {
+            "accepted": 36,
+            "altered": 0,
+            "ambiguous": 0,
+            "correct": 36,
+            "errors": 0,
+            "wrong_time": 0
+          },
+          "original": {
+            "accepted": 4595,
+            "altered": 715,
+            "ambiguous": 0,
+            "correct": 3880,
+            "errors": 715,
+            "wrong_time": 0
+          },
+          "prior_recovery": {
+            "accepted": 932,
+            "altered": 214,
+            "ambiguous": 0,
+            "correct": 718,
+            "errors": 214,
+            "wrong_time": 0
+          },
+          "prior_total": {
+            "accepted": 5527,
+            "altered": 929,
+            "ambiguous": 0,
+            "correct": 4598,
+            "errors": 929,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate_total": {
+            "accepted": 5455,
+            "altered": 906,
+            "ambiguous": 0,
+            "correct": 4549,
+            "errors": 906,
+            "wrong_time": 0
+          },
+          "coverage": {
+            "comparisons": 116,
+            "comparisons_with_gains": 4,
+            "eligible": 5920,
+            "graph_checks": 16,
+            "regressions": 0
+          },
+          "gained": {
+            "accepted": 16,
+            "altered": 0,
+            "ambiguous": 0,
+            "correct": 16,
+            "errors": 0,
+            "wrong_time": 0
+          },
+          "original": {
+            "accepted": 4595,
+            "altered": 715,
+            "ambiguous": 0,
+            "correct": 3880,
+            "errors": 715,
+            "wrong_time": 0
+          },
+          "prior_recovery": {
+            "accepted": 844,
+            "altered": 191,
+            "ambiguous": 0,
+            "correct": 653,
+            "errors": 191,
+            "wrong_time": 0
+          },
+          "prior_total": {
+            "accepted": 5439,
+            "altered": 906,
+            "ambiguous": 0,
+            "correct": 4533,
+            "errors": 906,
+            "wrong_time": 0
+          }
+        }
+      },
+      "matrix48": {
+        "assisted": {
+          "candidate_total": {
+            "accepted": 2059,
+            "altered": 374,
+            "ambiguous": 0,
+            "correct": 1685,
+            "errors": 374,
+            "wrong_time": 0
+          },
+          "coverage": {
+            "comparisons": 48,
+            "comparisons_with_gains": 6,
+            "eligible": 2040,
+            "graph_checks": 24,
+            "regressions": 0
+          },
+          "gained": {
+            "accepted": 20,
+            "altered": 0,
+            "ambiguous": 0,
+            "correct": 20,
+            "errors": 0,
+            "wrong_time": 0
+          },
+          "original": {
+            "accepted": 1767,
+            "altered": 319,
+            "ambiguous": 0,
+            "correct": 1448,
+            "errors": 319,
+            "wrong_time": 0
+          },
+          "prior_recovery": {
+            "accepted": 272,
+            "altered": 55,
+            "ambiguous": 0,
+            "correct": 217,
+            "errors": 55,
+            "wrong_time": 0
+          },
+          "prior_total": {
+            "accepted": 2039,
+            "altered": 374,
+            "ambiguous": 0,
+            "correct": 1665,
+            "errors": 374,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate_total": {
+            "accepted": 2058,
+            "altered": 374,
+            "ambiguous": 0,
+            "correct": 1684,
+            "errors": 374,
+            "wrong_time": 0
+          },
+          "coverage": {
+            "comparisons": 48,
+            "comparisons_with_gains": 6,
+            "eligible": 2040,
+            "graph_checks": 24,
+            "regressions": 0
+          },
+          "gained": {
+            "accepted": 20,
+            "altered": 0,
+            "ambiguous": 0,
+            "correct": 20,
+            "errors": 0,
+            "wrong_time": 0
+          },
+          "original": {
+            "accepted": 1767,
+            "altered": 319,
+            "ambiguous": 0,
+            "correct": 1448,
+            "errors": 319,
+            "wrong_time": 0
+          },
+          "prior_recovery": {
+            "accepted": 271,
+            "altered": 55,
+            "ambiguous": 0,
+            "correct": 216,
+            "errors": 55,
+            "wrong_time": 0
+          },
+          "prior_total": {
+            "accepted": 2038,
+            "altered": 374,
+            "ambiguous": 0,
+            "correct": 1664,
+            "errors": 374,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate_total": {
+            "accepted": 1943,
+            "altered": 350,
+            "ambiguous": 0,
+            "correct": 1593,
+            "errors": 350,
+            "wrong_time": 0
+          },
+          "coverage": {
+            "comparisons": 48,
+            "comparisons_with_gains": 0,
+            "eligible": 2040,
+            "graph_checks": 0,
+            "regressions": 0
+          },
+          "gained": {
+            "accepted": 0,
+            "altered": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "errors": 0,
+            "wrong_time": 0
+          },
+          "original": {
+            "accepted": 1767,
+            "altered": 319,
+            "ambiguous": 0,
+            "correct": 1448,
+            "errors": 319,
+            "wrong_time": 0
+          },
+          "prior_recovery": {
+            "accepted": 176,
+            "altered": 31,
+            "ambiguous": 0,
+            "correct": 145,
+            "errors": 31,
+            "wrong_time": 0
+          },
+          "prior_total": {
+            "accepted": 1943,
+            "altered": 350,
+            "ambiguous": 0,
+            "correct": 1593,
+            "errors": 350,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "smoke": false
+  },
+  "prior_adapter": "1e2709ddef3c8821150b4c63f0053752ffa89020",
+  "prior_report": "c234e5e48dae5b97a4dfdfdd003cf8bbb6500312",
+  "prior_rust": "af41b18e48963e41108c8b245c71f23645575429",
+  "rust": "2c3f71642492e4df8b54116d199ccf6f3492c711",
+  "standard": {
+    "fresh": {
+      "assisted": {
+        "altered": 0,
+        "ambiguous": 20,
+        "correct": 670,
+        "different_from_clock": 0,
+        "eligible": 854,
+        "missed": 184,
+        "wrong_time": 0
+      },
+      "clock": {
+        "altered": 0,
+        "ambiguous": 20,
+        "correct": 670,
+        "eligible": 854,
+        "missed": 184,
+        "wrong_time": 0
+      },
+      "picture": {
+        "altered": 0,
+        "ambiguous": 20,
+        "correct": 670,
+        "eligible": 854,
+        "missed": 184,
+        "wrong_time": 0
+      },
+      "released": {
+        "altered": 0,
+        "ambiguous": 20,
+        "correct": 621,
+        "eligible": 854,
+        "missed": 233,
+        "wrong_time": 0
+      }
+    },
+    "frozen": {
+      "assisted": {
+        "altered": 17,
+        "ambiguous": 12,
+        "correct": 1661,
+        "different_from_clock": 0,
+        "eligible": 1888,
+        "missed": 227,
+        "wrong_time": 0
+      },
+      "clock": {
+        "altered": 17,
+        "ambiguous": 12,
+        "correct": 1661,
+        "eligible": 1888,
+        "missed": 227,
+        "wrong_time": 0
+      },
+      "picture": {
+        "altered": 17,
+        "ambiguous": 12,
+        "correct": 1640,
+        "eligible": 1888,
+        "missed": 248,
+        "wrong_time": 0
+      },
+      "released": {
+        "altered": 17,
+        "ambiguous": 12,
+        "correct": 1527,
+        "eligible": 1888,
+        "missed": 361,
+        "wrong_time": 0
+      }
+    },
+    "holdout": {
+      "assisted": {
+        "altered": 16,
+        "ambiguous": 31,
+        "correct": 1755,
+        "different_from_clock": 0,
+        "eligible": 1972,
+        "missed": 217,
+        "wrong_time": 0
+      },
+      "clock": {
+        "altered": 16,
+        "ambiguous": 31,
+        "correct": 1755,
+        "eligible": 1972,
+        "missed": 217,
+        "wrong_time": 0
+      },
+      "picture": {
+        "altered": 16,
+        "ambiguous": 31,
+        "correct": 1755,
+        "eligible": 1972,
+        "missed": 217,
+        "wrong_time": 0
+      },
+      "released": {
+        "altered": 16,
+        "ambiguous": 31,
+        "correct": 1618,
+        "eligible": 1972,
+        "missed": 354,
+        "wrong_time": 0
+      }
+    }
+  },
+  "targets": {
+    "cases": {
+      "blend5": {
+        "other_correct": [],
+        "recovered": [
+          [
+            56,
+            47
+          ]
+        ],
+        "withheld": [
+          [
+            29,
+            29
+          ]
+        ]
+      },
+      "delayed_cut": {
+        "other_correct": [],
+        "recovered": [
+          [
+            48,
+            39
+          ],
+          [
+            49,
+            40
+          ],
+          [
+            56,
+            47
+          ],
+          [
+            57,
+            48
+          ]
+        ],
+        "withheld": [
+          [
+            29,
+            29
+          ]
+        ]
+      },
+      "half_rate": {
+        "other_correct": [],
+        "recovered": [
+          [
+            36,
+            18
+          ],
+          [
+            46,
+            23
+          ],
+          [
+            56,
+            28
+          ],
+          [
+            64,
+            32
+          ],
+          [
+            74,
+            37
+          ],
+          [
+            76,
+            38
+          ]
+        ],
+        "withheld": []
+      },
+      "intact": {
+        "other_correct": [],
+        "recovered": [],
+        "withheld": []
+      },
+      "joint": {
+        "other_correct": [],
+        "recovered": [
+          [
+            48,
+            39
+          ],
+          [
+            49,
+            40
+          ],
+          [
+            56,
+            47
+          ],
+          [
+            57,
+            48
+          ]
+        ],
+        "withheld": [
+          [
+            29,
+            29
+          ]
+        ]
+      },
+      "long_insert": {
+        "other_correct": [],
+        "recovered": [],
+        "withheld": [
+          [
+            29,
+            29
+          ]
+        ]
+      },
+      "picture_only": {
+        "other_correct": [],
+        "recovered": [
+          [
+            48,
+            39
+          ],
+          [
+            49,
+            40
+          ],
+          [
+            56,
+            47
+          ],
+          [
+            57,
+            48
+          ]
+        ],
+        "withheld": [
+          [
+            29,
+            29
+          ]
+        ]
+      },
+      "repeat": {
+        "other_correct": [],
+        "recovered": [],
+        "withheld": [
+          [
+            42,
+            42
+          ]
+        ]
+      },
+      "replace": {
+        "other_correct": [],
+        "recovered": [
+          [
+            48,
+            39
+          ],
+          [
+            49,
+            40
+          ],
+          [
+            56,
+            47
+          ],
+          [
+            57,
+            48
+          ]
+        ],
+        "withheld": [
+          [
+            29,
+            29
+          ]
+        ]
+      },
+      "silence": {
+        "other_correct": [],
+        "recovered": [
+          [
+            48,
+            39
+          ],
+          [
+            49,
+            40
+          ],
+          [
+            56,
+            47
+          ],
+          [
+            57,
+            48
+          ]
+        ],
+        "withheld": [
+          [
+            29,
+            29
+          ]
+        ]
+      },
+      "sound_only": {
+        "other_correct": [],
+        "recovered": [],
+        "withheld": []
+      },
+      "two_cuts": {
+        "other_correct": [],
+        "recovered": [],
+        "withheld": [
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            16
+          ]
+        ]
+      }
+    },
+    "graph_checks": 48,
+    "recovered": 27,
+    "recovered_indices": 9,
+    "source_indices": 13,
+    "targets": 37
+  },
+  "vmaf_frames": 67
+}
