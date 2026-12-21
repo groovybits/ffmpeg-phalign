@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Testing recovery at the end of a clip
+
+[Experiment and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/40134d477c20a09a864c03676de7d8aac42e10c2/TAIL-PROBE.md) · [Rust diagnostic](https://github.com/groovybits/framealign/blob/7cc1d8e0787a41df809ddee0bb23630a57433065/tail_probe.rs) · [Generator](https://github.com/groovybits/ffmpeg-phalign/blob/40134d477c20a09a864c03676de7d8aac42e10c2/test_tail_probe.py) · [Frame maps](https://github.com/groovybits/ffmpeg-phalign/blob/40134d477c20a09a864c03676de7d8aac42e10c2/tail-probe.json) · [Decoded evidence](https://github.com/groovybits/ffmpeg-phalign/blob/40134d477c20a09a864c03676de7d8aac42e10c2/tail-visibility.json) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/40134d477c20a09a864c03676de7d8aac42e10c2/verify_tail_probe.py)
+
+The Rust-backed filter and CLI agreed in both input orders on 93 generated comparisons. Six of 24 deliberate blends produced the same decoded video as clean controls. The proposed tail extension also failed on eight pairs in clips with measurable pixel differences. Both filters keep their existing matching rules.
+
 ## December 20, 2026 · Predicting local shifts from neighboring frames
 
 [Experiment and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/017585e2346387c7a0eb0691ea671c30fceae502/LOCAL-DELAY.md) · [Rust probe](https://github.com/groovybits/ffmpeg-phalign/blob/017585e2346387c7a0eb0691ea671c30fceae502/local_delay.rs) · [Generator](https://github.com/groovybits/ffmpeg-phalign/blob/017585e2346387c7a0eb0691ea671c30fceae502/test_local_delay.py) · [Frame maps](https://github.com/groovybits/ffmpeg-phalign/blob/017585e2346387c7a0eb0691ea671c30fceae502/local-delay.json) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/017585e2346387c7a0eb0691ea671c30fceae502/verify_local_delay.py)
