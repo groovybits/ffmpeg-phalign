@@ -8,7 +8,7 @@ On this edit, the packaged FrameAlign CLI and library recovered all 119 pairs in
 
 This checks one edit and the connections between programs. It does not measure general accuracy or require equal quality scores between metrics.
 
-Alpha 3 research covers [matching repeated footage](REPEATS.md) and [distinguishing weak blends from compression](BLENDS.md).
+Alpha 3 research covers [matching repeated footage](REPEATS.md), [distinguishing weak blends from compression](BLENDS.md) and [when to retry a file after a gap](GAP-POLICY.md).
 
 ## Run the comparison
 
