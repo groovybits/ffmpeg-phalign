@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Local motion and audio on compressed clips
+
+[Run the experiment](https://github.com/groovybits/ffmpeg-phalign/blob/406923da123cdf83fdc5485ceaaa6ebdb23b7bfc/crate-test/compressed_hints.py) · [Counts and method](https://github.com/groovybits/ffmpeg-phalign/blob/406923da123cdf83fdc5485ceaaa6ebdb23b7bfc/crate-test/README.md#compressed-picture-recovery-with-one-proposal-per-position)
+
+In the held-back diagonal motion test the Rust map had 1,043 of 1,866 eligible pairs. Independent motion checks found 371 additional video candidates. Allowing audio to redirect the search only with support at both ends gained 17 and lost two relative to video-only recovery. There were zero wrong additions on these generated cases. Both losses followed a late audio edit. The published matcher is unchanged.
+
 ## December 21, 2026 · Checking acoustic hints against known picture edits
 
 [Method and counts](https://github.com/groovybits/ffmpeg-phalign/blob/087edd957d3e668007861a0616b4de3c3f27a4c8/crate-test/README.md#can-common-sound-locate-a-missed-picture) · [Generated test](https://github.com/groovybits/ffmpeg-phalign/blob/087edd957d3e668007861a0616b4de3c3f27a4c8/crate-test/sound_hints.py) · [Previous changelog](https://github.com/groovybits/ffmpeg-phalign/commit/6a94b87e95f0fbf6b5585218a304c83343ef8624)
