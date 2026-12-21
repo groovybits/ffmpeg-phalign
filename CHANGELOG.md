@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Picture normalization and motion review
+
+* [Research results and reproduction](benchmark/experiments/normalize/) for the [shared matcher](https://github.com/groovybits/framealign/tree/844be3054c88c192d7593930e04b31f2d048f723) and [FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/tree/c043a76e26b304135cf944eb980d7fbb48a1428f). On 216 picture-only evaluation comparisons, unique recovery rose from 8,028 to 8,310 of 18,936. Every prior pair remained and all 282 additions were correct. The separate motion regression restored seven clean pictures and kept two mixtures out. Opt-in research only. Beta 2 is unchanged.
+
 ## December 21, 2026 · Quiet-scene timing diagnostic
 
 * [Compare seven-picture motion across three zero-distance slips](benchmark/experiments/quiet/README.md). In 44 comparisons, a proposed veto flagged the three incorrect coordinates and no correct ones. The controls also expose seven clean exclusions from the existing regional review. No matcher change.

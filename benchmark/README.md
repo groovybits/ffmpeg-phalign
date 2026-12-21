@@ -4,7 +4,7 @@
 
 This is the public RC1 test protocol for the Rust FrameAlign CLI and the FFmpeg **framealign** filter that uses its Rust core. The native **phalign** filter is a separate implementation. Protocol 1.0 does not change the software release number. The comparison uses picture-only completed-file mode, with file recovery enabled in both programs.
 
-[Docker, Podman and full local runs](RUNS.md)
+[Docker, Podman and full local runs](RUNS.md) · [Automatic picture normalization and motion review](experiments/normalize/)
 
 ## Reproduce a case
 
