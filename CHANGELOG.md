@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Keeping both correct pictures when the sound cut is late
+
+[Run the experiment](https://github.com/groovybits/ffmpeg-phalign/blob/c9481825371d4d380d653bd1c9c04cdb00ccdc7a/crate-test/dual_hints.py) · [Counts, method and limits](https://github.com/groovybits/ffmpeg-phalign/blob/c9481825371d4d380d653bd1c9c04cdb00ccdc7a/crate-test/README.md#protecting-visual-matches-when-sound-edits-arrive-late)
+
+Preserving the first visual match recovered both losses at the same edit across two compression settings. The experimental total rose from 1,429 to 1,512 of 1,866 eligible pairs. A second visual candidate did as well as an audio hint. In 22 new challenges the second choice added 25 unique pairs and 16 modified pictures. These proposals remain outside the shared Rust matcher and all quality scores. The CLI and Rust-backed FFmpeg maps agreed in both input orders.
+
 ## December 21, 2026 · Local motion and audio on compressed clips
 
 [Run the experiment](https://github.com/groovybits/ffmpeg-phalign/blob/406923da123cdf83fdc5485ceaaa6ebdb23b7bfc/crate-test/compressed_hints.py) · [Counts and method](https://github.com/groovybits/ffmpeg-phalign/blob/406923da123cdf83fdc5485ceaaa6ebdb23b7bfc/crate-test/README.md#compressed-picture-recovery-with-one-proposal-per-position)
