@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Separating brief color changes from compression residue
+
+[Generate the pulse cases](https://github.com/groovybits/ffmpeg-phalign/blob/0fa7168209ced8dceac03d2bff66dd05264cc0e1/crate-test/pulse_hints.py) · [Check the results](https://github.com/groovybits/ffmpeg-phalign/blob/0fa7168209ced8dceac03d2bff66dd05264cc0e1/crate-test/pulse_report.py) · [Measurements and limits](https://github.com/groovybits/ffmpeg-phalign/blob/0fa7168209ced8dceac03d2bff66dd05264cc0e1/crate-test/README.md#distinguishing-a-color-pulse-from-compression-residue)
+
+On eight new comparisons at known positions, a temporal peak check detected 104/104 strong color pulses and flagged 8/616 unmodified pictures. Counting neighboring changes detected 25/104 with 82 false flags. The peak check missed all 52 weak pulses in four other comparisons. On actual proposals across all 20 new cases, it lost six correct pairs and left twelve modifications. The experiment stays outside both scoring paths.
+
 ## December 21, 2026 · Testing small color changes across neighboring pictures
 
 [Run the generated comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/195137d3a9a75f7516f2da3e2ad9a88c6f055c44/crate-test/chroma_hints.py) · [Measurements and limitations](https://github.com/groovybits/ffmpeg-phalign/blob/195137d3a9a75f7516f2da3e2ad9a88c6f055c44/crate-test/README.md#can-nearby-color-changes-identify-a-small-overlay)
