@@ -8,6 +8,8 @@ On this edit, the packaged FrameAlign CLI and library recovered all 119 pairs in
 
 This checks one edit and the connections between programs. It does not measure general accuracy or require equal quality scores between metrics.
 
+For the Alpha 3 work on repeated footage, see [which occurrence did we match?](REPEATS.md)
+
 ## Run the comparison
 
 Start in the root of the main branch of ffmpeg-phalign. Use two new directories for the source checkouts. Install Python 3.10 or newer, Rust, Cargo and a full FFmpeg with ffprobe, FFV1, libx264 and testsrc2. The [separate FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/BRIDGE.md#reproduce-the-build) also needs a C compiler, Make, pkg-config and libvmaf.
@@ -119,11 +121,11 @@ Each direction keeps the first video choice. Where a distinct alternative fits, 
 
 **New challenges.** H.264 CRF 29 and 38 cover unmodified pictures, single and double cuts, late sound, 5% and 25% blends, a dissolve, exact loops in one or both streams, and small moving marks in luma or chroma. Each strategy had 2,204 first and 2,198 second slots. No acoustic proposal differed from the visual fallback in this group. The comparison therefore cannot establish a general benefit from audio. Candidate budgets exclude audio extraction cost.
 
-The two slots proposed 414 pairs beyond the shipped map. Of those, 275 were uniquely correct, 77 modified and 62 ambiguous. None had the wrong source time. The 77 modified proposals include 40 chroma marks, three luma marks, 14 weak blends, ten quarter blends and ten dissolves. All 62 repeated pictures were at the intended position but had indistinguishable copies. The original Rust and native maps also contained 169 and 116 modified correspondences respectively. Exclude these from exact-picture recall. No primary choices were lost, but 139/414 additions (33.57%) cannot be counted as exact. The second slot alone added 25 unique pairs and 16 modified pictures beyond the first slot. Those 16 of 41 additions (39.02%) keep the experiment outside quality scoring.
+The two slots proposed 414 pairs beyond the shipped map. Of those, 275 were uniquely correct, 77 modified and 62 ambiguous. The source picture IDs agreed even on the replays. The 77 modified proposals include 40 chroma marks, three luma marks, 14 weak blends, ten quarter blends and ten dissolves. The [occurrence audit](REPEATS.md) found that ten of the 62 pointed to the inserted copy. The original source-index test could not distinguish those copies. The original Rust and native maps also contained 169 and 116 modified correspondences respectively. Exclude these from exact-picture recall. No primary choices were lost, but 139/414 additions (33.57%) cannot be counted as exact. The second slot alone added 25 unique pairs and 16 modified pictures beyond the first slot. Those 16 of 41 additions (39.02%) keep the experiment outside quality scoring.
 
 Each JSON row gives separate counts for the installed paths and additional proposals. Each six-value array gives uniquely correct, wrong-time unmodified, modified, ambiguous, wrong copies within ambiguity, and shifted positions within modifications. Only the first four counts are disjoint. The slots array gives primary, additional and audio-redirected counts across both directions. Position counts include both compression levels and recurring footage across variants. Each input order counts once for parity and the pair totals count only one direction. The CLI and Rust-backed filter agreed on original indices, timestamps, distances, steps and decoded picture bytes in both directions. Native maps agreed across directions here.
 
-Next test a chroma residual check and repeated-content exclusion independently, then test weak blends against neighboring pictures. Require unchanged correct pairs and no extra modified, ambiguous or wrong-time matches before considering the shared core.
+See the [repeat and second-take tests](REPEATS.md) and the [moving color checks](#testing-both-chroma-planes-during-a-pan). Require unchanged correct pairs and no extra modified, ambiguous or wrong-time matches before considering the shared core.
 
 ## What can we see at a possible commercial break?
 

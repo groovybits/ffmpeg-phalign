@@ -76,7 +76,7 @@ def solve(raw, timing, fixed, hints, sound):
     return rows, (slots[0], slots[1], redirects)
 
 
-def measure(args, paths, decoded, dest):
+def measure_with_report(args, paths, decoded, dest):
     from test_audioalign import FLAGS, run
     from test_gap_trace import check_filter
     from test_parity import filters
@@ -92,7 +92,11 @@ def measure(args, paths, decoded, dest):
     hints = {(i, j) for i, j, *_ in report['gap_hints']['rows']}
     rows, slots = solve(decoded, pts, fixed, hints, audio['anchors_us'])
     rows.update(rust=fixed, native={(i, j) for i, j, _ in native})
-    return rows, slots
+    return rows, slots, report
+
+
+def measure(args, paths, decoded, dest):
+    return measure_with_report(args, paths, decoded, dest)[:2]
 
 
 def controls():
@@ -160,6 +164,16 @@ def challenges():
             yield label, crf, left, right, ids, audio, y, edited
 
 
+def authored_path(ids):
+    """In these fixtures later occurrences of the same index were inserted."""
+    seen = set()
+    path = []
+    for i in ids:
+        path.append(None if i in seen else i)
+        seen.add(i)
+    return path
+
+
 def trial(args, case):
     from test_replays import decode
     label, crf, left, right, ids, x, y, modified = case
@@ -181,6 +195,7 @@ def trial(args, case):
     ca, cb = Counter(a), Counter(b)
     assert all(a[i] == b[j] for j, i in enumerate(ids) if j not in modified)
     gold = {(i, j) for j, i in enumerate(ids) if j not in modified and ca[a[i]] == cb[b[j]] == 1}
+    path = authored_path(ids)
     out = dict(case=label, crf=crf, eligible=len(gold), slots=slots, modified=len(modified),
                native_difference=len(rows['native'] ^ rows['native_reverse']))
     for key, pairs in rows.items():
@@ -189,7 +204,7 @@ def trial(args, case):
         repeats = pairs - changed - wrong - gold
         # Wrong copies are a subset of ambiguity. A shifted blend is still modified.
         out[key] = [len(pairs & gold), len(wrong), len(changed), len(repeats),
-                    sum(i != ids[j] for i, j in repeats), sum(i != ids[j] for i, j in changed)]
+                    sum(i != path[j] for i, j in repeats), sum(i != ids[j] for i, j in changed)]
         assert sum(out[key][:4]) == len(pairs)
     for key in ('edges', 'sound'):
         out[key+'_primary_lost'] = len((rows['primary'] - rows[key]) & gold)
