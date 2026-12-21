@@ -8,6 +8,8 @@ FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and 
 
 ## Accuracy options
 
+[Checking short gaps between anchors](GAP-ORDERS.md) tests whether both neighboring matches and the order of the intervening pictures establish identity. A single edited picture and its clean control produced identical H.264 video in one trial. The recovery test stays offline.
+
 [Screen color timing conflicts](CHROMA-GUARD.md) · Bridge.10 adds the optional `guard_chroma=1` check before emitting matched pictures. It uses the same regional motion evidence as the CLI’s `--guard-chroma`.
 
 [Independent chroma motion](CHROMA-MOTION.md) identifies timing conflicts when graphic colors change under steady luma. The diagnostic also exposes a failure on weak mixtures and a limit with only one moving color plane.
