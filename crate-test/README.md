@@ -124,3 +124,25 @@ The two slots proposed 414 pairs beyond the shipped map. Of those, 275 were uniq
 Each JSON row gives separate counts for the installed paths and additional proposals. Each six-value array gives uniquely correct, wrong-time unmodified, modified, ambiguous, wrong copies within ambiguity, and shifted positions within modifications. Only the first four counts are disjoint. The slots array gives primary, additional and audio-redirected counts across both directions. Position counts include both compression levels and recurring footage across variants. Each input order counts once for parity and the pair totals count only one direction. The CLI and Rust-backed filter agreed on original indices, timestamps, distances, steps and decoded picture bytes in both directions. Native maps agreed across directions here.
 
 Next test a chroma residual check and repeated-content exclusion independently, then test weak blends against neighboring pictures. Require unchanged correct pairs and no extra modified, ambiguous or wrong-time matches before considering the shared core.
+
+## What can we see at a possible commercial break?
+
+A shared program gives us a useful question. Where do the feeds diverge, and where do they rejoin? The [scene report](https://github.com/groovybits/framealign/blob/7d5d48b832463943b547c349255408aec2ddcd09/SCENES.md) uses hard cuts, color and ordered visual fingerprints. It can locate differences without knowing why the pictures changed. A single recording also supports a search for recurring shots and blocks.
+
+[Run the section test](break_sections.py) with the pinned checkout, NumPy and programs described above.
+
+```sh
+python3 -B crate-test/break_sections.py ../test-filter "$CLI" "$FF"
+```
+
+The test encodes synthetic shots at 30 fps with H.264 CRF 22 and 24. X and Y last 18 frames each. The table counts each case once. The CLI and Rust-backed FFmpeg filter agreed on shot boundaries, links, recurrence flags, pair indices and hash distances in both input orders. The CLI also reports extra intervals. Frame numbers start at zero.
+
+| Reference and delivery | Scene evidence at frames 36 through 53 | Correct shared pairs |
+|---|---|---:|
+| ABC and AXBC | X is an extra range in delivery | 104/104 |
+| AXBC and AYBC | X and Y have no peer. Neither side has an extra range | 104/104 |
+| AXBC and AXBC | X matches across feeds. There is no gap | 122/122 |
+
+Looking for an extra range alone would miss a same-length regional replacement. Comparing two feeds alone cannot tell whether a shared shot is a commercial. These inputs contain no labeled ads. The numbers measure alignment only.
+
+**Research roadmap.** Mark possible breaks for review with start and return times, which feeds changed and the evidence for each interval. Check recurring video and sound against known spots separately. Keep promos, replays, station IDs, repeated openings and delivery failures as controls. Measure missed breaks, false alarms per program hour and boundary timing error on independently labeled broadcasts. Keep these annotations separate from frame acceptance and quality scores.
