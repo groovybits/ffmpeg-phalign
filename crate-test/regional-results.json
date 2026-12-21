@@ -1,0 +1,273 @@
+{
+  "adapter": "1e2709ddef3c8821150b4c63f0053752ffa89020",
+  "blends": {
+    "assisted": {
+      "altered": 167,
+      "ambiguous": 0,
+      "correct": 621,
+      "different_from_clock": 0,
+      "eligible": 654,
+      "missed": 33,
+      "wrong_time": 0
+    },
+    "clock": {
+      "altered": 167,
+      "ambiguous": 0,
+      "correct": 621,
+      "eligible": 654,
+      "missed": 33,
+      "wrong_time": 0
+    },
+    "picture": {
+      "altered": 167,
+      "ambiguous": 0,
+      "correct": 621,
+      "eligible": 654,
+      "missed": 33,
+      "wrong_time": 0
+    },
+    "released": {
+      "altered": 167,
+      "ambiguous": 0,
+      "correct": 601,
+      "eligible": 654,
+      "missed": 53,
+      "wrong_time": 0
+    }
+  },
+  "chroma": {
+    "failed_cases": 0,
+    "totals": {
+      "original": {
+        "baseline_altered": 2422,
+        "baseline_correct": 3707,
+        "baseline_repeat": 78,
+        "baseline_wrong_time": 155,
+        "cases": 198,
+        "clock_altered": 0,
+        "clock_correct": 1,
+        "clock_graph_checks": 2,
+        "clock_repeat": 0,
+        "clock_wrong_time": 0,
+        "eligible": 6844,
+        "picture_altered": 0,
+        "picture_correct": 1,
+        "picture_graph_checks": 2,
+        "picture_repeat": 0,
+        "picture_wrong_time": 0
+      },
+      "same-origin": {
+        "baseline_altered": 2415,
+        "baseline_correct": 688,
+        "baseline_repeat": 0,
+        "baseline_wrong_time": 0,
+        "cases": 72,
+        "clock_altered": 0,
+        "clock_correct": 0,
+        "clock_graph_checks": 0,
+        "clock_repeat": 0,
+        "clock_wrong_time": 0,
+        "eligible": 900,
+        "picture_altered": 0,
+        "picture_correct": 0,
+        "picture_graph_checks": 0,
+        "picture_repeat": 0,
+        "picture_wrong_time": 0
+      }
+    }
+  },
+  "control": "suite-v0.2.0-beta.2",
+  "core": "af41b18e48963e41108c8b245c71f23645575429",
+  "delivery72": {
+    "baseline_matches": true,
+    "baseline_sha256": "146a1684dd7e13892b69ca1583a32a60da6f29f2c3761f35e77c0c109ff338f8",
+    "comparisons": 72,
+    "effects": {
+      "audio_clock_difference": 0,
+      "audio_over_picture": 48,
+      "lost_to_audio": 0
+    },
+    "fixture_sha256": "96fa8e0e51ccdf54a849243db24272012fc039caebd97867b4214a1046c1e47b",
+    "graphs": true,
+    "scores": {
+      "audio": {
+        "altered": 179,
+        "ambiguous": 40,
+        "correct": 6592,
+        "eligible": 8264,
+        "missed": 1672,
+        "shifted_altered": 0,
+        "wrong_time": 0
+      },
+      "picture": {
+        "altered": 179,
+        "ambiguous": 40,
+        "correct": 6544,
+        "eligible": 8264,
+        "missed": 1720,
+        "shifted_altered": 0,
+        "wrong_time": 0
+      },
+      "released": {
+        "altered": 179,
+        "ambiguous": 40,
+        "correct": 6462,
+        "eligible": 8264,
+        "missed": 1802,
+        "shifted_altered": 0,
+        "wrong_time": 0
+      },
+      "shared_clock": {
+        "altered": 179,
+        "ambiguous": 40,
+        "correct": 6592,
+        "eligible": 8264,
+        "missed": 1672,
+        "shifted_altered": 0,
+        "wrong_time": 0
+      }
+    }
+  },
+  "file_recovery": {
+    "frozen": {
+      "assisted": {
+        "altered": 17,
+        "ambiguous": 12,
+        "correct": 1634,
+        "different_from_clock": 0,
+        "eligible": 1888,
+        "missed": 254,
+        "wrong_time": 0
+      },
+      "clock": {
+        "altered": 17,
+        "ambiguous": 12,
+        "correct": 1634,
+        "eligible": 1888,
+        "missed": 254,
+        "wrong_time": 0
+      },
+      "picture": {
+        "altered": 17,
+        "ambiguous": 12,
+        "correct": 1619,
+        "eligible": 1888,
+        "missed": 269,
+        "wrong_time": 0
+      },
+      "released": {
+        "altered": 17,
+        "ambiguous": 12,
+        "correct": 1527,
+        "eligible": 1888,
+        "missed": 361,
+        "wrong_time": 0
+      }
+    }
+  },
+  "fresh": {
+    "assisted": {
+      "altered": 0,
+      "ambiguous": 20,
+      "correct": 670,
+      "different_from_clock": 0,
+      "eligible": 854,
+      "missed": 184,
+      "wrong_time": 0
+    },
+    "clock": {
+      "altered": 0,
+      "ambiguous": 20,
+      "correct": 670,
+      "eligible": 854,
+      "missed": 184,
+      "wrong_time": 0
+    },
+    "picture": {
+      "altered": 0,
+      "ambiguous": 20,
+      "correct": 670,
+      "eligible": 854,
+      "missed": 184,
+      "wrong_time": 0
+    },
+    "released": {
+      "altered": 0,
+      "ambiguous": 20,
+      "correct": 621,
+      "eligible": 854,
+      "missed": 233,
+      "wrong_time": 0
+    }
+  },
+  "frozen": {
+    "assisted": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1634,
+      "different_from_clock": 0,
+      "eligible": 1888,
+      "missed": 254,
+      "wrong_time": 0
+    },
+    "clock": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1634,
+      "eligible": 1888,
+      "missed": 254,
+      "wrong_time": 0
+    },
+    "picture": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1619,
+      "eligible": 1888,
+      "missed": 269,
+      "wrong_time": 0
+    },
+    "released": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1527,
+      "eligible": 1888,
+      "missed": 361,
+      "wrong_time": 0
+    }
+  },
+  "holdout": {
+    "assisted": {
+      "altered": 16,
+      "ambiguous": 31,
+      "correct": 1755,
+      "different_from_clock": 0,
+      "eligible": 1972,
+      "missed": 217,
+      "wrong_time": 0
+    },
+    "clock": {
+      "altered": 16,
+      "ambiguous": 31,
+      "correct": 1755,
+      "eligible": 1972,
+      "missed": 217,
+      "wrong_time": 0
+    },
+    "picture": {
+      "altered": 16,
+      "ambiguous": 31,
+      "correct": 1755,
+      "eligible": 1972,
+      "missed": 217,
+      "wrong_time": 0
+    },
+    "released": {
+      "altered": 16,
+      "ambiguous": 31,
+      "correct": 1618,
+      "eligible": 1972,
+      "missed": 354,
+      "wrong_time": 0
+    }
+  }
+}
