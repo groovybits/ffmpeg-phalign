@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Testing small color changes across neighboring pictures
+
+[Run the generated comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/195137d3a9a75f7516f2da3e2ad9a88c6f055c44/crate-test/chroma_hints.py) · [Measurements and limitations](https://github.com/groovybits/ffmpeg-phalign/blob/195137d3a9a75f7516f2da3e2ad9a88c6f055c44/crate-test/README.md#can-nearby-color-changes-identify-a-small-overlay)
+
+A temporal check flagged 32 of 40 moving color marks while retaining all 744 correct additions across the earlier controls. On 20 held-out comparisons it flagged 79 of 92 modified proposals and lost one of 56 correct additions. Weak marks and short pulses remain difficult. The experiment leaves both matchers and quality scores unchanged.
+
 ## December 21, 2026 · What the scene report can tell us about possible breaks
 
 [Run three generated cases](https://github.com/groovybits/ffmpeg-phalign/blob/23586a3cfdd272e9ae98c240f732f3e75cbc4794/crate-test/break_sections.py) · [Results and commercial break research roadmap](https://github.com/groovybits/ffmpeg-phalign/blob/23586a3cfdd272e9ae98c240f732f3e75cbc4794/crate-test/README.md#what-can-we-see-at-a-possible-commercial-break)
