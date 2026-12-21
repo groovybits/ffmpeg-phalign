@@ -146,3 +146,50 @@ The test encodes synthetic shots at 30 fps with H.264 CRF 22 and 24. X and Y las
 Looking for an extra range alone would miss a same-length regional replacement. Comparing two feeds alone cannot tell whether a shared shot is a commercial. These inputs contain no labeled ads. The numbers measure alignment only.
 
 **Research roadmap.** Mark possible breaks for review with start and return times, which feeds changed and the evidence for each interval. Check recurring video and sound against known spots separately. Keep promos, replays, station IDs, repeated openings and delivery failures as controls. Measure missed breaks, false alarms per program hour and boundary timing error on independently labeled broadcasts. Keep these annotations separate from frame acceptance and quality scores.
+
+## Can nearby color changes identify a small overlay?
+
+[Run the diagnostic](chroma_hints.py) with the pinned programs above, NumPy, FFmpeg and libx264. Use a new results folder. It compares three ways to flag modified pictures in the two-candidate sound experiment. None changes the matcher or adds pairs to quality scoring.
+
+```sh
+mkdir chroma-results
+for group in controls curved holdout; do
+    python3 -B crate-test/chroma_hints.py ../test-filter "$CLI" "$FF" "$group" > "chroma-results/$group.jsonl" || exit 1
+done
+```
+
+A color edge displaced by compression can give a large pixel difference even when the original pictures match. For each decoded 8-bit 4:2:0 pair, test every 3 × 3 patch in Cb and Cr independently. The detector sees neither the stamp location nor the edit map.
+
+* **Direct** flags a difference of at least 24 code values between corresponding patch means.
+* **Local** flags a patch mean at least 18 codes outside the minimum to maximum range of the other picture's surrounding 7 × 7 samples. Check both directions.
+* **Track** looks for a weaker excursion of 8 codes now, plus excursions of at least 14 in three pairs, one reaching 18. Require the same plane and direction within six chroma samples horizontally and vertically, within three pictures on both clocks. The current picture can vote. The test uses up to seven residual maps. It runs on an existing correspondence map, so this memory bound applies only to the color check.
+
+**Earlier cases.** All three tests retained the two recovered positions in the late sound edit. Local and Track kept all 469 correct additions in the 24 diagonal controls and all 275 in the 22 curved cases. Each flagged 32 of the 40 additional moving Cb marks. Local caught 21 of 27 at CRF 29 and 11 of 13 at CRF 38. Track caught 27 and 5 respectively. Both left 45 modified and 62 ambiguous additions among 382 proposals. Direct lost two correct additions. These earlier cases informed the thresholds.
+
+**Independent check.** We froze the three rules before testing a different vertical motion path, rotating spokes, moving edges and a graphic shared by both streams. Other cases change only one stream with a moving Cb or Cr stamp, weaker color, a fixed stamp, a short burst or a single picture every five frames. Each of ten variants was encoded at H.264 CRF 30 and 39 against a CRF 20 reference. All include a six-picture cut.
+
+| Additional proposals on 20 held-out comparisons | Unique retained | Unique lost | Modified flagged | Modified remaining |
+|---|---:|---:|---:|---:|
+| Before the color check | 56 | 0 | 0 | 92 |
+| Direct | 52 | 4 | 80 | 12 |
+| Local | 55 | 1 | 76 | 16 |
+| Track | 55 | 1 | 79 | 13 |
+
+Track kept all 38 additional unique positions on the eight fully unmodified comparisons. It lost one in the burst case. The remaining 13 modifications were nine weak marks and four single-picture pulses. Local lost a correct position on a shared graphic. There were zero wrong-time or ambiguous additions here. All 92 modified additions came from CRF 30. No modified proposals at CRF 39 reached this stage, so these counts cannot establish rejection performance there.
+
+**Keep alignment and fidelity separate.** On 966 eligible unique positions, native PHAlign recovered 545 and the shipped Rust paths recovered 725. They also aligned 260 and 484 modified pictures respectively at the intended time. Applying Track to the existing Rust map would flag 353 of those 484 but would also discard 31 correct positions, including 30 in the pulse cases. With the existing map held fixed, the diagnostic additions would bring unique coverage to 780 of 966 with Track, leaving 186 missed. This is one fewer correct proposal than before the check. The extra flags stay outside scoring. Next isolate codec residue in the unmarked pictures surrounding short color changes.
+
+The two Rust front ends agreed on indices, timestamps, hash distances, step counts and all decoded output bytes in both orders. Reversing the inputs also reversed every diagnostic flag. Totals count each comparison once across both orders and reuse source material across variants. They describe only these generated challenges. Each JSON line uses the [six counts above](#protecting-visual-matches-when-sound-edits-arrive-late). Sum `sound` for original additions, each rule's `remaining` and `rejected` for the split, and `fixed_flagged` for the separate effect on shipped matches. For example, to reproduce the table, run the following from the same folder.
+
+```sh
+python3 - <<'PY'
+import json
+from pathlib import Path
+rows = [json.loads(line) for line in Path('chroma-results/holdout.jsonl').read_text().splitlines()]
+assert len({(r['case'], r['crf']) for r in rows}) == len(rows) == 20
+for rule in ('direct', 'local', 'track'):
+    kept = [sum(col) for col in zip(*(r[rule]['remaining'] for r in rows))]
+    lost = [sum(col) for col in zip(*(r[rule]['rejected'] for r in rows))]
+    print(rule, kept[0], lost[0], lost[2], kept[2])
+PY
+```
