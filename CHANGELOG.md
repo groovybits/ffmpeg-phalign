@@ -14,6 +14,14 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Conditional recovery and sound evaluation
+
+**[Ensomnia Labs Beta 1](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.1)** · [Native build and commands](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.1/RELEASE.md#recover-pairs-in-completed-files) · [Frozen A/V research](https://github.com/groovybits/ffmpeg-phalign/blob/ff44b10ac50e455a1063efc868adc112aa92d015/crate-test/BETA-AV.md)
+
+The alpha.6 adapters expose `file_recovery=1` on `framealign` and `avalign` for two completed files. Native `phalign` retains its existing search. [This project’s release sources](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.2.0-beta.1) are pinned separately from the main baseline and the published crates. Leave file recovery off on live inputs.
+
+The new option starts locally, retries eligible gaps on the prepared descriptors and preserves every existing pair and distance. On 30 targeted comparisons it recovered all 3,204 eligible pairs with no extra pairs. The earlier unconditional sequence search found 3,192 and returned 83 extras. On the separate 24-case compressed evaluation, both recovered 1,527 of 1,888 eligible pairs and both still accepted 17 altered and 12 ambiguous frames. Sound recovered 21 additional proposals over the picture-only experiment. Those research proposals stay outside the quality metrics.
+
 ## December 21, 2026 · File recovery after an uncovered interval
 
 [Results and limits](https://github.com/groovybits/ffmpeg-phalign/blob/89a513e8302982abf756676dc8e8fcdce9559993/crate-test/GAP-POLICY.md) · [Run the test](https://github.com/groovybits/ffmpeg-phalign/blob/89a513e8302982abf756676dc8e8fcdce9559993/crate-test/GAP-POLICY.md#reproduce) · [Routing experiment](https://github.com/groovybits/ffmpeg-phalign/blob/89a513e8302982abf756676dc8e8fcdce9559993/crate-test/gap_policy.py)

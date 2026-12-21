@@ -4,6 +4,11 @@ By Christi Kennedy · Native baseline 0.1.0-alpha.2
 
 [Full changelog](CHANGELOG.md) · [Reproduce the tests](CHANGELOG.md#reproduce-the-tests) · [All commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/)
 
+**[Ensomnia Labs Beta 1](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.1)** · [Native build and commands](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.1/RELEASE.md#recover-pairs-in-completed-files) · [Frozen A/V research](https://github.com/groovybits/ffmpeg-phalign/blob/ff44b10ac50e455a1063efc868adc112aa92d015/crate-test/BETA-AV.md)
+
+The alpha.6 adapters expose `file_recovery=1` on `framealign` and `avalign` for two completed files. Native `phalign` retains its existing search. [This project’s release sources](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.2.0-beta.1) are pinned separately from the main baseline and the published crates. Leave file recovery off on live inputs.
+
+
 **AudioAlign and AVAlign source** · [Rust audio matcher](https://github.com/groovybits/framealign/blob/7d5d48b832463943b547c349255408aec2ddcd09/audio.rs) · [Fingerprints](https://github.com/groovybits/framealign/blob/7d5d48b832463943b547c349255408aec2ddcd09/fingerprints.rs) · [CLI](https://github.com/groovybits/framealign/blob/7d5d48b832463943b547c349255408aec2ddcd09/audio_cli.rs) · [FFmpeg AudioAlign](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/af_audioalign.c) · [FFmpeg AVAlign](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/vf_framealign.c#L459-L551) · [Build and run](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/AUDIO.md) · [Tests](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/test_audioalign.py)
 
 The audio-enabled code lives on [FrameAlign research/ffmpeg-bridge](https://github.com/groovybits/framealign/tree/research/ffmpeg-bridge) and [FFmpeg PHAlign research/rust-bridge](https://github.com/groovybits/ffmpeg-phalign/tree/research/rust-bridge). The source links above pin the versions published to crates.io.
