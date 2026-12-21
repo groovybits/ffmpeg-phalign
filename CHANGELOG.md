@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Testing replay warnings
+
+[Results and commands](https://github.com/groovybits/ffmpeg-phalign/blob/fb43d3b21d7de5edb49e880e4ea4ec7396cae5e2/crate-test/ACTIVITY-REPLAY.md) · [Rust activity test](crate-test/activity_replay.rs) · [New fixtures](crate-test/activity_cases.py)
+
+The earlier six-picture pixel test flagged all 11 ambiguous additions in the Beta 1 study and 17 more on new comparisons. It would preserve all 144 and 69 correct additions respectively. Regional activity also found the repeats, but flagged 24 valid additions from similar takes. The released map still has unresolved repeats. This diagnostic leaves both filters, the CLI and quality scores unchanged.
+
 ## December 21, 2026 · Conditional recovery and sound evaluation
 
 **[Ensomnia Labs Beta 1](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.1)** · [Native build and commands](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.1/RELEASE.md#recover-pairs-in-completed-files) · [Frozen A/V research](https://github.com/groovybits/ffmpeg-phalign/blob/ff44b10ac50e455a1063efc868adc112aa92d015/crate-test/BETA-AV.md)
