@@ -10,8 +10,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-CORE = 'framealign-0.3.0-alpha.9-bridge.10'
-FILTER = 'ffmpeg-phalign-0.1.0-alpha.2'
+CORE = 'framealign-0.3.0-alpha.9-bridge.12'
+FILTER = 'ffmpeg-phalign-0.1.0-alpha.5'
 SCALE = ('split=2[a][b];[a]scale=32:32:flags=area,format=gray[y];'
          '[b]scale=32:32:flags=area,format=yuv444p,extractplanes=u+v[u][v];'
          '[y][u][v]vstack=inputs=3')

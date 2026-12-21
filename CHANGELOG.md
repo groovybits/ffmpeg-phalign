@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Both audio-enabled crates are available
+
+[FrameAlign 0.3.0-alpha.9-bridge.12](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.12) · [FFmpeg PHAlign 0.1.0-alpha.5](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.5) · [CLI sources](https://github.com/groovybits/framealign/blob/7d5d48b832463943b547c349255408aec2ddcd09/CRATE.md) · [Filter sources](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/CRATE.md) · [Previous changelog](https://github.com/groovybits/ffmpeg-phalign/commit/8ab7f9fa82d900ae5e99c7f24022d018b560dd21)
+
+Both registry checksums matched the verified packages. A fresh Cargo install and a separate Rust consumer recovered all 119 pairs of the generated edit in both orders. Native PHAlign and the Rust adapter passed all 12 combinations of filter, metric and direction. [Audio checks](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/test_audioalign.py) also passed with the registry CLI. Cargo leaves FFmpeg unchanged. Build the patched executable separately for the filters.
+
 ## December 20, 2026 · Bridge.12 adds optional audio alignment and relative A/V timing
 
 [CLI and repeat research](https://github.com/groovybits/framealign/blob/43bd22f5d0003c923c0f7919eaceef6b473cfd98/AUDIO.md) · [FFmpeg graphs](https://github.com/groovybits/ffmpeg-phalign/blob/0c3cae55c67f82d3e70e29184126ca17e893f970/AUDIO.md) · [Fingerprint matching](https://github.com/groovybits/framealign/blob/43bd22f5d0003c923c0f7919eaceef6b473cfd98/fingerprints.rs) · [Generated audio tests](https://github.com/groovybits/ffmpeg-phalign/blob/0c3cae55c67f82d3e70e29184126ca17e893f970/test_audioalign.py) · [Fresh blend controls](https://github.com/groovybits/ffmpeg-phalign/blob/0c3cae55c67f82d3e70e29184126ca17e893f970/test_phase_motion.py) · [Previous changelog](https://github.com/groovybits/ffmpeg-phalign/commit/167ee95ae1e4fd4e7ff2682750a27df2c1e97bc1)
