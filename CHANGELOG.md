@@ -10,9 +10,15 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 | --- | --- | --- |
 | [Native `phalign`](https://github.com/groovybits/ffmpeg-phalign/tree/v0.1.0-alpha.2) | Compares a short queue of decoded pictures. Two outputs feed quality filters directly. | The search window defaults to 8 frames and ranges from 1 to 32. Long interruptions can defeat it. |
 | [Two-pass helper](https://github.com/groovybits/ffmpeg-phalign/blob/6fd40518c0208403f50d04fd8a8efe4ce74f7ff0/compare.py) | The FrameAlign CLI creates a map. FFmpeg reads the files again and scores accepted pairs. | Requires seekable files. The helper accepts up to 512 contiguous runs per side. |
-| [Experimental `framealign`](https://github.com/groovybits/ffmpeg-phalign/blob/a9029d655d65533cffab89d6cea2bc9bf91afb12/BRIDGE.md) | FFmpeg calls the standalone matcher’s Rust core in process and passes the original matched pictures downstream. | Both inputs must end before output starts. The cap is 2,048 frames per input and 268,435,456 pixels combined. |
+| [Experimental `framealign`](https://github.com/groovybits/ffmpeg-phalign/blob/88b55af576725161e899a1862fdd13e76a4a2f57/BRIDGE.md) | FFmpeg calls the standalone matcher’s Rust core in process and passes the original matched pictures downstream. | Both inputs must end before output starts. The cap is 2,048 frames per input and 268,435,456 pixels combined. |
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
+
+## December 20, 2026 · Screening color timing conflicts in bridge.10
+
+[Source tag](https://github.com/groovybits/framealign/tree/v0.3.0-alpha.9-bridge.10) · [Rust check](https://github.com/groovybits/framealign/blob/b69a9d5f463921c512003643d6dd0f3ef166b40c/chroma.rs) · [Paired FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/88b55af576725161e899a1862fdd13e76a4a2f57/BRIDGE.md) · [Study and test commands](https://github.com/groovybits/ffmpeg-phalign/blob/88b55af576725161e899a1862fdd13e76a4a2f57/CHROMA-GUARD.md) · [Generated maps](https://github.com/groovybits/ffmpeg-phalign/blob/88b55af576725161e899a1862fdd13e76a4a2f57/chroma-guard.json) · [Independent recount](https://github.com/groovybits/ffmpeg-phalign/blob/88b55af576725161e899a1862fdd13e76a4a2f57/verify_chroma_guard.py)
+
+Enable `--guard-chroma` or `guard_chroma=1` to withhold persistent color timing conflicts before scoring. Across the previous 168 comparisons the check removed 471 of 3,024 wrong pairs, including 231 of 253 when a single color plane moved. Another 30 compressed comparisons covered moving graphics and spatial offsets. Across all 198, wrong pairs fell from 3,408 to 2,577, retaining all 3,707 correct pairs and 78 ambiguous copies. Both settings missed 3,137 of 6,844 eligible pairs. All changes came from 14 opposite-tick cases. Both input orders and both Rust paths agreed. Native PHAlign and the default settings are unchanged.
 
 ## December 20, 2026 · Checking color motion independently of brightness
 
