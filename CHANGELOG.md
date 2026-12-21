@@ -14,6 +14,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Tracking motion around retained neighbors
+
+[Results and runnable checks](https://github.com/groovybits/ffmpeg-phalign/blob/bfae9e4cb46e307bfcb139f7fbb3f9f2842233b7/crate-test/RETAINED.md) for the experimental Rust CLI and linked FFmpeg filters. Regional recovery now checks local color motion across seven pictures. Assisted mode withheld six of seven targeted blends while keeping all 80 correct additions in the 16 cadence comparisons. It withheld four more modified additions on 28 mixed-cadence cases. Coverage on the earlier fixed set stayed at 1,661 of 1,888 eligible pairs. The CLI also preserves fractional start offsets on its internal regional decode pipe. This research remains opt-in for bounded files. Released binaries are unchanged.
+
 ## December 21, 2026 · Skipped pictures near a splice
 
 [The generated comparison and commands](https://github.com/groovybits/ffmpeg-phalign/blob/dd9a329827ffa826f655f3d0171b104c4a1333f6/crate-test/SKIPPED.md) distinguish five blends involving skipped pictures from seven involving retained neighbors. A temporal warning separated one of the twelve modified additions, but also flagged ten clean positions when tested across the full authored paths of 20 new comparisons. The probe leaves the matcher unchanged.
