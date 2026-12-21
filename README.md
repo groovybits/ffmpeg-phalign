@@ -1,6 +1,8 @@
 # phash and phalign for FFmpeg
 
-By Christi Kennedy · FFmpeg research source 0.1.0-alpha.4
+By Christi Kennedy · FFmpeg research source 0.1.0-alpha.6
+
+[Conditional file recovery](BRIDGE.md#conditional-file-recovery)
 
 [Align before VMAF](VMAF-DEMO.md) · [Full changelog](https://github.com/groovybits/ffmpeg-phalign/blob/main/CHANGELOG.md) · [Rust helper 0.1.0-alpha.2](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.2) · [FrameAlign CLI and library](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.10)
 

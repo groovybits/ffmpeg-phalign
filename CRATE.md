@@ -4,6 +4,8 @@ Christi Kennedy · [Ensomnia Labs](https://ensomnia.net/lab/)
 
 Build FFmpeg filter graphs from Rust and read the frame pairs returned by native PHAlign or the Rust-backed FrameAlign filter. This preliminary release includes the C filter sources and registration patches for FFmpeg 9.0.1. You supply a [patched FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/0c3cae55c67f82d3e70e29184126ca17e893f970/BRIDGE.md#reproduce-the-build). Cargo does not install filters into FFmpeg.
 
+The registry example below uses the earlier alpha.5 API. This source checkout adds `FILE_PROFILE` for completed files with bridge.13. Its graph uses `file_recovery=1` in place of `relock=1`. Leave both off for local tracking. See [build and verification](https://github.com/groovybits/ffmpeg-phalign/blob/research/rust-bridge/BRIDGE.md#conditional-file-recovery).
+
 ```toml
 [dependencies]
 ffmpeg-phalign = "=0.1.0-alpha.5"
@@ -28,7 +30,7 @@ for pair in log.lines().filter_map(parse_pair) {
 Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
-Build the adapters with the matching FrameAlign 0.3.0-alpha.9-bridge.12 sources. The video adapter buffers both inputs to EOF, up to 2,048 pictures per side and a separate pixel budget. For the native filter use `Filter::PhAlign`. Coverage matters because quality scores omit skipped pictures. A blend might match an instant without preserving the original picture.
+Build these adapters with FrameAlign 0.3.0-alpha.9-bridge.13 sources. The older alpha.5 adapters use bridge.12. The video adapter buffers both inputs to EOF, up to 2,048 pictures per side and a separate pixel budget. For the native filter use `Filter::PhAlign`. Coverage matters because quality scores omit skipped pictures. A blend might match an instant without preserving the original picture.
 
 ## Optional acoustic measurements
 

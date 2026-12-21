@@ -35,6 +35,11 @@ pub fn av_graph() -> String {
     format!("[0:v:0][1:v:0][0:a:0][1:a:0]avalign={profile}[vr][vc][ar][ac]")
 }
 
+/// Conditional matching for two completed local files. The adapter has
+/// no demuxer access, so the caller is responsible for the file declaration.
+pub const FILE_PROFILE: &str =
+    "framealign=file_recovery=1:texture=1:blend_guard=1:context=1:guard_replays=1:guard_chroma=1";
+
 /// Tested filter profiles. Both take reference video first and candidate second.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Filter {
@@ -154,6 +159,12 @@ mod tests {
         assert!(av_graph().ends_with("[vr][vc][ar][ac]"));
         assert!(PHALIGN_C.contains("ff_vf_phalign"));
         assert!(FRAMEALIGN_C.contains("ff_vf_framealign"));
+        assert_eq!(
+            FILE_PROFILE,
+            Filter::FrameAlign
+                .spec()
+                .replace("relock=1", "file_recovery=1")
+        );
         assert!(NATIVE_PATCH.contains("ff_vf_phalign"));
         assert!(!NATIVE_PATCH.contains("ff_vf_framealign"));
         assert!(BRIDGE_PATCH.contains("ff_vf_framealign"));

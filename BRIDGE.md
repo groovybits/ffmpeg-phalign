@@ -1,5 +1,22 @@
 # A Rust matcher inside an FFmpeg graph
 
+## Conditional file recovery
+
+Use the matching [bridge.13 source](https://github.com/groovybits/framealign/tree/research/ffmpeg-bridge) and this alpha.6 adapter. For two **completed local files** the following graph asks for one conditional search after a gap. It reuses prepared features without decoding either file again.
+
+```sh
+"$FF" -hide_banner -i reference.mp4 -i encode.mp4 \
+  -filter_complex '[0:v][1:v]framealign=file_recovery=1:texture=1:blend_guard=1:context=1:guard_replays=1:guard_chroma=1[a][b]' \
+  -map '[a]' -map '[b]' -f null -
+python3 -B test_file_recovery.py "$FF" "$CLI"
+```
+
+This is an explicit file declaration because a filter cannot inspect the demuxer. Never set it for a pipe, playlist or live source. The option also works on the picture inputs of `avalign`. Set `file_recovery=0:relock=0` for local tracking or use only `relock=1` for the earlier unconditional index. The profile and [generated tests](test_file_recovery.py) apply to Rust-backed filters. Native `phalign` retains its own search. The batch limits below still apply.
+
+[How the shared guard works](https://github.com/groovybits/framealign/blob/research/ffmpeg-bridge/CRATE.md#conditional-file-recovery) · [Two-candidate sound experiment](https://github.com/groovybits/ffmpeg-phalign/blob/main/crate-test/BETA-AV.md)
+
+## Filter architecture
+
 This branch adds an experimental `framealign` filter alongside native `phalign`. Both take two video inputs and emit two video outputs. The new filter uses the [same Rust engine as the standalone CLI](https://github.com/groovybits/framealign/blob/43bd22f5d0003c923c0f7919eaceef6b473cfd98/FFMPEG.md).
 
 FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and original timestamps to Rust through a C interface. Rust returns a monotone list of matches and timing observations. FFmpeg passes the original matched pictures downstream. No subprocess, JSON exchange or second decoding pass is needed inside this filter.
