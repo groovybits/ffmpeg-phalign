@@ -14,6 +14,14 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Replays and second takes
+
+[Results and limitations](https://github.com/groovybits/ffmpeg-phalign/blob/a5476f64d6c6c7a4b9a2839a28240beee4b56ff6/crate-test/REPEATS.md) · [Reproduce the checks](https://github.com/groovybits/ffmpeg-phalign/blob/a5476f64d6c6c7a4b9a2839a28240beee4b56ff6/crate-test/REPEATS.md#reproduce-the-checks) · [Rust scan](https://github.com/groovybits/ffmpeg-phalign/blob/a5476f64d6c6c7a4b9a2839a28240beee4b56ff6/crate-test/repeat_scan.rs) · [Local difference test](https://github.com/groovybits/ffmpeg-phalign/blob/a5476f64d6c6c7a4b9a2839a28240beee4b56ff6/crate-test/repeat_patch.rs)
+
+Corrected the occurrence labels in the earlier replay test. Ten of 62 ambiguous proposals pointed to the inserted copy. The unique-picture totals are unchanged.
+
+On 14 fresh generated comparisons the experimental search and review increased unique coverage from 1,048 to 1,158 of 1,380 eligible pairs. It excluded all 64 ambiguous additions and withheld 11 correct additions. Other controls still admitted modified pictures. These tests leave the released Rust and FFmpeg maps and quality scores unchanged.
+
 ## December 21, 2026 · Checking both color channels during a pan
 
 [Generate the comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/48ec64cec26b9a4435f90b75e420d0d61ac7286c/crate-test/plane_check.py) · [Verify the results](https://github.com/groovybits/ffmpeg-phalign/blob/48ec64cec26b9a4435f90b75e420d0d61ac7286c/crate-test/plane_report.py) · [Measurements and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/48ec64cec26b9a4435f90b75e420d0d61ac7286c/crate-test/README.md#testing-both-chroma-planes-during-a-pan)
