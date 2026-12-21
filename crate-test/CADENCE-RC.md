@@ -50,6 +50,8 @@ The [independent 16-case test](CADENCE-HOLDOUT.md) fixes the truth before compre
 
 The next experiment should compare regional residuals against both adjacent frames in the affected luma and chroma areas. Track which correct additions would be lost before promoting a veto. Keep prior-map errors separate and reserve new footage for confirmation.
 
+[Follow-up measuring local mixtures against 21 single-picture restorations](LOCAL-MIX.md)
+
 ## Reproduce
 
 Follow the [build and fixture instructions](REGIONAL-RC.md#repeat-the-comparison). Use the previous Rust and adapter revisions linked there for BASE. Build the two revisions at the top of this report for NEXT. Each directory should contain its own `framealign` and `ffmpeg`. Set BRIDGE to the current adapter checkout. CLI13 and FF13 refer to the Beta 2 binaries. Run from this crate-test directory using Python with assertions enabled. The tests generate all inputs. Codec versions can affect results.
