@@ -1,0 +1,2213 @@
+{
+  "comparisons": {
+    "blind": {
+      "authored": 1044,
+      "baseline_graphs": 0,
+      "candidate_graphs": 72,
+      "cases": 12,
+      "changes": [],
+      "eligible": 868,
+      "file_recovery": false,
+      "fixture": "c7862530008ecb7d6a9aea92185b1415b7850b4d7c2e7b1e3e2c76ed466ca23e",
+      "graphs": 72,
+      "group": "blind",
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 967,
+            "ambiguous": 0,
+            "correct": 799,
+            "modified": 168,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 12,
+            "ambiguous": 0,
+            "correct": 9,
+            "modified": 3,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 967,
+            "ambiguous": 0,
+            "correct": 799,
+            "modified": 168,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 12,
+            "ambiguous": 0,
+            "correct": 9,
+            "modified": 3,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 967,
+            "ambiguous": 0,
+            "correct": 799,
+            "modified": 168,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 12,
+            "ambiguous": 0,
+            "correct": 9,
+            "modified": 3,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "cadence": {
+      "authored": 1378,
+      "baseline_graphs": 0,
+      "candidate_graphs": 96,
+      "cases": 16,
+      "changes": [],
+      "eligible": 1040,
+      "file_recovery": false,
+      "fixture": "84903b869e872debe5dfa6395f4743d8668a2ec280cdfec3be5a5084a8089b9e",
+      "graphs": 96,
+      "group": "cadence",
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 753,
+            "ambiguous": 9,
+            "correct": 566,
+            "modified": 178,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 38,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 38,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 657,
+            "ambiguous": 8,
+            "correct": 486,
+            "modified": 163,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 753,
+            "ambiguous": 9,
+            "correct": 566,
+            "modified": 178,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 38,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 38,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 96,
+            "ambiguous": 1,
+            "correct": 80,
+            "modified": 15,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 718,
+            "ambiguous": 9,
+            "correct": 537,
+            "modified": 172,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 38,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 38,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 657,
+            "ambiguous": 8,
+            "correct": 486,
+            "modified": 163,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 718,
+            "ambiguous": 9,
+            "correct": 537,
+            "modified": 172,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 38,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 38,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 61,
+            "ambiguous": 1,
+            "correct": 51,
+            "modified": 9,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 700,
+            "ambiguous": 9,
+            "correct": 519,
+            "modified": 172,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 38,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 38,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 657,
+            "ambiguous": 8,
+            "correct": 486,
+            "modified": 163,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 700,
+            "ambiguous": 9,
+            "correct": 519,
+            "modified": 172,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 38,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 38,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 43,
+            "ambiguous": 1,
+            "correct": 33,
+            "modified": 9,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "chips": {
+      "authored": 960,
+      "baseline_graphs": 0,
+      "candidate_graphs": 120,
+      "cases": 20,
+      "changes": [],
+      "eligible": 512,
+      "file_recovery": false,
+      "fixture": "d416a37c222f271cbb5035a051e4a6b2a8c54960a2d034041d6099dc737bd32f",
+      "graphs": 120,
+      "group": "chips",
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 391,
+            "ambiguous": 0,
+            "correct": 206,
+            "modified": 185,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 35,
+            "ambiguous": 0,
+            "correct": 21,
+            "modified": 14,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 391,
+            "ambiguous": 0,
+            "correct": 206,
+            "modified": 185,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 35,
+            "ambiguous": 0,
+            "correct": 21,
+            "modified": 14,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 391,
+            "ambiguous": 0,
+            "correct": 206,
+            "modified": 185,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 35,
+            "ambiguous": 0,
+            "correct": 21,
+            "modified": 14,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "confirm": {
+      "authored": 1480,
+      "baseline_graphs": 0,
+      "candidate_graphs": 120,
+      "cases": 20,
+      "changes": [],
+      "eligible": 816,
+      "file_recovery": false,
+      "fixture": "e5560f6549744b75556181f0db0aaa21365f079ea6c4bdf8582cc35ad1786abf",
+      "graphs": 120,
+      "group": "confirm",
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "fresh": {
+      "authored": 2016,
+      "baseline_graphs": 0,
+      "candidate_graphs": 144,
+      "cases": 24,
+      "changes": [
+        [
+          "orbits",
+          "interrupted_full_25",
+          [
+            [
+              29,
+              29
+            ],
+            [
+              31,
+              31
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              33,
+              33
+            ]
+          ]
+        ],
+        [
+          "orbits",
+          "interrupted_paired_29",
+          [
+            [
+              23,
+              15
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              57,
+              38
+            ]
+          ]
+        ],
+        [
+          "ribbon",
+          "interrupted_full_25",
+          [
+            [
+              15,
+              15
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              26,
+              26
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              31,
+              31
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              33,
+              33
+            ],
+            [
+              34,
+              34
+            ],
+            [
+              37,
+              37
+            ],
+            [
+              38,
+              38
+            ],
+            [
+              39,
+              39
+            ],
+            [
+              41,
+              41
+            ],
+            [
+              42,
+              42
+            ],
+            [
+              43,
+              43
+            ],
+            [
+              44,
+              44
+            ],
+            [
+              45,
+              45
+            ],
+            [
+              46,
+              46
+            ],
+            [
+              47,
+              47
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              49,
+              49
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              51,
+              51
+            ],
+            [
+              52,
+              52
+            ],
+            [
+              53,
+              53
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              55,
+              55
+            ],
+            [
+              56,
+              56
+            ],
+            [
+              57,
+              57
+            ],
+            [
+              59,
+              59
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              61,
+              61
+            ],
+            [
+              62,
+              62
+            ],
+            [
+              63,
+              63
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              66,
+              66
+            ],
+            [
+              67,
+              67
+            ],
+            [
+              68,
+              68
+            ],
+            [
+              69,
+              69
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              71,
+              71
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              73,
+              73
+            ],
+            [
+              74,
+              74
+            ],
+            [
+              75,
+              75
+            ],
+            [
+              76,
+              76
+            ],
+            [
+              77,
+              77
+            ],
+            [
+              78,
+              78
+            ],
+            [
+              79,
+              79
+            ]
+          ]
+        ],
+        [
+          "ribbon",
+          "interrupted_paired_29",
+          [
+            [
+              15,
+              10
+            ],
+            [
+              17,
+              11
+            ],
+            [
+              18,
+              12
+            ],
+            [
+              20,
+              13
+            ],
+            [
+              21,
+              14
+            ],
+            [
+              23,
+              15
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              26,
+              17
+            ],
+            [
+              27,
+              18
+            ],
+            [
+              29,
+              19
+            ],
+            [
+              30,
+              20
+            ],
+            [
+              32,
+              21
+            ],
+            [
+              33,
+              22
+            ],
+            [
+              35,
+              23
+            ],
+            [
+              38,
+              25
+            ],
+            [
+              39,
+              26
+            ],
+            [
+              41,
+              27
+            ],
+            [
+              42,
+              28
+            ],
+            [
+              44,
+              29
+            ],
+            [
+              45,
+              30
+            ],
+            [
+              47,
+              31
+            ],
+            [
+              50,
+              33
+            ],
+            [
+              53,
+              35
+            ],
+            [
+              54,
+              36
+            ],
+            [
+              56,
+              37
+            ],
+            [
+              57,
+              38
+            ],
+            [
+              62,
+              41
+            ],
+            [
+              63,
+              42
+            ],
+            [
+              65,
+              43
+            ],
+            [
+              66,
+              44
+            ],
+            [
+              68,
+              45
+            ],
+            [
+              69,
+              46
+            ],
+            [
+              71,
+              47
+            ],
+            [
+              74,
+              49
+            ],
+            [
+              75,
+              50
+            ],
+            [
+              77,
+              51
+            ],
+            [
+              78,
+              52
+            ]
+          ]
+        ],
+        [
+          "shutters",
+          "interrupted_full_25",
+          [
+            [
+              16,
+              16
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              26,
+              26
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              42,
+              42
+            ],
+            [
+              43,
+              43
+            ],
+            [
+              44,
+              44
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              51,
+              51
+            ],
+            [
+              53,
+              53
+            ],
+            [
+              59,
+              59
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              62,
+              62
+            ],
+            [
+              66,
+              66
+            ],
+            [
+              67,
+              67
+            ],
+            [
+              74,
+              74
+            ],
+            [
+              75,
+              75
+            ]
+          ]
+        ],
+        [
+          "shutters",
+          "interrupted_paired_29",
+          [
+            [
+              24,
+              16
+            ],
+            [
+              47,
+              31
+            ],
+            [
+              71,
+              47
+            ],
+            [
+              72,
+              48
+            ]
+          ]
+        ]
+      ],
+      "eligible": 1350,
+      "file_recovery": false,
+      "fixture": "49b76975e42ae18526fdead1614a421492fcbc0138516d6cf28883de156e337d",
+      "graphs": 144,
+      "group": "fresh",
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 1833,
+            "ambiguous": 0,
+            "correct": 1321,
+            "modified": 512,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 136,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 136,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1953,
+            "ambiguous": 0,
+            "correct": 1309,
+            "modified": 644,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1965,
+            "ambiguous": 0,
+            "correct": 1321,
+            "modified": 644,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 4,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 4,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 12,
+            "ambiguous": 0,
+            "correct": 12,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 132,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 132,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 1821,
+            "ambiguous": 0,
+            "correct": 1309,
+            "modified": 512,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 136,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 136,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1953,
+            "ambiguous": 0,
+            "correct": 1309,
+            "modified": 644,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1953,
+            "ambiguous": 0,
+            "correct": 1309,
+            "modified": 644,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 4,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 4,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 132,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 132,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 1822,
+            "ambiguous": 0,
+            "correct": 1310,
+            "modified": 512,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 136,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 136,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1953,
+            "ambiguous": 0,
+            "correct": 1309,
+            "modified": 644,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1954,
+            "ambiguous": 0,
+            "correct": 1310,
+            "modified": 644,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 4,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 4,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 1,
+            "ambiguous": 0,
+            "correct": 1,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 132,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 132,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "mixed": {
+      "authored": 2296,
+      "baseline_graphs": 0,
+      "candidate_graphs": 168,
+      "cases": 28,
+      "changes": [
+        [
+          "weave",
+          "mixed_-1_25",
+          [
+            [
+              70,
+              47
+            ]
+          ]
+        ]
+      ],
+      "eligible": 1736,
+      "file_recovery": false,
+      "fixture": "5241b5522f3fff2f6520968b81d81802f690f59c4e20e5c2cbece24892e160ea",
+      "graphs": 168,
+      "group": "mixed",
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 1356,
+            "ambiguous": 0,
+            "correct": 1058,
+            "modified": 298,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 21,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 21,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1027,
+            "ambiguous": 0,
+            "correct": 777,
+            "modified": 250,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1357,
+            "ambiguous": 0,
+            "correct": 1058,
+            "modified": 299,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 20,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 20,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 330,
+            "ambiguous": 0,
+            "correct": 281,
+            "modified": 49,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 1,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 1,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 1074,
+            "ambiguous": 0,
+            "correct": 821,
+            "modified": 253,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 21,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 21,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1027,
+            "ambiguous": 0,
+            "correct": 777,
+            "modified": 250,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1075,
+            "ambiguous": 0,
+            "correct": 821,
+            "modified": 254,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 20,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 20,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 48,
+            "ambiguous": 0,
+            "correct": 44,
+            "modified": 4,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 1,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 1,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 1079,
+            "ambiguous": 0,
+            "correct": 825,
+            "modified": 254,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 21,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 21,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1027,
+            "ambiguous": 0,
+            "correct": 777,
+            "modified": 250,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1080,
+            "ambiguous": 0,
+            "correct": 825,
+            "modified": 255,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 20,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 20,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 53,
+            "ambiguous": 0,
+            "correct": 48,
+            "modified": 5,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 1,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 1,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "novel": {
+      "authored": 2616,
+      "baseline_graphs": 0,
+      "candidate_graphs": 192,
+      "cases": 32,
+      "changes": [
+        [
+          "compass",
+          "interrupted_full_24",
+          [
+            [
+              14,
+              14
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              26,
+              26
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              31,
+              31
+            ],
+            [
+              33,
+              33
+            ],
+            [
+              34,
+              34
+            ],
+            [
+              35,
+              35
+            ],
+            [
+              36,
+              36
+            ],
+            [
+              37,
+              37
+            ],
+            [
+              38,
+              38
+            ],
+            [
+              42,
+              42
+            ],
+            [
+              43,
+              43
+            ],
+            [
+              44,
+              44
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              51,
+              51
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              55,
+              55
+            ],
+            [
+              56,
+              56
+            ],
+            [
+              58,
+              58
+            ],
+            [
+              59,
+              59
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              61,
+              61
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              67,
+              67
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              75,
+              75
+            ],
+            [
+              76,
+              76
+            ],
+            [
+              77,
+              77
+            ],
+            [
+              78,
+              78
+            ],
+            [
+              79,
+              79
+            ],
+            [
+              80,
+              80
+            ],
+            [
+              81,
+              81
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              83,
+              83
+            ]
+          ]
+        ]
+      ],
+      "eligible": 1632,
+      "file_recovery": false,
+      "fixture": "c5427d595cc9386fdfff1e0c15c9f1b223c3d5747fe35b90a846fc55d241dece",
+      "graphs": 192,
+      "group": "novel",
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 2441,
+            "ambiguous": 0,
+            "correct": 1548,
+            "modified": 893,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 40,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 40,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 2472,
+            "ambiguous": 0,
+            "correct": 1544,
+            "modified": 928,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 2481,
+            "ambiguous": 0,
+            "correct": 1548,
+            "modified": 933,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 9,
+            "ambiguous": 0,
+            "correct": 4,
+            "modified": 5,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 40,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 40,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 2432,
+            "ambiguous": 0,
+            "correct": 1544,
+            "modified": 888,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 40,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 40,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 2472,
+            "ambiguous": 0,
+            "correct": 1544,
+            "modified": 928,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 2472,
+            "ambiguous": 0,
+            "correct": 1544,
+            "modified": 928,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 40,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 40,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 2432,
+            "ambiguous": 0,
+            "correct": 1544,
+            "modified": 888,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 40,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 40,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 2472,
+            "ambiguous": 0,
+            "correct": 1544,
+            "modified": 928,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 2472,
+            "ambiguous": 0,
+            "correct": 1544,
+            "modified": 928,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 40,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 40,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "pressure": {
+      "authored": 1428,
+      "baseline_graphs": 0,
+      "candidate_graphs": 108,
+      "cases": 18,
+      "changes": [],
+      "eligible": 1428,
+      "file_recovery": false,
+      "fixture": "8230d203b68bf8845790d7c7b7466828e8a8b3e12c23a29c808d0f4bbee99577",
+      "graphs": 108,
+      "group": "pressure",
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 1091,
+            "ambiguous": 0,
+            "correct": 1091,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1076,
+            "ambiguous": 0,
+            "correct": 1076,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1091,
+            "ambiguous": 0,
+            "correct": 1091,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 15,
+            "ambiguous": 0,
+            "correct": 15,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 1087,
+            "ambiguous": 0,
+            "correct": 1087,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1076,
+            "ambiguous": 0,
+            "correct": 1076,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1087,
+            "ambiguous": 0,
+            "correct": 1087,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 11,
+            "ambiguous": 0,
+            "correct": 11,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 1084,
+            "ambiguous": 0,
+            "correct": 1084,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "candidate_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "locked": {
+            "accepted": 1076,
+            "ambiguous": 0,
+            "correct": 1076,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1084,
+            "ambiguous": 0,
+            "correct": 1084,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "prior_withheld": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 8,
+            "ambiguous": 0,
+            "correct": 8,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        }
+      }
+    }
+  },
+  "controls": {
+    "clean": {
+      "authored": 19656,
+      "cases": 182,
+      "flagged": 0
+    },
+    "fresh": {
+      "candidate_correct": 3657,
+      "candidate_target": 132,
+      "decoded_changed": 644,
+      "forced_correct_flags": 0,
+      "forced_targets": 0,
+      "graphs": 132,
+      "lost_correct": 0,
+      "prior_correct": 3657,
+      "prior_target": 132,
+      "restored": 644
+    },
+    "mixed": {
+      "candidate_correct": 52,
+      "candidate_target": 1,
+      "decoded_changed": 1,
+      "graphs": 1,
+      "lost_correct": 0,
+      "prior_correct": 52,
+      "prior_target": 1,
+      "restored": 1
+    },
+    "novel": {
+      "candidate_correct": 920,
+      "candidate_target": 40,
+      "decoded_changed": 40,
+      "graphs": 40,
+      "lost_correct": 0,
+      "prior_correct": 920,
+      "prior_target": 40,
+      "restored": 40
+    }
+  },
+  "frozen": {
+    "assisted": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1661,
+      "different_from_clock": 0,
+      "eligible": 1888,
+      "missed": 227,
+      "wrong_time": 0
+    },
+    "clock": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1661,
+      "eligible": 1888,
+      "missed": 227,
+      "wrong_time": 0
+    },
+    "picture": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1640,
+      "eligible": 1888,
+      "missed": 248,
+      "wrong_time": 0
+    },
+    "released": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1527,
+      "eligible": 1888,
+      "missed": 361,
+      "wrong_time": 0
+    }
+  },
+  "graphs": 1193,
+  "limits": {
+    "before": {
+      "center_evidence": 94,
+      "clock_or_edge": 237,
+      "no_usable_region": 312,
+      "sequence_or_locks": 1
+    },
+    "clock_donor": {
+      "retained": 24,
+      "skipped": 20
+    },
+    "dose_removed": {
+      "12": 62,
+      "17": 4,
+      "4": 4,
+      "7": 62
+    },
+    "left": {
+      "center_evidence": 92,
+      "clock_or_edge": 193,
+      "no_usable_region": 226,
+      "sequence_or_locks": 1
+    },
+    "removed": {
+      "center_evidence": 2,
+      "clock_or_edge": 44,
+      "no_usable_region": 86
+    }
+  },
+  "vmaf": {
+    "orbits-interrupted_full_25": {
+      "after": 92,
+      "before": 96
+    },
+    "orbits-interrupted_paired_29": {
+      "after": 56,
+      "before": 59
+    },
+    "ribbon-interrupted_full_25": {
+      "after": 37,
+      "before": 96
+    },
+    "ribbon-interrupted_paired_29": {
+      "after": 24,
+      "before": 61
+    },
+    "shutters-interrupted_full_25": {
+      "after": 61,
+      "before": 86
+    },
+    "shutters-interrupted_paired_29": {
+      "after": 60,
+      "before": 64
+    }
+  }
+}
