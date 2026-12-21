@@ -107,7 +107,7 @@ def score(pairs, truth):
     return dict(correct=correct, wrong=len(pairs)-correct, missed=len(truth)-correct)
 
 
-def audit(cli, ff, regional, paths, streams, truth, tmp):
+def audit(cli, ff, regional, paths, streams, truth, tmp, *, capture=None):
     flags = compare.FLAGS + (["--regional-recovery"] if regional else [])
     opts = compare.OPTIONS + (":regional_recovery=1" if regional else "")
     proc = compare._invoke([cli, *flags, *paths], allowed=(0, 1, 2),
@@ -181,6 +181,8 @@ def audit(cli, ff, regional, paths, streams, truth, tmp):
         output = pixels(tmp / pin, meta)
         issues[name + "_pixels"] = abs(len(output)-len(b)) + sum(
             frame != source[pair[side]] for frame, pair in zip(output, b))
+    if capture is not None:
+        capture.update(report)
     return dict(**result, issues=issues,
                 cli_only=sorted(set(a)-set(b)), filter_only=sorted(set(b)-set(a)),
                 distance_examples=diffs[:3])

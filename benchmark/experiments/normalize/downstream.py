@@ -13,7 +13,7 @@ import compare
 import media as m
 
 
-def metrics(ff, root, inputs, align):
+def metrics(ff, root, inputs, align, size='256x144'):
     graph = ('[0:v][1:v]framealign='+compare.OPTIONS+':regional_recovery=1[a][b];' if align else '')
     a,b = ('a', 'b') if align else ('0:v', '1:v')
     graph += (f'[{a}]split=3[ar][as][av];[{b}]split=3[br][bs][bv];'
@@ -22,7 +22,7 @@ def metrics(ff, root, inputs, align):
               "log_fmt=json:log_path=q.json[v]")
     cmd = [ff, '-nostdin', '-v', 'error', '-xerror', '-filter_complex_threads', '1']
     for file in inputs:
-        flags = [] if align else ['-f','rawvideo','-s','256x144','-pix_fmt','yuv420p']
+        flags = [] if align else ['-f','rawvideo','-s',size,'-pix_fmt','yuv420p']
         cmd.extend(['-threads','1', *flags, '-i', file])
     cmd.extend(['-filter_complex',graph,'-map','[p]','-map','[s]','-map','[v]','-f','null','-'])
     subprocess.run(cmd, cwd=root, check=True, timeout=120)
