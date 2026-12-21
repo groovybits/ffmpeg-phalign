@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Tracking color changes on a moving background
+
+[Rust detector](https://github.com/groovybits/ffmpeg-phalign/blob/f1410ca749d9d8390a1b2d7408ba79cff8aa6fec/crate-test/pan_patch.rs) · [Generate the comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/f1410ca749d9d8390a1b2d7408ba79cff8aa6fec/crate-test/pan_check.py) · [Check the counts](https://github.com/groovybits/ffmpeg-phalign/blob/f1410ca749d9d8390a1b2d7408ba79cff8aa6fec/crate-test/pan_report.py) · [Results and limits](https://github.com/groovybits/ffmpeg-phalign/blob/f1410ca749d9d8390a1b2d7408ba79cff8aa6fec/crate-test/README.md#following-a-color-patch-through-a-pan)
+
+On the first generated pan, tracking background motion localized 12 of 40 one-frame edits with no false flags in 476 unmodified centers. The previous thumbnail test localized three. On a fresh reverse pan the motion check localized 14 of 40 and flagged eight unmodified centers. Those eight would cost correct pairs, so the rule stays outside scoring.
+
 ## December 21, 2026 · Which color changes survive encoding?
 
 [Run the generated comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/6cb5a5a3865b6623a8a30ec6a0fcd5f2d7d6c1e3/crate-test/triplet_check.py) · [Rust detector](https://github.com/groovybits/ffmpeg-phalign/blob/6cb5a5a3865b6623a8a30ec6a0fcd5f2d7d6c1e3/crate-test/chroma_triplet.rs) · [Results and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/6cb5a5a3865b6623a8a30ec6a0fcd5f2d7d6c1e3/crate-test/README.md#can-a-one-frame-color-change-disappear-during-encoding) · [Check the counts](https://github.com/groovybits/ffmpeg-phalign/blob/6cb5a5a3865b6623a8a30ec6a0fcd5f2d7d6c1e3/crate-test/triplet_report.py)
