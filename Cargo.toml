@@ -1,0 +1,28 @@
+[package]
+name = "ffmpeg-phalign"
+version = "0.1.0-alpha.2"
+edition = "2021"
+rust-version = "1.75"
+description = "Build video alignment filter graphs for FFmpeg with PHAlign or the Rust FrameAlign adapter"
+authors = ["Christi Kennedy"]
+license = "LGPL-2.1-or-later"
+repository = "https://github.com/groovybits/ffmpeg-phalign"
+homepage = "https://ensomnia.net/lab/"
+readme = "CRATE.md"
+keywords = ["video", "ffmpeg", "alignment", "phash", "broadcast"]
+categories = ["multimedia::video"]
+include = [
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/CRATE.md",
+    "/LICENSE",
+    "/NOTICE",
+    "/lib.rs",
+    "/vf_phalign.c",
+    "/vf_framealign.c",
+    "/register.patch",
+    "/bridge.patch",
+]
+
+[lib]
+path = "lib.rs"
