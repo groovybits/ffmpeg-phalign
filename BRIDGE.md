@@ -1,12 +1,14 @@
 # A Rust matcher inside an FFmpeg graph
 
-This branch adds an experimental `framealign` filter alongside native `phalign`. Both take two video inputs and emit two video outputs. The new filter uses the [same Rust engine as the standalone CLI](https://github.com/groovybits/framealign/blob/ecd5b6006549ad84918df5dfd92e2050d0aef7ec/FFMPEG.md).
+This branch adds an experimental `framealign` filter alongside native `phalign`. Both take two video inputs and emit two video outputs. The new filter uses the [same Rust engine as the standalone CLI](https://github.com/groovybits/framealign/blob/b69a9d5f463921c512003643d6dd0f3ef166b40c/FFMPEG.md).
 
 FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and original timestamps to Rust through a C interface. Rust returns a monotone list of matches and timing observations. FFmpeg passes the original matched pictures downstream. No subprocess, JSON exchange or second decoding pass is needed inside this filter.
 
 **Batch prototype.** Both inputs must reach EOF before output starts. Each input is limited to 2,048 frames. Together they can contain at most 268,435,456 pixels. At 1080p, two equal inputs fit about 64 frames each. Exceeding a limit fails the run. The adapter accepts fixed-size limited-range 8-bit YUV420P. Normalize the sources first. Use matching sizes for quality filters. The bridge targets short tests on a local patched FFmpeg 9.0.1 build. Native PHAlign remains available for bounded look-ahead.
 
 ## Accuracy options
+
+[Screen color timing conflicts](CHROMA-GUARD.md) · Bridge.10 adds the optional `guard_chroma=1` check before emitting matched pictures. It uses the same regional motion evidence as the CLI’s `--guard-chroma`.
 
 [Independent chroma motion](CHROMA-MOTION.md) identifies timing conflicts when graphic colors change under steady luma. The diagnostic also exposes a failure on weak mixtures and a limit with only one moving color plane.
 
@@ -60,7 +62,7 @@ The scripts were tested on Apple silicon with Rust, Python 3.10 or newer, NumPy,
 
 ```sh
 git clone --branch research/ffmpeg-bridge https://github.com/groovybits/framealign.git ../framealign-core
-git -C ../framealign-core switch --detach ecd5b6006549ad84918df5dfd92e2050d0aef7ec
+git -C ../framealign-core switch --detach b69a9d5f463921c512003643d6dd0f3ef166b40c
 cargo build --manifest-path ../framealign-core/Cargo.toml --offline --locked --release
 sh build-bridge.sh ../framealign-core
 ```

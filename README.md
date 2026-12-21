@@ -8,6 +8,8 @@ This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot est
 
 ## Rust-backed filter experiment
 
+[Screen color timing conflicts](CHROMA-GUARD.md) · Bridge.10 adds the optional `guard_chroma=1` check before emitting matched pictures. It uses the same regional motion evidence as the CLI’s `--guard-chroma`.
+
 [Shot and repeat study](SCENES.md) · Enable `scenes=1` with bridge.8 to mark recurring shots and inspect possible extra segments. This preserves the frame map.
 
 [Sequence recovery across four codecs](SEQUENCE.md) measures long interruptions, ambiguous copies and adjacent matches with the shared Rust engine.

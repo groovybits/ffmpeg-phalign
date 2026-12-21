@@ -24,6 +24,8 @@ cp "$here/vf_phalign.c" "$here/vf_framealign.c" libavfilter/
 # Keep historical experiments pinned to their original v1 Rust core.
 if ! grep -q 'fn framealign_batch_v2(' "$core/bridge.rs"; then
     set -- --extra-cflags=-DFRAMEALIGN_LEGACY_ABI "$@"
+elif ! grep -q 'guard_chroma' "$core/bridge.rs"; then
+    set -- --extra-cflags=-DFRAMEALIGN_NO_CHROMA "$@"
 fi
 ./configure --extra-version=framealign-research --disable-doc --disable-debug \
     --disable-shared --enable-static --disable-ffprobe --disable-ffplay \

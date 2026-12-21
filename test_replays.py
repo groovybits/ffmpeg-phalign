@@ -105,8 +105,9 @@ def decode(p):
     return [data[k:k+SIZE] for k in range(0, len(data), SIZE)]
 
 
-def check(ff, paths, report, pictures, root):
-    graph = '[0:v][1:v]framealign=relock=1:texture=1:blend_guard=1:context=1:guard_replays=1[r][c]'
+def check(ff, paths, report, pictures, root, *, guard_chroma=False):
+    graph = '[0:v][1:v]framealign=relock=1:texture=1:blend_guard=1:context=1:guard_replays=1'
+    graph += (':guard_chroma=1' if guard_chroma else '') + '[r][c]'
     cmd = [ff, '-v', 'info', '-nostats', '-nostdin', '-xerror']
     for p in paths:
         cmd += ['-threads', '1', '-i', p]
