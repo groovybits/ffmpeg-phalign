@@ -1,0 +1,31 @@
+name: VMAF calibration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmark/calibration/**'
+      - 'benchmark/Dockerfile'
+      - '.github/workflows/quality-calibration.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the same verified Netflix release without re-encoding the controls
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends meson nasm ninja-build xxd
+          curl --fail --silent --location --show-error --retry 2 \
+            https://github.com/Netflix/vmaf/archive/refs/tags/v3.2.1.tar.gz -o vmaf.tar.gz
+          echo '5df7386911bc15fd1ca783132528748d219768ae4fc5f8e0b61184f041648092  vmaf.tar.gz' | sha256sum -c -
+          tar -xzf vmaf.tar.gz
+          meson setup build vmaf-3.2.1/libvmaf --buildtype=release -Denable_tests=false -Denable_docs=false
+          meson compile -C build -j 2
+          PATH="$PWD/build/tools:$PATH" python3 benchmark/calibration/check.py \
+            --model vmaf-3.2.1/model/vmaf_v1.0.16/vmaf_v1.0.16_3d0h.json
