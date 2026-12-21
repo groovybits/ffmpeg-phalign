@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Finding weak edits outside the strongest motion tile
+
+[Study and instructions](https://github.com/groovybits/ffmpeg-phalign/blob/81a3c716a89dfc7656cfa6d34cfca7096b96b1e9/PATCH-MOTION.md) · [Rust probe](https://github.com/groovybits/framealign/blob/f2910342c93cb26876c1af2abe65c03f09bee9c4/patch_motion.rs) · [Video test](https://github.com/groovybits/ffmpeg-phalign/blob/81a3c716a89dfc7656cfa6d34cfca7096b96b1e9/test_patch_motion.py) · [Generated results](https://github.com/groovybits/ffmpeg-phalign/blob/81a3c716a89dfc7656cfa6d34cfca7096b96b1e9/patch-motion.json) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/81a3c716a89dfc7656cfa6d34cfca7096b96b1e9/verify_patch_motion.py) · [Sample locations](https://github.com/groovybits/ffmpeg-phalign/blob/81a3c716a89dfc7656cfa6d34cfca7096b96b1e9/patch_coverage.py) · [Previous release notes](https://github.com/groovybits/ffmpeg-phalign/commit/50e228bf21d49f929246ccc3d41acdab35f57f98)
+
+In one compressed pointer test the 32 × 32 grid hid all 32 changed samples. At a different quality the 128 × 72 grid retained 34 changed samples, all outside the strongest tile. Seven correct gap proposals across 30 comparisons came from a single repeated shuttle position. The same rule passed ten wrong comparisons in a separate slow-motion test. This offline experiment leaves the CLI, both FFmpeg filters and released packages unchanged.
+
 ## December 20, 2026 · Aligning video before VMAF
 
 [Release with video and inputs](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) · [FFmpeg commands](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/VMAF-DEMO.md) · [Run the test](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/vmaf_demo.py) · [Frame map](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/vmaf-frames.csv) · [Scores](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/vmaf-summary.json)
