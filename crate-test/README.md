@@ -385,3 +385,38 @@ python3 -B crate-test/pan_report.py ../test-filter "$out/tile" "$out/pan" "$out"
 At each 3 × 3 chroma patch, take the smaller signed excursion from the two motion-adjusted neighbors, limited by the current difference between inputs. Subtract the opposite input’s largest change from its neighbors. Both this result and the distance beyond the opposite picture’s 7 × 7 local range must reach ten codes. Rank by the smaller margin, checking both sides. The probe leaves a three-sample border for motion.
 
 [The harness](pan_check.py) buffers the short generated clips, checks original times, indices, distances, steps, gap hints and picture bytes between the Rust front ends, and reverses both inputs. [The report](pan_report.py) checks the counts, compares the old and new locations and measures the other chroma plane for investigation. A missing counter means zero. The `alone`, `fixed`, `extra` and `known` views use the [previous map conventions](#reproduce-the-visibility-checks).
+
+## Testing both chroma planes during a pan
+
+Can a second color channel help distinguish a small edit from compression noise? On the reverse pan, checking for little change in the other channel removed all eight false alarms but also lost one of 14 correct detections. We used that scene to choose the threshold. We then froze the rule and tested two new generated pans.
+
+Each pan has an independently moving band, a shared graphic and a six-frame cut. At each of two H.264 qualities we compared an unmodified delivery and four variants with ten small edits each. We changed Cb alone, changed both channels in opposite directions, changed both in the same direction or added a brightness change to the opposite shifts. These are 20 comparisons of two source scenes. We count each comparison once and check the reverse order separately.
+
+| Rule on new pans | Edits localized / 149 changed pictures | Flags elsewhere in a changed picture | False flags / 1,560 clean centers |
+| --- | ---: | ---: | ---: |
+| Motion check alone | 57 | 7 | 48 |
+| Require little change in the other channel | 11 | 0 | 10 |
+| Require coherent shifts in both channels | 41 | 3 | 16 |
+| Accept either condition after motion | 52 | 3 | 26 |
+
+The combined check reduced false alarms from 3.08% to 1.67% but missed five more edits. At CRF 26 it localized 36/77 changes with 5/780 false alarms. At CRF 37 it localized 16/72 with 21/780 false alarms. Requiring a quiet second channel alone missed every one of the 114 changed pictures with edits in both channels. **The detector remains experimental.** Using it to reject pairs would discard correct pictures.
+
+**Timing and fidelity.** On the new pans, the CLI, Rust-backed FFmpeg filter and native PHAlign each recovered all 1,640 eligible unmodified pairs with zero wrong frame indices among 1,800 accepted positions. The other 160 positions were edited at the source. At 11 of those positions the entire decoded delivery picture matched a clean encode at that time. None of the rules flagged those 11. A difference in decoded bytes can also reflect encoder decisions elsewhere. Localization requires an overlap with the edited rectangle in the correct color channel. The detector needs both neighbors, so the 80 clean endpoints around starts, cuts and ends are outside its denominator.
+
+**Recovery controls.** The Rust matcher still found 245/500 eligible pairs on the earlier held-background trace. The extra search proposed 229 further correct pairs alongside 14 modified pictures. Only 175 correct and 11 modified additions had both neighbors. The combined check localized four edits and flagged none of the correct additions. Neither protected late-audio recovery was flagged, though only one had both neighbors. Proposals stay outside quality metrics.
+
+### Reproduce the two-channel test
+
+Use the [pinned programs and prerequisites](#reproduce-the-visibility-checks) with `CLI` and `FF` set. Run from the repository root.
+
+```sh
+set -e
+out=$(mktemp -d)
+rustc --edition 2021 -Dwarnings -O crate-test/pan_patch.rs -o "$out/pan"
+for group in pan reverse trace late east south; do
+    python3 -B crate-test/plane_check.py ../test-filter "$CLI" "$FF" "$out/pan" "$group" > "$out/$group.jsonl"
+done
+python3 -B crate-test/plane_report.py "$out"
+```
+
+[The test](plane_check.py) keeps the [motion detector](pan_patch.rs) unchanged. At its winning 3 × 3 patch, the quiet rule allows a mean absolute error of up to six codes on the other chroma plane. The second rule requires the absolute mean signed shift on each plane to reach ten codes and at least twice the mean absolute luma error over the corresponding 6 × 6 region. These two conditions cannot overlap. [The report](plane_report.py) checks that their counts add up, compares timing in both directions and separates the known map, released pairs and extra proposals. Run with Python assertions enabled.
