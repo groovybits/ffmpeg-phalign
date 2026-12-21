@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Measuring blended frames and repeated brightness
+
+[Generated comparisons and commands](https://github.com/groovybits/ffmpeg-phalign/blob/677ea58acb6068491419aa83124c48af045d7cce/BLEND-METRICS.md) · [Rust diagnostic](https://github.com/groovybits/framealign/blob/b5b31b7db8786d3609ee67b77a1dd3e0415867d7/repeated_detail.rs)
+
+FrameAlign and its FFmpeg filter matched all 48 original positions and skipped 48 inserted blends in a 24 to 48 fps test. The same inserted pictures scored 37.40 dB PSNR against the intended blend and 16.63 dB against withheld motion. In 54 separate color tests, the final experimental screen kept 518 correct pairs and 12 blends, all on lossless inputs. No proposals entered the matcher or quality scores.
+
 ## December 20, 2026 · Testing recovery between two matched frames
 
 [Results and commands](https://github.com/groovybits/ffmpeg-phalign/blob/72b659f197a0a3472308fe9db7de09b4e0251625/GAP-ORDERS.md) · [Gap test](https://github.com/groovybits/ffmpeg-phalign/blob/72b659f197a0a3472308fe9db7de09b4e0251625/test_gap_orders.py) · [Video comparison](https://github.com/groovybits/ffmpeg-phalign/blob/72b659f197a0a3472308fe9db7de09b4e0251625/test_gap_visibility.py) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/72b659f197a0a3472308fe9db7de09b4e0251625/verify_gap_orders.py)
