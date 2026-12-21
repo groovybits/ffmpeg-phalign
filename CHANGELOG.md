@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Checking color motion independently of brightness
+
+[Study and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/e0005e706e9bdb49bdd5c361481d5164d4a293be/CHROMA-MOTION.md) · [Rust diagnostic](https://github.com/groovybits/framealign/blob/52783355dc7aedee23a2734f37d8cbb44c342a91/chroma_probe.rs) · [Generator](https://github.com/groovybits/ffmpeg-phalign/blob/e0005e706e9bdb49bdd5c361481d5164d4a293be/test_chroma_motion.py) · [Votes and maps](https://github.com/groovybits/ffmpeg-phalign/blob/e0005e706e9bdb49bdd5c361481d5164d4a293be/chroma-motion.json) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/e0005e706e9bdb49bdd5c361481d5164d4a293be/verify_chroma_motion.py)
+
+The shared CLI and Rust-backed filter agreed on 168 generated comparisons in both orders. The color timing check flagged 248 of 3,024 wrong pairs and no correct ones. It was effective on two-plane opposite ticks and missed every blend. Both filters and defaults remain unchanged.
+
 ## December 20, 2026 · Combining whole frames, regions and YUV differences
 
 [Study and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/0b504e6e889093eed9f0797b8b59fafce6bc93af/REGION-FUSION.md) · [Rust diagnostic](https://github.com/groovybits/framealign/blob/4d8515864ef739c074c7f9066bf50973ac3336e2/region_probe.rs) · [Generator](https://github.com/groovybits/ffmpeg-phalign/blob/0b504e6e889093eed9f0797b8b59fafce6bc93af/test_region_fusion.py) · [Votes and maps](https://github.com/groovybits/ffmpeg-phalign/blob/0b504e6e889093eed9f0797b8b59fafce6bc93af/region-fusion.json) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/0b504e6e889093eed9f0797b8b59fafce6bc93af/verify_region_fusion.py)
