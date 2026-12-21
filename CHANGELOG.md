@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Testing recovery between two matched frames
+
+[Results and commands](https://github.com/groovybits/ffmpeg-phalign/blob/72b659f197a0a3472308fe9db7de09b4e0251625/GAP-ORDERS.md) · [Gap test](https://github.com/groovybits/ffmpeg-phalign/blob/72b659f197a0a3472308fe9db7de09b4e0251625/test_gap_orders.py) · [Video comparison](https://github.com/groovybits/ffmpeg-phalign/blob/72b659f197a0a3472308fe9db7de09b4e0251625/test_gap_visibility.py) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/72b659f197a0a3472308fe9db7de09b4e0251625/verify_gap_orders.py)
+
+Across 226 generated comparisons, requiring a complete run to pass the timing, color and motion checks left one correct and one wrong proposal. A separate one-frame 5% blend and its clean control produced identical H.264 video at CRF 28 in one case. The lossless encode preserved the change. All proposals remain outside scoring. Bridge.10 is unchanged.
+
 ## December 20, 2026 · Screening color timing conflicts in bridge.10
 
 [Source tag](https://github.com/groovybits/framealign/tree/v0.3.0-alpha.9-bridge.10) · [Rust check](https://github.com/groovybits/framealign/blob/b69a9d5f463921c512003643d6dd0f3ef166b40c/chroma.rs) · [Paired FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/88b55af576725161e899a1862fdd13e76a4a2f57/BRIDGE.md) · [Study and test commands](https://github.com/groovybits/ffmpeg-phalign/blob/88b55af576725161e899a1862fdd13e76a4a2f57/CHROMA-GUARD.md) · [Generated maps](https://github.com/groovybits/ffmpeg-phalign/blob/88b55af576725161e899a1862fdd13e76a4a2f57/chroma-guard.json) · [Independent recount](https://github.com/groovybits/ffmpeg-phalign/blob/88b55af576725161e899a1862fdd13e76a4a2f57/verify_chroma_guard.py)
