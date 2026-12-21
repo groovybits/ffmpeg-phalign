@@ -1,0 +1,166 @@
+[
+  {
+    "id": "akiyo",
+    "track": "core",
+    "split": "development",
+    "kind": "progressive",
+    "file": "akiyo_cif.y4m",
+    "url": "https://media.xiph.org/video/derf/y4m/akiyo_cif.y4m",
+    "bytes": 45621044,
+    "sha256": "0f7a1f997930217d601ab324b1428859fdb599dde8d33772a24bfe2803a9b067",
+    "other": "bus"
+  },
+  {
+    "id": "bus",
+    "track": "core",
+    "split": "development",
+    "kind": "progressive",
+    "file": "bus_cif.y4m",
+    "url": "https://media.xiph.org/video/derf/y4m/bus_cif.y4m",
+    "bytes": 22810538,
+    "sha256": "08f557aade483465fca3ad9f5ce9a5b6aad7e833c871ec969b5b8fbb0a791c87",
+    "other": "mobile"
+  },
+  {
+    "id": "mobile",
+    "track": "core",
+    "split": "development",
+    "kind": "progressive",
+    "file": "mobile_cif.y4m",
+    "url": "https://media.xiph.org/video/derf/y4m/mobile_cif.y4m",
+    "bytes": 45621054,
+    "sha256": "8b32924ea00ef3bd52f7ddafd3ceb55d2bb331610b59957c5c3cc9628f9e0d90",
+    "other": "akiyo"
+  },
+  {
+    "id": "hall_monitor",
+    "track": "core",
+    "split": "reserve",
+    "kind": "progressive",
+    "file": "hall_monitor_cif.y4m",
+    "url": "https://media.xiph.org/video/derf/y4m/hall_monitor_cif.y4m",
+    "bytes": 45621044,
+    "sha256": "d0d4d6ebd137378bb5a7448c04d0cb73c20458a91d41d0f00cb090bd84bedd93",
+    "other": "coastguard"
+  },
+  {
+    "id": "crew",
+    "track": "core",
+    "split": "evaluation",
+    "kind": "progressive",
+    "file": "crew_cif.y4m",
+    "url": "https://media.xiph.org/video/derf/y4m/crew_cif.y4m",
+    "bytes": 45621038,
+    "sha256": "c838aac518b44aa5d6be2c68d904a836f641c74481b4fcef611809cd31691b14",
+    "other": "foreman"
+  },
+  {
+    "id": "foreman",
+    "track": "core",
+    "split": "evaluation",
+    "kind": "progressive",
+    "file": "foreman_cif.y4m",
+    "url": "https://media.xiph.org/video/derf/y4m/foreman_cif.y4m",
+    "bytes": 45621044,
+    "sha256": "b0e3c35eff9fe1da91521a02eb9f0e3ef4bc5aec341ecef1567cd87f1711267b",
+    "other": "container"
+  },
+  {
+    "id": "container",
+    "track": "core",
+    "split": "evaluation",
+    "kind": "progressive",
+    "file": "container_cif.y4m",
+    "url": "https://media.xiph.org/video/derf/y4m/container_cif.y4m",
+    "bytes": 45621044,
+    "sha256": "45abe3a99a0e2914742b3eecf474335362e31921bc0b30eef1dd45bb42df82be",
+    "other": "news"
+  },
+  {
+    "id": "news",
+    "track": "core",
+    "split": "evaluation",
+    "kind": "progressive",
+    "file": "news_cif.y4m",
+    "url": "https://media.xiph.org/video/derf/y4m/news_cif.y4m",
+    "bytes": 45621044,
+    "sha256": "ff65a92e5fca985b56f1dad3680da5fd44b3255de0befbcbe3d1402ce3fb8834",
+    "other": "crew"
+  },
+  {
+    "id": "coastguard",
+    "track": "core",
+    "split": "reserve",
+    "kind": "progressive",
+    "file": "coastguard_cif.y4m",
+    "url": "https://media.xiph.org/video/derf/y4m/coastguard_cif.y4m",
+    "bytes": 45621044,
+    "sha256": "ae4052051ee9d77236ced5b231239dec97831c66faea3d7b70694e222ce00c43",
+    "other": "hall_monitor"
+  },
+  {
+    "id": "dv-pal",
+    "track": "core",
+    "split": "development",
+    "kind": "pal",
+    "file": "small_test2.dv",
+    "url": "https://samples.ffmpeg.org/DV-raw/small_test2.dv",
+    "bytes": 10240000,
+    "sha256": "98430695ac08a55e23a34c4b8102457d4c7ac379298dffe5853bf50f0a034e0a"
+  },
+  {
+    "id": "field-football",
+    "track": "core",
+    "split": "evaluation",
+    "kind": "ntsc",
+    "file": "football_422_ntsc.y4m",
+    "url": "https://media.xiph.org/video/derf/y4m/football_422_ntsc.y4m",
+    "bytes": 67185261,
+    "sha256": "a0116ea36a18a9d84d1d26a7dac765da5d30802b9719ab34b38eaf74784c3385",
+    "prefix": true
+  },
+  {
+    "id": "portrait-quiet",
+    "track": "crowd",
+    "split": "development",
+    "kind": "progressive",
+    "file": "1722d96b02dd6cec6f0c6a0b2125f486.mp4",
+    "url": "https://ugchdrmturk.s3.us-east-2.amazonaws.com/videos/1722d96b02dd6cec6f0c6a0b2125f486.mp4",
+    "bytes": 30852228,
+    "sha256": "9e8511e66902d9c7b6b57031a25c2bdc0edec880cb900ea80974b4705266d688",
+    "other": "landscape-active"
+  },
+  {
+    "id": "landscape-quiet",
+    "track": "crowd",
+    "split": "evaluation",
+    "kind": "progressive",
+    "file": "3e3b28c28a12ccc69bf92eed5d9b7f48.mp4",
+    "url": "https://ugchdrmturk.s3.us-east-2.amazonaws.com/videos/3e3b28c28a12ccc69bf92eed5d9b7f48.mp4",
+    "bytes": 30662234,
+    "sha256": "e5a073c7ab6a832a3fc4b28adfa50c22ab254acb2874e4f77539fe7c641bfeaa",
+    "other": "portrait-active"
+  },
+  {
+    "id": "portrait-active",
+    "track": "crowd",
+    "split": "evaluation",
+    "kind": "progressive",
+    "file": "7029a49575be108d47c6c9b8671b630f.mp4",
+    "url": "https://ugchdrmturk.s3.us-east-2.amazonaws.com/videos/7029a49575be108d47c6c9b8671b630f.mp4",
+    "bytes": 30848120,
+    "sha256": "8327225da55262b695fb9a6381d67c929f11a3d183e988dceca48608bfcc7d68",
+    "other": "landscape-quiet"
+  },
+  {
+    "id": "landscape-active",
+    "track": "crowd",
+    "split": "development",
+    "kind": "progressive",
+    "file": "e99a0e6dd99397d070f10d62d131e8bf.mp4",
+    "url": "https://ugchdrmturk.s3.us-east-2.amazonaws.com/videos/e99a0e6dd99397d070f10d62d131e8bf.mp4",
+    "bytes": 30548516,
+    "sha256": "5e84f0f986657cd5145ec54976a7468216aea4d58dcee519876089b754d2fdf5",
+    "other": "portrait-quiet"
+  }
+]
