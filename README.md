@@ -1,6 +1,8 @@
 # phash and phalign for FFmpeg
 
-By Christi Kennedy · 0.1.0-alpha.2
+By Christi Kennedy · FFmpeg source preview 0.1.0-alpha.3
+
+[Align before VMAF](VMAF-DEMO.md) · [Full changelog](https://github.com/groovybits/ffmpeg-phalign/blob/main/CHANGELOG.md) · [Rust helper 0.1.0-alpha.2](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.2) · [FrameAlign CLI and library](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.10)
 
 `phash` adds a 64-bit perceptual hash to each picture. `phalign` takes a reference and a candidate video, looks for corresponding pictures and emits each accepted pair on the same timestamp. You can send the outputs to PSNR, SSIM, libvmaf or a side-by-side preview. Both filters run without OpenCV.
 

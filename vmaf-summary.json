@@ -1,0 +1,62 @@
+{
+  "libvmaf": "3.2.0",
+  "model": "vmaf_v0.6.1",
+  "reference_frames": 144,
+  "delivery_frames": 144,
+  "shared": 136,
+  "missing_reference": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "inserted_delivery": [
+    0,
+    1,
+    2,
+    3,
+    100,
+    101,
+    102,
+    103
+  ],
+  "aligned_both_orders": [
+    "phalign",
+    "framealign"
+  ],
+  "cli_checked": true,
+  "scores": {
+    "timestamps": {
+      "frames": 144,
+      "mean": 42.326125
+    },
+    "same_delivery": {
+      "frames": 136,
+      "mean": 44.801526
+    },
+    "known_edit": {
+      "frames": 136,
+      "mean": 98.122285
+    },
+    "phalign": {
+      "frames": 136,
+      "mean": 98.122285
+    },
+    "framealign": {
+      "frames": 136,
+      "mean": 98.122285
+    },
+    "phalign_reverse": {
+      "frames": 136,
+      "mean": 98.122285
+    },
+    "framealign_reverse": {
+      "frames": 136,
+      "mean": 98.122285
+    }
+  }
+}
