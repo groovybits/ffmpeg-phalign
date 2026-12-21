@@ -14,6 +14,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Skipped pictures near a splice
+
+[The generated comparison and commands](https://github.com/groovybits/ffmpeg-phalign/blob/dd9a329827ffa826f655f3d0171b104c4a1333f6/crate-test/SKIPPED.md) distinguish five blends involving skipped pictures from seven involving retained neighbors. A temporal warning separated one of the twelve modified additions, but also flagged ten clean positions when tested across the full authored paths of 20 new comparisons. The probe leaves the matcher unchanged.
+
 ## December 21, 2026 · Cadence recovery and partial blends
 
 [Cadence results and commands](https://github.com/groovybits/ffmpeg-phalign/blob/328db492bc5449a6b9d03c755f1e0b125cb5d8e6/crate-test/CADENCE-RC.md) · [Single-picture controls and diagnostic](https://github.com/groovybits/ffmpeg-phalign/blob/3928a8e94405b3937ea34ff1a62eca919362e4be/crate-test/LOCAL-MIX.md)
