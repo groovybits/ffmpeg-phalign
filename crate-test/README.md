@@ -62,3 +62,34 @@ One generated 90-picture sequence contains a slowly moving 3 × 3 patch and six 
 There were 737 eligible picture pairs. The Rust map missed 191. Acoustic hints require anchors on both sides within 90 ms and timing residuals within 6 ms. For a diagnostic only, we checked whether each proposed pair was unique and byte identical in decoded YUV and compatible with the existing order. This retained 104 video hints and 124 from the union of video and acoustic hints. All 20 additional candidates agreed with the source map. There were 67 misses left in that hypothetical union. No accepted picture was withdrawn or added to the actual filter.
 
 A full-picture lookup alone found all 191 missed pairs. Audio helped the restricted search over timing proposals, but there is no demonstrated benefit over an exhaustive lossless lookup. A tenth case added a moving mark to every delivered picture. Neither filter withheld all changed frames. Both returned 35 time correspondences. The independent byte check admitted zero new pairs there. The next test needs compression, where byte equality will no longer suffice.
+
+## Compressed picture recovery with one proposal per position
+
+Christi Kennedy · Ensomnia Labs · December 21, 2026
+
+Use the pinned checkout and commands above with NumPy. Each [generated trial](compressed_hints.py) prints one JSON row. Run the two groups separately.
+
+```sh
+python3 -B crate-test/compressed_hints.py ../test-filter "$CLI" "$FF"
+python3 -B crate-test/compressed_hints.py ../test-filter "$CLI" "$FF" --confirmation
+```
+
+The first group moves small markers across two textured backgrounds. The second uses a new diagonal path and adds sound edits 12 pictures before or after the video edit. Each group includes holds, a six-picture pause, shifts, replaced audio, a loop, silence and cuts to either or both streams. Reference H.264 CRF 20, deliveries CRF 28/39 then 31/37, 30 fps and seeded PCM noise. The same pictures recur across cases. Counts exclude the moving ticker controls and count the two input orders once.
+
+Each strategy proposes one partner per free position per direction within 64 positions, respecting the existing map. The trial checks the same number of candidate slots per strategy, 3,786 then 2,034. Audio extraction is extra work. The video proposal uses gap hints then a nearby locked offset. The audio variant substitutes a unique bracketed timing hint. The confirmation group also tests a stricter variant that requires a change of offset and sound support at both adjacent video locks.
+
+Subtract the median of up to five luma pictures. On each side find the most active tile and compare motion across its 3 × 3 neighborhood. Require sufficient energy, correlation of at least 0.80 on both patches, a 0.12 lead over the four nearest temporal alternatives on each stream, a full-picture tile error ceiling, reciprocal selection and consistent order. This diagnostic caches the short clips. Each motion descriptor needs only two future pictures.
+
+| Method | First group, 3,076 eligible | Confirmation, 1,866 eligible |
+|---|---:|---:|
+| Native PHAlign | 1,116 | 682 |
+| Shipped Rust map | 1,491 | 1,043 |
+| Rust plus verified video proposals | 2,144 | 1,414 |
+| Rust plus verified audio substitutions | 1,944 | 1,361 |
+| Rust plus verified substitutions supported at both ends | Untested | 1,429 |
+
+The script prints each proposal set separately from the shipped map. Triples count correct, wrong-time and ambiguous or modified pictures. No wrong or ambiguous pairs survived these checks on the ordinary controls. The 134 wrong-time proposals in the stricter confirmation group before visual screening show why timing alone is unsafe. No original Rust pairs were withdrawn. Rust CLI and FFmpeg agreed on original indices, distances, timestamps and edit steps. The test also checks decoded YUV bytes and unscored hints in both directions.
+
+Relative to video proposals alone, unrestricted sound gained 38 and displaced 238 correct candidates in the first group. Requiring support at both ends gained 17 and displaced two on confirmation. It left 437 misses. With a joint cut, the wait for a correct pair fell from 11 delivery positions to zero and one at the two compression levels. With a late sound cut the wait rose from 11 to 12 and 13. Both losses were there.
+
+With a moving ticker every frame was modified. Existing Rust and native paths respectively reported 125 and 124 time correspondences in the first group and 66 and 62 in confirmation. No extra verified proposals passed on these controls. These are related synthetic tests. No production matcher or scoring settings changed. Test preserving the visual proposal during disagreements before considering the shared core.
