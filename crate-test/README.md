@@ -248,3 +248,92 @@ The [two-candidate search](#protecting-visual-matches-when-sound-edits-arrive-la
 Peak retained 265 correct additions, but eleven weak pulses and one sustained mark also survived. With the shipped map held fixed that would leave 196 missed unique pairs. None of the additions is admitted for scoring. On the earlier 66 comparisons Peak retained all 800 correct additions, including the two late-audio recoveries and the position immediately before the burst. It still left ambiguous copies and modified pictures.
 
 Use the report's `flagged` field for rejected additions and `fixed flagged` for the separate effect on shipped pairs. The [six vector fields](#protecting-visual-matches-when-sound-edits-arrive-late) keep ambiguity, changes and wrong timing distinct. Encoder versions can affect these counts.
+
+## Can a one-frame color change disappear during encoding?
+
+We changed exactly one source picture in each of 36 synthetic trials. **17 produced the same H.264 video bytes as their unmodified control.** The entire decoded YUV sequence was identical in those cases. A matcher looking at either delivery would receive the same visual evidence, even with unlimited lookahead.
+
+Each 256 × 144 reference contains a moving trace and a shared graphic. Each delivery has a six-picture deletion. We lowered Cr on one rectangular patch at each of six consecutive positions in separate trials. The clean and modified deliveries used the same cut, sound, H.264 settings and one encoder thread. They differed only in the marked patch at input. The delivery used an 18-picture GOP limit, and the reference used CRF 20. We moved the edit from delivery index 27 through 32 at a fixed location. The comparison used the elementary video stream extracted with FFmpeg, excluding container metadata. Dimensions below are chroma samples at 4:2:0. Contrast is the change in 8-bit code values.
+
+| Isolated change | Identical video streams at CRF 27 | Identical video streams at CRF 35 |
+| --- | ---: | ---: |
+| 2 × 2, contrast 12 | 6/6 | 6/6 |
+| 3 × 4, contrast 24 | 0/6 | 5/6 |
+| 6 × 6, contrast 48 | 0/6 | 0/6 |
+
+This is an existence test on one generated scene. The relative frequency depends on the scene and encoder. The seven surviving medium changes are useful for testing sensitivity. In each one the decoded pixels in the patch changed, so the loss was measurable even after compression.
+
+### A three-picture Rust diagnostic
+
+[The Rust probe](chroma_triplet.rs) takes a sorted pair map with Cb and Cr planes. It reviews only consecutive runs in both inputs, skips endpoints and restarts at every index jump. It holds three pairs, including one future picture. The Python harness buffers complete short clips. During ordinary review the probe receives only the supplied pairs and their chroma. It has no access to the clean control or stamp coordinates. A separate evaluation feeds it the known positions to isolate the effect of missing pairs. It is separate from the installed matchers and cannot change scores.
+
+For the first three rules, at each location calculate the absolute difference between the two sources. Subtract the larger difference at that location one picture earlier or later. Use 3 × 3 means on the native chroma grid or one sample on the 32 × 32 area-scaled grid used for matching.
+
+* **Rise** requires an increase of at least eight codes.
+* **Quiet** also requires the two flanking patch sums to agree on one side and an unchanged neighborhood of patch sums on the other. The neighborhood extends two patch positions along each axis.
+* **Strong** requires at least 24 codes of difference, an increase of at least 12 codes and one source within four codes of both flanks.
+* **Union** flags either Quiet or Strong. An edit counts as localized only if a winning patch overlaps its actual rectangle in the right plane. Thumbnail footprints use nominal area coverage.
+
+In a separate run with known source positions, the thumbnail union localized 12/36 isolated edits, or 12/19 whose encoded video changed. It flagged none of 3,060 eligible unmodified centers. **With just the shipped Rust map**, 12 of the 19 surviving edits had consecutive matched neighbors. The check localized six of those 12. Missing neighbors and edits without visible evidence remain separate from detector misses.
+
+### Wider controls
+
+A grid on the same scene varied area and contrast independently with ten edits per delivery, both compression levels and a clean control per level. Of 180 edits, 77 decoded to the same complete picture and both immediate neighbors as the paired control. We retained those edits in the source totals.
+
+| Thumbnail union on complete maps | Considered edits | Flagged | Localized | False flags on unmodified centers |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier weak Cr pulses | 52 | 3 | 2 | 0/292 |
+| Earlier strong Cb or Cr pulses | 104 | 87 | 87 | 1/584 |
+| New area and contrast grid | 180 | 50 | 49 | 0/1,540 |
+
+On the new grid, the same union rule run on full-resolution chroma localized 52/180 but flagged ten unmodified centers. An eight-code Rise alone on the thumbnails flagged 525 unmodified centers. The earlier strong-pulse example still has a false flag, so none of these rules is ready to make a scoring decision.
+
+On the same 20 new comparisons the shipped Rust map covered 962/1,620 eligible unmodified pairs, leaving 658 missed. There were zero wrong indices among 1,070 accepted positions, including 108 modified pictures at the intended time. Native PHAlign covered 344/1,620, leaving 1,276 missed with zero wrong indices among 380 accepted positions, including 36 modified pictures. The generated timings and repeated sources do not estimate accuracy on arbitrary footage.
+
+### Can four small changes help?
+
+The initial Union check missed all seven surviving medium edits. In a quiet area, compression can move the changed color *closer* to the reference. A minimum difference between A and B then works against us.
+
+**Tile** looks for a change within one input over time. All four samples in a 2 × 2 thumbnail square must change by at least two codes in the same direction and return to their earlier values. The other chroma plane in the same square must stay still. On the opposite input, both planes must stay still across the square and a two-sample border. We rank each square by its weakest shift and use the first maximum in plane and raster order. **Combined** flags Union or Tile. One flag can point to a different part of the picture, so we report both flags and localizations.
+
+This rule was developed after examining the seven misses. With complete timing it localized **5/7** of them. Together the rules localized **17/19** surviving edits. With the actual Rust map, Combined localized **10/19**. Seven edits lacked consecutive context on that map. These are edit detections on a development scene. The number of accepted pairs stayed the same. Neither rule flagged an unmodified center in the 36 single-edit trials.
+
+On the 180-edit grid with known timing, Combined flagged 56 edits and localized 55, up from 50 flagged and 49 localized. No unmodified centers were flagged. With the shipped map alone, the improvement was smaller, from 25 to 26 localized edits out of 90 with consecutive neighbors.
+
+On the previous weak-pulse set the combined check localized four of 52 instead of two, with no false flags in 292 unmodified centers. On the strong set it localized the same 87 of 104 but increased false flags from one to **two of 584** unmodified centers. Both would remove correct pairs from the shipped map. This is why the new test stays diagnostic.
+
+After freezing both rules we generated two fresh textures, switched from decreasing Cr to increasing Cb, introduced a brief shared graphic, and used CRF 25 and 34. Twelve additional comparisons included four clean controls. The GOP limits were 16 pictures on the trace and 23 on the pan. We changed a 3 × 4 patch by 24 or 48 codes at ten positions in each edited delivery. Eleven of the 80 edited pictures decoded exactly like the corresponding picture in the paired clean encode. The table keeps those eleven in the denominators.
+
+| New scene with known timing | Source edits | Union localized | Combined localized | Combined false flags |
+| --- | ---: | ---: | ---: | ---: |
+| Moving trace over a held background | 40 | 16 | 17 | 0/476 |
+| Panning texture | 40 | 3 | 3 | 0/476 |
+
+On the panning scene the Rust matcher found all 500 eligible pairs and placed all 40 modifications at the right time. The color check still localized just three. A fixed screen location rarely stays quiet as the image moves. The next test should follow the same patch through motion and measure false alarms on clean pans.
+
+Across both final scenes, the shipped Rust map had 745 correct unmodified pairs, 62 correctly timed modifications and zero wrong indices in 807 positions. It missed 255 of 1,000 eligible pairs. With that map alone, Combined localized eight of the 80 source edits and flagged zero of 668 unmodified centers. The two-candidate search proposed 229 correct additions and 14 modifications. Combined localized four of those 14 and flagged none of the 175 correct additions it could check. The other 54 correct additions lacked the required neighbors. Ten modifications would still pass an exclusion based on this signal alone.
+
+### Reproduce the visibility checks
+
+Use the [pinned source and programs](#run-the-comparison), Rust, Python 3.10+, NumPy and a regular FFmpeg with libx264. We ran FFmpeg 9.0.1 and FrameAlign 0.3.0-alpha.9-bridge.12. Set `CLI` and `FF` to the matching standalone and patched FFmpeg executables. From the repository root, use a fresh directory for the temporary build and JSON rows.
+
+```sh
+set -e
+out=$(mktemp -d)
+# If needed, build the pinned CLI alongside the probe.
+if [ -z "${CLI:-}" ]; then
+    cargo build --locked --release --manifest-path ../test-core/Cargo.toml --bin framealign --target-dir "$out/core"
+    CLI="$out/core/release/framealign"
+fi
+rustc --edition 2021 -Dwarnings --test crate-test/chroma_triplet.rs -o "$out/check"
+"$out/check"
+rustc --edition 2021 -Dwarnings -O crate-test/chroma_triplet.rs -o "$out/review"
+for group in late prior new single extra; do
+    python3 -B crate-test/triplet_check.py ../test-filter "$CLI" "$FF" "$out/review" "$group" > "$out/$group.jsonl"
+done
+python3 -B crate-test/triplet_report.py "$out"
+```
+
+[The generator](triplet_check.py) checks both input orders, CLI and filter correspondence, timestamps, distances, gap steps, gap hints and full decoded bytes. Swapping inputs must preserve the reported location and magnitude and reverse the signed difference. All generated Rust and proposed indices must be correct before interpreting a temporal signal. Native PHAlign runs separately.
+
+[The report](triplet_report.py) separates `alone` (shipped pairs only), `fixed` and `extra` (existing and proposed centers with neighbors from their combined map), and `known` (complete source positions for evaluation). An absent center is unreviewed. No proposed additions enter the shipped map. The 38 single-edit group rows include two clean controls. The two late-audio comparisons are regression checks. Both protected proposals survived. Only one had the two neighbors required for this test. The file `extra.jsonl` contains the final two independent scenes. Its row fields follow the same map conventions. Test counts reuse sources, and encoder builds can affect the output.
