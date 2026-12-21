@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Checking both color channels during a pan
+
+[Generate the comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/48ec64cec26b9a4435f90b75e420d0d61ac7286c/crate-test/plane_check.py) · [Verify the results](https://github.com/groovybits/ffmpeg-phalign/blob/48ec64cec26b9a4435f90b75e420d0d61ac7286c/crate-test/plane_report.py) · [Measurements and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/48ec64cec26b9a4435f90b75e420d0d61ac7286c/crate-test/README.md#testing-both-chroma-planes-during-a-pan)
+
+Across 20 comparisons of two new generated scenes, checking both chroma channels reduced false alarms from 48 to 26 among 1,560 clean frames with neighbors. It also localized fewer edits, down from 57 to 52 of the 149 marked pictures that differed from a clean encode. The test remains separate from the matcher and quality scores.
+
 ## December 21, 2026 · Tracking color changes on a moving background
 
 [Rust detector](https://github.com/groovybits/ffmpeg-phalign/blob/f1410ca749d9d8390a1b2d7408ba79cff8aa6fec/crate-test/pan_patch.rs) · [Generate the comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/f1410ca749d9d8390a1b2d7408ba79cff8aa6fec/crate-test/pan_check.py) · [Check the counts](https://github.com/groovybits/ffmpeg-phalign/blob/f1410ca749d9d8390a1b2d7408ba79cff8aa6fec/crate-test/pan_report.py) · [Results and limits](https://github.com/groovybits/ffmpeg-phalign/blob/f1410ca749d9d8390a1b2d7408ba79cff8aa6fec/crate-test/README.md#following-a-color-patch-through-a-pan)
