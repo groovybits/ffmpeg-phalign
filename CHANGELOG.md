@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Quiet-scene timing diagnostic
+
+* [Compare seven-picture motion across three zero-distance slips](benchmark/experiments/quiet/README.md). In 44 comparisons, a proposed veto flagged the three incorrect coordinates and no correct ones. The controls also expose seven clean exclusions from the existing regional review. No matcher change.
+
 ## December 21, 2026 · Benchmark 1.0
 
 * Publish the [frozen input groups, assembly tools and scoring protocol](benchmark/README.md) and [397-case comparison](benchmark/RESULTS.md) for Beta 2 and regional research. Link [case counts](benchmark/evidence/cases.csv) to the [source inventory](benchmark/sources.json). Keep footage out of Git.
