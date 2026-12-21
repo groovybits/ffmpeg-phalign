@@ -114,6 +114,15 @@ Both patched FFmpeg builds measured the same 37 known pairs of a generated 1080p
 
 The range error raised mean squared luma error from 3.06 to 138.71. Removing color left legacy VMAF, NEG and pHash unchanged. V1 has chroma features but fell by only 0.71 in this example. Keep the separate chroma measurements. These are SDR quality controls with known coordinates. No HDR quality score or general accuracy rate follows from them.
 
+### Did the platforms produce the same numbers?
+
+Two independent checks show where variation enters the process.
+
+* **Identical input bytes.** We generated eight 1080p raw frame pairs with integer arithmetic. Both SHA-256 digests matched. The Mac command-line scorer and both patched FFmpeg builds returned the same per-frame values. The [Linux calibration](https://github.com/groovybits/ffmpeg-phalign/actions/runs/50898269750) agreed with [the Mac baseline](calibration/expected.json) on all 24 scores within the preselected 0.01-point tolerance. The [Linux values](evidence/calibration-linux.json) differ by at most 0.000046 points for v1 and zero at the reported precision for NEG and legacy.
+* **Regenerated encodes.** The [Linux benchmark image](https://github.com/groovybits/ffmpeg-phalign/actions/runs/50896386747) built both pinned pairs, ran 12 unit tests and reproduced the quality experiment with FFmpeg 7.1.6 as its fixture generator. The Mac used FFmpeg 9.0.1. The largest difference across the six [Linux](evidence/quality-linux.json) and [Mac](evidence/quality.json) profile means was 0.39544 points for v1 on restored 480p. This test allows the encodes, scaler and platform to differ. It cannot attribute the change to one component.
+
+The [native VideoBench image](https://github.com/groovybits/videobench/actions/runs/50897027443) checked the full aligned graph on 47 expected pairs, including model names, CAMBI, mixed depth and unsupported transfer. The [web player image](https://github.com/groovybits/videobench/actions/runs/50897588184) displays these reports. Scoring remains in the offline analysis image.
+
 ## RC1 work order
 
 1. **Stop wrong scores first.** Reproduce the three one-frame slips on quiet AVC and the 83 accepted weak mixtures. Distinguish a repeated copy from a unique observation. Verify zero new errors and preserve every good coordinate by source and direction.

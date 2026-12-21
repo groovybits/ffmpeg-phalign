@@ -80,3 +80,20 @@ python3 quality.py --ffmpeg "$NEXT/ffmpeg" --model "$MODEL" --out "$out/regional
 On Linux use MODEL from the benchmark image or set it to the verified file. The harness compares all three models in one pass on the same retained 1080p pictures. The standard v1 model includes chroma features and uses the pre-upscale coded dimensions for CAMBI. The v0.6.1neg model is the separate codec comparison without enhancement gain. The historical v0.6.1 score permits comparisons to earlier work. Do not pool model outputs or substitute a different model when one fails.
 
 The [colour transform](colour.py) is an experimental matching aid. It handles declared limited/full 8- and 10-bit planar YCbCr for supported SDR and BT.2020 nonconstant-luminance PQ or HLG. It assumes progressive, constant tags and a known orientation. Missing metadata requires an explicit compatible SDR assumption. Untagged sources are never inferred to be HDR from bit depth. See [BT.2100](https://www.itu.int/rec/R-REC-BT.2100/en), [BT.1886](https://www.itu.int/rec/R-REC-BT.1886/en) and [BT.2408](https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2408-8-2024-PDF-E.pdf). Our 1,000-nit HLG display assumption, highlight shoulder and SDR-to-HDR white alignment are benchmark choices. Preserve the original high-bit-depth pictures for quality analysis. The current SDR quality test does not supply a validated HDR quality score.
+
+## Calibrate two machines without an encoder
+
+From the source checkout, use the same MODEL path as above. The first command exercises the Netflix CLI and the other two exercise the actual filters. Compare [the raw input digests and expected scores](calibration/expected.json) before comparing encoder output. These eight frame pairs are deterministic. Each reported model score must be within 0.01 points of the pinned value. A change to the release or model requires a deliberate recheck.
+
+```sh
+python3 calibration/check.py --model "$MODEL"
+python3 calibration/check.py --model "$MODEL" --ffmpeg "$BETA/ffmpeg"
+python3 calibration/check.py --model "$MODEL" --ffmpeg "$NEXT/ffmpeg"
+```
+
+The [independent Linux check](../.github/workflows/quality-calibration.yml) rebuilds the verified release and exercises the CLI. For an image check, mount the checkout’s calibration directory read only and use the patched FFmpeg in the image.
+
+```sh
+docker run --rm --network none --cap-drop ALL -v "$PWD/calibration:/check:ro" \
+  localhost/framealign-benchmark:v1 sh -ec 'python3 /check/check.py --model "$MODEL" --ffmpeg "$NEXT/ffmpeg"'
+```
