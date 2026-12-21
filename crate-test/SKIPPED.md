@@ -6,6 +6,8 @@ Only **five of twelve** modified recoveries near the test splice borrowed from a
 
 [Earlier single-picture restorations](LOCAL-MIX.md) · [Matcher comparison](CADENCE-RC.md) · [Probe results](skipped-results.json) · [All-position controls](skipped-oracle.json)
 
+[Follow the seven retained neighbors through the Rust and FFmpeg motion test](RETAINED.md)
+
 ## What we tested
 
 The [Rust matcher](https://github.com/groovybits/framealign/tree/2c3f71642492e4df8b54116d199ccf6f3492c711) and [FFmpeg avalign](https://github.com/groovybits/ffmpeg-phalign/tree/158f5840d971992ee0e98e0b5bbaaefda6430e6c) retained their existing assisted recovery settings. This diagnostic reads their decisions without changing the map.

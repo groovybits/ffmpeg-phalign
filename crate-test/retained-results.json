@@ -1,0 +1,689 @@
+{
+  "adapter": "b2420d86b7636fb8050144a577f8007601c9e415",
+  "comparisons": {
+    "blind": {
+      "authored": 1044,
+      "cases": 12,
+      "changes": [],
+      "eligible": 868,
+      "fixture": "c7862530008ecb7d6a9aea92185b1415b7850b4d7c2e7b1e3e2c76ed466ca23e",
+      "forced": {
+        "accepted": 0,
+        "ambiguous": 0,
+        "correct": 0,
+        "modified": 0,
+        "wrong_time": 0
+      },
+      "graphs": 72,
+      "group": "blind",
+      "lost_controls": [],
+      "restorations": {},
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 12,
+            "ambiguous": 0,
+            "correct": 9,
+            "modified": 3,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 12,
+            "ambiguous": 0,
+            "correct": 9,
+            "modified": 3,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 979,
+            "ambiguous": 0,
+            "correct": 808,
+            "modified": 171,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 12,
+            "ambiguous": 0,
+            "correct": 9,
+            "modified": 3,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "cadence": {
+      "authored": 1378,
+      "cases": 16,
+      "changes": [
+        [
+          "contact",
+          "splice",
+          [
+            [
+              49,
+              23
+            ],
+            [
+              52,
+              25
+            ],
+            [
+              55,
+              27
+            ],
+            [
+              58,
+              29
+            ]
+          ]
+        ],
+        [
+          "rollers",
+          "splice",
+          [
+            [
+              52,
+              25
+            ],
+            [
+              55,
+              27
+            ]
+          ]
+        ]
+      ],
+      "eligible": 1040,
+      "fixture": "84903b869e872debe5dfa6395f4743d8668a2ec280cdfec3be5a5084a8089b9e",
+      "forced": {
+        "accepted": 6,
+        "ambiguous": 0,
+        "correct": 0,
+        "modified": 6,
+        "wrong_time": 0
+      },
+      "graphs": 222,
+      "group": "cadence",
+      "lost_controls": [],
+      "restorations": {
+        "cases": 21,
+        "forced_lost": 0,
+        "lost_across_modes": 0,
+        "retained": 21
+      },
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 791,
+            "ambiguous": 9,
+            "correct": 566,
+            "modified": 216,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 797,
+            "ambiguous": 9,
+            "correct": 566,
+            "modified": 222,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 96,
+            "ambiguous": 1,
+            "correct": 80,
+            "modified": 15,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 6,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 6,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 756,
+            "ambiguous": 9,
+            "correct": 537,
+            "modified": 210,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 757,
+            "ambiguous": 9,
+            "correct": 537,
+            "modified": 211,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 61,
+            "ambiguous": 1,
+            "correct": 51,
+            "modified": 9,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 1,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 1,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 738,
+            "ambiguous": 9,
+            "correct": 519,
+            "modified": 210,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 739,
+            "ambiguous": 9,
+            "correct": 519,
+            "modified": 211,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 43,
+            "ambiguous": 1,
+            "correct": 33,
+            "modified": 9,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 1,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 1,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "chips": {
+      "authored": 960,
+      "cases": 20,
+      "changes": [],
+      "eligible": 512,
+      "fixture": "d416a37c222f271cbb5035a051e4a6b2a8c54960a2d034041d6099dc737bd32f",
+      "forced": {
+        "accepted": 0,
+        "ambiguous": 0,
+        "correct": 0,
+        "modified": 0,
+        "wrong_time": 0
+      },
+      "graphs": 120,
+      "group": "chips",
+      "lost_controls": [],
+      "restorations": {},
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 35,
+            "ambiguous": 0,
+            "correct": 21,
+            "modified": 14,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 35,
+            "ambiguous": 0,
+            "correct": 21,
+            "modified": 14,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 426,
+            "ambiguous": 0,
+            "correct": 227,
+            "modified": 199,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 35,
+            "ambiguous": 0,
+            "correct": 21,
+            "modified": 14,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "confirm": {
+      "authored": 1480,
+      "cases": 20,
+      "changes": [],
+      "eligible": 816,
+      "fixture": "e5560f6549744b75556181f0db0aaa21365f079ea6c4bdf8582cc35ad1786abf",
+      "forced": {
+        "accepted": 17,
+        "ambiguous": 0,
+        "correct": 0,
+        "modified": 17,
+        "wrong_time": 0
+      },
+      "graphs": 120,
+      "group": "confirm",
+      "lost_controls": [],
+      "restorations": {},
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1019,
+            "ambiguous": 0,
+            "correct": 602,
+            "modified": 417,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        }
+      }
+    },
+    "mixed": {
+      "authored": 2296,
+      "cases": 28,
+      "changes": [
+        [
+          "pennant",
+          "mixed_-1_25",
+          [
+            [
+              91,
+              63
+            ]
+          ]
+        ],
+        [
+          "pennant",
+          "sustained_-1_29",
+          [
+            [
+              28,
+              15
+            ],
+            [
+              34,
+              19
+            ]
+          ]
+        ],
+        [
+          "pennant",
+          "mixed_-1_33",
+          [
+            [
+              31,
+              17
+            ]
+          ]
+        ]
+      ],
+      "eligible": 1736,
+      "fixture": "5241b5522f3fff2f6520968b81d81802f690f59c4e20e5c2cbece24892e160ea",
+      "forced": {
+        "accepted": 22,
+        "ambiguous": 0,
+        "correct": 0,
+        "modified": 22,
+        "wrong_time": 0
+      },
+      "graphs": 168,
+      "group": "mixed",
+      "lost_controls": [],
+      "restorations": {},
+      "scores": {
+        "assisted": {
+          "candidate": {
+            "accepted": 1377,
+            "ambiguous": 0,
+            "correct": 1058,
+            "modified": 319,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1381,
+            "ambiguous": 0,
+            "correct": 1058,
+            "modified": 323,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 330,
+            "ambiguous": 0,
+            "correct": 281,
+            "modified": 49,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 4,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 4,
+            "wrong_time": 0
+          }
+        },
+        "clock": {
+          "candidate": {
+            "accepted": 1095,
+            "ambiguous": 0,
+            "correct": 821,
+            "modified": 274,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1095,
+            "ambiguous": 0,
+            "correct": 821,
+            "modified": 274,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 48,
+            "ambiguous": 0,
+            "correct": 44,
+            "modified": 4,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        },
+        "picture": {
+          "candidate": {
+            "accepted": 1100,
+            "ambiguous": 0,
+            "correct": 825,
+            "modified": 275,
+            "wrong_time": 0
+          },
+          "prior": {
+            "accepted": 1100,
+            "ambiguous": 0,
+            "correct": 825,
+            "modified": 275,
+            "wrong_time": 0
+          },
+          "recovery": {
+            "accepted": 53,
+            "ambiguous": 0,
+            "correct": 48,
+            "modified": 5,
+            "wrong_time": 0
+          },
+          "removed": {
+            "accepted": 0,
+            "ambiguous": 0,
+            "correct": 0,
+            "modified": 0,
+            "wrong_time": 0
+          }
+        }
+      }
+    }
+  },
+  "control": "b233147e83f9d74f009f22f118a1d56526970d64",
+  "control_adapter": "158f5840d971992ee0e98e0b5bbaaefda6430e6c",
+  "core": "ea9bc7a2554d136e731d3229bd2f2c1be6ded9a7",
+  "frozen": {
+    "assisted": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1661,
+      "different_from_clock": 0,
+      "eligible": 1888,
+      "missed": 227,
+      "wrong_time": 0
+    },
+    "clock": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1661,
+      "eligible": 1888,
+      "missed": 227,
+      "wrong_time": 0
+    },
+    "picture": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1640,
+      "eligible": 1888,
+      "missed": 248,
+      "wrong_time": 0
+    },
+    "released": {
+      "altered": 17,
+      "ambiguous": 12,
+      "correct": 1527,
+      "eligible": 1888,
+      "missed": 361,
+      "wrong_time": 0
+    }
+  },
+  "sweep": {
+    "fixture": "84903b869e872debe5dfa6395f4743d8668a2ec280cdfec3be5a5084a8089b9e",
+    "flagged": [],
+    "totals": {
+      "authored": 1278,
+      "cases": 18,
+      "flagged": 0
+    }
+  },
+  "vmaf": {
+    "contact": {
+      "after": 51,
+      "before": 55
+    },
+    "rollers": {
+      "after": 46,
+      "before": 48
+    }
+  }
+}
