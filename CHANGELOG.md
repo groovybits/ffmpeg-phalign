@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Blends in accepted pairs
+
+* [Paired audit and offline diagnostic](benchmark/experiments/splice/) on 52 Bus and 14 Crew comparisons. Three known Bus errors were already present before regional recovery. The first diagnostic could not evaluate the Crew endpoints. Pooling detail across each picture and checking all three neighbors flagged 20 accepted blends while retaining the 29 correct endpoints tested. This is exploratory. No matcher or release changed.
+
 ## December 21, 2026 · Edge softness and deletion boundaries
 
 * [Study and runnable checks](benchmark/experiments/edges/) for the [Rust matcher](https://github.com/groovybits/framealign/tree/1129b93bf69688ea970d2f8f394c049558c925e1) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/3eeac912ebaf5682336e397498dbd1b99cf75cf1). Checking a wider area around edges and separating the three neighbors at a splice recovered five more pairs on NTSC Bus and three on the PAL variant. Both endpoints of the deletion returned. The 36 cut tests retained three pre-existing false matches. These targeted results apply to opt-in research builds. Beta 2 is unchanged.
