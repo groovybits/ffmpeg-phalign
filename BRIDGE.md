@@ -8,6 +8,8 @@ FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and 
 
 ## Accuracy options
 
+[Recovering frames near the end of a clip](TAIL-PROBE.md) tests a one-sided motion check. Six small edits disappeared entirely on decoding. Larger blends also fooled the check, so it remains outside scoring.
+
 [Testing for a local delay](LOCAL-DELAY.md) uses neighboring frames to predict luma and chroma differences. See the results on blends, restarts and fresh footage before interpreting a warning.
 
 [Two clocks in one picture](TWO-CLOCKS.md) documents false matches when graphics and the background update at different rates. The local motion check remains an experiment.
