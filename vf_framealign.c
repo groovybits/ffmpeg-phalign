@@ -234,7 +234,12 @@ typedef struct RegionalDeck {
     int64_t origin;
 } RegionalDeck;
 
-extern int32_t framealign_regional_v1(const RegionalDeck *, size_t, size_t, uint32_t, Match *,
+#ifdef FRAMEALIGN_NO_INITIAL
+#define REGIONAL_MATCH framealign_regional_v1
+#else
+#define REGIONAL_MATCH framealign_regional_v2
+#endif
+extern int32_t REGIONAL_MATCH(const RegionalDeck *, size_t, size_t, uint32_t, Match *,
                                       size_t, SceneMark *, SceneMark *, GapHint *, uint32_t *, uint32_t);
 
 static int regional(AVFilterContext *ctx, GapHint *hints, uint32_t flags, int capacity)
@@ -244,7 +249,7 @@ static int regional(AVFilterContext *ctx, GapHint *hints, uint32_t flags, int ca
     const int64_t pixels = (int64_t)w * h;
     RegionalDeck decks[2] = { 0 };
     uint8_t *images[2] = { NULL, NULL };
-    uint32_t stats[7] = { 0 };
+    uint32_t stats[8] = { 0 };
     int count, ret = 0;
     if (w < 32 || h < 32 || (w | h) & 1 || w != ctx->inputs[1]->w || h != ctx->inputs[1]->h ||
         pixels > PIXEL_BUDGET / 2 / FFMAX(s->in[0].count, s->in[1].count)) {
@@ -281,7 +286,7 @@ static int regional(AVFilterContext *ctx, GapHint *hints, uint32_t flags, int ca
         }
 #endif
     }
-    count = framealign_regional_v1(decks, w, h, flags, s->matches, capacity,
+    count = REGIONAL_MATCH(decks, w, h, flags, s->matches, capacity,
                                    s->in[0].marks, s->in[1].marks,
                                    s->trace_gaps ? hints : NULL, stats, s->regional == 2);
     if (count < 0 || count > capacity) {
@@ -289,9 +294,9 @@ static int regional(AVFilterContext *ctx, GapHint *hints, uint32_t flags, int ca
         ret = AVERROR_INVALIDDATA;
         goto end;
     }
-    av_log(ctx, AV_LOG_INFO, "regional_added=%u replay_vetoes=%u detail_vetoes=%u audio_anchors=%u prior_vetoes=%u mode=%s support_vetoes=%u phase_vetoes=%u\n",
+    av_log(ctx, AV_LOG_INFO, "regional_added=%u replay_vetoes=%u detail_vetoes=%u audio_anchors=%u prior_vetoes=%u mode=%s support_vetoes=%u phase_vetoes=%u initial_withheld=%u\n",
            stats[0], stats[1], stats[2], stats[3], stats[4],
-           s->regional == 2 ? "shared_clock" : ctx->nb_inputs == 4 ? "audio" : "picture", stats[5], stats[6]);
+           s->regional == 2 ? "shared_clock" : ctx->nb_inputs == 4 ? "audio" : "picture", stats[5], stats[6], stats[7]);
     s->count = count;
 end:
     av_free(images[0]);

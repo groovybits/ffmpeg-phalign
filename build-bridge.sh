@@ -35,7 +35,11 @@ elif ! grep -q 'guard_chroma' "$core/bridge.rs"; then
     set -- --extra-cflags=-DFRAMEALIGN_NO_CHROMA "$@"
 elif grep -q 'fn framealign_batch_v3(' "$core/bridge.rs"; then
     if [ -f "$core/regional.rs" ] && grep -q 'fn framealign_regional_v1(' "$core/regional.rs"; then
-        set -- "--extra-cflags=-DFRAMEALIGN_TRACE -DFRAMEALIGN_REGIONAL" --enable-filter=xstack,vstack,extractplanes,settb,anullsink --enable-muxer=yuv4mpegpipe "$@"
+        regional_flags="-DFRAMEALIGN_TRACE -DFRAMEALIGN_REGIONAL"
+        if ! grep -q 'fn framealign_regional_v2(' "$core/regional.rs"; then
+            regional_flags="$regional_flags -DFRAMEALIGN_NO_INITIAL"
+        fi
+        set -- "--extra-cflags=$regional_flags" --enable-filter=xstack,vstack,extractplanes,settb,anullsink --enable-muxer=yuv4mpegpipe "$@"
     else
         set -- --extra-cflags=-DFRAMEALIGN_TRACE "$@"
     fi
