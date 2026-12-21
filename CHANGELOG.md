@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Multiple motion tracks and skipped source exposures
+
+[Reproduction instructions, coordinate changes and remaining errors](https://github.com/groovybits/ffmpeg-phalign/blob/27f1cfb7a2287a58df4ec55cd24cd4199ebaaff2/crate-test/MULTI.md) · [Codec and GOP recipes](https://github.com/groovybits/ffmpeg-phalign/blob/27f1cfb7a2287a58df4ec55cd24cd4199ebaaff2/crate-test/RENDITIONS.md)
+
+The optional Rust matcher in FFmpeg framealign and avalign now follows independent moving regions using relative timestamps. On 24 development comparisons it withheld 103 additional blended pairs and kept all 1,321 correct audio-assisted matches. On 32 new comparisons it withheld 17 more blends, all in a single scene, while keeping 1,548 correct matches. A retained picture can still be a blend. This research build requires relinking the FFmpeg adapter. The released filters are unchanged.
+
 ## December 21, 2026 · Review of initial frame matches
 
 [Results, limitations and runnable comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/2d1d6e8a656b374f64ef8e2ee206af08a03514cb/crate-test/INITIAL.md). The optional Rust regional pass and the linked framealign and avalign filters now check earlier matches for partial exposures using local motion. They withheld 38 of 209 ineligible initial pairs on 16 development comparisons and four of 648 on 24 new comparisons. The final build retained every correct match observed in these runs and the single-picture restorations. On the 16 comparisons, assisted precision went from 71.55% to 75.17% with coverage unchanged. Look for `initial_withheld` in the graph log and `regional_motion` in the CLI mixture report. The installed suite remains Beta 2.
