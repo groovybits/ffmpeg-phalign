@@ -1,0 +1,31 @@
+name: Alignment benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmark/*.py'
+      - 'benchmark/sources.json'
+      - 'benchmark/Dockerfile'
+      - 'benchmark/.dockerignore'
+      - '.github/workflows/benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build pinned Rust and FFmpeg pairs with libvmaf
+        run: docker build --tag alignment-check benchmark
+      - name: Check the scoring, colour transforms and three-model comparison offline
+        run: |
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            alignment-check sh -ec '
+              python3 -W error -m unittest test_bench test_colour
+              python3 quality.py --ffmpeg "$NEXT/ffmpeg" --model "$MODEL" --out /tmp/results.json
+              cat /tmp/results.json
+            '
