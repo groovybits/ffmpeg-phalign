@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Combining whole frames, regions and YUV differences
+
+[Study and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/0b504e6e889093eed9f0797b8b59fafce6bc93af/REGION-FUSION.md) · [Rust diagnostic](https://github.com/groovybits/framealign/blob/4d8515864ef739c074c7f9066bf50973ac3336e2/region_probe.rs) · [Generator](https://github.com/groovybits/ffmpeg-phalign/blob/0b504e6e889093eed9f0797b8b59fafce6bc93af/test_region_fusion.py) · [Votes and maps](https://github.com/groovybits/ffmpeg-phalign/blob/0b504e6e889093eed9f0797b8b59fafce6bc93af/region-fusion.json) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/0b504e6e889093eed9f0797b8b59fafce6bc93af/verify_region_fusion.py)
+
+The standalone and Rust-backed FFmpeg maps agreed in both directions on 118 comparisons. A moving graphic with constant luma revealed when color can distinguish consecutive pictures. On other scenes adding color also introduced more errors. No filter or default changes.
+
 ## December 20, 2026 · Testing regional fingerprints on ambiguous frames
 
 [Study and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/bd441a6b7c2097da49b62cae27e4f8afe9b2ea43/REGIONS.md) · [Rust diagnostic](https://github.com/groovybits/framealign/blob/6e242b4b6c9d9c277009b563738a4117262a961d/region_probe.rs) · [Generator](https://github.com/groovybits/ffmpeg-phalign/blob/bd441a6b7c2097da49b62cae27e4f8afe9b2ea43/test_regions.py) · [Votes and maps](https://github.com/groovybits/ffmpeg-phalign/blob/bd441a6b7c2097da49b62cae27e4f8afe9b2ea43/regions.json) · [Recount](https://github.com/groovybits/ffmpeg-phalign/blob/bd441a6b7c2097da49b62cae27e4f8afe9b2ea43/verify_regions.py)
