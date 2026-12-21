@@ -94,7 +94,7 @@ def inputs():
             yield 'sweep', case, crf, src[::2], target, left, ids
 
 
-def trial(args, scene, case, crf, src, target, left, right, runner=probe):
+def trial(args, scene, case, crf, src, target, left, right, runner=probe, compare_native=None):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         paths = [root/'a.mkv', root/'b.mkv']
@@ -118,8 +118,11 @@ def trial(args, scene, case, crf, src, target, left, right, runner=probe):
             else:
                 for actual, other in zip(forward, [pairs, votes]):
                     assert actual == sorted([j, i, d] for i, j, d in other)
-        return dict(scene=scene, case=case, crf=crf, left=left, right=right,
-                    shared=[p[:2] for p in forward[0]], votes=forward[1])
+        result = dict(scene=scene, case=case, crf=crf, left=left, right=right,
+                      shared=[p[:2] for p in forward[0]], votes=forward[1])
+        if compare_native is not None:
+            result['native'] = compare_native(args.ff, *paths)
+        return result
 
 
 def methods(row):

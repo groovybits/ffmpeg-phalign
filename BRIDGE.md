@@ -8,6 +8,8 @@ FFmpeg owns the decoded pictures. It sends 32 × 32 gray, Cb and Cr samples and 
 
 ## Accuracy options
 
+[Independent chroma motion](CHROMA-MOTION.md) identifies timing conflicts when graphic colors change under steady luma. The diagnostic also exposes a failure on weak mixtures and a limit with only one moving color plane.
+
 [Whole frames, local motion and YUV](REGION-FUSION.md) tests combining ranks and checking color when adjacent source frames have identical luma.
 
 [Regional fingerprints](REGIONS.md) compare halves, quadrants, broadcast boxes and motion-selected areas on unresolved frames. The diagnostic keeps proposals separate from the scored map.
