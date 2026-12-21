@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · Restoring a single frame
+
+[Results](https://github.com/groovybits/ffmpeg-phalign/blob/146fbd0995d0e701263f8e25c95a6e6f42a1ee83/crate-test/RESTORE.md) · [Run the controls](https://github.com/groovybits/ffmpeg-phalign/blob/146fbd0995d0e701263f8e25c95a6e6f42a1ee83/crate-test/RESTORE.md#reproduce) · [Generated color chart](https://github.com/groovybits/ffmpeg-phalign/blob/146fbd0995d0e701263f8e25c95a6e6f42a1ee83/crate-test/restore_inputs.py)
+
+Restoring only the center frame cleared three of the four faint-blend alerts. One persisted on a correct released pair. In eight of 97 trials the entire decoded video remained identical. Another 22 showed a difference only in color within the five-picture window. The existing diagnostic missed all 64 edited centers on the fresh chart. No change to scoring or the installed programs.
+
 ## December 21, 2026 · Weak blends and compression
 
 [Evidence and limits](https://github.com/groovybits/ffmpeg-phalign/blob/04e72def210b65b0f5606f8fc2000ff6fedf55ca/crate-test/BLENDS.md) · [Run the experiment](https://github.com/groovybits/ffmpeg-phalign/blob/04e72def210b65b0f5606f8fc2000ff6fedf55ca/crate-test/BLENDS.md#reproduce-the-checks) · [Rust neighborhood probe](https://github.com/groovybits/ffmpeg-phalign/blob/04e72def210b65b0f5606f8fc2000ff6fedf55ca/crate-test/blend_triplet.rs) · [Motion grid](https://github.com/groovybits/ffmpeg-phalign/blob/04e72def210b65b0f5606f8fc2000ff6fedf55ca/crate-test/blend_grid.py)
