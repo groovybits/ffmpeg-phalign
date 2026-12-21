@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 21, 2026 · File recovery after an uncovered interval
+
+[Results and limits](https://github.com/groovybits/ffmpeg-phalign/blob/89a513e8302982abf756676dc8e8fcdce9559993/crate-test/GAP-POLICY.md) · [Run the test](https://github.com/groovybits/ffmpeg-phalign/blob/89a513e8302982abf756676dc8e8fcdce9559993/crate-test/GAP-POLICY.md#reproduce) · [Routing experiment](https://github.com/groovybits/ffmpeg-phalign/blob/89a513e8302982abf756676dc8e8fcdce9559993/crate-test/gap_policy.py)
+
+On nine generated comparisons the experimental policy proposed 957 of 960 eligible pairs, up from 581 with local tracking. Six comparisons triggered the relock pass. Three trailing pictures remained unresolved. The live and nonseekable bypasses are decision tests only. The installed programs are unchanged.
+
 ## December 21, 2026 · Restoring a single frame
 
 [Results](https://github.com/groovybits/ffmpeg-phalign/blob/146fbd0995d0e701263f8e25c95a6e6f42a1ee83/crate-test/RESTORE.md) · [Run the controls](https://github.com/groovybits/ffmpeg-phalign/blob/146fbd0995d0e701263f8e25c95a6e6f42a1ee83/crate-test/RESTORE.md#reproduce) · [Generated color chart](https://github.com/groovybits/ffmpeg-phalign/blob/146fbd0995d0e701263f8e25c95a6e6f42a1ee83/crate-test/restore_inputs.py)
