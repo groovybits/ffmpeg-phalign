@@ -14,6 +14,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 The two filters produce an analysis timeline. Use each input’s original timestamps to interpret edits and cadence. The output clock counts accepted pairs and does not preserve audio sync. Native PHAlign buffers the current frame, the selected window and two confirmation frames per input. It stops after processing buffered frames at the end of the shorter input. An unread tail stays outside the map.
 
+## December 20, 2026 · Preliminary Rust packages
+
+[ffmpeg-phalign 0.1.0-alpha.2](https://github.com/groovybits/ffmpeg-phalign/blob/ef7ade0374f5eaa40db005c3d20a4abaebd1a085/CRATE.md) packages Rust filter graphs, a pair parser, C sources and registration patches for FFmpeg 9.0.1. Use a patched FFmpeg for the filters. [FrameAlign 0.3.0-alpha.9-bridge.10](https://github.com/groovybits/framealign/blob/f10a966443c61954730ba9eaac0fd1299277be08/CRATE.md) contains the matcher and CLI.
+
+[Run the package comparison](https://github.com/groovybits/ffmpeg-phalign/tree/main/crate-test). On one generated edit the CLI, Rust library and both filters recovered all 119 shared pictures in either input order. Both filters preserved the original timestamps in their pair logs across all 12 SSIM, PSNR and VMAF runs. The matching rules are unchanged.
+
 ## December 20, 2026 · Measuring blended frames and repeated brightness
 
 [Generated comparisons and commands](https://github.com/groovybits/ffmpeg-phalign/blob/677ea58acb6068491419aa83124c48af045d7cce/BLEND-METRICS.md) · [Rust diagnostic](https://github.com/groovybits/framealign/blob/b5b31b7db8786d3609ee67b77a1dd3e0415867d7/repeated_detail.rs)
