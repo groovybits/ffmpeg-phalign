@@ -39,6 +39,8 @@ Scoring focused on the 21 modified additions and their controls. It excludes the
 
 A single extreme response may come from an unrelated patch. Next, keep the direction and region attached to each measurement. Compare that region's residual over neighboring positions at the local cadence and test isolated edits separately. Require zero losses on correct recoveries, including the restored pictures, before trying a rejection rule in the shared Rust core.
 
+[Follow-up on skipped pictures, motion direction and the 12 splice targets](SKIPPED.md)
+
 ## Reproduce
 
 Follow the [cadence build notes](CADENCE-RC.md#reproduce) for NEXT and BRIDGE. Run from this crate-test directory with NumPy, Python 3.11 or later, FFmpeg with libx264 and ffprobe. Codec versions can change target counts. The report includes the source fixture digests and per-target measurements. No media is distributed.

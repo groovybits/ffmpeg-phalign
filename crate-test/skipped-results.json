@@ -1,0 +1,692 @@
+{
+  "cadence": {
+    "matches": {
+      "accepted": 797,
+      "added_correct": 80,
+      "cases": 16,
+      "correct": 566,
+      "eligible": 1040,
+      "initial_errors": 209,
+      "missed": 474,
+      "modified": 21,
+      "other_errors": 1
+    },
+    "scores": {
+      "correct": {
+        "direct": {
+          "above_4pct": 6,
+          "max_ppm": 91035
+        },
+        "supported": 50,
+        "temporal": {
+          "above_4pct": 6,
+          "max_ppm": 72227
+        },
+        "timing": 50,
+        "total": 80
+      },
+      "modified": {
+        "direct": {
+          "above_4pct": 3,
+          "max_ppm": 65383
+        },
+        "supported": 12,
+        "temporal": {
+          "above_4pct": 1,
+          "max_ppm": 73615
+        },
+        "timing": 12,
+        "total": 21
+      }
+    }
+  },
+  "cadence_sha256": "84903b869e872debe5dfa6395f4743d8668a2ec280cdfec3be5a5084a8089b9e",
+  "fresh": {
+    "matches": {
+      "accepted": 426,
+      "added_correct": 21,
+      "cases": 20,
+      "correct": 227,
+      "eligible": 512,
+      "initial_errors": 185,
+      "missed": 285,
+      "modified": 14,
+      "other_errors": 0
+    },
+    "scores": {
+      "correct": {
+        "direct": {
+          "above_4pct": 0,
+          "max_ppm": 39891
+        },
+        "supported": 21,
+        "temporal": {
+          "above_4pct": 3,
+          "max_ppm": 49230
+        },
+        "timing": 21,
+        "total": 21
+      },
+      "modified": {
+        "direct": {
+          "above_4pct": 2,
+          "max_ppm": 63227
+        },
+        "supported": 14,
+        "temporal": {
+          "above_4pct": 1,
+          "max_ppm": 87367
+        },
+        "timing": 14,
+        "total": 14
+      }
+    }
+  },
+  "fresh_sha256": "d416a37c222f271cbb5035a051e4a6b2a8c54960a2d034041d6099dc737bd32f",
+  "frozen": {
+    "matches": {
+      "accepted": 1690,
+      "added_correct": 134,
+      "cases": 24,
+      "correct": 1661,
+      "eligible": 1888,
+      "initial_errors": 29,
+      "missed": 227,
+      "modified": 0,
+      "other_errors": 0
+    },
+    "scores": {
+      "correct": {
+        "direct": {
+          "above_4pct": 0,
+          "max_ppm": 28000
+        },
+        "supported": 2,
+        "temporal": {
+          "above_4pct": 1,
+          "max_ppm": 40127
+        },
+        "timing": 21,
+        "total": 134
+      },
+      "modified": {
+        "direct": {
+          "above_4pct": 0,
+          "max_ppm": 0
+        },
+        "supported": 0,
+        "temporal": {
+          "above_4pct": 0,
+          "max_ppm": 0
+        },
+        "timing": 0,
+        "total": 0
+      }
+    }
+  },
+  "frozen_sha256": "690da72058c6c4c1d93f6da4513720ceb4f814b5c45e7d4415f9cc8233be5d60",
+  "graphs": 162,
+  "restorations": [
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 25637,
+      "expected_step_present": true,
+      "expected_step_supported": true,
+      "i": 47,
+      "j": 22,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 17928,
+        "supported": 1,
+        "temporal": 14181
+      },
+      "scene": "contact",
+      "step_scores": {
+        "1": {
+          "direct": 25637,
+          "temporal": 21889,
+          "tile": 4
+        }
+      },
+      "supported": 1,
+      "temporal": 21889
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 3747,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 49,
+      "j": 23,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 0,
+        "supported": 1,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {
+        "-1": {
+          "direct": 3747,
+          "temporal": -21890,
+          "tile": 4
+        }
+      },
+      "supported": 1,
+      "temporal": 0
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 52,
+      "j": 25,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 0,
+        "supported": 1,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {
+        "-1": {
+          "direct": -57131,
+          "temporal": -46782,
+          "tile": 4
+        }
+      },
+      "supported": 1,
+      "temporal": 0
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 56973,
+      "expected_step_present": true,
+      "expected_step_supported": true,
+      "i": 53,
+      "j": 26,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 21949,
+        "supported": 1,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {
+        "1": {
+          "direct": 56973,
+          "temporal": 22921,
+          "tile": 4
+        }
+      },
+      "supported": 1,
+      "temporal": 22921
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 34051,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 55,
+      "j": 27,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 36943,
+        "supported": 1,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {
+        "-1": {
+          "direct": 34051,
+          "temporal": -22922,
+          "tile": 4
+        }
+      },
+      "supported": 1,
+      "temporal": 0
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 1309,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 58,
+      "j": 29,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 4113,
+        "supported": 1,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {
+        "-1": {
+          "direct": 1309,
+          "temporal": -14580,
+          "tile": 4
+        }
+      },
+      "supported": 1,
+      "temporal": 0
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 22455,
+      "expected_step_present": true,
+      "expected_step_supported": true,
+      "i": 59,
+      "j": 30,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 11918,
+        "supported": 1,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {
+        "1": {
+          "direct": 22455,
+          "temporal": 10609,
+          "tile": 5
+        }
+      },
+      "supported": 1,
+      "temporal": 10609
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 11845,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 61,
+      "j": 31,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 9789,
+        "supported": 1,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {
+        "-1": {
+          "direct": 11845,
+          "temporal": -10610,
+          "tile": 5
+        }
+      },
+      "supported": 1,
+      "temporal": 0
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 22779,
+      "expected_step_present": true,
+      "expected_step_supported": true,
+      "i": 62,
+      "j": 32,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 22779,
+        "supported": 1,
+        "temporal": 11539
+      },
+      "scene": "contact",
+      "step_scores": {
+        "1": {
+          "direct": 22779,
+          "temporal": 11539,
+          "tile": 3
+        }
+      },
+      "supported": 1,
+      "temporal": 11539
+    },
+    {
+      "case": "hold",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 0,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 43,
+      "j": 47,
+      "modified": true,
+      "restored": {
+        "clocks": 0,
+        "direct": 0,
+        "supported": 0,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {},
+      "supported": 0,
+      "temporal": 0
+    },
+    {
+      "case": "hold",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 0,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 44,
+      "j": 48,
+      "modified": true,
+      "restored": {
+        "clocks": 0,
+        "direct": 0,
+        "supported": 0,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {},
+      "supported": 0,
+      "temporal": 0
+    },
+    {
+      "case": "hold",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 0,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 45,
+      "j": 49,
+      "modified": true,
+      "restored": {
+        "clocks": 0,
+        "direct": 0,
+        "supported": 0,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {},
+      "supported": 0,
+      "temporal": 0
+    },
+    {
+      "case": "hold",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 0,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 47,
+      "j": 51,
+      "modified": true,
+      "restored": {
+        "clocks": 0,
+        "direct": 0,
+        "supported": 0,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {},
+      "supported": 0,
+      "temporal": 0
+    },
+    {
+      "case": "hold",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 0,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 48,
+      "j": 52,
+      "modified": true,
+      "restored": {
+        "clocks": 0,
+        "direct": 0,
+        "supported": 0,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {},
+      "supported": 0,
+      "temporal": 0
+    },
+    {
+      "case": "local",
+      "clean_accepted": true,
+      "clean_added": false,
+      "clocks": 0,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 27,
+      "j": 27,
+      "modified": true,
+      "restored": {
+        "clocks": 0,
+        "direct": 0,
+        "supported": 0,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {},
+      "supported": 0,
+      "temporal": 0
+    },
+    {
+      "case": "local",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 0,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 35,
+      "j": 35,
+      "modified": true,
+      "restored": {
+        "clocks": 0,
+        "direct": 0,
+        "supported": 0,
+        "temporal": 0
+      },
+      "scene": "contact",
+      "step_scores": {},
+      "supported": 0,
+      "temporal": 0
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 49636,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 52,
+      "j": 25,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 53702,
+        "supported": 1,
+        "temporal": 39479
+      },
+      "scene": "rollers",
+      "step_scores": {
+        "-1": {
+          "direct": 49636,
+          "temporal": 35412,
+          "tile": 4
+        }
+      },
+      "supported": 1,
+      "temporal": 35412
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 65383,
+      "expected_step_present": true,
+      "expected_step_supported": true,
+      "i": 53,
+      "j": 26,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 57785,
+        "supported": 1,
+        "temporal": 43425
+      },
+      "scene": "rollers",
+      "step_scores": {
+        "1": {
+          "direct": 65383,
+          "temporal": 73615,
+          "tile": 4
+        }
+      },
+      "supported": 1,
+      "temporal": 73615
+    },
+    {
+      "case": "splice",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 1,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 55,
+      "j": 27,
+      "modified": true,
+      "restored": {
+        "clocks": 1,
+        "direct": 60502,
+        "supported": 1,
+        "temporal": 0
+      },
+      "scene": "rollers",
+      "step_scores": {
+        "-1": {
+          "direct": -8232,
+          "temporal": -73616,
+          "tile": 4
+        }
+      },
+      "supported": 1,
+      "temporal": 0
+    },
+    {
+      "case": "hold",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 0,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 43,
+      "j": 47,
+      "modified": true,
+      "restored": {
+        "clocks": 0,
+        "direct": 0,
+        "supported": 0,
+        "temporal": 0
+      },
+      "scene": "rollers",
+      "step_scores": {},
+      "supported": 0,
+      "temporal": 0
+    },
+    {
+      "case": "local",
+      "clean_accepted": true,
+      "clean_added": true,
+      "clocks": 0,
+      "direct": 0,
+      "expected_step_present": false,
+      "expected_step_supported": false,
+      "i": 87,
+      "j": 87,
+      "modified": true,
+      "restored": {
+        "clocks": 0,
+        "direct": 0,
+        "supported": 0,
+        "temporal": 0
+      },
+      "scene": "rollers",
+      "step_scores": {},
+      "supported": 0,
+      "temporal": 0
+    }
+  ],
+  "restored_scores": {
+    "direct": {
+      "above_4pct": 3,
+      "max_ppm": 60502
+    },
+    "supported": 12,
+    "temporal": {
+      "above_4pct": 1,
+      "max_ppm": 43425
+    },
+    "timing": 12,
+    "total": 21
+  },
+  "screen": {
+    "direct": {
+      "fresh_correct_above": 0,
+      "fresh_modified_above": 0,
+      "largest_control_ppm": 91035,
+      "modified_above": 0
+    },
+    "temporal": {
+      "fresh_correct_above": 0,
+      "fresh_modified_above": 1,
+      "largest_control_ppm": 72227,
+      "modified_above": 1
+    }
+  }
+}

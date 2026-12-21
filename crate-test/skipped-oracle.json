@@ -1,0 +1,33 @@
+{
+  "by_percent": {
+    "15": {
+      "direct_above_4pct": 80,
+      "direct_above_control": 45,
+      "direct_correct_sign_above_4pct": 74,
+      "supported": 224,
+      "temporal_above_4pct": 69,
+      "temporal_above_control": 52,
+      "temporal_correct_sign_above_4pct": 68,
+      "total": 224
+    },
+    "7": {
+      "direct_above_4pct": 26,
+      "direct_above_control": 1,
+      "direct_correct_sign_above_4pct": 24,
+      "supported": 224,
+      "temporal_above_4pct": 17,
+      "temporal_above_control": 1,
+      "temporal_correct_sign_above_4pct": 15,
+      "total": 224
+    },
+    "clean": {
+      "direct_above_4pct": 12,
+      "direct_above_control": 0,
+      "supported": 512,
+      "temporal_above_4pct": 34,
+      "temporal_above_control": 10,
+      "total": 512
+    }
+  },
+  "fixture": "d416a37c222f271cbb5035a051e4a6b2a8c54960a2d034041d6099dc737bd32f"
+}
