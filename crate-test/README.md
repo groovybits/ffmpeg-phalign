@@ -2,23 +2,25 @@
 
 Christi Kennedy · [Ensomnia Labs](https://ensomnia.net/lab/)
 
-The five-second [generator](https://github.com/groovybits/framealign/blob/7d5d48b832463943b547c349255408aec2ddcd09/motion.py) drops picture 27 and inserts black at output position 77. Both files still have 120 pictures. The expected map has 119 distinct pairs. All positions start at zero.
+The five-second [generator](https://github.com/groovybits/framealign/blob/48cda30e3268074264cd409f2d78fef244dfbad4/motion.py) drops picture 27 and inserts black at output position 77. Both files still have 120 pictures. The expected map has 119 distinct pairs. All positions start at zero.
 
 On this edit, the packaged FrameAlign CLI and library recovered all 119 pairs in both input orders. The Rust-backed FFmpeg filter and native PHAlign each emitted the expected 119 pairs with both original timestamps on every run. All 12 graphs ran successfully across two filters, three metrics and two input orders. The Rust paths also agreed on every hash distance. Native PHAlign uses its own hash.
 
 This checks one edit and the connections between programs. It does not measure general accuracy or require equal quality scores between metrics.
 
+[Frozen A/V comparison and file recovery](BETA-AV.md) · [File policy follow-up](check_file_holdout.py)
+
 Alpha 3 research covers [matching repeated footage](REPEATS.md), [distinguishing weak blends from compression](BLENDS.md) and [when to retry a file after a gap](GAP-POLICY.md).
 
 ## Run the comparison
 
-Start in the root of the main branch of ffmpeg-phalign. Use two new directories for the source checkouts. Install Python 3.10 or newer, Rust, Cargo and a full FFmpeg with ffprobe, FFV1, libx264 and testsrc2. The [separate FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/BRIDGE.md#reproduce-the-build) also needs a C compiler, Make, pkg-config and libvmaf.
+Start in the root of the main branch of ffmpeg-phalign. Use two new directories for the source checkouts. Install Python 3.10 or newer, Rust, Cargo and a full FFmpeg with ffprobe, FFV1, libx264 and testsrc2. The [separate FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/3de899fb6b960688b51d9accde22baef430d0517/BRIDGE.md#reproduce-the-build) also needs a C compiler, Make, pkg-config and libvmaf.
 
 ```sh
 git clone -b research/ffmpeg-bridge https://github.com/groovybits/framealign.git ../test-core
-git -C ../test-core switch --detach 7d5d48b832463943b547c349255408aec2ddcd09
+git -C ../test-core switch --detach 48cda30e3268074264cd409f2d78fef244dfbad4
 git clone -b research/rust-bridge https://github.com/groovybits/ffmpeg-phalign.git ../test-filter
-git -C ../test-filter switch --detach 0981b6b36eb3594bfc217462cfe1cc549d4d50e1
+git -C ../test-filter switch --detach 3de899fb6b960688b51d9accde22baef430d0517
 sh ../test-filter/build-bridge.sh ../test-core --enable-libvmaf --enable-filter=libvmaf
 ```
 
@@ -32,7 +34,7 @@ python3 crate-test/check.py ../test-core ../test-filter "$FF"
 
 ## Audio and full-reference picture metrics
 
-The published pair is [framealign 0.3.0-alpha.9-bridge.12](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.12) with [ffmpeg-phalign 0.1.0-alpha.5](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.5). Follow the [audio test instructions](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/AUDIO.md#reproducing-the-generated-evidence) to test the first audio stream and relative timing.
+The published pair is [framealign 0.3.0-alpha.9-bridge.12](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.12) with [ffmpeg-phalign 0.1.0-alpha.5](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.5). Follow the [audio test instructions](https://github.com/groovybits/ffmpeg-phalign/blob/3de899fb6b960688b51d9accde22baef430d0517/AUDIO.md#reproducing-the-generated-evidence) to test the first audio stream and relative timing.
 
 The standalone CLI calculates the map. With a libvmaf build that supports the requested features, the FFmpeg graph below collects VMAF, PSNR by plane, floating-point SSIM and full-reference CAMBI over those aligned pictures. Put the candidate first at the metric inputs. Keep the original clocks in the alignment log.
 
@@ -129,7 +131,7 @@ See the [repeat and second-take tests](REPEATS.md) and the [moving color checks]
 
 ## What can we see at a possible commercial break?
 
-A shared program gives us a useful question. Where do the feeds diverge, and where do they rejoin? The [scene report](https://github.com/groovybits/framealign/blob/7d5d48b832463943b547c349255408aec2ddcd09/SCENES.md) uses hard cuts, color and ordered visual fingerprints. It can locate differences without knowing why the pictures changed. A single recording also supports a search for recurring shots and blocks.
+A shared program gives us a useful question. Where do the feeds diverge, and where do they rejoin? The [scene report](https://github.com/groovybits/framealign/blob/48cda30e3268074264cd409f2d78fef244dfbad4/SCENES.md) uses hard cuts, color and ordered visual fingerprints. It can locate differences without knowing why the pictures changed. A single recording also supports a search for recurring shots and blocks.
 
 [Run the section test](break_sections.py) with the pinned checkout, NumPy and programs described above.
 
