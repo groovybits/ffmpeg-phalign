@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Motion compensation above tickers
+
+* The opt-in [Rust matcher](https://github.com/groovybits/framealign/tree/b2a2136c838bfcadbda6071c263409b31dfb4699) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/33834de16a455d82a127c59ea723f2081c3dac7c) follow 16×16 regions to check weak blends. On GOP 10 and 20 deliveries this rejected 9 of 37 errors, preserving all 420 correct pairs. The two persistent Crew blends were rejected under four and one of nine encoder settings respectively. Both still pass on the original GOP 15.
+* [Paired evidence, limitations and replay](https://github.com/groovybits/ffmpeg-phalign/blob/515863d7ad1f4e82036d56e591de1840e62ff514/benchmark/experiments/brackets/tracking/README.md) show 78 → 57 incorrect acceptances over 90 encodes with all 2,413 correct coordinates preserved. The original edited challenge still has 12 errors. A separate Foreman test kept 191 correct pairs and all 10 existing errors. The check uses the existing neighbors and costs additional CPU. Beta 2 remains the default.
+
 ## December 21, 2026 · Prediction and GOP boundaries above moving tickers
 
 * The opt-in [Rust matcher](https://github.com/groovybits/framealign/tree/5dbcb70493ac5246220dc831799f144e89120154) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/89e104d7274f39ce4cc29f86a0fa8eb935f45a1a) rejected two of eight remaining extra blends. The 36 edited cases kept all 682 correct pairs and 752 misses. Wrong acceptances fell from 14 to 12 including six inherited errors. Beta 2 stays the default.
