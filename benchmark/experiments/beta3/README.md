@@ -1,5 +1,7 @@
 # Beta 3 · Testing exact matches before scoring
 
+[v49 · Three moving tiles reveal two blends and changing one frame affects 13 decisions](DISTRIBUTED.md)
+
 [v48 · Three more News blends excluded and 24 clean positions with indistinguishable AVC alternatives](RISING.md)
 
 [v47 · Pooling four cells kept eight more Crew blends out of quality scoring](POOLING.md)

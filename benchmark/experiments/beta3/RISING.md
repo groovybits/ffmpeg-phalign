@@ -1,5 +1,7 @@
 # Beta 3 · When movement starts and when compression erases an edit
 
+[v49 · Three moving tiles reveal two blends and changing one frame affects 13 decisions](DISTRIBUTED.md)
+
 Christi Kennedy · Ensomnia Labs · December 22, 2026 · v48 research
 
 [Shared Rust core](https://github.com/groovybits/framealign/blob/86b720d8fa7951bf92822a0c3466ec6a7ad77565/regional/temporal_mix.rs) · [FFmpeg adapter and options](https://github.com/groovybits/ffmpeg-phalign/blob/fd151e5296cbf305dd9c88089c7914b246f6c232/BRIDGE.md) · [v47 results](POOLING.md) · [Benchmark instructions](README.md)
