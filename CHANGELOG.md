@@ -6,6 +6,8 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 ## December 22, 2026 · Beta 7 browser timing experiment
 
+* [Cancel and retry a long seek](benchmark/experiments/beta7/README.md#cancel-and-retry-a-seek). All 12 retries across three desktop engines recovered the requested 90 picture numbers and timestamps. The test also checks decoder and frame disposal.
+
 * [Generated fixtures and measurements](https://github.com/groovybits/ffmpeg-phalign/blob/64e9a205e01c3f33632a58834147365d55edc6d1/benchmark/experiments/beta7/README.md) checked 1,680 numbered pictures per browser, including 60000/1001 fps and irregular presentation times. Chrome, WebKit and Firefox each returned every expected picture and time. The browser read the sample tables independently of FFprobe.
 * A separate 24 fps edit retained all 47 expected pairs in both directions through the Rust CLI, the Rust-backed filter and each browser test. The released player and fixed native score are unchanged. This experiment supports a narrow range of generated AVC files.
 

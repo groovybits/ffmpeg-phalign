@@ -41,3 +41,17 @@ CHROME_PATH="/path/to/chrome" NATIVE_BUILD="/path/to/paired-build" \
 ```
 
 Omit NATIVE_BUILD for the browser-only checks. Append one or more of chromium, webkit and firefox to select engines. The JSON contains measurements for completed runs. Versions, packet sizes, key positions and outstanding packet counts may vary with the encoder and host. The assertions compare against each newly generated file, including its actual time base.
+
+## Cancel and retry a seek
+
+Run `node cancel.cjs` in this directory with the same browser setup. [Regression test](cancel.cjs) · [Recorded results](cancellation.json).
+
+The test generates a 130-second AVC file at 30 fps. A keyframe every 480 pictures forces the decoder to read much earlier pictures before it reaches the requested 125–128 s interval. The test interrupts a packet read during that lead-in, stops after 37 selected pictures, cancels a pending flush and throws while reading the 19th picture. Each interruption is followed by a new seek. The test reads the picture numbers from pixels and checks their times against FFprobe after decoding.
+
+| Desktop browser | Successful retries | Correct pictures per retry | Closed decoders | Closed output frames |
+| --- | ---: | ---: | ---: | ---: |
+| Chrome 159 | 4/4 | 90/90 | 8/8 | 3,538/3,538 |
+| WebKit 26.5 | 4/4 | 90/90 | 8/8 | 3,538/3,538 |
+| Firefox 153 | 4/4 | 90/90 | 8/8 | 3,498/3,498 |
+
+The number of outputs before cancellation can change with scheduling. Each delivered frame must close. No callback reached the picture reader after cancellation in this run. These checks cover JavaScript-visible objects during the trials. They cannot establish hardware buffer use or physical iPhone behavior.
