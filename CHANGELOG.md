@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Weak blends between reliable neighbors
+
+* [New targeted controls](https://github.com/groovybits/ffmpeg-phalign/tree/25199feb7a0b2f957ba50d03ceec331ade3bb68b/benchmark/experiments/brackets/) exposed nine additional false matches from 531 v36 additions. The v33 and v36 maps kept the same 160 earlier correct positions. A diagnostic correction using both neighbors would recover seven clean positions but add eight wrong ones. We left it out. In one isolated case the entire encoded stream was identical after a 1% source blend. The [previous result](https://github.com/groovybits/ffmpeg-phalign/blob/6cc6335a755c68451f2bd62ac3e7525c79409aa5/CHANGELOG.md) covers a different test set. No matcher or release change.
+
 ## December 21, 2026 · Matching the program above different tickers
 
 * The [shared Rust matcher](https://github.com/groovybits/framealign/tree/22b1b516103a872769d83b7c5095f06e668775e7) and [FFmpeg integration](https://github.com/groovybits/ffmpeg-phalign/tree/7d1df0898d85b2de97f2e106eacaa2ef9e0f5f8a) recovered 96 of 241 missing program times when the text differed and 27 more when the ticker clock shifted. All 1,112 previous correct times survived. Both input orders agreed with zero wrong matches in [136 ticker comparisons](https://github.com/groovybits/ffmpeg-phalign/tree/31d2458939078f5ac1cce34b8705a0de318274ce/benchmark/experiments/program/). Quality filters still see the graphics. The [earlier record](https://github.com/groovybits/ffmpeg-phalign/blob/379a42672fefb4908cd8d6339462faba6bc6b87d/CHANGELOG.md) remains available. This is opt-in file research ahead of RC1. Beta 2 is unchanged.
