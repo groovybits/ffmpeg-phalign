@@ -66,3 +66,29 @@ cmp weak.json "$out/weak.json"
 python3 -IB controls.py --cache "$CACHE" --v41 "$V41" --v42 "$V43" --out "$out/controls.jsonl"
 cmp controls.jsonl "$out/controls.jsonl"
 ```
+
+## A new test rejects the six-vote rule
+
+The apparent safety of six votes did not hold. We applied the rule unchanged to 28 further comparisons. It would have withheld 52 of 346 accepted blends and **22 of 2,708 correct pairs**. Thirteen of the lost pairs were in a heavily compressed Foreman clip with no inserted blends. It caught none of the 64 accepted irregular blends. These losses are counterfactual. No part of this rule runs in v43.
+
+[Per-case maps and rejected proposals](cadence_probe.jsonl) · [Source and scoring](cadence_probe.py)
+
+We took normalized frames 120–239 from Crew, Foreman and Mobile, plus a four-second FFmpeg testsrc2 sequence. The clips use different time windows from the original 120-picture benchmark, but share source families. Each real match ran in both orders through Rust and the FFmpeg graph. We compared the offline proposal on those maps in both directions. Picture numbers start at zero.
+
+| Treatment | Blends flagged / accepted blends | Correct pairs that would be lost / correct |
+| --- | ---: | ---: |
+| Ordinary AVC with no edits | — | 0 / 475 |
+| Heavy AVC with no edits | — | 13 / 255 |
+| 12% next frame every fourth picture | 37 / 94 | 5 / 359 |
+| 12% previous frame every seventh picture | 7 / 55 | 0 / 409 |
+| 12% next frame every ninth picture | 6 / 43 | 0 / 424 |
+| 12% next frame at irregular intervals | 0 / 64 | 0 / 401 |
+| 1% next frame every fifth picture | 2 / 90 | 4 / 385 |
+
+A repeating residual alone is insufficient evidence of mixing. The next experiment should test whether the direction of the residual distinguishes compression from an injected donor at the center, independently of any spacing. Keep the heavy Foreman example as a required clean control. To verify these observations with the same variables as above, run the following.
+
+```sh
+python3 -IB cadence_probe.py
+python3 -IB cadence_probe.py --cache "$CACHE" --build "$V43" --out "$out/probe.jsonl"
+cmp cadence_probe.jsonl "$out/probe.jsonl"
+```
