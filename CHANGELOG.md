@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 3 recurring blends
+
+* The [research CLI](https://github.com/groovybits/framealign/tree/7d2dcd727c0362237d8109ee637dafb741f7d10f) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/8abd4867129d5eb4dd49035faff7b292bb5a01d5) now require evidence from the center itself as well as both neighboring frames. A recurring pattern can skip a clean picture without excluding it. Regional recovery remains opt-in.
+* [397 comparisons, extra controls and reproduction commands](https://github.com/groovybits/ffmpeg-phalign/blob/732604b6e92579dc9a476f76a5a069853c65aa92/benchmark/experiments/beta3/BLENDS.md) show 34 of 83 evaluation blends and 18 of 97 development blends withheld. All 16,882 previously correct pairs survived. Evaluation precision reached 99.41% at unchanged 43.88% coverage. Irregular edits and the 1% Crew control remain open. Beta 2 remains the published suite.
+
 ## December 21, 2026 · Beta 3 gap replay screening
 
 * Both the [research CLI](https://github.com/groovybits/framealign/tree/1b9ac694ad6f02ef1201c748ac8cc676d6d65c30) and [rebuilt FFmpeg filter](https://github.com/groovybits/ffmpeg-phalign/tree/66d6b3ec41240292c7f7e47c0fb8de95077dc088) now exclude an accepted pair when the same movement appears again in an unmatched interval. Across 397 comparisons in both directions, the change removed 50 evaluation repeats and 42 development repeats without losing a good pair or adding any match.
