@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Rounding and stronger compression
+
+* [Rust](https://github.com/groovybits/framealign/tree/460c6b44b0d239fbbeaebc4dfe7bb8fef883d60f) and the [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/4af50a2dc5f501e4888b2d4e63cd171c89bd9469) retain all 682 correct pairs in 36 ticker stress cases. A rounding check rejects one of nine extra blend errors. Eight remain alongside six inherited errors. Both versions still accepted eight of 16 altered centers in an additional test.
+* [Paired replay and limits](https://github.com/groovybits/ffmpeg-phalign/blob/051dcdb7712127b92d5fba98739049f54174aaf0/benchmark/experiments/brackets/guard/README.md) cover 136 earlier ticker controls, 175 cadence comparisons and a compression sweep. Across 32 clean encodes the result rose from 558 to 560 of 1,536 originals. Both gains are the same Akiyo picture at CRF 20 and 23. All 24 direct alterations of that picture were withheld in the CRF 23 test. These checks remain opt-in research. Beta 2 stays the default.
+
 ## December 21, 2026 · Recovering the first match on quiet footage
 
 * [Rust](https://github.com/groovybits/framealign/tree/7fe17d9f5de4d72533848f32f4689a4e88ca43dd) and the [paired FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/tree/444380f58b6f3d586db64df99a2ac0832a12fb3b) now check low-motion 4:5 sequences when both experimental passes are enabled. Nine clean encodes of two public titles improved from 109 to 118 of 432 originals. The [175-case comparison](https://github.com/groovybits/ffmpeg-phalign/tree/d1f365aaf7e091af54a4986892485a4f1b1667ee/benchmark/experiments/cadence-repeat/seeds/) found no incorrect or lost pairs. Suggestions remain unscored. Stronger compression still left the opening Akiyo CRF 23 clip without a scored match. Beta 2 defaults stay unchanged.
