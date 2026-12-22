@@ -128,7 +128,7 @@ def synthetic(mode):
     return [test[0][:Y]+f[Y:] for f in test]
 
 
-def run_case(name, source_name, ref, ids, tools, tmp, traces=None):
+def assemble(name, source_name, ref, ids, tmp):
     data = [ref[k] if k is not None else bytes([16])*Y+bytes([128])*(Y//2) for k in ids]
     truth = [[k] if k is not None else [] for k in ids]
     if name == "weak_echo":
@@ -144,6 +144,11 @@ def run_case(name, source_name, ref, ids, tools, tmp, traces=None):
     if source_name == "container" and name == "avc":
         m.ensure(tuple(hashlib.sha256(b"".join(fs)).hexdigest() for fs in raw) == TARGET,
                  "This build produced different pixels from the locked failure")
+    return paths, raw, truth, stamps
+
+
+def run_case(name, source_name, ref, ids, tools, tmp, traces=None):
+    paths, raw, truth, stamps = assemble(name, source_name, ref, ids, tmp)
     row = {}
     for profile, (cli, ff) in tools.items():
         directed = []
