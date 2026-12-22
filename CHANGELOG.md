@@ -4,6 +4,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 3 blend screening at two scales
+
+* The [research CLI](https://github.com/groovybits/framealign/tree/5ece1ac4f97e4f9c6c1a5eaf8075c0f040c4e980) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/2447aed4c76a8f05c8dd993494ca50a412ea6fd2) use a shared 4×4 luma check alongside the original 2×2 observations. Each scale must establish its own recurring pattern. Beta 2 remains the published suite.
+* [All 397 comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/aa7b177896a542e5391c573e79666d6b9d907da3/benchmark/experiments/beta3/POOLING.md#fixed-benchmark) retained the same 16,882 correct pairs. Eight more Crew blends stayed out of quality scoring, bringing the total to 47 of 83. Evaluation precision reached 99.57% at 43.88% coverage. The new demo counted 110 VMAF samples in each order, including 14 residual blends.
+* [178 additional controls](https://github.com/groovybits/ffmpeg-phalign/blob/aa7b177896a542e5391c573e79666d6b9d907da3/benchmark/experiments/beta3/POOLING.md#additional-controls) showed 75 more correct exclusions without a newly lost match. The [clean neighbor check](https://github.com/groovybits/ffmpeg-phalign/blob/aa7b177896a542e5391c573e79666d6b9d907da3/benchmark/experiments/beta3/POOLING.md#clean-followers) still misses valid frames. Chroma and rounding alone did not reliably distinguish them from 1% blends. The separate Crew deletion test still has two false accepts and two misses.
+
 ## December 22, 2026 · Beta 3 moving regions and encoder prediction
 
 * The [research CLI](https://github.com/groovybits/framealign/tree/8c1d0d9d139ffd75bd8d48ee2f9e8c681d6cbf37) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/8974424e8b4e53ef5d4ece0bf34249e2715a6a88) check recurring differences in moving regions and compare temporal smoothing to fine detail. Regional recovery remains opt-in. Beta 2 remains the published suite.
