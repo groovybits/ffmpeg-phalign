@@ -18,7 +18,7 @@ Christi Kennedy · Ensomnia Labs · December 21, 2026 · Opt-in research
 
 [Next result · Testing recurring blends against skipped clean frames in v44](BLENDS.md)
 
-**Three wrong-time matches were removed. All 16,882 previously correct pairs survived across the two splits.** The newly empty Container AVC result has no pictures to score. Beta 2 remains the current suite. The Crew blend check is still open.
+**Three wrong-time matches were removed. All 16,882 previously correct pairs survived across the two splits.** The newly empty Container AVC result has no pictures to score. This is an archived result from the Beta 2 period. Use the [386 fixed comparisons](FIELDS.md) for Beta 3 and later releases.
 
 [Next experiment · Compiled repeat screening in v43](REPEATS.md) · [Accepted coordinates and clocks](maps.jsonl) · [Per-source and recipe totals, changes and unresolved accepts](summary.json) · [Quiet and Crew controls](controls.jsonl) · [Benchmark 1.0](../../README.md) · [Release checks](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-work-order)
 

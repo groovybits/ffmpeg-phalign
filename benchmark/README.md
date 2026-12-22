@@ -2,7 +2,9 @@
 
 [Current release benchmark · 386 fixed comparisons](experiments/beta3/FIELDS.md) · Field timing, Beta 2 comparison, remaining coverage and replay commands. Earlier benchmark reports retain their original scope.
 
-[Beta 3 work order](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-to-stable) · [Full Beta 3 replay and timing checks](experiments/beta3/) · [Paired controls](experiments/brackets/paired/) · [Initial results](RESULTS.md) · [Machine-readable summary](evidence/summary.json) · [Case ledger](evidence/cases.csv) · [Build check](https://github.com/groovybits/ffmpeg-phalign/actions/workflows/benchmark.yml)
+[Beta 4 diagnostic · optional audio on a 30 to 15 fps conversion](experiments/audio-assist/) · Separate from the release score. Compare identical pictures with PCM, AAC, silence and shifted sound.
+
+[Beta 3 to stable](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-to-stable) · [Full Beta 3 replay and timing checks](experiments/beta3/) · [Paired controls](experiments/brackets/paired/) · [Initial results](RESULTS.md) · [Machine-readable summary](evidence/summary.json) · [Case ledger](evidence/cases.csv) · [Build check](https://github.com/groovybits/ffmpeg-phalign/actions/workflows/benchmark.yml)
 
 This is the public RC1 test protocol for the Rust FrameAlign CLI and the FFmpeg **framealign** filter that uses its Rust core. The native **phalign** filter is a separate implementation. Protocol 1.0 does not change the software release number. The comparison uses picture-only completed-file mode, with file recovery enabled in both programs.
 
