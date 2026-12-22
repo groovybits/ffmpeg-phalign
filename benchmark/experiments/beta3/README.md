@@ -1,5 +1,9 @@
 # Beta 3 · Testing exact matches before scoring
 
+[v46 · Prediction tests exposed 96 lost matches. The correction restored 78.](CURVATURE.md)
+
+[v45 · Motion in part of the picture and the seven clean frames it almost cost](TILES.md)
+
 Christi Kennedy · Ensomnia Labs · December 21, 2026 · Opt-in research
 
 [Next result · Testing recurring blends against skipped clean frames in v44](BLENDS.md)

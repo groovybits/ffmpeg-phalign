@@ -1,5 +1,7 @@
 # Beta 3 · Which recurring blends should stay out of quality scoring?
 
+[v45 · Motion in part of the picture and the seven clean frames it almost cost](TILES.md)
+
 Christi Kennedy · Ensomnia Labs · December 22, 2026 · v44 research
 
 [Shared Rust implementation](https://github.com/groovybits/framealign/blob/7d2dcd727c0362237d8109ee637dafb741f7d10f/regional/temporal_mix.rs) · [FFmpeg integration](https://github.com/groovybits/ffmpeg-phalign/blob/8abd4867129d5eb4dd49035faff7b292bb5a01d5/BRIDGE.md) · [Per-case evidence](v44.json) · [v43 baseline](REPEATS.md)
