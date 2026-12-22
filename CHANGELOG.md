@@ -4,6 +4,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 5 and frame-rate changes
+
+* [Five-project release](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.5) with [FrameAlign](https://github.com/groovybits/framealign/tree/b261b170b2db47cb1d34d7b62c27ce4df12a5386) and its [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/c01ac501faa3f85bde788491c482490a512263cd). The regional pass uses three timing anchors and a 3×3 grid on the neighboring pictures. It can exclude consistent dark side margins from the grid while keeping whole-picture and color checks.
+* [Native replay](https://github.com/groovybits/ffmpeg-phalign/blob/28118a8fb3584fe6400ef49eebe9a4f78ae50709/benchmark/experiments/beta5/RESULTS.md) returned the same pairs in both directions with no wrong or lost pairs. Coverage rose from 8,304 to 8,884 of 18,354 on 210 evaluation cases. The gain includes 398 rate and 182 field pairs. The number of empty cases stayed at 39.
+* [Transport checks](https://github.com/groovybits/ffmpeg-phalign/blob/28118a8fb3584fe6400ef49eebe9a4f78ae50709/benchmark/experiments/beta5/TRANSPORT.md), [edited VMAF inputs](https://github.com/groovybits/ffmpeg-phalign/blob/28118a8fb3584fe6400ef49eebe9a4f78ae50709/benchmark/experiments/beta5/EDITED_QUALITY.md) and [broadcast compatibility](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.5/tests/broadcast/BROADCAST.md) are separate controls. [VideoBench](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.5/RELEASE.md#what-to-try-in-the-player) plays and analyzes full local clips by default and supports a shorter interval from each start.
+
 ## December 22, 2026 · Beta 4 and the first matches in quiet clips
 
 * [Five-project release](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.4) with [FrameAlign](https://github.com/groovybits/framealign/tree/e87955ed70d0819f07a535cfd66a8c4d354370ef) and its [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/620dba1e631a4a4fcead2bc9ae59ed32ce0c5963). Short, regularly timed clips can use the changes before and after a picture to find a first match. A double-rate comparison also checks both neighboring pictures.
