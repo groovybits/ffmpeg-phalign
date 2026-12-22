@@ -1,0 +1,1570 @@
+{
+  "date": "2026-12-22",
+  "videobench": "c547641a537dad6eb210f21b3f7385951354df0b",
+  "scope": "One synthetic source pair, repeated by direction and engine. Separate from the native release benchmark.",
+  "native": {
+    "short": {
+      "B": {
+        "forward": {
+          "exact": 240,
+          "wrong": 0,
+          "missed": 0,
+          "output_pictures": 480,
+          "max_distance": 0
+        },
+        "reverse": {
+          "exact": 240,
+          "wrong": 0,
+          "missed": 0,
+          "output_pictures": 480,
+          "max_distance": 0
+        }
+      },
+      "cut": {
+        "forward": {
+          "exact": 228,
+          "wrong": 0,
+          "missed": 0,
+          "output_pictures": 456,
+          "max_distance": 2
+        },
+        "reverse": {
+          "exact": 228,
+          "wrong": 0,
+          "missed": 0,
+          "output_pictures": 456,
+          "max_distance": 2
+        }
+      },
+      "other": {
+        "forward": {
+          "exact": 0,
+          "wrong": 0,
+          "missed": 0,
+          "output_pictures": 0,
+          "max_distance": null
+        },
+        "reverse": {
+          "exact": 0,
+          "wrong": 0,
+          "missed": 0,
+          "output_pictures": 0,
+          "max_distance": null
+        }
+      }
+    },
+    "walk": {
+      "windows": [
+        {
+          "start": 0,
+          "lengths": [
+            768,
+            768
+          ],
+          "forward": {
+            "raw": 707,
+            "owned": 671
+          },
+          "reverse": {
+            "raw": 707,
+            "owned": 611
+          }
+        },
+        {
+          "start": 576,
+          "lengths": [
+            768,
+            768
+          ],
+          "forward": {
+            "raw": 708,
+            "owned": 576
+          },
+          "reverse": {
+            "raw": 708,
+            "owned": 576
+          }
+        },
+        {
+          "start": 1152,
+          "lengths": [
+            287,
+            347
+          ],
+          "forward": {
+            "raw": 287,
+            "owned": 191
+          },
+          "reverse": {
+            "raw": 287,
+            "owned": 251
+          }
+        }
+      ],
+      "forward": {
+        "correct": 1438,
+        "wrong": 0,
+        "missed": 0,
+        "uncertain": 0,
+        "max_distance": 1
+      },
+      "reverse": {
+        "correct": 1438,
+        "wrong": 0,
+        "missed": 0,
+        "uncertain": 0,
+        "max_distance": 1
+      },
+      "same_pairs_and_distances": true
+    }
+  },
+  "browsers": {
+    "firefox": {
+      "version": "153.0",
+      "controls": [
+        {
+          "kind": "fallback",
+          "phase": "plan",
+          "reason": "preview bytes",
+          "samples": 0,
+          "calls": 0,
+          "bytes": 36249,
+          "opened": 0,
+          "closed": 0
+        },
+        {
+          "kind": "fallback",
+          "phase": "decode",
+          "reason": "projection stopped",
+          "samples": 0,
+          "calls": 3,
+          "bytes": 181877,
+          "opened": 1,
+          "closed": 1
+        },
+        {
+          "kind": "aborted",
+          "calls": 3,
+          "bytes": 181877,
+          "opened": 2,
+          "closed": 2
+        }
+      ],
+      "sources": {
+        "A": {
+          "count": 240,
+          "first": 1080,
+          "last": 1349,
+          "width": 180,
+          "height": 320,
+          "preview": 55296000,
+          "compressed": 685735,
+          "maxOutstanding": 113127,
+          "indexBytes": 36249
+        },
+        "B": {
+          "count": 240,
+          "first": 1140,
+          "last": 1409,
+          "width": 180,
+          "height": 320,
+          "preview": 55296000,
+          "compressed": 685735,
+          "maxOutstanding": 113127,
+          "indexBytes": 37705
+        },
+        "cut": {
+          "count": 228,
+          "first": 0,
+          "last": 227,
+          "width": 180,
+          "height": 320,
+          "preview": 52531200,
+          "compressed": 532004,
+          "maxOutstanding": 104651,
+          "indexBytes": 3068
+        },
+        "other": {
+          "count": 240,
+          "first": 0,
+          "last": 239,
+          "width": 180,
+          "height": 320,
+          "preview": 55296000,
+          "compressed": 44614,
+          "maxOutstanding": 21867,
+          "indexBytes": 7261
+        }
+      },
+      "cases": [
+        {
+          "order": [
+            "A",
+            "B"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "B",
+            "A"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "cut"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "cut",
+            "A"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "other"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "other",
+            "A"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        }
+      ],
+      "challenges": [
+        {
+          "reverse": false,
+          "checks": [
+            {
+              "hole": "interior",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "interior",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "interior",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "tail",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            }
+          ]
+        },
+        {
+          "reverse": true,
+          "checks": [
+            {
+              "hole": "interior",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "interior",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "interior",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "tail",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            }
+          ]
+        }
+      ],
+      "peak": 24,
+      "full": [
+        {
+          "reverse": false,
+          "stats": [
+            {
+              "count": 1439,
+              "first": 0,
+              "last": 1438,
+              "width": 80,
+              "height": 144,
+              "preview": 66309120,
+              "compressed": 3643161,
+              "maxOutstanding": 188380,
+              "peak": 24,
+              "indexBytes": 36249
+            },
+            {
+              "count": 1499,
+              "first": 0,
+              "last": 1498,
+              "width": 79,
+              "height": 141,
+              "preview": 66789444,
+              "compressed": 3652576,
+              "maxOutstanding": 189400,
+              "peak": 24,
+              "indexBytes": 37705
+            }
+          ],
+          "count": 1438,
+          "holes": [
+            [
+              240,
+              267
+            ],
+            [
+              476,
+              503
+            ],
+            [
+              712,
+              739
+            ],
+            [
+              948,
+              975
+            ],
+            [
+              1184,
+              1211
+            ],
+            [
+              1420,
+              1438
+            ]
+          ],
+          "prior": 1279,
+          "priorCount": 1279,
+          "correct": 1438,
+          "wrong": 0,
+          "uncertain": 0,
+          "slow": 0,
+          "missed": 0,
+          "gained": 159,
+          "lost": 0,
+          "interiorOnly": 1419
+        },
+        {
+          "reverse": true,
+          "stats": [
+            {
+              "count": 1499,
+              "first": 0,
+              "last": 1498,
+              "width": 79,
+              "height": 141,
+              "preview": 66789444,
+              "compressed": 3652576,
+              "maxOutstanding": 189400,
+              "peak": 24,
+              "indexBytes": 37705
+            },
+            {
+              "count": 1439,
+              "first": 0,
+              "last": 1438,
+              "width": 80,
+              "height": 144,
+              "preview": 66309120,
+              "compressed": 3643161,
+              "maxOutstanding": 188380,
+              "peak": 24,
+              "indexBytes": 36249
+            }
+          ],
+          "count": 1438,
+          "holes": [
+            [
+              268,
+              295
+            ],
+            [
+              504,
+              531
+            ],
+            [
+              740,
+              767
+            ],
+            [
+              976,
+              1003
+            ],
+            [
+              1212,
+              1239
+            ],
+            [
+              1448,
+              1475
+            ]
+          ],
+          "prior": 1270,
+          "priorCount": 1270,
+          "correct": 1438,
+          "wrong": 0,
+          "uncertain": 0,
+          "slow": 0,
+          "missed": 0,
+          "gained": 168,
+          "lost": 0,
+          "interiorOnly": 1438
+        }
+      ],
+      "fallback": [
+        {
+          "trigger": "video tracks",
+          "pair": [
+            {
+              "ordinary": true,
+              "projected": 0,
+              "correct": 32,
+              "sha256": "5d3f3921f9488128b457735a53698aeae7c8bb9577ff96056dc72d37bd3197f4",
+              "warnings": 0
+            },
+            {
+              "ordinary": false,
+              "projected": 0,
+              "correct": 32,
+              "sha256": "5d3f3921f9488128b457735a53698aeae7c8bb9577ff96056dc72d37bd3197f4",
+              "warnings": 0
+            }
+          ],
+          "equal": true
+        },
+        {
+          "trigger": "test projection",
+          "pair": [
+            {
+              "ordinary": true,
+              "projected": 0,
+              "correct": 32,
+              "sha256": "5d3f3921f9488128b457735a53698aeae7c8bb9577ff96056dc72d37bd3197f4",
+              "warnings": 0
+            },
+            {
+              "ordinary": false,
+              "projected": 3,
+              "correct": 32,
+              "sha256": "5d3f3921f9488128b457735a53698aeae7c8bb9577ff96056dc72d37bd3197f4",
+              "warnings": 0
+            }
+          ],
+          "equal": true
+        }
+      ]
+    },
+    "webkit": {
+      "version": "26.5",
+      "controls": [
+        {
+          "kind": "fallback",
+          "phase": "plan",
+          "reason": "preview bytes",
+          "samples": 0,
+          "calls": 0,
+          "bytes": 36249,
+          "opened": 0,
+          "closed": 0
+        },
+        {
+          "kind": "fallback",
+          "phase": "decode",
+          "reason": "projection stopped",
+          "samples": 0,
+          "calls": 3,
+          "bytes": 178445,
+          "opened": 1,
+          "closed": 1
+        },
+        {
+          "kind": "aborted",
+          "calls": 3,
+          "bytes": 141612,
+          "opened": 2,
+          "closed": 2
+        }
+      ],
+      "sources": {
+        "A": {
+          "count": 240,
+          "first": 1080,
+          "last": 1349,
+          "width": 180,
+          "height": 320,
+          "preview": 55296000,
+          "compressed": 685735,
+          "maxOutstanding": 113127,
+          "indexBytes": 36249
+        },
+        "B": {
+          "count": 240,
+          "first": 1140,
+          "last": 1409,
+          "width": 180,
+          "height": 320,
+          "preview": 55296000,
+          "compressed": 685735,
+          "maxOutstanding": 113127,
+          "indexBytes": 37705
+        },
+        "cut": {
+          "count": 228,
+          "first": 0,
+          "last": 227,
+          "width": 180,
+          "height": 320,
+          "preview": 52531200,
+          "compressed": 532004,
+          "maxOutstanding": 104651,
+          "indexBytes": 3068
+        },
+        "other": {
+          "count": 240,
+          "first": 0,
+          "last": 239,
+          "width": 180,
+          "height": 320,
+          "preview": 55296000,
+          "compressed": 44614,
+          "maxOutstanding": 21867,
+          "indexBytes": 7261
+        }
+      },
+      "cases": [
+        {
+          "order": [
+            "A",
+            "B"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "B",
+            "A"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "cut"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "cut",
+            "A"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "other"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "other",
+            "A"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        }
+      ],
+      "challenges": [
+        {
+          "reverse": false,
+          "checks": [
+            {
+              "hole": "interior",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "interior",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "interior",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "tail",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            }
+          ]
+        },
+        {
+          "reverse": true,
+          "checks": [
+            {
+              "hole": "interior",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "interior",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "interior",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "tail",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            }
+          ]
+        }
+      ],
+      "peak": 24,
+      "full": [
+        {
+          "reverse": false,
+          "stats": [
+            {
+              "count": 1439,
+              "first": 0,
+              "last": 1438,
+              "width": 80,
+              "height": 144,
+              "preview": 66309120,
+              "compressed": 3643161,
+              "maxOutstanding": 188380,
+              "peak": 9,
+              "indexBytes": 36249
+            },
+            {
+              "count": 1499,
+              "first": 0,
+              "last": 1498,
+              "width": 79,
+              "height": 141,
+              "preview": 66789444,
+              "compressed": 3652576,
+              "maxOutstanding": 189400,
+              "peak": 9,
+              "indexBytes": 37705
+            }
+          ],
+          "count": 1438,
+          "holes": [
+            [
+              240,
+              267
+            ],
+            [
+              476,
+              503
+            ],
+            [
+              712,
+              739
+            ],
+            [
+              948,
+              975
+            ],
+            [
+              1184,
+              1211
+            ],
+            [
+              1420,
+              1438
+            ]
+          ],
+          "prior": 1279,
+          "priorCount": 1279,
+          "correct": 1438,
+          "wrong": 0,
+          "uncertain": 0,
+          "slow": 2,
+          "missed": 0,
+          "gained": 159,
+          "lost": 0,
+          "interiorOnly": 1419
+        },
+        {
+          "reverse": true,
+          "stats": [
+            {
+              "count": 1499,
+              "first": 0,
+              "last": 1498,
+              "width": 79,
+              "height": 141,
+              "preview": 66789444,
+              "compressed": 3652576,
+              "maxOutstanding": 189400,
+              "peak": 13,
+              "indexBytes": 37705
+            },
+            {
+              "count": 1439,
+              "first": 0,
+              "last": 1438,
+              "width": 80,
+              "height": 144,
+              "preview": 66309120,
+              "compressed": 3643161,
+              "maxOutstanding": 188380,
+              "peak": 14,
+              "indexBytes": 36249
+            }
+          ],
+          "count": 1438,
+          "holes": [
+            [
+              268,
+              295
+            ],
+            [
+              504,
+              531
+            ],
+            [
+              740,
+              767
+            ],
+            [
+              976,
+              1003
+            ],
+            [
+              1212,
+              1239
+            ],
+            [
+              1448,
+              1475
+            ]
+          ],
+          "prior": 1270,
+          "priorCount": 1270,
+          "correct": 1438,
+          "wrong": 0,
+          "uncertain": 0,
+          "slow": 2,
+          "missed": 0,
+          "gained": 168,
+          "lost": 0,
+          "interiorOnly": 1438
+        }
+      ],
+      "fallback": [
+        {
+          "trigger": "video tracks",
+          "pair": [
+            {
+              "ordinary": true,
+              "projected": 0,
+              "correct": 32,
+              "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+              "warnings": 32
+            },
+            {
+              "ordinary": false,
+              "projected": 0,
+              "correct": 32,
+              "sha256": "5d3f3921f9488128b457735a53698aeae7c8bb9577ff96056dc72d37bd3197f4",
+              "warnings": 0
+            }
+          ],
+          "equal": false
+        },
+        {
+          "trigger": "test projection",
+          "pair": [
+            {
+              "ordinary": true,
+              "projected": 0,
+              "correct": 32,
+              "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+              "warnings": 32
+            },
+            {
+              "ordinary": false,
+              "projected": 3,
+              "correct": 32,
+              "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+              "warnings": 32
+            }
+          ],
+          "equal": true
+        }
+      ]
+    },
+    "chromium": {
+      "version": "159.0.8154.113",
+      "controls": [
+        {
+          "kind": "fallback",
+          "phase": "plan",
+          "reason": "preview bytes",
+          "samples": 0,
+          "calls": 0,
+          "bytes": 36249,
+          "opened": 0,
+          "closed": 0
+        },
+        {
+          "kind": "fallback",
+          "phase": "decode",
+          "reason": "projection stopped",
+          "samples": 0,
+          "calls": 3,
+          "bytes": 131657,
+          "opened": 1,
+          "closed": 1
+        },
+        {
+          "kind": "aborted",
+          "calls": 3,
+          "bytes": 131657,
+          "opened": 2,
+          "closed": 2
+        }
+      ],
+      "sources": {
+        "A": {
+          "count": 240,
+          "first": 1080,
+          "last": 1349,
+          "width": 180,
+          "height": 320,
+          "preview": 55296000,
+          "compressed": 685735,
+          "maxOutstanding": 113127,
+          "indexBytes": 36249
+        },
+        "B": {
+          "count": 240,
+          "first": 1140,
+          "last": 1409,
+          "width": 180,
+          "height": 320,
+          "preview": 55296000,
+          "compressed": 685735,
+          "maxOutstanding": 113127,
+          "indexBytes": 37705
+        },
+        "cut": {
+          "count": 228,
+          "first": 0,
+          "last": 227,
+          "width": 180,
+          "height": 320,
+          "preview": 52531200,
+          "compressed": 532004,
+          "maxOutstanding": 104651,
+          "indexBytes": 3068
+        },
+        "other": {
+          "count": 240,
+          "first": 0,
+          "last": 239,
+          "width": 180,
+          "height": 320,
+          "preview": 55296000,
+          "compressed": 44614,
+          "maxOutstanding": 21867,
+          "indexBytes": 7261
+        }
+      },
+      "cases": [
+        {
+          "order": [
+            "A",
+            "B"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "B",
+            "A"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "cut"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "cut",
+            "A"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "other"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "other",
+            "A"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        }
+      ],
+      "challenges": [
+        {
+          "reverse": false,
+          "checks": [
+            {
+              "hole": "interior",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "interior",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "interior",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "tail",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            }
+          ]
+        },
+        {
+          "reverse": true,
+          "checks": [
+            {
+              "hole": "interior",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "interior",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "interior",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "same",
+              "calls": 2,
+              "gained": 10
+            },
+            {
+              "hole": "tail",
+              "kind": "hold",
+              "calls": 1,
+              "gained": 0
+            },
+            {
+              "hole": "tail",
+              "kind": "moved",
+              "calls": 1,
+              "gained": 0
+            }
+          ]
+        }
+      ],
+      "peak": 5,
+      "full": [
+        {
+          "reverse": false,
+          "stats": [
+            {
+              "count": 1439,
+              "first": 0,
+              "last": 1438,
+              "width": 80,
+              "height": 144,
+              "preview": 66309120,
+              "compressed": 3643161,
+              "maxOutstanding": 188380,
+              "peak": 6,
+              "indexBytes": 36249
+            },
+            {
+              "count": 1499,
+              "first": 0,
+              "last": 1498,
+              "width": 79,
+              "height": 141,
+              "preview": 66789444,
+              "compressed": 3652576,
+              "maxOutstanding": 189400,
+              "peak": 5,
+              "indexBytes": 37705
+            }
+          ],
+          "count": 1438,
+          "holes": [
+            [
+              240,
+              267
+            ],
+            [
+              476,
+              503
+            ],
+            [
+              712,
+              739
+            ],
+            [
+              948,
+              975
+            ],
+            [
+              1184,
+              1211
+            ],
+            [
+              1420,
+              1438
+            ]
+          ],
+          "prior": 1279,
+          "priorCount": 1279,
+          "correct": 1438,
+          "wrong": 0,
+          "uncertain": 0,
+          "slow": 0,
+          "missed": 0,
+          "gained": 159,
+          "lost": 0,
+          "interiorOnly": 1419
+        },
+        {
+          "reverse": true,
+          "stats": [
+            {
+              "count": 1499,
+              "first": 0,
+              "last": 1498,
+              "width": 79,
+              "height": 141,
+              "preview": 66789444,
+              "compressed": 3652576,
+              "maxOutstanding": 189400,
+              "peak": 6,
+              "indexBytes": 37705
+            },
+            {
+              "count": 1439,
+              "first": 0,
+              "last": 1438,
+              "width": 80,
+              "height": 144,
+              "preview": 66309120,
+              "compressed": 3643161,
+              "maxOutstanding": 188380,
+              "peak": 5,
+              "indexBytes": 36249
+            }
+          ],
+          "count": 1438,
+          "holes": [
+            [
+              268,
+              295
+            ],
+            [
+              504,
+              531
+            ],
+            [
+              740,
+              767
+            ],
+            [
+              976,
+              1003
+            ],
+            [
+              1212,
+              1239
+            ],
+            [
+              1448,
+              1475
+            ]
+          ],
+          "prior": 1270,
+          "priorCount": 1270,
+          "correct": 1438,
+          "wrong": 0,
+          "uncertain": 0,
+          "slow": 0,
+          "missed": 0,
+          "gained": 168,
+          "lost": 0,
+          "interiorOnly": 1438
+        }
+      ],
+      "fallback": [
+        {
+          "trigger": "video tracks",
+          "pair": [
+            {
+              "ordinary": true,
+              "projected": 0,
+              "correct": 32,
+              "sha256": "5d3f3921f9488128b457735a53698aeae7c8bb9577ff96056dc72d37bd3197f4",
+              "warnings": 0
+            },
+            {
+              "ordinary": false,
+              "projected": 0,
+              "correct": 32,
+              "sha256": "5d3f3921f9488128b457735a53698aeae7c8bb9577ff96056dc72d37bd3197f4",
+              "warnings": 0
+            }
+          ],
+          "equal": true
+        },
+        {
+          "trigger": "test projection",
+          "pair": [
+            {
+              "ordinary": true,
+              "projected": 0,
+              "correct": 32,
+              "sha256": "5d3f3921f9488128b457735a53698aeae7c8bb9577ff96056dc72d37bd3197f4",
+              "warnings": 0
+            },
+            {
+              "ordinary": false,
+              "projected": 3,
+              "correct": 32,
+              "sha256": "5d3f3921f9488128b457735a53698aeae7c8bb9577ff96056dc72d37bd3197f4",
+              "warnings": 0
+            }
+          ],
+          "equal": true
+        }
+      ]
+    }
+  },
+  "webkitReplay": {
+    "immediate-retry": [
+      {
+        "trigger": "video tracks",
+        "pair": [
+          {
+            "ordinary": true,
+            "projected": 0,
+            "passes": [
+              {
+                "rate": 0.5,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              },
+              {
+                "rate": 0.25,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              }
+            ],
+            "correct": 32,
+            "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+            "warnings": 32
+          },
+          {
+            "ordinary": false,
+            "projected": 0,
+            "passes": [
+              {
+                "rate": 0.5,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              },
+              {
+                "rate": 0.25,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              }
+            ],
+            "correct": 32,
+            "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+            "warnings": 32
+          }
+        ],
+        "equal": true
+      },
+      {
+        "trigger": "test projection",
+        "pair": [
+          {
+            "ordinary": true,
+            "projected": 0,
+            "passes": [
+              {
+                "rate": 0.5,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              },
+              {
+                "rate": 0.25,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              }
+            ],
+            "correct": 32,
+            "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+            "warnings": 32
+          },
+          {
+            "ordinary": false,
+            "projected": 3,
+            "passes": [
+              {
+                "rate": 0.5,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              },
+              {
+                "rate": 0.25,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              }
+            ],
+            "correct": 32,
+            "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+            "warnings": 32
+          }
+        ],
+        "equal": true
+      }
+    ],
+    "fallback": [
+      {
+        "trigger": "video tracks",
+        "pair": [
+          {
+            "ordinary": true,
+            "projected": 0,
+            "passes": [
+              {
+                "rate": 0.5,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              },
+              {
+                "rate": 0.25,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              }
+            ],
+            "correct": 32,
+            "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+            "warnings": 32
+          },
+          {
+            "ordinary": false,
+            "projected": 0,
+            "passes": [
+              {
+                "rate": 0.5,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              },
+              {
+                "rate": 0.25,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              }
+            ],
+            "correct": 32,
+            "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+            "warnings": 32
+          }
+        ],
+        "equal": true
+      },
+      {
+        "trigger": "test projection",
+        "pair": [
+          {
+            "ordinary": true,
+            "projected": 0,
+            "passes": [
+              {
+                "rate": 0.5,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              },
+              {
+                "rate": 0.25,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              }
+            ],
+            "correct": 32,
+            "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+            "warnings": 32
+          },
+          {
+            "ordinary": false,
+            "projected": 3,
+            "passes": [
+              {
+                "rate": 0.5,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              },
+              {
+                "rate": 0.25,
+                "retained": 32,
+                "skipped": true,
+                "total": 33,
+                "drops": 0,
+                "lastPresented": 32,
+                "callbackMisses": 0,
+                "interrupted": 0
+              }
+            ],
+            "correct": 32,
+            "sha256": "9be3eb86265ef04ea7a7499b50b80995538269e6c88a8bc0a8ebf842cd3e7b19",
+            "warnings": 32
+          }
+        ],
+        "equal": true
+      }
+    ]
+  }
+}

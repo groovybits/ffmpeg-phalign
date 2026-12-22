@@ -2,7 +2,7 @@
 
 Christi Kennedy · Ensomnia Labs · Beta 7 research · December 22, 2026
 
-[Recorded measurements](results.json) · [Fixture generator and checks](prove.cjs) · [Browser experiment](clock.mjs) · [Native check](native.py) · [Fixed Beta 6 score](../beta6/RESULTS.md)
+[Bounded capture and window recovery](BOUNDED.md) · [Recorded measurements](results.json) · [Fixture generator and checks](prove.cjs) · [Browser experiment](clock.mjs) · [Native check](native.py) · [Fixed Beta 6 score](../beta6/RESULTS.md)
 
 A browser can miss a presentation callback even when the underlying file has all its pictures. The [earlier test](https://github.com/groovybits/videobench/blob/63cbc51acb0fc2c536d80d21f352cc7addcd2e2f/tests/ui/CAPTURE.md) used FFprobe to supply packet coordinates to WebCodecs. This experiment reads the indexed MOV or MP4 directly in the browser. FFprobe independently checks the resulting table after the browser has decoded the pictures. No server decodes a file, and the browser gets no packet coordinates from the test driver.
 
