@@ -1,5 +1,7 @@
 # Beta 3 · Testing exact matches before scoring
 
+[Current release benchmark · 386 fixed comparisons](FIELDS.md) · Field timing, Beta 2 comparison, remaining coverage and replay commands. Earlier benchmark reports retain their original scope.
+
 [v50 · Two more blends excluded and a controlled check of missed clean neighbors](SIDES.md)
 
 [v49 · Three moving tiles reveal two blends and changing one frame affects 13 decisions](DISTRIBUTED.md)
