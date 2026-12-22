@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 3 field timing and a fixed release benchmark
+
+* The [research core](https://github.com/groovybits/framealign/tree/0b1519f9fc97eedb14cd4bac8c81d3243d07b4e0) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/fcd59b7d6599cf40d7d6af10ae3c49403ee8106f) now withhold isolated matches when alternating motion indicates reversed field timing. The [fixed 386 comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/4efca74b711cc45130741242e21c7509095ba0a7/benchmark/experiments/beta3/FIELDS.md#fixed-benchmark) kept all 16,099 correct v50 pairs and removed all 18 wrong development timestamps. Coverage stayed flat this round.
+* Against Beta 2 on the same evaluation frames, coverage rose from 41.17% to 43.23% with 378 more correct pairs and none lost. [Separate controls](https://github.com/groovybits/ffmpeg-phalign/blob/4efca74b711cc45130741242e21c7509095ba0a7/benchmark/experiments/beta3/FIELDS.md#additional-controls) caught six further timing errors. Four earlier ticker errors remain outside the fixed set. [Reproduce the measurements](https://github.com/groovybits/ffmpeg-phalign/blob/4efca74b711cc45130741242e21c7509095ba0a7/benchmark/experiments/beta3/FIELDS.md#reproduction). Beta 2 remains the published suite.
+
 ## December 22, 2026 · Beta 3 checking each neighbor separately
 
 * The [v50 research CLI](https://github.com/groovybits/framealign/tree/7b6207230ad2f6dbba203319c4c1b9da3780db54) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/913502fd7bfbdaa9c6b26c3ce926b6ca149d1ac2) test whether a suspected blend still shows up when each neighbor’s contribution is removed separately. The released suite remains Beta 2.
