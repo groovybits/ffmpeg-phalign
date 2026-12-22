@@ -1,5 +1,7 @@
 # Beta 3 · Small areas of motion and distant changes in a match
 
+[v50 · Two more blends excluded and a controlled check of missed clean neighbors](SIDES.md)
+
 Christi Kennedy · Ensomnia Labs · December 22, 2026 · v49 research
 
 [Shared Rust core](https://github.com/groovybits/framealign/blob/9d56113c364a1c575b76cca98df92100c98666da/regional/temporal_mix.rs) · [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/blob/1f0607d084d40e1ef8a4e540ddf0f5fc8c01e367/BRIDGE.md) · [v48 baseline](RISING.md) · [Test setup](README.md#reproduce)
