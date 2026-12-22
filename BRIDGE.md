@@ -1,5 +1,9 @@
 # A Rust matcher inside an FFmpeg graph
 
+## Fetching the FFmpeg source
+
+Both build scripts check the expected SHA-256 before extracting. Set `FFMPEG_ARCHIVE` to a local FFmpeg 9.0.1 tar.xz to skip the download. Otherwise curl allows 15 seconds to connect and 180 seconds per attempt. A transfer below 1 KiB/s for 30 seconds times out. Curl can retry transient failures twice while the retry window is open. A checksum mismatch stops the build.
+
 ## Regional recovery · research preview
 
 Build this branch against the [tested bridge.17 Rust revision](https://github.com/groovybits/framealign/tree/26c4d359c6f228cec0539eafc472d73630e3e8db). Neither the older native `phalign` filter nor ordinary filter calls turn this on. Use completed, bounded files. The CLI and the adapter call the same Rust picture search. Start with the picture-only pass and add guidance only if you have suitable audio or a verified common clock.

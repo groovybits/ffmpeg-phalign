@@ -8,16 +8,21 @@ here=$(CDPATH='' cd "$(dirname "$0")" && pwd)
 build=$(mktemp -d "$here/build.XXXXXXXX")
 archive=${FFMPEG_ARCHIVE:-"$build/ffmpeg-9.0.1.tar.xz"}
 if [ -z "${FFMPEG_ARCHIVE:-}" ]; then
-    curl -fLSs https://ffmpeg.org/releases/ffmpeg-9.0.1.tar.xz -o "$archive"
+    echo 'Downloading FFmpeg 9.0.1 source' >&2
+    curl -fLSs --proto '=https' --connect-timeout 15 --max-time 180 \
+        --speed-limit 1024 --speed-time 30 --retry 2 --retry-max-time 240 \
+        https://ffmpeg.org/releases/ffmpeg-9.0.1.tar.xz -o "$archive"
 fi
 if command -v shasum >/dev/null; then
     actual=$(shasum -a 256 < "$archive")
 else
     actual=$(sha256sum < "$archive")
 fi
-test "${actual%% *}" = cf38e0e28c7e5605942c4a77755349b0145804a397af37eb1fb4c77cb237f635 || exit 1
+test "${actual%% *}" = cf38e0e28c7e5605942c4a77755349b0145804a397af37eb1fb4c77cb237f635 || { echo 'FFmpeg source checksum mismatch' >&2; exit 1; }
+echo 'Verified FFmpeg 9.0.1 source, extracting' >&2
 tar -xf "$archive" -C "$build"
 cd "$build/ffmpeg-9.0.1"
+echo 'Compiling the FrameAlign Rust library' >&2
 rustc --edition=2021 --crate-type staticlib -O "$core/bridge.rs" -o libframealign.a
 patch -p1 < "$here/bridge.patch"
 cp "$here/vf_phalign.c" "$here/vf_framealign.c" libavfilter/
