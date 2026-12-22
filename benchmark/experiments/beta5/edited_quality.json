@@ -1,0 +1,276 @@
+[
+  {
+    "name": "clean",
+    "slots": 60,
+    "scores": 48,
+    "withheld_copies": [
+      2,
+      7,
+      12,
+      17,
+      22,
+      27,
+      32,
+      37,
+      42,
+      47,
+      52,
+      57
+    ],
+    "withheld_generated": [],
+    "boundary_pairs": [],
+    "max_abs_vmaf_error": {
+      "baseline/file/forward": 0.0,
+      "baseline/file/reverse": 0.0,
+      "baseline/regional/forward": 0.0,
+      "baseline/regional/reverse": 0.0,
+      "trial/file/forward": 0.0,
+      "trial/file/reverse": 0.0,
+      "trial/regional/forward": 0.0,
+      "trial/regional/reverse": 0.0
+    }
+  },
+  {
+    "name": "cut",
+    "slots": 55,
+    "scores": 44,
+    "withheld_copies": [
+      2,
+      7,
+      12,
+      17,
+      22,
+      27,
+      32,
+      37,
+      42,
+      47,
+      52
+    ],
+    "withheld_generated": [],
+    "boundary_pairs": [
+      [
+        19,
+        24
+      ],
+      [
+        24,
+        25
+      ]
+    ],
+    "max_abs_vmaf_error": {
+      "baseline/file/forward": 0.0,
+      "baseline/file/reverse": 0.0,
+      "baseline/regional/forward": 0.0,
+      "baseline/regional/reverse": 0.0,
+      "trial/file/forward": 0.0,
+      "trial/file/reverse": 0.0,
+      "trial/regional/forward": 0.0,
+      "trial/regional/reverse": 0.0
+    }
+  },
+  {
+    "name": "alternate",
+    "slots": 60,
+    "scores": 48,
+    "withheld_copies": [
+      3,
+      8,
+      13,
+      18,
+      23,
+      28,
+      33,
+      38,
+      43,
+      48,
+      53,
+      58
+    ],
+    "withheld_generated": [],
+    "boundary_pairs": [],
+    "max_abs_vmaf_error": {
+      "baseline/file/forward": 0.0,
+      "baseline/file/reverse": 0.0,
+      "baseline/regional/forward": 0.0,
+      "baseline/regional/reverse": 0.0,
+      "trial/file/forward": 0.0,
+      "trial/file/reverse": 0.0,
+      "trial/regional/forward": 0.0,
+      "trial/regional/reverse": 0.0
+    }
+  },
+  {
+    "name": "phase_change",
+    "slots": 60,
+    "scores": 48,
+    "withheld_copies": [
+      2,
+      7,
+      12,
+      17,
+      22,
+      27,
+      33,
+      38,
+      43,
+      48,
+      53,
+      58
+    ],
+    "withheld_generated": [],
+    "boundary_pairs": [
+      [
+        23,
+        29
+      ],
+      [
+        24,
+        30
+      ]
+    ],
+    "max_abs_vmaf_error": {
+      "baseline/file/forward": 0.0,
+      "baseline/file/reverse": 0.0,
+      "baseline/regional/forward": 0.0,
+      "baseline/regional/reverse": 0.0,
+      "trial/file/forward": 0.0,
+      "trial/file/reverse": 0.0,
+      "trial/regional/forward": 0.0,
+      "trial/regional/reverse": 0.0
+    }
+  },
+  {
+    "name": "insert",
+    "slots": 65,
+    "scores": 48,
+    "withheld_copies": [
+      2,
+      7,
+      12,
+      17,
+      22,
+      27,
+      37,
+      42,
+      47,
+      52,
+      57,
+      62
+    ],
+    "withheld_generated": [
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "boundary_pairs": [
+      [
+        23,
+        29
+      ],
+      [
+        24,
+        35
+      ]
+    ],
+    "max_abs_vmaf_error": {
+      "baseline/file/forward": 0.0,
+      "baseline/file/reverse": 0.0,
+      "baseline/regional/forward": 0.0,
+      "baseline/regional/reverse": 0.0,
+      "trial/file/forward": 0.0,
+      "trial/file/reverse": 0.0,
+      "trial/regional/forward": 0.0,
+      "trial/regional/reverse": 0.0
+    }
+  },
+  {
+    "name": "cut_phase_insert",
+    "slots": 60,
+    "scores": 44,
+    "withheld_copies": [
+      2,
+      7,
+      12,
+      17,
+      22,
+      33,
+      38,
+      43,
+      48,
+      53,
+      58
+    ],
+    "withheld_generated": [
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "boundary_pairs": [
+      [
+        19,
+        24
+      ],
+      [
+        24,
+        30
+      ]
+    ],
+    "max_abs_vmaf_error": {
+      "baseline/file/forward": 0.0,
+      "baseline/file/reverse": 0.0,
+      "baseline/regional/forward": 0.0,
+      "baseline/regional/reverse": 0.0,
+      "trial/file/forward": 0.0,
+      "trial/file/reverse": 0.0,
+      "trial/regional/forward": 0.0,
+      "trial/regional/reverse": 0.0
+    }
+  },
+  {
+    "name": "synthetic_48",
+    "slots": 61,
+    "scores": 48,
+    "withheld_copies": [
+      2,
+      7,
+      12,
+      17,
+      22,
+      27,
+      33,
+      38,
+      43,
+      48,
+      53,
+      58
+    ],
+    "withheld_generated": [
+      30
+    ],
+    "boundary_pairs": [
+      [
+        23,
+        29
+      ],
+      [
+        24,
+        31
+      ]
+    ],
+    "max_abs_vmaf_error": {
+      "baseline/file/forward": 0.0,
+      "baseline/file/reverse": 0.0,
+      "baseline/regional/forward": 0.0,
+      "baseline/regional/reverse": 0.0,
+      "trial/file/forward": 0.0,
+      "trial/file/reverse": 0.0,
+      "trial/regional/forward": 0.0,
+      "trial/regional/reverse": 0.0
+    }
+  }
+]

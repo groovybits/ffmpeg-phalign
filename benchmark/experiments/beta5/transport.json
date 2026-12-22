@@ -1,0 +1,154 @@
+[
+  {
+    "name": "lost_segment_1",
+    "eligible": 45,
+    "prior": 36,
+    "current": 40,
+    "gained": [
+      [
+        8,
+        4
+      ],
+      [
+        68,
+        19
+      ],
+      [
+        110,
+        40
+      ],
+      [
+        112,
+        41
+      ]
+    ],
+    "lost": [],
+    "wrong": [],
+    "before": {
+      "eligible": 15,
+      "prior": 11,
+      "current": 12
+    },
+    "after": {
+      "eligible": 30,
+      "prior": 25,
+      "current": 28
+    }
+  },
+  {
+    "name": "lost_segment_2",
+    "eligible": 45,
+    "prior": 36,
+    "current": 40,
+    "gained": [
+      [
+        8,
+        4
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        110,
+        40
+      ],
+      [
+        112,
+        41
+      ]
+    ],
+    "lost": [],
+    "wrong": [],
+    "before": {
+      "eligible": 30,
+      "prior": 25,
+      "current": 27
+    },
+    "after": {
+      "eligible": 15,
+      "prior": 11,
+      "current": 13
+    }
+  },
+  {
+    "name": "jump",
+    "eligible": 60,
+    "prior": 50,
+    "current": 55,
+    "gained": [
+      [
+        8,
+        4
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        68,
+        34
+      ],
+      [
+        110,
+        55
+      ],
+      [
+        112,
+        56
+      ]
+    ],
+    "lost": [],
+    "wrong": [],
+    "before": {
+      "eligible": 30,
+      "prior": 25,
+      "current": 27
+    },
+    "after": {
+      "eligible": 30,
+      "prior": 25,
+      "current": 28
+    }
+  },
+  {
+    "name": "reset",
+    "eligible": 60,
+    "prior": 50,
+    "current": 55,
+    "gained": [
+      [
+        8,
+        4
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        68,
+        34
+      ],
+      [
+        110,
+        55
+      ],
+      [
+        112,
+        56
+      ]
+    ],
+    "lost": [],
+    "wrong": [],
+    "before": {
+      "eligible": 30,
+      "prior": 25,
+      "current": 27
+    },
+    "after": {
+      "eligible": 30,
+      "prior": 25,
+      "current": 28
+    }
+  }
+]
