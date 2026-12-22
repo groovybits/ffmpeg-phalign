@@ -4,6 +4,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 3 moving regions and encoder prediction
+
+* The [research CLI](https://github.com/groovybits/framealign/tree/8c1d0d9d139ffd75bd8d48ee2f9e8c681d6cbf37) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/8974424e8b4e53ef5d4ece0bf34249e2715a6a88) check recurring differences in moving regions and compare temporal smoothing to fine detail. Regional recovery remains opt-in. Beta 2 remains the published suite.
+* [Two full 397-case replays](https://github.com/groovybits/ffmpeg-phalign/blob/34898a9965a878dee8a6db72da53b9bfbc4761d9/benchmark/experiments/beta3/TILES.md) kept all 16,882 previously correct pairs. Five additional exclusions on Portrait Active brought the total to 39 of 83 evaluation blends. Precision reached 99.47% at 43.88% coverage. There are 44 accepted evaluation blends left.
+* [36 additional AVC comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/34898a9965a878dee8a6db72da53b9bfbc4761d9/benchmark/experiments/beta3/CURVATURE.md) exposed 96 clean matches lost to blend screening. The v46 correction restored 78 without admitting a new blend or losing a v45 match. Eighteen clean pairs remain withheld on a later Mobile encode. The separate 1% Crew test also remains open.
+
 ## December 22, 2026 · Beta 3 recurring blends
 
 * The [research CLI](https://github.com/groovybits/framealign/tree/7d2dcd727c0362237d8109ee637dafb741f7d10f) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/8abd4867129d5eb4dd49035faff7b292bb5a01d5) now require evidence from the center itself as well as both neighboring frames. A recurring pattern can skip a clean picture without excluding it. Regional recovery remains opt-in.
