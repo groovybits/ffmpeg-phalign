@@ -91,3 +91,15 @@ VIDEOBENCH_WEBKIT=1 node bounded-proof.cjs "$BENCH" --immediate-retry
 ```
 
 Each run generates its own synthetic files. Packet counts in flight, exact byte sizes, browser scheduling and raw frame counters can vary. The fallback commands print their measurements before failing on unequal exports. The optional immediate retry changes only the start of an existing quarter-speed retry. The same acceptance rules apply.
+
+## Discard callbacks from an abandoned decoder
+
+On December 22 the fourth Firefox retry run recorded **40 projected, 7 discarded, 32 committed** after one intentionally shortened packet. All 40 delivered frames were released. All 32 retained picture IDs and timestamps were right. The retry had still touched the drawing surface once more than allowed. We kept the strict requirement that projected minus discarded must equal the 32 expected pictures. The observation alone does not identify the order of native callbacks.
+
+The [lifecycle test](late-output.test.mjs) reproduces two possible orderings. The first attempt loses a packet while an earlier output is pending. That output arrives either inside close or after a fresh decode begins. The prior implementation called the projection function in both cases. Now each attempt becomes inactive before closing the decoder. A late output still closes its VideoFrame exactly once and cannot draw or add a sample. The fresh attempt must project all three simulated pictures in order.
+
+```sh
+node --test late-output.test.mjs budget-test.mjs bridge-test.mjs
+```
+
+Both injected schedules failed before the change and passed afterward. This is a change to the isolated reader. The shared Rust engine, accepted-pair policy and historical capture results are unchanged. The older published experiments used the previous reader hash recorded with their results.

@@ -223,6 +223,7 @@ export async function decodeWindow(file, track, start, end, project, signal) {
     const last=wanted.at(-1);
     const order=wanted.map(i=>rows[i].us).sort((a,b)=>a-b);
     const result=[];
+    let active=true;
     let issued=0,closed=0,peak=0,bytes=0,failed,notify;
     const wake=()=>notify?.();
     const stop=err=>{failed??=err;wake();};
@@ -231,6 +232,9 @@ export async function decodeWindow(file, track, start, end, project, signal) {
         error:stop,
         output(frame) {
             try {
+                // A queued output can arrive while closing a failed attempt
+                // or during a fresh one. Release it without touching the canvas.
+                if(!active) return;
                 const us=frame.timestamp;
                 if(failed || us<start || us>=end) return;
                 requireValue(order[result.length]===us,'unexpected presentation');
@@ -264,6 +268,7 @@ export async function decodeWindow(file, track, start, end, project, signal) {
         requireValue(result.length===order.length && closed===issued,'incomplete decode');
         return {result,first,last,issued,closed,peak,bytes};
     } finally {
+        active=false;
         clearTimeout(timer);
         signal?.removeEventListener('abort',abort);
         if(decoder.state!=='closed') decoder.close();

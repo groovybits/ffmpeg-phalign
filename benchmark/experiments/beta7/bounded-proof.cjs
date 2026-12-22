@@ -18,7 +18,7 @@ const digest=(file,hash)=>{
 };
 const generator=join(ui,'phone-fixtures.sh');
 digest(generator,'f9d855d9a6888f8bcdb0fcd63e4ca2ae3e5cebf3b7a9ea7885e10e8ccfb742be');
-digest(join(__dirname,'clock.mjs'),'9fa2e10c3cfc2f6f771ce5f7327abbfdf3ca028cfcb16e7c293b15e99af8f052');
+digest(join(__dirname,'clock.mjs'),'ba4de5b727c08238d760d7181a42ea60a5f7d182edfa1c57ccacdaf676ec125c');
 let js=digest(join(bench,'lab/videobench/bench.js'),
     'd02cb44773c8181bf151901f507ad64ebff298dd95b53d380cea2a1ec9e93acc').toString();
 function once(a,b) {
