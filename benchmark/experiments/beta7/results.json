@@ -1,0 +1,724 @@
+{
+  "ffmpeg": "9.0.1",
+  "wasm": "b938323401887b262203a7873c5b95426d20e5434db830d8a1988fdc98535271",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.113",
+      "clips": [
+        {
+          "name": "full.mov",
+          "packets": 720,
+          "indexBytes": 9116,
+          "windows": [
+            {
+              "start": 0,
+              "end": 60000000,
+              "first": 0,
+              "last": 719,
+              "issued": 720,
+              "closed": 720,
+              "peak": 24,
+              "bytes": 2281497,
+              "count": 720
+            },
+            {
+              "start": 0,
+              "end": 4000000,
+              "first": 0,
+              "last": 119,
+              "issued": 120,
+              "closed": 120,
+              "peak": 20,
+              "bytes": 377211,
+              "count": 120
+            },
+            {
+              "start": 8500000,
+              "end": 11000000,
+              "first": 240,
+              "last": 329,
+              "issued": 90,
+              "closed": 90,
+              "peak": 16,
+              "bytes": 283496,
+              "count": 75
+            }
+          ]
+        },
+        {
+          "name": "rate.mp4",
+          "packets": 720,
+          "indexBytes": 20433,
+          "windows": [
+            {
+              "start": 0,
+              "end": 60000000,
+              "first": 0,
+              "last": 719,
+              "issued": 720,
+              "closed": 720,
+              "peak": 16,
+              "bytes": 1673420,
+              "count": 720
+            },
+            {
+              "start": 0,
+              "end": 4000000,
+              "first": 0,
+              "last": 239,
+              "issued": 240,
+              "closed": 240,
+              "peak": 13,
+              "bytes": 555660,
+              "count": 240
+            },
+            {
+              "start": 8500000,
+              "end": 11000000,
+              "first": 480,
+              "last": 659,
+              "issued": 180,
+              "closed": 180,
+              "peak": 18,
+              "bytes": 412101,
+              "count": 150
+            }
+          ]
+        },
+        {
+          "name": "variable.mp4",
+          "packets": 240,
+          "indexBytes": 10146,
+          "windows": [
+            {
+              "start": 0,
+              "end": 60000000,
+              "first": 0,
+              "last": 239,
+              "issued": 240,
+              "closed": 240,
+              "peak": 13,
+              "bytes": 910083,
+              "count": 240
+            },
+            {
+              "start": 0,
+              "end": 4000000,
+              "first": 0,
+              "last": 84,
+              "issued": 85,
+              "closed": 85,
+              "peak": 15,
+              "bytes": 324405,
+              "count": 83
+            },
+            {
+              "start": 8500000,
+              "end": 11000000,
+              "first": 120,
+              "last": 226,
+              "issued": 107,
+              "closed": 107,
+              "peak": 21,
+              "bytes": 404945,
+              "count": 52
+            }
+          ]
+        },
+        {
+          "name": "turn90.mp4",
+          "packets": 60,
+          "indexBytes": 1593,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 59,
+              "issued": 60,
+              "closed": 60,
+              "peak": 12,
+              "bytes": 181826,
+              "count": 60
+            }
+          ]
+        },
+        {
+          "name": "turn180.mp4",
+          "packets": 60,
+          "indexBytes": 1593,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 59,
+              "issued": 60,
+              "closed": 60,
+              "peak": 14,
+              "bytes": 181826,
+              "count": 60
+            }
+          ]
+        },
+        {
+          "name": "turn270.mp4",
+          "packets": 60,
+          "indexBytes": 1593,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 59,
+              "issued": 60,
+              "closed": 60,
+              "peak": 15,
+              "bytes": 181826,
+              "count": 60
+            }
+          ]
+        },
+        {
+          "name": "a.mp4",
+          "packets": 48,
+          "indexBytes": 2852,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 47,
+              "issued": 48,
+              "closed": 48,
+              "peak": 13,
+              "bytes": 344226,
+              "count": 48
+            }
+          ]
+        },
+        {
+          "name": "b.mp4",
+          "packets": 47,
+          "indexBytes": 2816,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 46,
+              "issued": 47,
+              "closed": 47,
+              "peak": 13,
+              "bytes": 202558,
+              "count": 47
+            }
+          ]
+        }
+      ],
+      "edit": {
+        "forward": 47,
+        "reverse": 47,
+        "wrong": 0,
+        "missing": 0
+      },
+      "controls": {
+        "invalid": [
+          "fragment",
+          "display transform",
+          "edit list",
+          "short box",
+          "box bounds"
+        ],
+        "cancelled": true,
+        "count": 3,
+        "retry": 75
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "clips": [
+        {
+          "name": "full.mov",
+          "packets": 720,
+          "indexBytes": 9116,
+          "windows": [
+            {
+              "start": 0,
+              "end": 60000000,
+              "first": 0,
+              "last": 719,
+              "issued": 720,
+              "closed": 720,
+              "peak": 24,
+              "bytes": 2281497,
+              "count": 720
+            },
+            {
+              "start": 0,
+              "end": 4000000,
+              "first": 0,
+              "last": 119,
+              "issued": 120,
+              "closed": 120,
+              "peak": 15,
+              "bytes": 377211,
+              "count": 120
+            },
+            {
+              "start": 8500000,
+              "end": 11000000,
+              "first": 240,
+              "last": 329,
+              "issued": 90,
+              "closed": 90,
+              "peak": 21,
+              "bytes": 283496,
+              "count": 75
+            }
+          ]
+        },
+        {
+          "name": "rate.mp4",
+          "packets": 720,
+          "indexBytes": 20433,
+          "windows": [
+            {
+              "start": 0,
+              "end": 60000000,
+              "first": 0,
+              "last": 719,
+              "issued": 720,
+              "closed": 720,
+              "peak": 19,
+              "bytes": 1673420,
+              "count": 720
+            },
+            {
+              "start": 0,
+              "end": 4000000,
+              "first": 0,
+              "last": 239,
+              "issued": 240,
+              "closed": 240,
+              "peak": 15,
+              "bytes": 555660,
+              "count": 240
+            },
+            {
+              "start": 8500000,
+              "end": 11000000,
+              "first": 480,
+              "last": 659,
+              "issued": 180,
+              "closed": 180,
+              "peak": 24,
+              "bytes": 412101,
+              "count": 150
+            }
+          ]
+        },
+        {
+          "name": "variable.mp4",
+          "packets": 240,
+          "indexBytes": 10146,
+          "windows": [
+            {
+              "start": 0,
+              "end": 60000000,
+              "first": 0,
+              "last": 239,
+              "issued": 240,
+              "closed": 240,
+              "peak": 16,
+              "bytes": 910083,
+              "count": 240
+            },
+            {
+              "start": 0,
+              "end": 4000000,
+              "first": 0,
+              "last": 84,
+              "issued": 85,
+              "closed": 85,
+              "peak": 18,
+              "bytes": 324405,
+              "count": 83
+            },
+            {
+              "start": 8500000,
+              "end": 11000000,
+              "first": 120,
+              "last": 226,
+              "issued": 107,
+              "closed": 107,
+              "peak": 24,
+              "bytes": 404945,
+              "count": 52
+            }
+          ]
+        },
+        {
+          "name": "turn90.mp4",
+          "packets": 60,
+          "indexBytes": 1593,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 59,
+              "issued": 60,
+              "closed": 60,
+              "peak": 16,
+              "bytes": 181826,
+              "count": 60
+            }
+          ]
+        },
+        {
+          "name": "turn180.mp4",
+          "packets": 60,
+          "indexBytes": 1593,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 59,
+              "issued": 60,
+              "closed": 60,
+              "peak": 13,
+              "bytes": 181826,
+              "count": 60
+            }
+          ]
+        },
+        {
+          "name": "turn270.mp4",
+          "packets": 60,
+          "indexBytes": 1593,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 59,
+              "issued": 60,
+              "closed": 60,
+              "peak": 11,
+              "bytes": 181826,
+              "count": 60
+            }
+          ]
+        },
+        {
+          "name": "a.mp4",
+          "packets": 48,
+          "indexBytes": 2852,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 47,
+              "issued": 48,
+              "closed": 48,
+              "peak": 14,
+              "bytes": 344226,
+              "count": 48
+            }
+          ]
+        },
+        {
+          "name": "b.mp4",
+          "packets": 47,
+          "indexBytes": 2816,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 46,
+              "issued": 47,
+              "closed": 47,
+              "peak": 21,
+              "bytes": 202558,
+              "count": 47
+            }
+          ]
+        }
+      ],
+      "edit": {
+        "forward": 47,
+        "reverse": 47,
+        "wrong": 0,
+        "missing": 0
+      },
+      "controls": {
+        "invalid": [
+          "fragment",
+          "display transform",
+          "edit list",
+          "short box",
+          "box bounds"
+        ],
+        "cancelled": true,
+        "count": 3,
+        "retry": 75
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "clips": [
+        {
+          "name": "full.mov",
+          "packets": 720,
+          "indexBytes": 9116,
+          "windows": [
+            {
+              "start": 0,
+              "end": 60000000,
+              "first": 0,
+              "last": 719,
+              "issued": 720,
+              "closed": 720,
+              "peak": 24,
+              "bytes": 2281497,
+              "count": 720
+            },
+            {
+              "start": 0,
+              "end": 4000000,
+              "first": 0,
+              "last": 119,
+              "issued": 120,
+              "closed": 120,
+              "peak": 24,
+              "bytes": 377211,
+              "count": 120
+            },
+            {
+              "start": 8500000,
+              "end": 11000000,
+              "first": 240,
+              "last": 329,
+              "issued": 90,
+              "closed": 90,
+              "peak": 24,
+              "bytes": 283496,
+              "count": 75
+            }
+          ]
+        },
+        {
+          "name": "rate.mp4",
+          "packets": 720,
+          "indexBytes": 20433,
+          "windows": [
+            {
+              "start": 0,
+              "end": 60000000,
+              "first": 0,
+              "last": 719,
+              "issued": 720,
+              "closed": 720,
+              "peak": 24,
+              "bytes": 1673420,
+              "count": 720
+            },
+            {
+              "start": 0,
+              "end": 4000000,
+              "first": 0,
+              "last": 239,
+              "issued": 240,
+              "closed": 240,
+              "peak": 24,
+              "bytes": 555660,
+              "count": 240
+            },
+            {
+              "start": 8500000,
+              "end": 11000000,
+              "first": 480,
+              "last": 659,
+              "issued": 180,
+              "closed": 180,
+              "peak": 24,
+              "bytes": 412101,
+              "count": 150
+            }
+          ]
+        },
+        {
+          "name": "variable.mp4",
+          "packets": 240,
+          "indexBytes": 10146,
+          "windows": [
+            {
+              "start": 0,
+              "end": 60000000,
+              "first": 0,
+              "last": 239,
+              "issued": 240,
+              "closed": 240,
+              "peak": 24,
+              "bytes": 910083,
+              "count": 240
+            },
+            {
+              "start": 0,
+              "end": 4000000,
+              "first": 0,
+              "last": 84,
+              "issued": 85,
+              "closed": 85,
+              "peak": 24,
+              "bytes": 324405,
+              "count": 83
+            },
+            {
+              "start": 8500000,
+              "end": 11000000,
+              "first": 120,
+              "last": 226,
+              "issued": 107,
+              "closed": 107,
+              "peak": 24,
+              "bytes": 404945,
+              "count": 52
+            }
+          ]
+        },
+        {
+          "name": "turn90.mp4",
+          "packets": 60,
+          "indexBytes": 1593,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 59,
+              "issued": 60,
+              "closed": 60,
+              "peak": 24,
+              "bytes": 181826,
+              "count": 60
+            }
+          ]
+        },
+        {
+          "name": "turn180.mp4",
+          "packets": 60,
+          "indexBytes": 1593,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 59,
+              "issued": 60,
+              "closed": 60,
+              "peak": 24,
+              "bytes": 181826,
+              "count": 60
+            }
+          ]
+        },
+        {
+          "name": "turn270.mp4",
+          "packets": 60,
+          "indexBytes": 1593,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 59,
+              "issued": 60,
+              "closed": 60,
+              "peak": 24,
+              "bytes": 181826,
+              "count": 60
+            }
+          ]
+        },
+        {
+          "name": "a.mp4",
+          "packets": 48,
+          "indexBytes": 2852,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 47,
+              "issued": 48,
+              "closed": 48,
+              "peak": 24,
+              "bytes": 344226,
+              "count": 48
+            }
+          ]
+        },
+        {
+          "name": "b.mp4",
+          "packets": 47,
+          "indexBytes": 2816,
+          "windows": [
+            {
+              "start": 0,
+              "end": 3000000,
+              "first": 0,
+              "last": 46,
+              "issued": 47,
+              "closed": 47,
+              "peak": 24,
+              "bytes": 202558,
+              "count": 47
+            }
+          ]
+        }
+      ],
+      "edit": {
+        "forward": 47,
+        "reverse": 47,
+        "wrong": 0,
+        "missing": 0
+      },
+      "controls": {
+        "invalid": [
+          "fragment",
+          "display transform",
+          "edit list",
+          "short box",
+          "box bounds"
+        ],
+        "cancelled": true,
+        "count": 3,
+        "retry": 75
+      }
+    }
+  ],
+  "native": {
+    "forward": {
+      "pairs": 47,
+      "wrong": 0,
+      "missing": 0,
+      "output_pictures": 94,
+      "max_distance": 1
+    },
+    "reverse": {
+      "pairs": 47,
+      "wrong": 0,
+      "missing": 0,
+      "output_pictures": 94,
+      "max_distance": 1
+    }
+  }
+}
