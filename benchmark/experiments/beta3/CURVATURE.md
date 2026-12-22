@@ -27,6 +27,8 @@ The first 20 comparisons informed the correction. We then used 16 new comparison
 
 Relative to v45, v46 restored 60 of 60 lost matches in the first group and 18 of 36 in the second. It added zero false accepts and removed zero existing matches. All 18 remaining losses are on the later Mobile clip at GOP 36, CRF 26 and zero B-frames. The edits there still cause some clean neighboring frames to be excluded. These results are separate from the fixed benchmark. The [checker](prediction.py) compares coordinates and exclusions as sets, validates the edit map and rejects any new blend or lost v45 pair.
 
+[A follow-up on those 18 clean neighbors](ADJACENT.md) explains why the first proposed fix failed on two-way mixtures.
+
 ## How the check works
 
 A blend can weaken fine texture and pull the center toward the average of its neighbors. We compare those two signals. In each 2×2 luma cell, we measure the difference between the decks in variation around the cell mean. We also take the second temporal difference, the previous plus the next picture minus twice the center, averaged across both decks.
