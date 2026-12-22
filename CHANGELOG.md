@@ -6,6 +6,8 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 ## December 22, 2026 · Beta 7 browser timing experiment
 
+* [Rechecking window boundaries](https://github.com/groovybits/ffmpeg-phalign/blob/bb73d5516e9288893340f9218b80f77234375d50/benchmark/experiments/beta7/BOUNDED.md) recovered 159 and 168 pairs by direction on one generated 59.94 fps example. Three desktop engines and a separate windowed Rust and FFmpeg test reached 1,438/1,438 unique pairs each way. WebKit's short replay warning remains open. Test code only.
+
 * [Cancel and retry a long seek](benchmark/experiments/beta7/README.md#cancel-and-retry-a-seek). All 12 retries across three desktop engines recovered the requested 90 picture numbers and timestamps. The test also checks decoder and frame disposal.
 
 * [Generated fixtures and measurements](https://github.com/groovybits/ffmpeg-phalign/blob/64e9a205e01c3f33632a58834147365d55edc6d1/benchmark/experiments/beta7/README.md) checked 1,680 numbered pictures per browser, including 60000/1001 fps and irregular presentation times. Chrome, WebKit and Firefox each returned every expected picture and time. The browser read the sample tables independently of FFprobe.
