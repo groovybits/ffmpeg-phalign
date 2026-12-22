@@ -4,6 +4,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 3 motion changes and clean neighbors
+
+* The [v48 research CLI](https://github.com/groovybits/framealign/tree/86b720d8fa7951bf92822a0c3466ec6a7ad77565) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/fd151e5296cbf305dd9c88089c7914b246f6c232) use quiet pictures to help locate a recurring blend when movement starts. Every exclusion still needs strong evidence at its own center. Beta 2 remains the published suite.
+* The [397-case replay](https://github.com/groovybits/ffmpeg-phalign/blob/265a7bece749295f401cbcc851669cca4579b5dc/benchmark/experiments/beta3/RISING.md#fixed-benchmark) kept all 16,882 correct matches and excluded three more News blends, bringing the total to 50 of 83. Evaluation precision reached 99.60% at 43.88% coverage. The News demo sent 98 pairs to VMAF in either order, including 13 residual blends.
+* [Clean neighbors](https://github.com/groovybits/ffmpeg-phalign/blob/265a7bece749295f401cbcc851669cca4579b5dc/benchmark/experiments/beta3/RISING.md#clean-neighbors) remain open. We rejected an override that would have admitted 21 of 50 edited targets. In a [separate encoder test](https://github.com/groovybits/ffmpeg-phalign/blob/265a7bece749295f401cbcc851669cca4579b5dc/benchmark/experiments/beta3/RISING.md#indistinguishable-deliveries), 24 of 44 clean positions had at least one modified alternative with identical H.264 video and presentation times. All 44 still count as misses.
+
 ## December 22, 2026 · Beta 3 blend screening at two scales
 
 * The [research CLI](https://github.com/groovybits/framealign/tree/5ece1ac4f97e4f9c6c1a5eaf8075c0f040c4e980) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/2447aed4c76a8f05c8dd993494ca50a412ea6fd2) use a shared 4×4 luma check alongside the original 2×2 observations. Each scale must establish its own recurring pattern. Beta 2 remains the published suite.
