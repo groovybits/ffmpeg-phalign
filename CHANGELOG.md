@@ -4,6 +4,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 4 and the first matches in quiet clips
+
+* [Five-project release](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.4) with [FrameAlign](https://github.com/groovybits/framealign/tree/e87955ed70d0819f07a535cfd66a8c4d354370ef) and its [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/620dba1e631a4a4fcead2bc9ae59ed32ce0c5963). Short, regularly timed clips can use the changes before and after a picture to find a first match. A double-rate comparison also checks both neighboring pictures.
+* [Fixed replay and exact maps](https://github.com/groovybits/ffmpeg-phalign/blob/d316034349b1aa662f8d1d824a7a7e11cf614cb9/benchmark/experiments/beta4/RESULTS.md). The Rust CLI and FFmpeg agreed in both directions. They kept all 7,934 correct evaluation pairs and added 370, including 281 on the two quiet sources. No wrong pairs were accepted on this set. Empty cases dropped from 54 to 39. The [separate controls and known ticker limit](https://github.com/groovybits/ffmpeg-phalign/blob/d316034349b1aa662f8d1d824a7a7e11cf614cb9/benchmark/experiments/beta4/README.md) stay outside this score.
+* [Audio timing and control cases](https://github.com/groovybits/ffmpeg-phalign/blob/d316034349b1aa662f8d1d824a7a7e11cf614cb9/benchmark/experiments/audio-assist/RECOVERY.md). On a generated 400 ms cut from 30 to 15 fps, comparing motion over equal time intervals with matching sound recovered 24 of 39 pairs, up from three. Silence, replacement sound and one-frame timing errors left the original three unchanged.
+
 ## December 22, 2026 · Beta 3 released together, Beta 4 audio check
 
 * [Beta 3](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.3) pins all five projects. The [release checks](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.3/RELEASE.md#verification-scope) distinguish the native benchmark from the browser preview. The 386 comparisons stay fixed.
