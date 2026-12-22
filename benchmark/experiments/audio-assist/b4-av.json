@@ -1,0 +1,2186 @@
+{
+  "executables_sha256": {
+    "framealign": "811e326b89c3b4121ce27479176341c074d882b936fec448149d194d82406ddc",
+    "ffmpeg": "787164198946e804d743d484425873e07dc2461e54d4f18f1201295f6b3a4c2a"
+  },
+  "x264_host": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "numpy": "2.5.2",
+  "helpers_sha256": {
+    "fixtures.py": "7714e0b35fb407020181569c11c6d93aee00616db7d5361752ad3e5f77aa9bf1",
+    "measure.py": "b368874bc13b9b0c42b7c0a3ea5063434d4f764224bc87f22c6923d94767dab1"
+  },
+  "cases": [
+    {
+      "eligible": 45,
+      "gained": [
+        [
+          12,
+          6
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          30,
+          15
+        ],
+        [
+          32,
+          16
+        ],
+        [
+          36,
+          18
+        ],
+        [
+          38,
+          19
+        ],
+        [
+          40,
+          20
+        ],
+        [
+          46,
+          23
+        ],
+        [
+          48,
+          24
+        ],
+        [
+          50,
+          25
+        ],
+        [
+          54,
+          27
+        ],
+        [
+          56,
+          28
+        ],
+        [
+          60,
+          30
+        ],
+        [
+          64,
+          32
+        ],
+        [
+          70,
+          35
+        ],
+        [
+          72,
+          36
+        ],
+        [
+          74,
+          37
+        ],
+        [
+          76,
+          38
+        ]
+      ],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": [],
+      "arms": {
+        "picture": {
+          "correct": 8,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              78,
+              39
+            ],
+            [
+              80,
+              40
+            ],
+            [
+              82,
+              41
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 29,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 21,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 293
+          },
+          "anchors": [
+            293,
+            293
+          ],
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              30,
+              15
+            ],
+            [
+              32,
+              16
+            ],
+            [
+              36,
+              18
+            ],
+            [
+              38,
+              19
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              46,
+              23
+            ],
+            [
+              48,
+              24
+            ],
+            [
+              50,
+              25
+            ],
+            [
+              54,
+              27
+            ],
+            [
+              56,
+              28
+            ],
+            [
+              60,
+              30
+            ],
+            [
+              64,
+              32
+            ],
+            [
+              70,
+              35
+            ],
+            [
+              72,
+              36
+            ],
+            [
+              74,
+              37
+            ],
+            [
+              76,
+              38
+            ],
+            [
+              78,
+              39
+            ],
+            [
+              80,
+              40
+            ],
+            [
+              82,
+              41
+            ]
+          ],
+          "bad": []
+        },
+        "clock": {
+          "correct": 29,
+          "wrong": 0,
+          "checks": {
+            "mode": "shared_clock",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 21,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              30,
+              15
+            ],
+            [
+              32,
+              16
+            ],
+            [
+              36,
+              18
+            ],
+            [
+              38,
+              19
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              46,
+              23
+            ],
+            [
+              48,
+              24
+            ],
+            [
+              50,
+              25
+            ],
+            [
+              54,
+              27
+            ],
+            [
+              56,
+              28
+            ],
+            [
+              60,
+              30
+            ],
+            [
+              64,
+              32
+            ],
+            [
+              70,
+              35
+            ],
+            [
+              72,
+              36
+            ],
+            [
+              74,
+              37
+            ],
+            [
+              76,
+              38
+            ],
+            [
+              78,
+              39
+            ],
+            [
+              80,
+              40
+            ],
+            [
+              82,
+              41
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "scene": "beacon",
+      "trim_ticks": 0,
+      "sound": "matched",
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "7fea4d10081a9d438e1afff55d81cd338fd9e4ac4c7b463a5197dc6aa0a642ff"
+      ]
+    },
+    {
+      "eligible": 45,
+      "gained": [],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": [],
+      "arms": {
+        "picture": {
+          "correct": 29,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              26,
+              13
+            ],
+            [
+              32,
+              16
+            ],
+            [
+              34,
+              17
+            ],
+            [
+              36,
+              18
+            ],
+            [
+              38,
+              19
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              46,
+              23
+            ],
+            [
+              48,
+              24
+            ],
+            [
+              50,
+              25
+            ],
+            [
+              54,
+              27
+            ],
+            [
+              56,
+              28
+            ],
+            [
+              58,
+              29
+            ],
+            [
+              60,
+              30
+            ],
+            [
+              62,
+              31
+            ],
+            [
+              64,
+              32
+            ],
+            [
+              66,
+              33
+            ],
+            [
+              68,
+              34
+            ],
+            [
+              70,
+              35
+            ],
+            [
+              74,
+              37
+            ],
+            [
+              78,
+              39
+            ],
+            [
+              80,
+              40
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 29,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 293
+          },
+          "anchors": [
+            293,
+            293
+          ],
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              26,
+              13
+            ],
+            [
+              32,
+              16
+            ],
+            [
+              34,
+              17
+            ],
+            [
+              36,
+              18
+            ],
+            [
+              38,
+              19
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              46,
+              23
+            ],
+            [
+              48,
+              24
+            ],
+            [
+              50,
+              25
+            ],
+            [
+              54,
+              27
+            ],
+            [
+              56,
+              28
+            ],
+            [
+              58,
+              29
+            ],
+            [
+              60,
+              30
+            ],
+            [
+              62,
+              31
+            ],
+            [
+              64,
+              32
+            ],
+            [
+              66,
+              33
+            ],
+            [
+              68,
+              34
+            ],
+            [
+              70,
+              35
+            ],
+            [
+              74,
+              37
+            ],
+            [
+              78,
+              39
+            ],
+            [
+              80,
+              40
+            ]
+          ],
+          "bad": []
+        },
+        "clock": {
+          "correct": 29,
+          "wrong": 0,
+          "checks": {
+            "mode": "shared_clock",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              26,
+              13
+            ],
+            [
+              32,
+              16
+            ],
+            [
+              34,
+              17
+            ],
+            [
+              36,
+              18
+            ],
+            [
+              38,
+              19
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              46,
+              23
+            ],
+            [
+              48,
+              24
+            ],
+            [
+              50,
+              25
+            ],
+            [
+              54,
+              27
+            ],
+            [
+              56,
+              28
+            ],
+            [
+              58,
+              29
+            ],
+            [
+              60,
+              30
+            ],
+            [
+              62,
+              31
+            ],
+            [
+              64,
+              32
+            ],
+            [
+              66,
+              33
+            ],
+            [
+              68,
+              34
+            ],
+            [
+              70,
+              35
+            ],
+            [
+              74,
+              37
+            ],
+            [
+              78,
+              39
+            ],
+            [
+              80,
+              40
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "scene": "traffic",
+      "trim_ticks": 0,
+      "sound": "matched",
+      "pictures_sha256": [
+        "f57d59e5a09c73a004ab9482b57c4f9d5c458006623d25a6a45a6fe8d02388c8",
+        "cd9a733697a233a9e14f00769b9508782023c5c036ab02c8df22fc975dd57756"
+      ]
+    },
+    {
+      "eligible": 39,
+      "gained": [
+        [
+          18,
+          3
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          24,
+          6
+        ],
+        [
+          26,
+          7
+        ],
+        [
+          30,
+          9
+        ],
+        [
+          32,
+          10
+        ],
+        [
+          38,
+          13
+        ],
+        [
+          40,
+          14
+        ],
+        [
+          44,
+          16
+        ],
+        [
+          46,
+          17
+        ],
+        [
+          48,
+          18
+        ],
+        [
+          54,
+          21
+        ],
+        [
+          56,
+          22
+        ],
+        [
+          58,
+          23
+        ],
+        [
+          60,
+          24
+        ],
+        [
+          62,
+          25
+        ],
+        [
+          64,
+          26
+        ],
+        [
+          70,
+          29
+        ],
+        [
+          72,
+          30
+        ],
+        [
+          74,
+          31
+        ],
+        [
+          76,
+          32
+        ]
+      ],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 24,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 1,
+            "phase_vetoes": 0,
+            "added": 21,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 253
+          },
+          "anchors": [
+            253,
+            253
+          ],
+          "pairs": [
+            [
+              18,
+              3
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              26,
+              7
+            ],
+            [
+              30,
+              9
+            ],
+            [
+              32,
+              10
+            ],
+            [
+              38,
+              13
+            ],
+            [
+              40,
+              14
+            ],
+            [
+              44,
+              16
+            ],
+            [
+              46,
+              17
+            ],
+            [
+              48,
+              18
+            ],
+            [
+              54,
+              21
+            ],
+            [
+              56,
+              22
+            ],
+            [
+              58,
+              23
+            ],
+            [
+              60,
+              24
+            ],
+            [
+              62,
+              25
+            ],
+            [
+              64,
+              26
+            ],
+            [
+              70,
+              29
+            ],
+            [
+              72,
+              30
+            ],
+            [
+              74,
+              31
+            ],
+            [
+              76,
+              32
+            ],
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "scene": "beacon",
+      "trim_ticks": 12,
+      "sound": "matched",
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    {
+      "eligible": 39,
+      "gained": [],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "scene": "beacon",
+      "trim_ticks": 12,
+      "sound": "silence",
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    {
+      "eligible": 39,
+      "gained": [],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 253
+          },
+          "anchors": [
+            253,
+            253
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "scene": "beacon",
+      "trim_ticks": 12,
+      "sound": "wrong_offset",
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    {
+      "eligible": 42,
+      "gained": [
+        [
+          14,
+          4
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          18,
+          6
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          22,
+          8
+        ],
+        [
+          26,
+          10
+        ],
+        [
+          30,
+          12
+        ],
+        [
+          32,
+          13
+        ],
+        [
+          38,
+          16
+        ],
+        [
+          40,
+          17
+        ],
+        [
+          42,
+          18
+        ],
+        [
+          44,
+          19
+        ],
+        [
+          46,
+          20
+        ],
+        [
+          48,
+          21
+        ],
+        [
+          58,
+          26
+        ],
+        [
+          60,
+          27
+        ],
+        [
+          62,
+          28
+        ],
+        [
+          64,
+          29
+        ],
+        [
+          70,
+          32
+        ],
+        [
+          72,
+          33
+        ],
+        [
+          76,
+          35
+        ]
+      ],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 6,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              6,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              78,
+              36
+            ],
+            [
+              80,
+              37
+            ],
+            [
+              82,
+              38
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 27,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 1,
+            "phase_vetoes": 4,
+            "added": 21,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 273
+          },
+          "anchors": [
+            273,
+            273
+          ],
+          "pairs": [
+            [
+              6,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              14,
+              4
+            ],
+            [
+              16,
+              5
+            ],
+            [
+              18,
+              6
+            ],
+            [
+              20,
+              7
+            ],
+            [
+              22,
+              8
+            ],
+            [
+              26,
+              10
+            ],
+            [
+              30,
+              12
+            ],
+            [
+              32,
+              13
+            ],
+            [
+              38,
+              16
+            ],
+            [
+              40,
+              17
+            ],
+            [
+              42,
+              18
+            ],
+            [
+              44,
+              19
+            ],
+            [
+              46,
+              20
+            ],
+            [
+              48,
+              21
+            ],
+            [
+              58,
+              26
+            ],
+            [
+              60,
+              27
+            ],
+            [
+              62,
+              28
+            ],
+            [
+              64,
+              29
+            ],
+            [
+              70,
+              32
+            ],
+            [
+              72,
+              33
+            ],
+            [
+              76,
+              35
+            ],
+            [
+              78,
+              36
+            ],
+            [
+              80,
+              37
+            ],
+            [
+              82,
+              38
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "scene": "beacon",
+      "trim_ticks": 6,
+      "sound": "matched",
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "b47d020a6122b5475e3f20c7e3ad8e873504de52a010c36b1b9384301f85c0f4"
+      ]
+    },
+    {
+      "eligible": 42,
+      "gained": [],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 6,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              6,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              78,
+              36
+            ],
+            [
+              80,
+              37
+            ],
+            [
+              82,
+              38
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 6,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              6,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              78,
+              36
+            ],
+            [
+              80,
+              37
+            ],
+            [
+              82,
+              38
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "scene": "beacon",
+      "trim_ticks": 6,
+      "sound": "silence",
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "b47d020a6122b5475e3f20c7e3ad8e873504de52a010c36b1b9384301f85c0f4"
+      ]
+    },
+    {
+      "eligible": 42,
+      "gained": [],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 6,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              6,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              78,
+              36
+            ],
+            [
+              80,
+              37
+            ],
+            [
+              82,
+              38
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 6,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 273
+          },
+          "anchors": [
+            273,
+            273
+          ],
+          "pairs": [
+            [
+              6,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              78,
+              36
+            ],
+            [
+              80,
+              37
+            ],
+            [
+              82,
+              38
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "scene": "beacon",
+      "trim_ticks": 6,
+      "sound": "wrong_offset",
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "b47d020a6122b5475e3f20c7e3ad8e873504de52a010c36b1b9384301f85c0f4"
+      ]
+    }
+  ],
+  "aac": {
+    "eligible": 42,
+    "gained": [
+      [
+        14,
+        4
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        18,
+        6
+      ],
+      [
+        20,
+        7
+      ],
+      [
+        22,
+        8
+      ],
+      [
+        26,
+        10
+      ],
+      [
+        30,
+        12
+      ],
+      [
+        32,
+        13
+      ],
+      [
+        38,
+        16
+      ],
+      [
+        40,
+        17
+      ],
+      [
+        42,
+        18
+      ],
+      [
+        44,
+        19
+      ],
+      [
+        46,
+        20
+      ],
+      [
+        48,
+        21
+      ],
+      [
+        58,
+        26
+      ],
+      [
+        60,
+        27
+      ],
+      [
+        62,
+        28
+      ],
+      [
+        64,
+        29
+      ],
+      [
+        70,
+        32
+      ],
+      [
+        72,
+        33
+      ],
+      [
+        76,
+        35
+      ]
+    ],
+    "lost": [],
+    "new_wrong": [],
+    "clock_diff": null,
+    "arms": {
+      "picture": {
+        "correct": 6,
+        "wrong": 0,
+        "checks": {
+          "mode": "picture",
+          "first_pass_max_distance": 8,
+          "prior_vetoes": 0,
+          "support_vetoes": 0,
+          "phase_vetoes": 0,
+          "added": 0,
+          "initial_withheld": 0,
+          "ticker_added": 0,
+          "ticker_conflicts": 0,
+          "time_conflicts": 0,
+          "repeat_gaps": 0,
+          "temporal_mixes": 0,
+          "replay_vetoes": 0,
+          "detail_vetoes": 0,
+          "audio_anchors": 0
+        },
+        "anchors": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            6,
+            0
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            78,
+            36
+          ],
+          [
+            80,
+            37
+          ],
+          [
+            82,
+            38
+          ]
+        ],
+        "bad": []
+      },
+      "audio": {
+        "correct": 27,
+        "wrong": 0,
+        "checks": {
+          "mode": "audio",
+          "first_pass_max_distance": 8,
+          "prior_vetoes": 0,
+          "support_vetoes": 1,
+          "phase_vetoes": 4,
+          "added": 21,
+          "initial_withheld": 0,
+          "ticker_added": 0,
+          "ticker_conflicts": 0,
+          "time_conflicts": 0,
+          "repeat_gaps": 0,
+          "temporal_mixes": 0,
+          "replay_vetoes": 0,
+          "detail_vetoes": 0,
+          "audio_anchors": 243
+        },
+        "anchors": [
+          243,
+          243
+        ],
+        "pairs": [
+          [
+            6,
+            0
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            20,
+            7
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            30,
+            12
+          ],
+          [
+            32,
+            13
+          ],
+          [
+            38,
+            16
+          ],
+          [
+            40,
+            17
+          ],
+          [
+            42,
+            18
+          ],
+          [
+            44,
+            19
+          ],
+          [
+            46,
+            20
+          ],
+          [
+            48,
+            21
+          ],
+          [
+            58,
+            26
+          ],
+          [
+            60,
+            27
+          ],
+          [
+            62,
+            28
+          ],
+          [
+            64,
+            29
+          ],
+          [
+            70,
+            32
+          ],
+          [
+            72,
+            33
+          ],
+          [
+            76,
+            35
+          ],
+          [
+            78,
+            36
+          ],
+          [
+            80,
+            37
+          ],
+          [
+            82,
+            38
+          ]
+        ],
+        "bad": []
+      }
+    },
+    "scene": "beacon",
+    "trim_ticks": 6,
+    "sound": "matched A PCM, B AAC 96k",
+    "pictures_sha256": [
+      "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+      "b47d020a6122b5475e3f20c7e3ad8e873504de52a010c36b1b9384301f85c0f4"
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "framealign": "811e326b89c3b4121ce27479176341c074d882b936fec448149d194d82406ddc",
+  "ffmpeg": "787164198946e804d743d484425873e07dc2461e54d4f18f1201295f6b3a4c2a",
+  "order": [
+    "reference_first",
+    "delivery_first"
+  ],
+  "offsets": {
+    "matched": [
+      {
+        "lag_samples": -19200,
+        "delay_us": -400000,
+        "av_delta_us": 0,
+        "overlap_samples": 124800,
+        "correlation": 1.0
+      },
+      {
+        "lag_samples": 19200,
+        "delay_us": 400000,
+        "av_delta_us": 0,
+        "overlap_samples": 124800,
+        "correlation": 1.0
+      }
+    ],
+    "aac": [
+      null,
+      null
+    ],
+    "silence": [
+      null,
+      null
+    ],
+    "replacement": [
+      null,
+      null
+    ],
+    "one_tick_early": [
+      {
+        "lag_samples": -20800,
+        "delay_us": -433333,
+        "av_delta_us": -33333,
+        "overlap_samples": 123200,
+        "correlation": 1.0
+      },
+      {
+        "lag_samples": 20800,
+        "delay_us": 433333,
+        "av_delta_us": 33333,
+        "overlap_samples": 123200,
+        "correlation": 1.0
+      }
+    ],
+    "one_tick_late": [
+      {
+        "lag_samples": -17600,
+        "delay_us": -366667,
+        "av_delta_us": 33333,
+        "overlap_samples": 124800,
+        "correlation": 1.0
+      },
+      {
+        "lag_samples": 17600,
+        "delay_us": 366667,
+        "av_delta_us": -33333,
+        "overlap_samples": 124800,
+        "correlation": 1.0
+      }
+    ],
+    "audio_cut": [
+      null,
+      null
+    ],
+    "drift": [
+      null,
+      null
+    ],
+    "different_video": [
+      {
+        "lag_samples": -19200,
+        "delay_us": -400000,
+        "av_delta_us": null,
+        "overlap_samples": 124800,
+        "correlation": 1.0
+      },
+      {
+        "lag_samples": 19200,
+        "delay_us": 400000,
+        "av_delta_us": null,
+        "overlap_samples": 124800,
+        "correlation": 1.0
+      }
+    ]
+  }
+}

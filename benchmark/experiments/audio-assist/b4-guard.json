@@ -1,0 +1,1401 @@
+{
+  "executables_sha256": {
+    "framealign": "811e326b89c3b4121ce27479176341c074d882b936fec448149d194d82406ddc",
+    "ffmpeg": "787164198946e804d743d484425873e07dc2461e54d4f18f1201295f6b3a4c2a"
+  },
+  "numpy": "2.5.2",
+  "x264_host": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "cases": {
+    "matched": {
+      "eligible": 39,
+      "gained": [
+        [
+          18,
+          3
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          24,
+          6
+        ],
+        [
+          26,
+          7
+        ],
+        [
+          30,
+          9
+        ],
+        [
+          32,
+          10
+        ],
+        [
+          38,
+          13
+        ],
+        [
+          40,
+          14
+        ],
+        [
+          44,
+          16
+        ],
+        [
+          46,
+          17
+        ],
+        [
+          48,
+          18
+        ],
+        [
+          54,
+          21
+        ],
+        [
+          56,
+          22
+        ],
+        [
+          58,
+          23
+        ],
+        [
+          60,
+          24
+        ],
+        [
+          62,
+          25
+        ],
+        [
+          64,
+          26
+        ],
+        [
+          70,
+          29
+        ],
+        [
+          72,
+          30
+        ],
+        [
+          74,
+          31
+        ],
+        [
+          76,
+          32
+        ]
+      ],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 24,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 1,
+            "phase_vetoes": 0,
+            "added": 21,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 253
+          },
+          "anchors": [
+            253,
+            253
+          ],
+          "pairs": [
+            [
+              18,
+              3
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              26,
+              7
+            ],
+            [
+              30,
+              9
+            ],
+            [
+              32,
+              10
+            ],
+            [
+              38,
+              13
+            ],
+            [
+              40,
+              14
+            ],
+            [
+              44,
+              16
+            ],
+            [
+              46,
+              17
+            ],
+            [
+              48,
+              18
+            ],
+            [
+              54,
+              21
+            ],
+            [
+              56,
+              22
+            ],
+            [
+              58,
+              23
+            ],
+            [
+              60,
+              24
+            ],
+            [
+              62,
+              25
+            ],
+            [
+              64,
+              26
+            ],
+            [
+              70,
+              29
+            ],
+            [
+              72,
+              30
+            ],
+            [
+              74,
+              31
+            ],
+            [
+              76,
+              32
+            ],
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    "aac": {
+      "eligible": 39,
+      "gained": [
+        [
+          18,
+          3
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          24,
+          6
+        ],
+        [
+          26,
+          7
+        ],
+        [
+          30,
+          9
+        ],
+        [
+          32,
+          10
+        ],
+        [
+          38,
+          13
+        ],
+        [
+          40,
+          14
+        ],
+        [
+          44,
+          16
+        ],
+        [
+          46,
+          17
+        ],
+        [
+          48,
+          18
+        ],
+        [
+          54,
+          21
+        ],
+        [
+          56,
+          22
+        ],
+        [
+          58,
+          23
+        ],
+        [
+          60,
+          24
+        ],
+        [
+          62,
+          25
+        ],
+        [
+          64,
+          26
+        ],
+        [
+          70,
+          29
+        ],
+        [
+          72,
+          30
+        ],
+        [
+          74,
+          31
+        ],
+        [
+          76,
+          32
+        ]
+      ],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 24,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 1,
+            "phase_vetoes": 0,
+            "added": 21,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 204
+          },
+          "anchors": [
+            204,
+            204
+          ],
+          "pairs": [
+            [
+              18,
+              3
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              26,
+              7
+            ],
+            [
+              30,
+              9
+            ],
+            [
+              32,
+              10
+            ],
+            [
+              38,
+              13
+            ],
+            [
+              40,
+              14
+            ],
+            [
+              44,
+              16
+            ],
+            [
+              46,
+              17
+            ],
+            [
+              48,
+              18
+            ],
+            [
+              54,
+              21
+            ],
+            [
+              56,
+              22
+            ],
+            [
+              58,
+              23
+            ],
+            [
+              60,
+              24
+            ],
+            [
+              62,
+              25
+            ],
+            [
+              64,
+              26
+            ],
+            [
+              70,
+              29
+            ],
+            [
+              72,
+              30
+            ],
+            [
+              74,
+              31
+            ],
+            [
+              76,
+              32
+            ],
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    "silence": {
+      "eligible": 39,
+      "gained": [],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    "replacement": {
+      "eligible": 39,
+      "gained": [],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    "one_tick_early": {
+      "eligible": 39,
+      "gained": [],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 176
+          },
+          "anchors": [
+            176,
+            176
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    "one_tick_late": {
+      "eligible": 39,
+      "gained": [],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 186
+          },
+          "anchors": [
+            186,
+            186
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    "audio_cut": {
+      "eligible": 39,
+      "gained": [
+        [
+          18,
+          3
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          24,
+          6
+        ],
+        [
+          26,
+          7
+        ],
+        [
+          30,
+          9
+        ],
+        [
+          32,
+          10
+        ],
+        [
+          38,
+          13
+        ],
+        [
+          40,
+          14
+        ],
+        [
+          44,
+          16
+        ]
+      ],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 12,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 2,
+            "phase_vetoes": 0,
+            "added": 9,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 242
+          },
+          "anchors": [
+            242,
+            242
+          ],
+          "pairs": [
+            [
+              18,
+              3
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              26,
+              7
+            ],
+            [
+              30,
+              9
+            ],
+            [
+              32,
+              10
+            ],
+            [
+              38,
+              13
+            ],
+            [
+              40,
+              14
+            ],
+            [
+              44,
+              16
+            ],
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    "drift": {
+      "eligible": 39,
+      "gained": [
+        [
+          18,
+          3
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          24,
+          6
+        ],
+        [
+          26,
+          7
+        ],
+        [
+          30,
+          9
+        ],
+        [
+          32,
+          10
+        ],
+        [
+          38,
+          13
+        ],
+        [
+          40,
+          14
+        ],
+        [
+          44,
+          16
+        ],
+        [
+          46,
+          17
+        ],
+        [
+          48,
+          18
+        ],
+        [
+          54,
+          21
+        ],
+        [
+          56,
+          22
+        ],
+        [
+          58,
+          23
+        ],
+        [
+          60,
+          24
+        ],
+        [
+          62,
+          25
+        ],
+        [
+          64,
+          26
+        ],
+        [
+          70,
+          29
+        ],
+        [
+          72,
+          30
+        ],
+        [
+          74,
+          31
+        ],
+        [
+          76,
+          32
+        ]
+      ],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 3,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        },
+        "audio": {
+          "correct": 24,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 1,
+            "phase_vetoes": 0,
+            "added": 21,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 253
+          },
+          "anchors": [
+            253,
+            253
+          ],
+          "pairs": [
+            [
+              18,
+              3
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              26,
+              7
+            ],
+            [
+              30,
+              9
+            ],
+            [
+              32,
+              10
+            ],
+            [
+              38,
+              13
+            ],
+            [
+              40,
+              14
+            ],
+            [
+              44,
+              16
+            ],
+            [
+              46,
+              17
+            ],
+            [
+              48,
+              18
+            ],
+            [
+              54,
+              21
+            ],
+            [
+              56,
+              22
+            ],
+            [
+              58,
+              23
+            ],
+            [
+              60,
+              24
+            ],
+            [
+              62,
+              25
+            ],
+            [
+              64,
+              26
+            ],
+            [
+              70,
+              29
+            ],
+            [
+              72,
+              30
+            ],
+            [
+              74,
+              31
+            ],
+            [
+              76,
+              32
+            ],
+            [
+              78,
+              33
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              82,
+              35
+            ]
+          ],
+          "bad": []
+        }
+      },
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "11f5dea3d4640c1337bbc083a1398977458f61cc53df54fc01b0a00e720abec6"
+      ]
+    },
+    "different_video": {
+      "eligible": 0,
+      "gained": [],
+      "lost": [],
+      "new_wrong": [],
+      "clock_diff": null,
+      "arms": {
+        "picture": {
+          "correct": 0,
+          "wrong": 0,
+          "checks": {
+            "mode": "picture",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 0
+          },
+          "anchors": [
+            0,
+            0
+          ],
+          "pairs": [],
+          "bad": []
+        },
+        "audio": {
+          "correct": 0,
+          "wrong": 0,
+          "checks": {
+            "mode": "audio",
+            "first_pass_max_distance": 8,
+            "prior_vetoes": 0,
+            "support_vetoes": 0,
+            "phase_vetoes": 0,
+            "added": 0,
+            "initial_withheld": 0,
+            "ticker_added": 0,
+            "ticker_conflicts": 0,
+            "time_conflicts": 0,
+            "repeat_gaps": 0,
+            "temporal_mixes": 0,
+            "replay_vetoes": 0,
+            "detail_vetoes": 0,
+            "audio_anchors": 253
+          },
+          "anchors": [
+            253,
+            253
+          ],
+          "pairs": [],
+          "bad": []
+        }
+      },
+      "pictures_sha256": [
+        "d14de33f71b7153656c0a876337eda140f8a0740b3391106a0df7458a8f21a24",
+        "f98a4ae6783e73aa5c6736f7e7dccf6045d6b9a59059df08f26bdbb03c8d3f08"
+      ]
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Optional audio on a rate change
 
+[Beta 4 results for the 400 ms cut](RECOVERY.md) · [Fixed video measurements](../beta4/RESULTS.md)
+
 December 22, 2026. This Beta 3 diagnostic is separate from the [386 fixed comparisons](../beta3/FIELDS.md). The first 200 ms of the reference are absent from the delivery in the most informative example. Both files begin with timestamp zero. This removes a shared time origin. The same decoded pictures were tested with matching audio, silence and deliberately unsynchronized audio. With the correct soundtrack, **6 of 42 matches became 27 of 42**, with all six original matches retained. The two audio controls stayed at six.
 
 | Generated 30 → 15 fps | Eligible | Picture only | With audio | Correct gained | Lost | Wrong |

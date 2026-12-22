@@ -2,7 +2,9 @@
 
 [Current release benchmark · 386 fixed comparisons](experiments/beta3/FIELDS.md) · Field timing, Beta 2 comparison, remaining coverage and replay commands. Earlier benchmark reports retain their original scope.
 
-[Beta 4 diagnostic · optional audio on a 30 to 15 fps conversion](experiments/audio-assist/) · Separate from the release score. Compare identical pictures with PCM, AAC, silence and shifted sound.
+[Beta 4 fixed replay](experiments/beta4/RESULTS.md) · [60 later field checks](experiments/beta4/FIELDS.md) · [400 ms cut with and without sound](experiments/audio-assist/RECOVERY.md)
+
+[Earlier diagnostic · optional audio on a 30 to 15 fps conversion](experiments/audio-assist/) · Separate from the release score. Compare identical pictures with PCM, AAC, silence and shifted sound.
 
 [Beta 3 to stable](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-to-stable) · [Full Beta 3 replay and timing checks](experiments/beta3/) · [Paired controls](experiments/brackets/paired/) · [Initial results](RESULTS.md) · [Machine-readable summary](evidence/summary.json) · [Case ledger](evidence/cases.csv) · [Build check](https://github.com/groovybits/ffmpeg-phalign/actions/workflows/benchmark.yml)
 
