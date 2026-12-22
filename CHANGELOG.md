@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Beta 3 replay and timing checks
+
+* The opt-in [Rust timing review](https://github.com/groovybits/framealign/tree/7ee52f6727594f80b23a12f251096c3f4763325b) and [matching FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/tree/ff53a51b8cef78feb4423ba26c4f9b0363eef6be) withheld three one-frame slips in Container AVC. The comparison now yields no pairs. Across all 397 comparisons in both orders, the other coordinates were unchanged from v41.
+* The [full replay, measurements and scripts](https://github.com/groovybits/ffmpeg-phalign/blob/a34a9709419b9553ac8041f46b46e9ba9496a240/benchmark/experiments/beta3/README.md) show 8,310 of 18,936 evaluation pairs found, with 83 blends and 50 nonunique repeats still accepted. The 378-pair gain over Beta 2 was already present at v28. Exchanging one decoded picture on Crew narrowed the cause of a separate blend failure. Beta 2 remains the released suite.
+
 ## December 21, 2026 · Beta 3 planning and paired controls
 
 * [Six milestones before RC1](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-to-stable) put scoring safety first. [Beta 2](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.2) remains the current release.
