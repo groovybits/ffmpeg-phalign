@@ -68,6 +68,21 @@ For each target, we encoded an alternative with only the preceding edit omitted.
 
 The last two columns count decision changes across repeated trials, excluding the target and its predecessor. They can count the same coordinate on several deliveries. Among the 41 successful previous-picture substitutions, **21 also admitted at least one other blend** and six lost at least one other clean pair. We cannot use that substitution as a recovery rule. The original decoded target was unchanged throughout the previous-only trials.
 
+## Can we restore just the center?
+
+[Decision test](center_only.py) · [Checks](test_center_only.py)
+
+We froze every other decision and tested a hypothetical override at the disputed position only. For each original clean target and its four one-percent variants we used the same absolute threshold of 0.03 in either deck order. The ordinary luma projection must reach the threshold. Each additional condition below must fall strictly below it. The 9 variants already admitted cannot count as new errors.
+
+| Conditions, cumulative | Clean restored / 44 | New errors / 167 withheld edits |
+| --- | ---: | ---: |
+| Luma with the previous term omitted | 21 | 58 |
+| Also center-only luma | 4 | 13 |
+| Also chroma with the previous term omitted | 2 | 7 |
+| Also center-only chroma | 0 | 0 |
+
+On the 20 clean targets without a known byte-identical alternative, even the first rule would restore 15 while admitting 40 of the 74 withheld edits. The extra chroma check that leaves two clean targets would still admit seven real edits in that subset. These are hypothetical changes to recorded decisions on selected positions, with no new search or map changes. The tests have different class counts and cannot predict error rates on ordinary video. We kept all four overrides disabled.
+
 ## Extra controls
 
 [178 control maps](v50-probes.jsonl) · [News](news-v50.jsonl) · [Later Mobile and Crew](fresh-v50.jsonl) · [AVC recipes](sided_trials.py) · [96 AVC comparisons](sided-trials.jsonl)
@@ -105,7 +120,7 @@ The adaptive rule changed frame 28 from B to P between CRF and QP. Forcing a fix
 
 The target changed pixels in all 16 clean versus blended comparisons. Both v49 and v50 kept 1,237 of 1,312 eligible observations. Both admitted 15 of 16 target edits and six earlier edits, and missed one clean target. These results stress one difficult position on one source. The design includes four of the eight original controls. The two rate settings do not imply equal quality or bitrate. Neither the frame type nor earlier edits alone can determine whether the center is clean.
 
-Next we will hold the established sequence decisions fixed and test evidence from each disputed center. A recovery has to reject the single-edit controls without relying on a known donor or a second encode of the same material.
+Next we will measure the center against motion from outside the suspect pair, keeping all other decisions fixed. A recovery has to reject the single-edit controls without relying on a known donor or a second encode of the same material.
 
 ## Reproduce
 
@@ -113,8 +128,8 @@ From this directory, check the saved ledgers without processing any video. Pytho
 
 ```sh
 set -eu
-python3 -B -m unittest test_sides
-for check in runcheck side_residuals adjacent_swap sided_trials crew_rate; do
+python3 -B -m unittest test_sides test_center_only
+for check in runcheck side_residuals adjacent_swap center_only sided_trials crew_rate; do
   python3 -IB "$check.py"
 done
 for group in news fresh; do
