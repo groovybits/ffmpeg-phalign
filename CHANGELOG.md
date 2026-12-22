@@ -4,6 +4,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 3 small areas of motion and distant decisions
+
+* The [v49 research CLI](https://github.com/groovybits/framealign/tree/9d56113c364a1c575b76cca98df92100c98666da) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/1f0607d084d40e1ef8a4e540ddf0f5fc8c01e367) check for agreement across at least three moving tiles within a confirmed blend sequence. The published suite remains Beta 2.
+* The [397-case replay](https://github.com/groovybits/ffmpeg-phalign/blob/76c55a6b81d88c19e5a903810bd6508fa4f96cfe/benchmark/experiments/beta3/DISTRIBUTED.md#fixed-benchmark) kept all 16,882 correct pairs and excluded two more News blends. Evaluation precision rose to 99.63% at 43.88% coverage. Of the original 83 blends, 52 are excluded and 31 remain. The News demo sends 96 pairs per order to VMAF, including 11 remaining blends.
+* [Both builds](https://github.com/groovybits/ffmpeg-phalign/blob/76c55a6b81d88c19e5a903810bd6508fa4f96cfe/benchmark/experiments/beta3/DISTRIBUTED.md#one-percent-edits) excluded 167 of 176 one-percent edits and still missed the 44 clean controls. Across [26 controlled comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/76c55a6b81d88c19e5a903810bd6508fa4f96cfe/benchmark/experiments/beta3/DISTRIBUTED.md#how-far-a-decision-can-move), changing one decoded picture in a sequence admitted 12 clean pairs and one blend. No recovery rule was enabled.
+
 ## December 22, 2026 · Beta 3 motion changes and clean neighbors
 
 * The [v48 research CLI](https://github.com/groovybits/framealign/tree/86b720d8fa7951bf92822a0c3466ec6a7ad77565) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/fd151e5296cbf305dd9c88089c7914b246f6c232) use quiet pictures to help locate a recurring blend when movement starts. Every exclusion still needs strong evidence at its own center. Beta 2 remains the published suite.
