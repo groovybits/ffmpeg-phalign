@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · One source picture, two deliveries
+
+* [Rust](https://github.com/groovybits/framealign/tree/56032d0f55d0a1dcc35945d7aad9c1332ad9b05a) and the [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/1df1aca82ea2b79b64243b72ae66907bdc01d99e) gained opt-in 4:5 repeat recovery on their research branches. The [two-second target](https://github.com/groovybits/ffmpeg-phalign/tree/77243b61e4371fe8062936e3b3c2295ce765cfe7/benchmark/experiments/cadence-repeat/) improved from 36 to 48 of 48 originals. The 21 generated cases improved from 663 to 730 of 825. Four clean Crew and Akiyo encodes improved from 63 to 64 of 192. No incorrect or lost pairs on these checks. Earlier ticker errors remain open. Defaults and release tags are unchanged.
+
 ## December 21, 2026 · Weak blends between reliable neighbors
 
 * [New targeted controls](https://github.com/groovybits/ffmpeg-phalign/tree/25199feb7a0b2f957ba50d03ceec331ade3bb68b/benchmark/experiments/brackets/) exposed nine additional false matches from 531 v36 additions. The v33 and v36 maps kept the same 160 earlier correct positions. A diagnostic correction using both neighbors would recover seven clean positions but add eight wrong ones. We left it out. In one isolated case the entire encoded stream was identical after a 1% source blend. The [previous result](https://github.com/groovybits/ffmpeg-phalign/blob/6cc6335a755c68451f2bd62ac3e7525c79409aa5/CHANGELOG.md) covers a different test set. No matcher or release change.
