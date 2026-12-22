@@ -1,0 +1,65 @@
+--- a/regional/normalize/program.rs
++++ b/regional/normalize/program.rs
+@@ -116,16 +116,21 @@
+             }
+         }
+         if n < 12 {
++            eprint!("sparse ");
+             return false;
+         }
+         let bias = 2. * dot.abs() as f64 / energy as f64;
+         let allowance = 2. * (noise as f64 / (energy as f64 * f64::from(n))).sqrt();
+         if bias + allowance >= 0.03 {
++            eprint!("half ");
+             return false;
+         }
+         total += energy;
+         net += dot;
+     }
++    if 100 * net.abs() >= total {
++        eprint!("combined ");
++    }
+     100 * net.abs() < total
+ }
+
+@@ -149,7 +154,11 @@
+             }
+         }
+     }
+-    f64::from(n) * (dot as f64).powi(2) <= 36. * energy as f64 * noise as f64
++    let pass = f64::from(n) * (dot as f64).powi(2) <= 36. * energy as f64 * noise as f64;
++    if !pass {
++        eprint!("direction ");
++    }
++    pass
+ }
+
+ fn motion(a: &[Body], b: &[Body], map: &[usize], j: usize) -> bool {
+@@ -283,11 +292,25 @@
+         .filter_map(|(j, &i)| {
+             let (start, end) = if j < cut { (0, cut) } else { (cut, short) };
+             let near = &support[start.max(j.saturating_sub(2))..end.min(j + 3)];
+-            (support[j]
++            eprint!("TRACE {i} {j} ");
++            let result = (support[j]
+                 && near.iter().filter(|&&v| v).count() >= 3
+                 && motion(&a, &b, &map, j)
+                 && consistent(&data, &model, strip, (i, j)))
+-            .then_some(if flip { (j, i) } else { (i, j) })
++            .then_some(if flip { (j, i) } else { (i, j) });
++            eprintln!(
++                "{}",
++                if result.is_some() {
++                    "ok"
++                } else if !support[j] {
++                    "rival"
++                } else if near.iter().filter(|&&v| v).count() < 3 {
++                    "near"
++                } else {
++                    "stop"
++                }
++            );
++            result
+         })
+         .collect()
+ }

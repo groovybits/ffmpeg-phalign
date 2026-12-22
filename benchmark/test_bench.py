@@ -7,6 +7,7 @@ import bench
 import fields
 import media
 import score
+import transport
 
 
 class Protocol(unittest.TestCase):
@@ -53,6 +54,18 @@ class Protocol(unittest.TestCase):
         self.assertEqual(truth[:5], [[0], [0], [0], [1], [1]])
         s, _ = score.score(ref, truth, [(i, (5*i+1)//2) for i in ref])
         self.assertEqual((s["eligible"], s["instants_found"]), (0, 120))
+
+    def test_transport_edit_bounds(self):
+        # All of these must fail before reading or writing any media.
+        invalid = [[(-1, 2)], [(1, 1)], [(3, 2)], [(8, 49)], [(3, 7), (6, 9)],
+                   [(9, 11), (1, 3)], [(False, 2)], [(1, 2.5)]]
+        for cuts in invalid:
+            with self.subTest(cuts=cuts), self.assertRaisesRegex(ValueError, "Invalid deletion"):
+                transport.encode(None, None, transport.CASES[0], True, cuts=cuts)
+        with self.assertRaisesRegex(ValueError, "Empty delivery"):
+            transport.encode(None, None, transport.CASES[0], True, cuts=[(0, 48)])
+        with self.assertRaisesRegex(ValueError, "Invalid deletion"):
+            transport.encode(None, None, transport.CASES[0], False, cuts=[(10, 15)])
 
     def test_edits(self):
         ref = list(range(120))

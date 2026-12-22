@@ -43,7 +43,7 @@ RAW = ["-fps_mode", "passthrough", "-threads", "1", "-c:v", "rawvideo",
        "-f", "rawvideo", "-fs", str(64 << 20)]
 
 
-def encode(src, path, case, edited, mixed=False, *, kernel=None):
+def encode(src, path, case, edited, mixed=False, *, kernel=None, cuts=None):
     ensure(kernel in (None, 'lanczos', 'bilinear'), 'Unexpected scaler')
     flags = ':flags='+kernel if kernel else ""
     _, h, crop, width, dar = case
@@ -56,10 +56,18 @@ def encode(src, path, case, edited, mixed=False, *, kernel=None):
              if avc else ["mpeg2video", "-q:v", "4"])
     rate, step, gop = ("25/1", 3600, 12) if h in (288, 576) else ("30000/1001", 3003, 15)
     start = 7 if edited else 3
-    count = N - (STOP - START if edited else 0)
+    # Optional half-open source intervals for supplementary edit controls.
+    if cuts is None:
+        cuts = [(START, STOP)] if edited else []
+    ensure((edited or not cuts) and all(type(i) is int and type(j) is int and 0 <= i < j <= N
+           for i, j in cuts) and all(x[1] <= y[0] for x, y in zip(cuts, cuts[1:])),
+           "Invalid deletion intervals")
+    count = N - sum(j-i for i, j in cuts)
+    ensure(count > 0, "Empty delivery")
     vf = [f"trim=end_frame={N}"]
-    if edited:
-        vf.append(f"select='not(between(n,{START},{STOP-1}))'")
+    if cuts:
+        removed = "+".join(f"between(n,{i},{j-1})" for i, j in cuts)
+        vf.append(f"select='not({removed})'")
     vf.extend([f"scale=720:{h}{flags}", f"format={fmt}"])
     apply_crop = edited or case[0] == "ntsc_crop_both"
     if apply_crop and crop < 720:
