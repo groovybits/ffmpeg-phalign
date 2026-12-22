@@ -36,6 +36,9 @@ elif ! grep -q 'guard_chroma' "$core/bridge.rs"; then
 elif grep -q 'fn framealign_batch_v3(' "$core/bridge.rs"; then
     if [ -f "$core/regional.rs" ] && grep -q 'fn framealign_regional_v1(' "$core/regional.rs"; then
         regional_flags="-DFRAMEALIGN_TRACE -DFRAMEALIGN_REGIONAL"
+        if ! grep -q '^mod rate_repeat;' "$core/bridge.rs"; then
+            regional_flags="$regional_flags -DFRAMEALIGN_NO_CADENCE"
+        fi
         if ! grep -q 'fn framealign_regional_v2(' "$core/regional.rs"; then
             regional_flags="$regional_flags -DFRAMEALIGN_NO_INITIAL"
         fi
@@ -47,7 +50,7 @@ fi
 ./configure --extra-version=framealign-research --disable-doc --disable-debug \
     --disable-shared --enable-static --disable-ffprobe --disable-ffplay \
     --disable-autodetect --disable-avdevice --disable-everything --enable-ffmpeg \
-    --enable-protocol=file,pipe --enable-muxer=null,matroska,rawvideo \
+    --enable-protocol=file,pipe --enable-muxer=null,matroska,rawvideo,framehash \
     --enable-demuxer=matroska,mov,rawvideo --enable-parser=h264 \
     --enable-encoder=wrapped_avframe,rawvideo,ffv1 \
     --enable-decoder=h264,ffv1,rawvideo,wrapped_avframe \

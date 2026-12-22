@@ -78,7 +78,7 @@ typedef struct FrameAlignContext {
     const AVClass *class;
     int relock, file_recovery, texture, blend_guard, context, scenes, guard_replays, guard_chroma;
 #ifdef FRAMEALIGN_TRACE
-    int trace_gaps, regional;
+    int trace_gaps, regional, cadence;
 #endif
     Input in[2];
     Match matches[LIMIT];
@@ -98,6 +98,11 @@ static const AVOption framealign_options[] = {
     { "regional_recovery", "Regional matches: 1 picture (audio with avalign), 2 shared clock",
       offsetof(FrameAlignContext, regional), AV_OPT_TYPE_INT, {.i64=0}, 0, 2,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#ifndef FRAMEALIGN_NO_CADENCE
+    { "cadence_recovery", "Verify ambiguous 4:5 repeat gaps after enhanced matching",
+      offsetof(FrameAlignContext, cadence), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#endif
 #endif
     { "trace_gaps", "Log unscored timing candidates for review without changing either output",
       offsetof(FrameAlignContext, trace_gaps), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
@@ -329,9 +334,11 @@ static int prepare(AVFilterContext *ctx)
             return AVERROR(ENOMEM);
     }
 #ifdef FRAMEALIGN_TRACE
-    if (s->regional)
+    if (s->cadence)
+        flags |= 128U;
+    if (s->regional || s->cadence)
         flags |= 62U | (s->file_recovery ? 0U : 1U);
-    if ((s->trace_gaps || s->regional) && a->count && b->count) {
+    if ((s->trace_gaps || s->regional || s->cadence) && a->count && b->count) {
         const int capacity = FFMIN(a->count, b->count);
         GapHint *hints = av_calloc(capacity, sizeof(*hints));
         int n = 0;
