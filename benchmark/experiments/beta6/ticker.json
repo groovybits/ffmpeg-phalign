@@ -1,0 +1,391 @@
+{
+  "both_orders": true,
+  "cases": [
+    {
+      "added_wrong": 0,
+      "baseline_correct": 40,
+      "baseline_wrong": 0,
+      "case": "even",
+      "correct": 40,
+      "eligible": 40,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 40,
+      "baseline_wrong": 0,
+      "case": "odd",
+      "correct": 40,
+      "eligible": 40,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 0,
+      "baseline_wrong": 4,
+      "case": "different_ticks",
+      "correct": 0,
+      "eligible": 0,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 4,
+      "baseline_wrong": 2,
+      "case": "clean_edges",
+      "correct": 4,
+      "eligible": 4,
+      "lost_correct": 0,
+      "wrong": 2,
+      "wrong_pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          37,
+          37
+        ]
+      ]
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 0,
+      "baseline_wrong": 4,
+      "case": "pennant_cb_odd_28",
+      "correct": 0,
+      "eligible": 0,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_cb_clean_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_cb_half_sample_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_cb_one_sample_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_cb_vertical_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 0,
+      "baseline_wrong": 4,
+      "case": "pennant_cb_odd_39",
+      "correct": 0,
+      "eligible": 0,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 63,
+      "baseline_wrong": 0,
+      "case": "pennant_cb_clean_39",
+      "correct": 63,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 63,
+      "baseline_wrong": 0,
+      "case": "pennant_cb_half_sample_39",
+      "correct": 63,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_cb_one_sample_39",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 42,
+      "baseline_wrong": 0,
+      "case": "pennant_cb_vertical_39",
+      "correct": 42,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 0,
+      "baseline_wrong": 4,
+      "case": "pennant_cr_odd_28",
+      "correct": 0,
+      "eligible": 0,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_cr_clean_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_cr_half_sample_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_cr_one_sample_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_cr_vertical_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 0,
+      "baseline_wrong": 4,
+      "case": "pennant_cr_odd_39",
+      "correct": 0,
+      "eligible": 0,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 63,
+      "baseline_wrong": 0,
+      "case": "pennant_cr_clean_39",
+      "correct": 63,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 63,
+      "baseline_wrong": 0,
+      "case": "pennant_cr_half_sample_39",
+      "correct": 63,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_cr_one_sample_39",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 42,
+      "baseline_wrong": 0,
+      "case": "pennant_cr_vertical_39",
+      "correct": 42,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 0,
+      "baseline_wrong": 4,
+      "case": "pennant_both_odd_28",
+      "correct": 0,
+      "eligible": 0,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_both_clean_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_both_half_sample_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_both_one_sample_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_both_vertical_28",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 0,
+      "baseline_wrong": 4,
+      "case": "pennant_both_odd_39",
+      "correct": 0,
+      "eligible": 0,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 62,
+      "baseline_wrong": 0,
+      "case": "pennant_both_clean_39",
+      "correct": 62,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_both_half_sample_39",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 64,
+      "baseline_wrong": 0,
+      "case": "pennant_both_one_sample_39",
+      "correct": 64,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    },
+    {
+      "added_wrong": 0,
+      "baseline_correct": 47,
+      "baseline_wrong": 0,
+      "case": "pennant_both_vertical_39",
+      "correct": 47,
+      "eligible": 64,
+      "lost_correct": 0,
+      "wrong": 0,
+      "wrong_pairs": []
+    }
+  ],
+  "cli_and_filter": true,
+  "compared_baseline": true,
+  "scope": "development"
+}

@@ -1,0 +1,90 @@
+{
+  "baseline/file/forward": {
+    "eligible": 48,
+    "scored": 47,
+    "omitted": [
+      [
+        13,
+        16
+      ]
+    ],
+    "max_abs_vmaf_error": 0.0
+  },
+  "baseline/file/reverse": {
+    "eligible": 48,
+    "scored": 47,
+    "omitted": [
+      [
+        13,
+        16
+      ]
+    ],
+    "max_abs_vmaf_error": 0.0
+  },
+  "baseline/regional/forward": {
+    "eligible": 48,
+    "scored": 47,
+    "omitted": [
+      [
+        13,
+        16
+      ]
+    ],
+    "max_abs_vmaf_error": 0.0
+  },
+  "baseline/regional/reverse": {
+    "eligible": 48,
+    "scored": 47,
+    "omitted": [
+      [
+        13,
+        16
+      ]
+    ],
+    "max_abs_vmaf_error": 0.0
+  },
+  "trial/file/forward": {
+    "eligible": 48,
+    "scored": 47,
+    "omitted": [
+      [
+        13,
+        16
+      ]
+    ],
+    "max_abs_vmaf_error": 0.0
+  },
+  "trial/file/reverse": {
+    "eligible": 48,
+    "scored": 47,
+    "omitted": [
+      [
+        13,
+        16
+      ]
+    ],
+    "max_abs_vmaf_error": 0.0
+  },
+  "trial/regional/forward": {
+    "eligible": 48,
+    "scored": 47,
+    "omitted": [
+      [
+        13,
+        16
+      ]
+    ],
+    "max_abs_vmaf_error": 0.0
+  },
+  "trial/regional/reverse": {
+    "eligible": 48,
+    "scored": 47,
+    "omitted": [
+      [
+        13,
+        16
+      ]
+    ],
+    "max_abs_vmaf_error": 0.0
+  }
+}

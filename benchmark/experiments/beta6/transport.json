@@ -1,0 +1,78 @@
+[
+  {
+    "name": "lost_segment_1",
+    "eligible": 45,
+    "prior": 40,
+    "current": 40,
+    "gained": [],
+    "lost": [],
+    "wrong": [],
+    "before": {
+      "eligible": 15,
+      "prior": 12,
+      "current": 12
+    },
+    "after": {
+      "eligible": 30,
+      "prior": 28,
+      "current": 28
+    }
+  },
+  {
+    "name": "lost_segment_2",
+    "eligible": 45,
+    "prior": 40,
+    "current": 40,
+    "gained": [],
+    "lost": [],
+    "wrong": [],
+    "before": {
+      "eligible": 30,
+      "prior": 27,
+      "current": 27
+    },
+    "after": {
+      "eligible": 15,
+      "prior": 13,
+      "current": 13
+    }
+  },
+  {
+    "name": "jump",
+    "eligible": 60,
+    "prior": 55,
+    "current": 55,
+    "gained": [],
+    "lost": [],
+    "wrong": [],
+    "before": {
+      "eligible": 30,
+      "prior": 27,
+      "current": 27
+    },
+    "after": {
+      "eligible": 30,
+      "prior": 28,
+      "current": 28
+    }
+  },
+  {
+    "name": "reset",
+    "eligible": 60,
+    "prior": 55,
+    "current": 55,
+    "gained": [],
+    "lost": [],
+    "wrong": [],
+    "before": {
+      "eligible": 30,
+      "prior": 27,
+      "current": 27
+    },
+    "after": {
+      "eligible": 30,
+      "prior": 28,
+      "current": 28
+    }
+  }
+]

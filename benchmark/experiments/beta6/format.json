@@ -1,0 +1,940 @@
+{
+  "sha256": {
+    "framealign": "ad6c36daeb701060c3b8c7319f0ce83c54e04b856229d849fa98898c89f0052b",
+    "ffmpeg": "73f35f5a208ad827ca9df789c236867a013cd532ee01bae3ca2b4bbe7a673230"
+  },
+  "expected": [
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      11,
+      8
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      16,
+      13
+    ],
+    [
+      17,
+      14
+    ]
+  ],
+  "tests": {
+    "yuv420p10le-bt709": {
+      "pairs": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "selected_original_sha256": [
+        "694294582af9b4afd47511b606077d0f70c6402a9c71e2a5d6972a7e291ac01e",
+        "712180cc435f1db7229c0ee6f53b3819cf693c461c1a4a9c7c017fa87c27dd67"
+      ],
+      "source": {
+        "source": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv420p10le",
+          "bits": 10,
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 100.0
+        },
+        "fallback": null,
+        "assumed_tags": [],
+        "destination": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "chroma_location": "center",
+          "sample_aspect_ratio": "1:1",
+          "active_width": 256,
+          "active_height": 144
+        },
+        "luminance_nits": {
+          "min": 1.4943134784698486,
+          "max": 90.93681335449219,
+          "mean": 33.472751570152646
+        },
+        "diffuse_white_nits": 203.0,
+        "sdr_gain": 2.03,
+        "shoulder_start": 0.75,
+        "frames": 18
+      },
+      "delivery": {
+        "source": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "bits": 8,
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 100.0
+        },
+        "fallback": null,
+        "assumed_tags": [],
+        "destination": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "chroma_location": "center",
+          "sample_aspect_ratio": "1:1",
+          "active_width": 256,
+          "active_height": 144
+        },
+        "luminance_nits": {
+          "min": 1.4941041469573975,
+          "max": 91.45586395263672,
+          "mean": 33.525958719408074
+        },
+        "diffuse_white_nits": 203.0,
+        "sdr_gain": 2.03,
+        "shoulder_start": 0.75,
+        "frames": 15
+      }
+    },
+    "yuv422p10le-smpte2084": {
+      "pairs": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "selected_original_sha256": [
+        "20fb7338073ef883cf64af0b806b29a14a25ef62ef8de3170c4f1d9ede81073c",
+        "712180cc435f1db7229c0ee6f53b3819cf693c461c1a4a9c7c017fa87c27dd67"
+      ],
+      "source": {
+        "source": {
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "smpte2084",
+          "color_primaries": "bt2020",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv422p10le",
+          "bits": 10,
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 203.0
+        },
+        "fallback": null,
+        "assumed_tags": [],
+        "destination": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "chroma_location": "center",
+          "sample_aspect_ratio": "1:1",
+          "active_width": 256,
+          "active_height": 144
+        },
+        "luminance_nits": {
+          "min": 3.0605180263519287,
+          "max": 184.60888671875,
+          "mean": 67.96806965676355
+        },
+        "diffuse_white_nits": 203.0,
+        "sdr_gain": 1.0,
+        "shoulder_start": 0.75,
+        "frames": 18
+      },
+      "delivery": {
+        "source": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "bits": 8,
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 100.0
+        },
+        "fallback": null,
+        "assumed_tags": [],
+        "destination": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "chroma_location": "center",
+          "sample_aspect_ratio": "1:1",
+          "active_width": 256,
+          "active_height": 144
+        },
+        "luminance_nits": {
+          "min": 1.4941041469573975,
+          "max": 91.45586395263672,
+          "mean": 33.525958719408074
+        },
+        "diffuse_white_nits": 203.0,
+        "sdr_gain": 2.03,
+        "shoulder_start": 0.75,
+        "frames": 15
+      }
+    },
+    "yuv444p10le-arib-std-b67": {
+      "pairs": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "selected_original_sha256": [
+        "47734551e6a9f8893210a77a9ef0919db975931a9137cb9162f1ec113c943f15",
+        "712180cc435f1db7229c0ee6f53b3819cf693c461c1a4a9c7c017fa87c27dd67"
+      ],
+      "source": {
+        "source": {
+          "color_range": "tv",
+          "color_space": "bt2020nc",
+          "color_transfer": "arib-std-b67",
+          "color_primaries": "bt2020",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv444p10le",
+          "bits": 10,
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 203.0
+        },
+        "fallback": null,
+        "assumed_tags": [],
+        "destination": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "chroma_location": "center",
+          "sample_aspect_ratio": "1:1",
+          "active_width": 256,
+          "active_height": 144
+        },
+        "luminance_nits": {
+          "min": 3.0617172718048096,
+          "max": 184.33493041992188,
+          "mean": 67.87722596378974
+        },
+        "diffuse_white_nits": 203.0,
+        "sdr_gain": 1.0,
+        "shoulder_start": 0.75,
+        "frames": 18
+      },
+      "delivery": {
+        "source": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "bits": 8,
+          "sample_aspect_ratio": "1:1",
+          "white_nits": 100.0
+        },
+        "fallback": null,
+        "assumed_tags": [],
+        "destination": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "width": 256,
+          "height": 144,
+          "pix_fmt": "yuv420p",
+          "chroma_location": "center",
+          "sample_aspect_ratio": "1:1",
+          "active_width": 256,
+          "active_height": 144
+        },
+        "luminance_nits": {
+          "min": 1.4941041469573975,
+          "max": 91.45586395263672,
+          "mean": 33.525958719408074
+        },
+        "diffuse_white_nits": 203.0,
+        "sdr_gain": 2.03,
+        "shoulder_start": 0.75,
+        "frames": 15
+      }
+    },
+    "cuts-crop": {
+      "pairs": [],
+      "graph": "crop=248:144:4:0,scale=256:144:flags=bicubic"
+    },
+    "cuts-known-crop": {
+      "pairs": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "graph": "crop=248:144:4:0,scale=256:144:flags=bicubic",
+      "proxies": [
+        "crop=248:144:4:0,pad=256:144:4:0:color=black",
+        "scale=248:144:flags=area,pad=256:144:4:0:color=black"
+      ],
+      "selected_original_sha256": [
+        "712180cc435f1db7229c0ee6f53b3819cf693c461c1a4a9c7c017fa87c27dd67",
+        "8ecdc9a4be6fa283ed4013c164334d60673591842f11c6ac7558e19095a6dbb3"
+      ]
+    },
+    "cuts-border": {
+      "pairs": [],
+      "graph": "scale=240:136:flags=area,pad=256:144:8:4:color=black"
+    },
+    "cuts-known-border": {
+      "pairs": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "graph": "scale=240:136:flags=area,pad=256:144:8:4:color=black",
+      "proxies": [
+        "identity",
+        "crop=240:136:8:4,scale=256:144:flags=bicubic"
+      ],
+      "selected_original_sha256": [
+        "712180cc435f1db7229c0ee6f53b3819cf693c461c1a4a9c7c017fa87c27dd67",
+        "674caf05ba68228d094c0579cdb7106d2ce3e3d860952bbff484f4068281ea81"
+      ]
+    },
+    "cuts-resize": {
+      "pairs": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "graph": "scale=128:72:flags=area,scale=256:144:flags=bicubic"
+    },
+    "moving-crop": {
+      "pairs": [],
+      "graph": "crop=248:144:4:0,scale=256:144:flags=bicubic"
+    },
+    "moving-known-crop": {
+      "pairs": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "graph": "crop=248:144:4:0,scale=256:144:flags=bicubic",
+      "proxies": [
+        "crop=248:144:4:0,pad=256:144:4:0:color=black",
+        "scale=248:144:flags=area,pad=256:144:4:0:color=black"
+      ],
+      "selected_original_sha256": [
+        "495539df9a3452d7f0b8c4c97d2620cb1aa18463ea382931c554a00f38335804",
+        "1966e1170cf10b45dc983ad4c781134df5650ce76ef12e729c3426de26fc8595"
+      ]
+    },
+    "moving-border": {
+      "pairs": [],
+      "graph": "scale=240:136:flags=area,pad=256:144:8:4:color=black"
+    },
+    "moving-known-border": {
+      "pairs": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "graph": "scale=240:136:flags=area,pad=256:144:8:4:color=black",
+      "proxies": [
+        "identity",
+        "crop=240:136:8:4,scale=256:144:flags=bicubic"
+      ],
+      "selected_original_sha256": [
+        "495539df9a3452d7f0b8c4c97d2620cb1aa18463ea382931c554a00f38335804",
+        "f2817ed3b43beb02573d4ba2b8bdaaa9a7ab8f3bfc4615fb32a476c943f30c1f"
+      ]
+    },
+    "moving-resize": {
+      "pairs": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "graph": "scale=128:72:flags=area,scale=256:144:flags=bicubic"
+    }
+  }
+}
