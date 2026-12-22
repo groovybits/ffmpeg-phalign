@@ -1,0 +1,432 @@
+{
+  "reader": "ec95a622c576c4a9af4a35e37d8532186d3dcb0c3a5128ba1148d72915d71308",
+  "ffmpeg": "9.0.1",
+  "wasm": "b938323401887b262203a7873c5b95426d20e5434db830d8a1988fdc98535271",
+  "native": {
+    "forward": {
+      "pairs": 47,
+      "wrong": 0,
+      "missing": 0,
+      "output_pictures": 94,
+      "max_distance": 1
+    },
+    "reverse": {
+      "pairs": 47,
+      "wrong": 0,
+      "missing": 0,
+      "output_pictures": 94,
+      "max_distance": 1
+    }
+  },
+  "engines": [
+    {
+      "name": "chromium",
+      "version": "159.0.8154.113",
+      "successful_retries": 7,
+      "pictures_per_retry": 90,
+      "closed_decoders": 13,
+      "closed_outputs": 5758,
+      "pending_interruptions": 3,
+      "numbered": 1680,
+      "rotated": 180,
+      "edit": {
+        "forward": 47,
+        "reverse": 47,
+        "wrong": 0,
+        "missing": 0
+      },
+      "phone": [
+        {
+          "order": [
+            "A",
+            "B"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "B",
+            "A"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "cut"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "cut",
+            "A"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "other"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "other",
+            "A"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        }
+      ],
+      "full_unique_both_orders": [
+        1438,
+        1438
+      ]
+    },
+    {
+      "name": "firefox",
+      "version": "153.0",
+      "successful_retries": 7,
+      "pictures_per_retry": 90,
+      "closed_decoders": 13,
+      "closed_outputs": 5680,
+      "pending_interruptions": 3,
+      "numbered": 1680,
+      "rotated": 180,
+      "edit": {
+        "forward": 47,
+        "reverse": 47,
+        "wrong": 0,
+        "missing": 0
+      },
+      "phone": [
+        {
+          "order": [
+            "A",
+            "B"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "B",
+            "A"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "cut"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "cut",
+            "A"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "other"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "other",
+            "A"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        }
+      ],
+      "full_unique_both_orders": [
+        1438,
+        1438
+      ]
+    },
+    {
+      "name": "webkit",
+      "version": "26.5",
+      "successful_retries": 7,
+      "pictures_per_retry": 90,
+      "closed_decoders": 13,
+      "closed_outputs": 5757,
+      "pending_interruptions": 3,
+      "numbered": 1680,
+      "rotated": 180,
+      "edit": {
+        "forward": 47,
+        "reverse": 47,
+        "wrong": 0,
+        "missing": 0
+      },
+      "phone": [
+        {
+          "order": [
+            "A",
+            "B"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "B",
+            "A"
+          ],
+          "exact": 240,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "cut"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "cut",
+            "A"
+          ],
+          "exact": 228,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "A",
+            "other"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        },
+        {
+          "order": [
+            "other",
+            "A"
+          ],
+          "exact": 0,
+          "wrong": 0,
+          "missing": 0
+        }
+      ],
+      "full_unique_both_orders": [
+        1438,
+        1438
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "name": "left",
+      "kept": 16,
+      "outcomes": [
+        {
+          "reverse": false,
+          "lost": 0,
+          "added": [
+            [
+              16,
+              16,
+              1
+            ]
+          ]
+        },
+        {
+          "reverse": true,
+          "lost": 0,
+          "added": [
+            [
+              16,
+              16,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right",
+      "kept": 28,
+      "outcomes": [
+        {
+          "reverse": false,
+          "lost": 0,
+          "added": [
+            [
+              28,
+              16,
+              0
+            ]
+          ]
+        },
+        {
+          "reverse": true,
+          "lost": 0,
+          "added": [
+            [
+              28,
+              16,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quiet-left",
+      "kept": 16,
+      "outcomes": [
+        {
+          "reverse": false,
+          "lost": 0,
+          "added": [
+            [
+              16,
+              16,
+              0
+            ]
+          ]
+        },
+        {
+          "reverse": true,
+          "lost": 0,
+          "added": [
+            [
+              16,
+              16,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quiet-right",
+      "kept": 28,
+      "outcomes": [
+        {
+          "reverse": false,
+          "lost": 0,
+          "added": [
+            [
+              28,
+              16,
+              1
+            ]
+          ]
+        },
+        {
+          "reverse": true,
+          "lost": 0,
+          "added": [
+            [
+              28,
+              16,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "duplicate",
+      "kept": null,
+      "outcomes": [
+        {
+          "reverse": false,
+          "lost": 0,
+          "added": []
+        },
+        {
+          "reverse": true,
+          "lost": 0,
+          "added": []
+        }
+      ]
+    },
+    {
+      "name": "hold",
+      "kept": null,
+      "outcomes": [
+        {
+          "reverse": false,
+          "lost": 0,
+          "added": []
+        },
+        {
+          "reverse": true,
+          "lost": 0,
+          "added": []
+        }
+      ]
+    },
+    {
+      "name": "clock-step",
+      "kept": null,
+      "outcomes": [
+        {
+          "reverse": false,
+          "lost": 0,
+          "added": []
+        },
+        {
+          "reverse": true,
+          "lost": 0,
+          "added": []
+        }
+      ]
+    },
+    {
+      "name": "unrelated-center",
+      "kept": null,
+      "outcomes": [
+        {
+          "reverse": false,
+          "lost": 0,
+          "added": []
+        },
+        {
+          "reverse": true,
+          "lost": 0,
+          "added": []
+        }
+      ]
+    }
+  ]
+}

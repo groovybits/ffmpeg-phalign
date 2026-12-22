@@ -126,13 +126,61 @@ function locations(stbl,sizes,rows,mdat) {
     requireValue(rows[0].key,'first key');
 }
 
-export async function readTrack(file, signal) {
+// Only one operation is pending at a time. Stop waiting on a stalled Blob
+// read just as on a stalled flush. A Blob read itself cannot be cancelled.
+// Attaching one handler per sample to a shared never-settled abort promise
+// would retain the whole history of a long capture.
+function operation(signal,label) {
+    signal?.throwIfAborted();
+    let stopped=false, failure, interrupt;
+    function stop(err) {
+        if(stopped) return;
+        stopped=true;
+        failure=err;
+        interrupt?.(err);
+    }
+    const abort=()=>stop(signal.reason);
+    const check=()=>{if(stopped) throw failure;};
+    const timer=setTimeout(()=>stop(Error(label+' timeout')),20000);
+    signal?.addEventListener('abort',abort,{once:true});
+    return {
+        stop,check,
+        get stopped() {return stopped;},
+        async wait(start) {
+            check();
+            // Install the interruption handler before invoking the resource.
+            // Even a synchronous abort can be followed by a late rejection.
+            try {
+                const result=await new Promise((resolve,reject)=>{
+                    interrupt=reject;
+                    Promise.resolve(start()).then(resolve,reject);
+                });
+                check();
+                return result;
+            } finally {interrupt=undefined;}
+        },
+        dispose() {
+            clearTimeout(timer);
+            signal?.removeEventListener('abort',abort);
+        }
+    };
+}
+
+export async function readTrack(file,signal) {
+    const job=operation(signal,'index');
+    try {
+        const track=await indexTrack(file,job);
+        job.check();
+        return track;
+    } finally {job.dispose();}
+}
+
+async function indexTrack(file,job) {
     requireValue(file.size>0 && file.size<=256*MiB,'file size');
     let moov,mdat,atoms=0,bytes=0;
     async function read(pos,n) {
-        signal?.throwIfAborted();
-        const buffer=await file.slice(pos,pos+n).arrayBuffer();
-        signal?.throwIfAborted();
+        const buffer=await job.wait(()=>file.slice(pos,pos+n).arrayBuffer());
+        requireValue(buffer.byteLength===n,'short index read');
         bytes+=buffer.byteLength;
         return new DataView(buffer);
     }
@@ -209,68 +257,80 @@ export function paint(ctx,frame,turn) {
     } finally { ctx.restore(); }
 }
 
+// This experiment accepts only square-pixel AVC with a stable visible
+// rectangle. Allow macroblock padding on the decoded surface. Check before
+// drawing even when the output is a reference frame outside the window.
+function outputGeometry(frame,width,height) {
+    const {codedWidth:w,codedHeight:h,visibleRect:v}=frame;
+    requireValue(Number.isSafeInteger(w) && Number.isSafeInteger(h) &&
+        w<=Math.ceil(width/16)*16 && h<=Math.ceil(height/16)*16 &&
+        v && v.width===width && v.height===height &&
+        Number.isSafeInteger(v.x) && Number.isSafeInteger(v.y) &&
+        v.x>=0 && v.y>=0 && v.x+width<=w && v.y+height<=h &&
+        frame.displayWidth===width && frame.displayHeight===height,'decoded geometry');
+}
+
 // Decode in sample order. A B picture can need a later presentation time.
 // Only hand over complete, ordered results to the caller.
 export async function decodeWindow(file, track, start, end, project, signal) {
     signal?.throwIfAborted();
     requireValue(Number.isSafeInteger(start) && Number.isSafeInteger(end) && start>=0 && end>start,'window');
     const {rows,config}=track;
+    const {codedWidth:width,codedHeight:height}=config;
+    requireValue(Number.isSafeInteger(width) && Number.isSafeInteger(height) &&
+        width>0 && height>0 && width<=1920 && height<=1920 && width*height<=2073600,'dimensions');
     const wanted=rows.map((r,i)=>i).filter(i=>rows[i].us>=start && rows[i].us<end);
     requireValue(wanted.length && wanted.length<=4096,'window size');
     let first=wanted[0];
     while(first && !rows[first].key) --first;
     requireValue(wanted[0]-first<=600,'preroll');
     const last=wanted.at(-1);
+    requireValue(last-first+1<=4696,'decode span');
     const order=wanted.map(i=>rows[i].us).sort((a,b)=>a-b);
-    const result=[];
-    let active=true;
-    let issued=0,closed=0,peak=0,bytes=0,failed,notify;
-    const wake=()=>notify?.();
-    const stop=err=>{failed??=err;wake();};
-    const abort=()=>stop(signal.reason);
-    const decoder=new VideoDecoder({
-        error:stop,
-        output(frame) {
-            try {
-                // A queued output can arrive while closing a failed attempt
-                // or during a fresh one. Release it without touching the canvas.
-                if(!active) return;
-                const us=frame.timestamp;
-                if(failed || us<start || us>=end) return;
-                requireValue(order[result.length]===us,'unexpected presentation');
-                result.push(project(frame));
-            } catch (err) { stop(err); }
-            finally {frame.close();closed++;wake();}
-        },
-    });
-    const timer=setTimeout(()=>stop(Error('decoder timeout')),20000);
-    signal?.addEventListener('abort',abort,{once:true});
+    const result=[],outstanding=new Set();
+    const job=operation(signal,'decoder');
+    let active=true, decoder, issued=0, closed=0, peak=0, bytes=0, notify;
     try {
+        decoder=new VideoDecoder({
+            error:job.stop,
+            output(frame) {
+                try {
+                    // Release a stale output without touching a fresh canvas.
+                    if(!active || job.stopped) return;
+                    const us=frame.timestamp;
+                    requireValue(outstanding.delete(us),'decoded timestamp');
+                    outputGeometry(frame,width,height);
+                    if(us<start || us>=end) return;
+                    requireValue(order[result.length]===us,'unexpected presentation');
+                    result.push(project(frame));
+                } catch (err) {job.stop(err);}
+                finally {frame.close();closed++;notify?.();}
+            }
+        });
         decoder.configure(config);
         for(let i=first;i<=last;i++) {
-            while(!failed && issued-closed>=24) await new Promise(resolve=>{notify=resolve;});
-            if(failed) throw failed;
+            while(outstanding.size>=24) {
+                try {await job.wait(()=>new Promise(resolve=>{notify=resolve;}));}
+                finally {notify=undefined;}
+            }
             const {us,key,offset,size}=rows[i];
-            const data=await file.slice(offset,offset+size).arrayBuffer();
-            if(failed) throw failed;
+            const data=await job.wait(()=>file.slice(offset,offset+size).arrayBuffer());
+            job.check();
             requireValue(data.byteLength===size,'short packet');
+            requireValue(!outstanding.has(us),'duplicate packet time');
+            outstanding.add(us);
+            peak=Math.max(peak,outstanding.size);
             decoder.decode(new EncodedVideoChunk({timestamp:us,type:key?'key':'delta',data}));
             issued++;
-            peak=Math.max(peak,issued-closed);
             bytes+=size;
         }
-        // Flush has to finish even when the requested last PTS was already delivered.
-        await Promise.race([decoder.flush(),new Promise((_,reject)=>{
-            notify=()=>{if(failed) reject(failed);};
-            if(failed) reject(failed);
-        })]);
-        if(failed) throw failed;
-        requireValue(result.length===order.length && closed===issued,'incomplete decode');
+        await job.wait(()=>decoder.flush());
+        job.check();
+        requireValue(result.length===order.length && closed===issued && !outstanding.size,'incomplete decode');
         return {result,first,last,issued,closed,peak,bytes};
     } finally {
         active=false;
-        clearTimeout(timer);
-        signal?.removeEventListener('abort',abort);
-        if(decoder.state!=='closed') decoder.close();
+        job.dispose();
+        if(decoder && decoder.state!=='closed') decoder.close();
     }
 }

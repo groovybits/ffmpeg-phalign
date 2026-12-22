@@ -6,6 +6,8 @@ Christi Kennedy · Ensomnia Labs · Beta 7 research · December 22, 2026
 
 A browser can miss a presentation callback even when the underlying file has all its pictures. The [earlier test](https://github.com/groovybits/videobench/blob/63cbc51acb0fc2c536d80d21f352cc7addcd2e2f/tests/ui/CAPTURE.md) used FFprobe to supply packet coordinates to WebCodecs. This experiment reads the indexed MOV or MP4 directly in the browser. FFprobe independently checks the resulting table after the browser has decoded the pictures. No server decodes a file, and the browser gets no packet coordinates from the test driver.
 
+[New output and cancellation checks](OUTPUT.md) verify pending reads, actual decoded dimensions and independent controls around a cut.
+
 ## What passed
 
 Chrome 159, desktop WebKit 26.5 and Firefox 153 on the same Mac each decoded the following **1,680 numbered pictures** with the expected picture number and timestamp. The same files were used across engines. Excerpts overlap their parent files. Times use half-open intervals.
@@ -44,7 +46,7 @@ Omit NATIVE_BUILD for the browser-only checks. Append one or more of chromium, w
 
 ## Cancel and retry a seek
 
-Run `node cancel.cjs` in this directory with the same browser setup. [Regression test](cancel.cjs) · [Recorded results](cancellation.json).
+The table records the original four interruption trials. [Historical results](cancellation.json) · [Expanded seven-trial test](OUTPUT.md#a-cancelled-job-could-wait-for-a-read). Run `node cancel.cjs` for the expanded test.
 
 The test generates a 130-second AVC file at 30 fps. A keyframe every 480 pictures forces the decoder to read much earlier pictures before it reaches the requested 125–128 s interval. The test interrupts a packet read during that lead-in, stops after 37 selected pictures, cancels a pending flush and throws while reading the 19th picture. Each interruption is followed by a new seek. The test reads the picture numbers from pixels and checks their times against FFprobe after decoding.
 

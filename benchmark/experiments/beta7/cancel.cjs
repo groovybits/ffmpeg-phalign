@@ -50,6 +50,7 @@ async function exercise() {
         flush(){
             const work=this.decoder.flush(),s=this.stats;
             if(s.mode==='flush')s.cancel();
+            if(s.mode==='flush-wait')return s.hold(work);
             return work;
         }
         close(){
@@ -63,11 +64,28 @@ async function exercise() {
         const failure=new Error('Project test');
         const s=current={mode,created:0,closed:0,reads:0,issued:0,outputs:0,framesClosed:0,projects:0,late:0,afterAbort:0};
         s.cancel=()=>ac.abort(reason);
+        // Withhold a real read or flush completion until the caller has
+        // unwound. The watchdog releases it only to expose a deadlock.
+        let release,watchdog;
+        s.hold=work=>{
+            const pending=new Promise(resolve=>{
+                // Observe a rejection immediately, even if close rejects flush.
+                work.catch(()=>{});
+                release=()=>resolve(work);
+                watchdog=setTimeout(()=>{s.watchdog=true;release();},2000);
+            });
+            s.held=true;
+            queueMicrotask(s.cancel);
+            return pending;
+        };
         // Interpose only on the timing of an ordinary read. Keep bytes intact.
-        const blob={slice(begin,end){
+        const blob={size:file.size,slice(begin,end){
             return {async arrayBuffer(){
                 const pending=file.slice(begin,end).arrayBuffer();
-                if(++s.reads===310 && mode==='preroll')s.cancel();
+                s.reads++;
+                if(s.reads===310 && mode==='preroll')s.cancel();
+                if((s.reads===310 && mode==='packet-wait') ||
+                   (s.reads===1 && mode==='index-wait'))return s.hold(pending);
                 return pending;
             }};
         }};
@@ -84,6 +102,10 @@ async function exercise() {
             return [frame.timestamp,id];
         }
         try {
+            if(mode==='index-wait') {
+                await readTrack(blob,ac.signal);
+                throw Error('cancelled index returned a track');
+            }
             const out=await decodeWindow(blob,track,125000000,128000000,project,ac.signal);
             s.status='success';s.peak=out.peak;
             retries.push(out.result);
@@ -93,11 +115,17 @@ async function exercise() {
         }
         s.active=active;
         s.settled=true;
+        if(release) {
+            clearTimeout(watchdog);
+            s.beforeRelease=!s.watchdog;
+            release();
+        }
+        delete s.hold;
         delete s.cancel;
         all.push(s);
     }
     try {
-        for(const mode of ['preroll','output','flush','error']) {
+        for(const mode of ['preroll','output','flush','error','index-wait','packet-wait','flush-wait']) {
             await trial(mode);
             await trial('retry');
         }
@@ -124,11 +152,15 @@ async function run(name,file) {
         await page.locator('input').setInputFiles(file);
         const {all,retries}=await page.evaluate(exercise);
         assert.deepEqual(errors,[]);
-        assert.equal(all.length,8);
-        assert.equal(retries.length,4);
+        assert.equal(all.length,14);
+        assert.equal(retries.length,7);
         for(const s of all) {
-            assert.equal(s.created,1);
-            assert.equal(s.closed,1);
+            assert.equal(s.created,s.mode==='index-wait'?0:1);
+            assert.equal(s.closed,s.created);
+            if(s.mode.endsWith('-wait')) {
+                assert.equal(s.held,true);
+                assert.equal(s.beforeRelease,true,s.mode+' waited for completion');
+            }
             assert.equal(s.active,0);
             assert.equal(s.afterAbort,0);
             assert.equal(s.late,0);
@@ -141,7 +173,7 @@ async function run(name,file) {
                 assert.equal(s.status,'project error');assert.equal(s.projects,19);
             } else {
                 assert.equal(s.status,'cancelled');
-                if(s.mode==='preroll'){assert.equal(s.issued,309);assert.equal(s.projects,0);}
+                if(s.mode==='preroll'||s.mode==='packet-wait'){assert.equal(s.issued,309);assert.equal(s.projects,0);}
                 if(s.mode==='output')assert.equal(s.projects,37);
             }
         }

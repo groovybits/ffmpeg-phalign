@@ -6,12 +6,13 @@ import {decodeWindow} from './clock.mjs';
 
 for (const timing of ['in close','after close']) test('short read with pending output '+timing, async t=>{
   const events=[], projected=[];
-  const track={rows:[0,1,2].map((offset)=>({us:offset*1000,key:!offset,size:1,offset})),config:{}};
+  const track={rows:[0,1,2].map((offset)=>({us:offset*1000,key:!offset,size:1,offset})),config:{codedWidth:16,codedHeight:16}};
   const file=new Blob([new Uint8Array(3)]);
   const short=file.slice(0,2);
   function send(output,id,us) {
     let closed=0;
-    output({timestamp:us,owner:id,close(){closed++;}});
+    output({timestamp:us,owner:id,codedWidth:16,codedHeight:16,displayWidth:16,displayHeight:16,
+            visibleRect:{x:0,y:0,width:16,height:16},close(){closed++;}});
     assert.equal(closed,1);
     events.push([id,us]);
   }
