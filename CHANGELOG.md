@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · When a ticker keeps scrolling
+
+* The [Rust matcher](https://github.com/groovybits/framealign/tree/c7681b27d58f5b841b46bc97d592c9e5202987de) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/04effcd94cf01e1faeea01a8b1c116f6bbaf7e97) now use program motion above a moving strip to check existing matches. On two titles, the opt-in research build withheld 111 wrong pairs while retaining all 1,112 correct program times. Only 103 of 344 positions matched when text, color, speed and direction differed. [Both input orders, controls and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/tree/abc9766e43d2e2bf9e7846bc3c95518a543ae264/benchmark/experiments/ticker/) separate timing from full-picture fidelity. Beta 2 remains unchanged.
+
 ## December 21, 2026 · Checking accepted frames at a deletion
 
 * The [shared Rust check](https://github.com/groovybits/framealign/tree/7aed69bedfb1dadb0d930bfd1f3624b8c7aa4966) and [FFmpeg research build](https://github.com/groovybits/ffmpeg-phalign/tree/8bf4c24b1a9fcfcfa8f4a09f5efbe54fd90455b8) withheld 17 of 20 earlier errors and 3 of 6 in fresh controls. Both preserved all earlier correct positions. [Maps, limits and reproduction commands](benchmark/experiments/locked/) include the downstream PSNR, SSIM and VMAF NEG checks. This work remains opt-in.
@@ -547,3 +551,48 @@ Copyright © 2026 Christi Kennedy. [LGPL-2.1-or-later](https://github.com/groovy
 - [`baf2dc4`](https://github.com/groovybits/ffmpeg-phalign/commit/baf2dc46c03878986e4323c0da4975c1e2cb6c62) Link the two-edit timing study and its generated controls
 - [`fd4e186`](https://github.com/groovybits/ffmpeg-phalign/commit/fd4e1860dfe84a2f19be983d6a3e662c85cedd44) Index the bridge.8 scene tests and document the alternating-frame control
 - [`dc7132d`](https://github.com/groovybits/ffmpeg-phalign/commit/dc7132d5c6c4a3bcd06030b4d7b55a1da643154c) Index the single-cut probe and reproducible timing controls
+
+<details>
+<summary>Additional research and documentation commits through December 21, 2026</summary>
+
+* [b45126e](https://github.com/groovybits/ffmpeg-phalign/commit/b45126ead8b724d55dc955d89d841cf19bf1cda9) · Publish paired locked-frame results with fresh overlay controls and verified metric inputs
+* [32757ec](https://github.com/groovybits/ffmpeg-phalign/commit/32757ecac584fd9cf70a26c30012c38ed9463434) · Audit locked splice pairs in Rust and FFmpeg and test pooled detail on two sources
+* [3f450ca](https://github.com/groovybits/ffmpeg-phalign/commit/3f450ca3a6e66951a653fd5f7cbec3b348caa987) · Publish the paired edge and deletion study with cut, blend and scaling controls
+* [f40e5ae](https://github.com/groovybits/ffmpeg-phalign/commit/f40e5aece02125f2fce16f8aa9c7c64f12177b44) · Publish the broadcast geometry audit, isolated blend checks and quality reproduction
+* [a5a33f0](https://github.com/groovybits/ffmpeg-phalign/commit/a5a33f0285ca1fef90b8b2565f9820cce9a34ada) · Measure normalization gains, echo exclusions and unchanged quality-filter pixels
+* [ed2ce1d](https://github.com/groovybits/ffmpeg-phalign/commit/ed2ce1d294dfbcb9910c6c10d84751c915ce50da) · Test reciprocal temporal changes on three zero-distance AVC slips and 43 controls
+* [80c033a](https://github.com/groovybits/ffmpeg-phalign/commit/80c033a0d6f8d65faa41b1215de269fea71d4baf) · Separate platform calibration from re-encoding changes with checked Linux results
+* [fd94960](https://github.com/groovybits/ffmpeg-phalign/commit/fd9496033082dca49d16da06fa6112f24ce9095c) · Calibrate three VMAF models with deterministic raw pictures independent of the encoder
+* [1ff7219](https://github.com/groovybits/ffmpeg-phalign/commit/1ff721931159872d936f421b540fcd75caaf07f6) · Publish RC1 coverage, failure categories and model evidence for 397 short comparisons
+* [906cf86](https://github.com/groovybits/ffmpeg-phalign/commit/906cf86e0567d6ac0b000c5de09cd8499964ca2f) · Check SD transport, HDR conversion and three explicit VMAF models in reproducible builds
+* [3ead8d2](https://github.com/groovybits/ffmpeg-phalign/commit/3ead8d2d3577ea5a4eba769ecfc163d641fbc418) · Freeze alignment benchmark v1 source groups, edit truth and two-engine checks before evaluation
+* [c08be36](https://github.com/groovybits/ffmpeg-phalign/commit/c08be3679c5834ddf17768a0e589b047ee405946) · Record multi-region matcher results and reproducible rendition checks
+* [336a377](https://github.com/groovybits/ffmpeg-phalign/commit/336a3774ff2e4328f0cf3e16a8c9e03f5a5353ce) · Index the initial-pair review and its independent limits
+* [afc221f](https://github.com/groovybits/ffmpeg-phalign/commit/afc221f21e0a48e0b3859383698d4c6455f4e25c) · Link the retained-neighbor results and regional timestamp fix
+* [e6d9ce9](https://github.com/groovybits/ffmpeg-phalign/commit/e6d9ce9a398e1959ecb9bc0a00722cc1ebd63bce) · Link the skipped-picture and retained-neighbor comparison
+* [90ce913](https://github.com/groovybits/ffmpeg-phalign/commit/90ce9133f44716f3d5d1e952231e0bf2e773a5b9) · Link cadence recovery and the paired local blend experiment
+* [fbbb9db](https://github.com/groovybits/ffmpeg-phalign/commit/fbbb9db444dd13072fe54c00e3837e1397060b9f) · Use the persistent motion check in the FFmpeg regional filters
+* [5f26136](https://github.com/groovybits/ffmpeg-phalign/commit/5f26136b882b78bf286d84f43f3b16cf94412762) · Pin the multi-region Rust review for FFmpeg framealign and avalign
+* [4a8a01c](https://github.com/groovybits/ffmpeg-phalign/commit/4a8a01c63168d844e787447212d47d2286b4de5f) · Report initial-pair exclusions in framealign and avalign with the regional v2 bridge
+* [b2420d8](https://github.com/groovybits/ffmpeg-phalign/commit/b2420d86b7636fb8050144a577f8007601c9e415) · Pin both regional filters to the retained-neighbor motion check
+* [158f584](https://github.com/groovybits/ffmpeg-phalign/commit/158f5840d971992ee0e98e0b5bbaaefda6430e6c) · Pin the Rust cadence matcher and document how to relink both regional filters
+* [1e2709d](https://github.com/groovybits/ffmpeg-phalign/commit/1e2709ddef3c8821150b4c63f0053752ffa89020) · Connect framealign and avalign to the shared Rust regional search and test strict inputs
+* [3de899f](https://github.com/groovybits/ffmpeg-phalign/commit/3de899fb6b960688b51d9accde22baef430d0517) · Expose conditional file recovery to framealign and avalign and test both directions
+* [c234e5e](https://github.com/groovybits/ffmpeg-phalign/commit/c234e5e48dae5b97a4dfdfdd003cf8bbb6500312) · Compare guarded Rust and FFmpeg recovery on generated replays, edits, weak blends and cadence controls
+* [50441e8](https://github.com/groovybits/ffmpeg-phalign/commit/50441e8439b082e827a621446fd001fe3149d918) · Link the replay control results and document the distinct-take failure
+* [87d8a85](https://github.com/groovybits/ffmpeg-phalign/commit/87d8a856c820e040f98f96fcdcf1692a563b6880) · Document the Beta 1 FFmpeg paths and known limitations
+* [dd150a8](https://github.com/groovybits/ffmpeg-phalign/commit/dd150a8c9db1bf1dd7276069fd1e7f93b6ffb4fd) · Link the conditional relock results and three-picture limit
+* [8df00ec](https://github.com/groovybits/ffmpeg-phalign/commit/8df00ecae0772aba64eef25c2a15a2e043e93067) · Document where neighboring blends can flag a clean frame
+* [43bb7e8](https://github.com/groovybits/ffmpeg-phalign/commit/43bb7e8fd5aa1e43881d5febc268584904899a64) · Record the blend results, false alarms and reproducible Alpha 3 tests
+* [745e911](https://github.com/groovybits/ffmpeg-phalign/commit/745e911febb47264d01876a3152395046ae4d4d4) · Document the replay correction and link the Alpha 3 recovery evidence
+* [a5c1444](https://github.com/groovybits/ffmpeg-phalign/commit/a5c14442cd427da974908781aea5aafdfb111a7e) · Link the two-channel results and reproduction steps from the changelog
+* [13fd619](https://github.com/groovybits/ffmpeg-phalign/commit/13fd6196aa7ab632d9c2437f676e829625a8d962) · Link the measured motion and stationary patch comparison
+* [384e624](https://github.com/groovybits/ffmpeg-phalign/commit/384e624213945764d47831b8882a066b064727aa) · Link the color visibility study and report the limits of the tile check
+* [53125fc](https://github.com/groovybits/ffmpeg-phalign/commit/53125fc62e4bae0e670e7b267ed1d246d670b333) · Link the temporal peak study and separate strong from weak pulse results
+* [080b9c2](https://github.com/groovybits/ffmpeg-phalign/commit/080b9c2310f85ce6d253561f130b72ffd25567e1) · Link the compressed chroma study and record the held-out loss
+* [add2e4a](https://github.com/groovybits/ffmpeg-phalign/commit/add2e4a365808d4c8a4923642aa979e5a24ab4a2) · Link the commercial break research roadmap and scene controls
+* [8ab07a3](https://github.com/groovybits/ffmpeg-phalign/commit/8ab07a3e566286461dffa775e5d26098c5a5520a) · Link the late sound cut experiment and quantify modified second choices
+* [e1209b5](https://github.com/groovybits/ffmpeg-phalign/commit/e1209b5c8b4d55c020b7d2db49fb9f4730ae7378) · Link the compressed recovery proof and document two displaced candidates
+* [dad2b33](https://github.com/groovybits/ffmpeg-phalign/commit/dad2b3304bba30dedfffd3c1ae217436fa3c4670) · Pin the published sound-hint measurements and test revision
+
+</details>
