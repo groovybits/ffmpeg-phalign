@@ -4,7 +4,7 @@ Christi Kennedy · Ensomnia Labs · December 21, 2026 · Opt-in research
 
 **Three wrong-time matches were removed. All 16,882 previously correct pairs survived across the two splits.** The newly empty Container AVC result has no pictures to score. Beta 2 remains the current suite. The Crew blend check is still open.
 
-[Accepted coordinates and clocks](maps.jsonl) · [Per-source and recipe totals, changes and unresolved accepts](summary.json) · [Quiet and Crew controls](controls.jsonl) · [Benchmark 1.0](../../README.md) · [Release checks](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-work-order)
+[Next experiment · Compiled repeat screening in v43](REPEATS.md) · [Accepted coordinates and clocks](maps.jsonl) · [Per-source and recipe totals, changes and unresolved accepts](summary.json) · [Quiet and Crew controls](controls.jsonl) · [Benchmark 1.0](../../README.md) · [Release checks](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-work-order)
 
 ## B3.1 · Full replay
 
