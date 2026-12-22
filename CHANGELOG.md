@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Matching the program above different tickers
+
+* The [shared Rust matcher](https://github.com/groovybits/framealign/tree/22b1b516103a872769d83b7c5095f06e668775e7) and [FFmpeg integration](https://github.com/groovybits/ffmpeg-phalign/tree/7d1df0898d85b2de97f2e106eacaa2ef9e0f5f8a) recovered 96 of 241 missing program times when the text differed and 27 more when the ticker clock shifted. All 1,112 previous correct times survived. Both input orders agreed with zero wrong matches in [136 ticker comparisons](https://github.com/groovybits/ffmpeg-phalign/tree/31d2458939078f5ac1cce34b8705a0de318274ce/benchmark/experiments/program/). Quality filters still see the graphics. The [earlier record](https://github.com/groovybits/ffmpeg-phalign/blob/379a42672fefb4908cd8d6339462faba6bc6b87d/CHANGELOG.md) remains available. This is opt-in file research ahead of RC1. Beta 2 is unchanged.
+
 ## December 21, 2026 · When a ticker keeps scrolling
 
 * The [Rust matcher](https://github.com/groovybits/framealign/tree/c7681b27d58f5b841b46bc97d592c9e5202987de) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/04effcd94cf01e1faeea01a8b1c116f6bbaf7e97) now use program motion above a moving strip to check existing matches. On two titles, the opt-in research build withheld 111 wrong pairs while retaining all 1,112 correct program times. Only 103 of 344 positions matched when text, color, speed and direction differed. [Both input orders, controls and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/tree/abc9766e43d2e2bf9e7846bc3c95518a543ae264/benchmark/experiments/ticker/) separate timing from full-picture fidelity. Beta 2 remains unchanged.
