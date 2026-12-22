@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 3 released together, Beta 4 audio check
+
+* [Beta 3](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.3) pins all five projects. The [release checks](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.3/RELEASE.md#verification-scope) distinguish the native benchmark from the browser preview. The 386 comparisons stay fixed.
+* In a [separate reproducible experiment](https://github.com/groovybits/ffmpeg-phalign/blob/5adf6f39e53c8add5d981f86f48299aef5ec1b7f/benchmark/experiments/audio-assist/README.md), the native Rust CLI and FFmpeg agreed in both orders. With 200 ms missing from a generated 30 to 15 fps clip, matching sound recovered 27 of 42 pairs, up from six. PCM and AAC added the same 21 correct pairs with no losses or wrong matches. Silence or shifted sound left the six unchanged. At 400 ms the result held at three of 39 in both modes. These controls use synthetic sound.
+
 ## December 22, 2026 · Beta 3 field timing and a fixed release benchmark
 
 * The [research core](https://github.com/groovybits/framealign/tree/0b1519f9fc97eedb14cd4bac8c81d3243d07b4e0) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/fcd59b7d6599cf40d7d6af10ae3c49403ee8106f) now withhold isolated matches when alternating motion indicates reversed field timing. The [fixed 386 comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/4efca74b711cc45130741242e21c7509095ba0a7/benchmark/experiments/beta3/FIELDS.md#fixed-benchmark) kept all 16,099 correct v50 pairs and removed all 18 wrong development timestamps. Coverage stayed flat this round.
