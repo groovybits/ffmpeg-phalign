@@ -1,0 +1,146 @@
+[
+  {
+    "case": "crew-crf16",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 37,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ]
+      ],
+      "missed": 11
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 37,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ]
+      ],
+      "missed": 11
+    },
+    "transposed": true
+  },
+  {
+    "case": "crew-crf23",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 27,
+      "correct": 27,
+      "unique_correct": 27,
+      "wrong": [],
+      "added": [],
+      "missed": 21
+    },
+    "reverse": {
+      "before": 27,
+      "correct": 27,
+      "unique_correct": 27,
+      "wrong": [],
+      "added": [],
+      "missed": 21
+    },
+    "transposed": true
+  },
+  {
+    "case": "crew-twins-blend-01",
+    "profile": "file",
+    "eligible": 36,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 35,
+      "correct": 35,
+      "unique_correct": 35,
+      "wrong": [],
+      "added": [],
+      "missed": 1
+    },
+    "reverse": {
+      "before": 35,
+      "correct": 35,
+      "unique_correct": 35,
+      "wrong": [],
+      "added": [],
+      "missed": 1
+    },
+    "transposed": true,
+    "changed_samples_per_twin": [
+      1190,
+      4413,
+      115,
+      200,
+      209,
+      205,
+      300,
+      584,
+      616,
+      407,
+      758,
+      654
+    ]
+  },
+  {
+    "case": "akiyo-crf16",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 0,
+      "correct": 0,
+      "unique_correct": 0,
+      "wrong": [],
+      "added": [],
+      "missed": 48
+    },
+    "reverse": {
+      "before": 0,
+      "correct": 0,
+      "unique_correct": 0,
+      "wrong": [],
+      "added": [],
+      "missed": 48
+    },
+    "transposed": true
+  },
+  {
+    "case": "akiyo-crf23",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 0,
+      "correct": 0,
+      "unique_correct": 0,
+      "wrong": [],
+      "added": [],
+      "missed": 48
+    },
+    "reverse": {
+      "before": 0,
+      "correct": 0,
+      "unique_correct": 0,
+      "wrong": [],
+      "added": [],
+      "missed": 48
+    },
+    "transposed": true
+  }
+]

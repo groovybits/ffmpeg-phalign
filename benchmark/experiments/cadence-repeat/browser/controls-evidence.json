@@ -1,0 +1,262 @@
+[
+  {
+    "key": "phase-reset",
+    "reverse": false,
+    "base": 36,
+    "trial": 48,
+    "baseWrong": 0,
+    "addedCorrect": 12,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "phase-reset",
+    "reverse": true,
+    "base": 36,
+    "trial": 48,
+    "baseWrong": 0,
+    "addedCorrect": 12,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "unrelated",
+    "reverse": false,
+    "base": 0,
+    "trial": 0,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "unrelated",
+    "reverse": true,
+    "base": 0,
+    "trial": 0,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-previous",
+    "reverse": false,
+    "base": 24,
+    "trial": 24,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-previous",
+    "reverse": true,
+    "base": 24,
+    "trial": 24,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-next",
+    "reverse": false,
+    "base": 24,
+    "trial": 24,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-next",
+    "reverse": true,
+    "base": 24,
+    "trial": 24,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-foreign",
+    "reverse": false,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-foreign",
+    "reverse": true,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "one-foreign",
+    "reverse": false,
+    "base": 36,
+    "trial": 47,
+    "baseWrong": 0,
+    "addedCorrect": 11,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "one-foreign",
+    "reverse": true,
+    "base": 36,
+    "trial": 47,
+    "baseWrong": 0,
+    "addedCorrect": 11,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-blend-50",
+    "reverse": false,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-blend-50",
+    "reverse": true,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-blend-12",
+    "reverse": false,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-blend-12",
+    "reverse": true,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-blend-04",
+    "reverse": false,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-blend-04",
+    "reverse": true,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-blend-01",
+    "reverse": false,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-blend-01",
+    "reverse": true,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-chroma-lag",
+    "reverse": false,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "twins-chroma-lag",
+    "reverse": true,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "slot-1-blend",
+    "reverse": false,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "slot-1-blend",
+    "reverse": true,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "slot-2-blend",
+    "reverse": false,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  },
+  {
+    "key": "slot-2-blend",
+    "reverse": true,
+    "base": 36,
+    "trial": 36,
+    "baseWrong": 0,
+    "addedCorrect": 0,
+    "addedWrong": [],
+    "lost": []
+  }
+]

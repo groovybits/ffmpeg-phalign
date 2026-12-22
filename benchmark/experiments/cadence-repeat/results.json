@@ -1,0 +1,1300 @@
+[
+  {
+    "case": "target",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 48,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 48,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "target",
+    "profile": "enhanced",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 48,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 48,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "target",
+    "profile": "regional",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 48,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 48,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "ntsc",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 47,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 1
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 47,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 1
+    },
+    "transposed": true
+  },
+  {
+    "case": "short",
+    "profile": "file",
+    "eligible": 8,
+    "unique": 6,
+    "deliveries": 10,
+    "forward": {
+      "before": 6,
+      "correct": 6,
+      "unique_correct": 6,
+      "wrong": [],
+      "added": [],
+      "missed": 2
+    },
+    "reverse": {
+      "before": 6,
+      "correct": 6,
+      "unique_correct": 6,
+      "wrong": [],
+      "added": [],
+      "missed": 2
+    },
+    "transposed": true
+  },
+  {
+    "case": "crf23",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 44,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 4
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 44,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 4
+    },
+    "transposed": true
+  },
+  {
+    "case": "crf32",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 39,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          33,
+          41
+        ]
+      ],
+      "missed": 9
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 39,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          33,
+          41
+        ]
+      ],
+      "missed": 9
+    },
+    "transposed": true
+  },
+  {
+    "case": "bars-motion",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 29,
+      "correct": 29,
+      "unique_correct": 29,
+      "wrong": [],
+      "added": [],
+      "missed": 19
+    },
+    "reverse": {
+      "before": 29,
+      "correct": 29,
+      "unique_correct": 29,
+      "wrong": [],
+      "added": [],
+      "missed": 19
+    },
+    "transposed": true
+  },
+  {
+    "case": "double-rate",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 46,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ]
+      ],
+      "missed": 2
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 46,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ]
+      ],
+      "missed": 2
+    },
+    "transposed": true
+  },
+  {
+    "case": "other-ratio",
+    "profile": "file",
+    "eligible": 50,
+    "unique": 40,
+    "deliveries": 60,
+    "forward": {
+      "before": 40,
+      "correct": 40,
+      "unique_correct": 40,
+      "wrong": [],
+      "added": [],
+      "missed": 10
+    },
+    "reverse": {
+      "before": 40,
+      "correct": 40,
+      "unique_correct": 40,
+      "wrong": [],
+      "added": [],
+      "missed": 10
+    },
+    "transposed": true
+  },
+  {
+    "case": "phase-reset",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 48,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          26,
+          32
+        ],
+        [
+          30,
+          37
+        ],
+        [
+          34,
+          42
+        ],
+        [
+          38,
+          47
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          46,
+          57
+        ]
+      ],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 48,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          26,
+          32
+        ],
+        [
+          30,
+          37
+        ],
+        [
+          34,
+          42
+        ],
+        [
+          38,
+          47
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          46,
+          57
+        ]
+      ],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "unrelated",
+    "profile": "file",
+    "eligible": 0,
+    "unique": 0,
+    "deliveries": 60,
+    "forward": {
+      "before": 0,
+      "correct": 0,
+      "unique_correct": 0,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 0,
+      "correct": 0,
+      "unique_correct": 0,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "twins-previous",
+    "profile": "file",
+    "eligible": 36,
+    "unique": 24,
+    "deliveries": 60,
+    "forward": {
+      "before": 24,
+      "correct": 24,
+      "unique_correct": 24,
+      "wrong": [],
+      "added": [],
+      "missed": 12
+    },
+    "reverse": {
+      "before": 24,
+      "correct": 24,
+      "unique_correct": 24,
+      "wrong": [],
+      "added": [],
+      "missed": 12
+    },
+    "transposed": true
+  },
+  {
+    "case": "twins-next",
+    "profile": "file",
+    "eligible": 36,
+    "unique": 24,
+    "deliveries": 60,
+    "forward": {
+      "before": 24,
+      "correct": 24,
+      "unique_correct": 24,
+      "wrong": [],
+      "added": [],
+      "missed": 12
+    },
+    "reverse": {
+      "before": 24,
+      "correct": 24,
+      "unique_correct": 24,
+      "wrong": [],
+      "added": [],
+      "missed": 12
+    },
+    "transposed": true
+  },
+  {
+    "case": "twins-foreign",
+    "profile": "file",
+    "eligible": 36,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "one-foreign",
+    "profile": "file",
+    "eligible": 47,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 47,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 47,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          56
+        ]
+      ],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "twins-blend-50",
+    "profile": "file",
+    "eligible": 36,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "twins-blend-12",
+    "profile": "file",
+    "eligible": 36,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "twins-blend-04",
+    "profile": "file",
+    "eligible": 36,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "twins-blend-01",
+    "profile": "file",
+    "eligible": 36,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "twins-chroma-lag",
+    "profile": "file",
+    "eligible": 36,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "slot-1-blend",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 48,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 12
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 12
+    },
+    "transposed": true
+  },
+  {
+    "case": "slot-2-blend",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 48,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 12
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 36,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [],
+      "missed": 12
+    },
+    "transposed": true
+  }
+]

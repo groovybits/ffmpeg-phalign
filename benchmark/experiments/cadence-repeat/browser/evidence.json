@@ -1,0 +1,62 @@
+{
+  "base": {
+    "wasm_sha256": "be986d95e8da3a5fcb61b146206d1a8e4f80fcdbb5d575203f41354070a9311a",
+    "directions": {
+      "forward": {
+        "input_sha256": "81b253539245c05e978dbd2d9af808290ef41dee10ed325c9033dc0afc5ca3cb",
+        "matches": 36,
+        "expected": 48,
+        "wrong": 0,
+        "lost": 0,
+        "gain": 0,
+        "states": {
+          "pair": 36,
+          "unknown": 36
+        }
+      },
+      "reverse": {
+        "input_sha256": "54d827632d57aab2c4ebc326d3ee1ab25989e6a86ad644887ad59ba07eedaa76",
+        "matches": 36,
+        "expected": 48,
+        "wrong": 0,
+        "lost": 0,
+        "gain": 0,
+        "states": {
+          "pair": 36,
+          "unknown": 36
+        }
+      }
+    }
+  },
+  "trial": {
+    "wasm_sha256": "db5953d59ce891d2ed427ca94fa4658c92c987151cf7978d1d3bd58b4cd1f3d5",
+    "directions": {
+      "forward": {
+        "input_sha256": "81b253539245c05e978dbd2d9af808290ef41dee10ed325c9033dc0afc5ca3cb",
+        "matches": 47,
+        "expected": 48,
+        "wrong": 0,
+        "lost": 0,
+        "gain": 11,
+        "states": {
+          "pair": 47,
+          "insert": 11,
+          "unknown": 3
+        }
+      },
+      "reverse": {
+        "input_sha256": "54d827632d57aab2c4ebc326d3ee1ab25989e6a86ad644887ad59ba07eedaa76",
+        "matches": 47,
+        "expected": 48,
+        "wrong": 0,
+        "lost": 0,
+        "gain": 11,
+        "states": {
+          "pair": 47,
+          "drop": 11,
+          "unknown": 3
+        }
+      }
+    }
+  }
+}
