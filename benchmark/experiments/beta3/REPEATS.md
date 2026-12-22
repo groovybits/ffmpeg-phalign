@@ -2,6 +2,8 @@
 
 Christi Kennedy · Ensomnia Labs · December 21, 2026 · v43 research
 
+[Next result · Testing recurring blends against skipped clean frames in v44](BLENDS.md)
+
 [Shared Rust implementation](https://github.com/groovybits/framealign/blob/1b9ac694ad6f02ef1201c748ac8cc676d6d65c30/regional/repeat_gap.rs) · [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/66d6b3ec41240292c7f7e47c0fb8de95077dc088) · [Previous measurements](README.md) · [Trace changes and totals](v43.json) · [New edits](v43-edges.jsonl)
 
 ## Why a replay can invalidate an earlier match
