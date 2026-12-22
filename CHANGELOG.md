@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Beta 3 gap replay screening
+
+* Both the [research CLI](https://github.com/groovybits/framealign/tree/1b9ac694ad6f02ef1201c748ac8cc676d6d65c30) and [rebuilt FFmpeg filter](https://github.com/groovybits/ffmpeg-phalign/tree/66d6b3ec41240292c7f7e47c0fb8de95077dc088) now exclude an accepted pair when the same movement appears again in an unmatched interval. Across 397 comparisons in both directions, the change removed 50 evaluation repeats and 42 development repeats without losing a good pair or adding any match.
+* The [v43 evidence and reproduction steps](https://github.com/groovybits/ffmpeg-phalign/blob/f1fd299a6c3c7ca0e783e7d8ebc3e8d6d0990225/benchmark/experiments/beta3/REPEATS.md) include 24 new edits. The check excluded 104 of 128 repeated matches. All 1,900 correct positions survived. The fixed evaluation retained 8,310 of 18,936 unique positions, with 83 blends still accepted. The periodic blend check remains experimental. Beta 2 stays the published suite.
+
 ## December 21, 2026 · Beta 3 replay and timing checks
 
 * The opt-in [Rust timing review](https://github.com/groovybits/framealign/tree/7ee52f6727594f80b23a12f251096c3f4763325b) and [matching FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/tree/ff53a51b8cef78feb4423ba26c4f9b0363eef6be) withheld three one-frame slips in Container AVC. The comparison now yields no pairs. Across all 397 comparisons in both orders, the other coordinates were unchanged from v41.
