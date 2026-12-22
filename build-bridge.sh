@@ -52,7 +52,13 @@ elif grep -q 'fn framealign_batch_v3(' "$core/bridge.rs"; then
         set -- --extra-cflags=-DFRAMEALIGN_TRACE "$@"
     fi
 fi
-./configure --extra-version=framealign-research --disable-doc --disable-debug \
+# Identify the paired library in ffmpeg -version. Keep legacy checkouts usable.
+core_version=research
+if [ -r "$core/Cargo.toml" ]; then
+    value=$(sed -n 's/^version = "\([a-zA-Z0-9.+-]*\)"$/\1/p' "$core/Cargo.toml" | head -n 1)
+    core_version=${value:-research}
+fi
+./configure --extra-version="framealign-$core_version" --disable-doc --disable-debug \
     --disable-shared --enable-static --disable-ffprobe --disable-ffplay \
     --disable-autodetect --disable-avdevice --disable-everything --enable-ffmpeg \
     --enable-protocol=file,pipe --enable-muxer=null,matroska,rawvideo,framehash \

@@ -1,6 +1,6 @@
 # phash and phalign for FFmpeg
 
-By Christi Kennedy · FFmpeg research source 0.1.0-alpha.6
+By Christi Kennedy · FFmpeg candidate 0.2.0-beta.7
 
 [Conditional file recovery](BRIDGE.md#conditional-file-recovery)
 
