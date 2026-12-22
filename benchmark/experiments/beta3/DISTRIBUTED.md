@@ -57,6 +57,8 @@ The screen withheld 167 of 176 edited centers. It also withheld **all 44 clean c
 
 ## How far a decision can move
 
+[Follow-up · Why changing frame 36 affected frame 105](VOTES.md)
+
 In 76 of the 176 deliveries a different position also changed its decision. An earlier decision changed in 31 deliveries and a later one in 70. The groups overlap. Relative to the corresponding clean-center delivery, 50 other clean pairs appeared and 76 disappeared. There were also 81 newly accepted and 22 newly withheld blends elsewhere. These changes compare **two different inputs to the same matcher**. They are not regressions between builds.
 
 [Locality measurements](context-radius.jsonl) · [Check](context_radius.py). In 105 of 229 changed decisions, the center and both adjacent decoded pictures were byte-identical across deliveries. The center was present in both maps before temporal screening. In 53 instances the luma and reviewed positions stayed unchanged within ten frames on either side. In ten instances that held for a radius of 40. No instance exceeded the 84-frame reach of the check.
