@@ -1,4 +1,6 @@
-# What still prevents RC1
+# Alignment Benchmark 1.0 · Initial results
+
+[Current Beta 3 work order](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-to-stable) · [Later full evaluation](experiments/geometry/) · [Paired controls](experiments/brackets/paired/)
 
 **Ensomnia Labs · December 21, 2026 · Alignment Benchmark 1.0**
 
@@ -124,6 +126,8 @@ Two independent checks show where variation enters the process.
 The [native VideoBench image](https://github.com/groovybits/videobench/actions/runs/50897027443) checked the full aligned graph on 47 expected pairs, including model names, CAMBI, mixed depth and unsupported transfer. The [web player image](https://github.com/groovybits/videobench/actions/runs/50897588184) displays these reports. Scoring remains in the offline analysis image.
 
 ## RC1 work order
+
+The initial priorities below are historical. The [numbered delivery plan](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-to-stable) now assigns them to Betas 3 through 8 and RC1.
 
 1. **Stop wrong scores first.** Reproduce the three one-frame slips on quiet AVC and the 83 accepted weak mixtures. Distinguish a repeated copy from a unique observation. Verify zero new errors and preserve every good coordinate by source and direction.
 2. **Standardize the pictures used for matching.** Make range, matrix, transfer, field order, active aperture, pixel aspect and depth explicit in both adapters. Retain original PTS and original samples for quality. Compare conservative alternatives on quiet exposure changes. Test ticker masking with a full-picture veto on unrelated programming.

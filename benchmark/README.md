@@ -1,6 +1,6 @@
 # Ensomnia Labs Alignment Benchmark 1.0
 
-[First results and RC1 work order](RESULTS.md) · [Machine-readable summary](evidence/summary.json) · [Case ledger](evidence/cases.csv) · [Build check](https://github.com/groovybits/ffmpeg-phalign/actions/workflows/benchmark.yml)
+[Beta 3 work order](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-to-stable) · [Paired controls](experiments/brackets/paired/) · [Initial results](RESULTS.md) · [Machine-readable summary](evidence/summary.json) · [Case ledger](evidence/cases.csv) · [Build check](https://github.com/groovybits/ffmpeg-phalign/actions/workflows/benchmark.yml)
 
 This is the public RC1 test protocol for the Rust FrameAlign CLI and the FFmpeg **framealign** filter that uses its Rust core. The native **phalign** filter is a separate implementation. Protocol 1.0 does not change the software release number. The comparison uses picture-only completed-file mode, with file recovery enabled in both programs.
 

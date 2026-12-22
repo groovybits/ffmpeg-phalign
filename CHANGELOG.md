@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Beta 3 planning and paired controls
+
+* [Six milestones before RC1](https://github.com/groovybits/videobench/blob/main/RELEASE.md#beta-3-to-stable) put scoring safety first. [Beta 2](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.2) remains the current release.
+* [Forty-five comparisons on the v41 research pair](https://github.com/groovybits/ffmpeg-phalign/blob/8ee6ca9b1613026c7396b07eb51a5248fbf693cb/benchmark/experiments/brackets/paired/README.md) include eight versions of one Crew window. Changing three earlier pictures switched acceptance of frame 33, whether it was clean or blended. A proposed diagnostic would lose two good pairs on Mobile. The matcher is unchanged.
+
 ## December 21, 2026 · Motion compensation above tickers
 
 * The opt-in [Rust matcher](https://github.com/groovybits/framealign/tree/b2a2136c838bfcadbda6071c263409b31dfb4699) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/33834de16a455d82a127c59ea723f2081c3dac7c) follow 16×16 regions to check weak blends. On GOP 10 and 20 deliveries this rejected 9 of 37 errors, preserving all 420 correct pairs. The two persistent Crew blends were rejected under four and one of nine encoder settings respectively. Both still pass on the original GOP 15.
