@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Recovering the first match on quiet footage
+
+* [Rust](https://github.com/groovybits/framealign/tree/7fe17d9f5de4d72533848f32f4689a4e88ca43dd) and the [paired FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/tree/444380f58b6f3d586db64df99a2ac0832a12fb3b) now check low-motion 4:5 sequences when both experimental passes are enabled. Nine clean encodes of two public titles improved from 109 to 118 of 432 originals. The [175-case comparison](https://github.com/groovybits/ffmpeg-phalign/tree/d1f365aaf7e091af54a4986892485a4f1b1667ee/benchmark/experiments/cadence-repeat/seeds/) found no incorrect or lost pairs. Suggestions remain unscored. Stronger compression still left the opening Akiyo CRF 23 clip without a scored match. Beta 2 defaults stay unchanged.
+
 ## December 21, 2026 · One source picture, two deliveries
 
 * [Rust](https://github.com/groovybits/framealign/tree/56032d0f55d0a1dcc35945d7aad9c1332ad9b05a) and the [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/1df1aca82ea2b79b64243b72ae66907bdc01d99e) gained opt-in 4:5 repeat recovery on their research branches. The [two-second target](https://github.com/groovybits/ffmpeg-phalign/tree/77243b61e4371fe8062936e3b3c2295ce765cfe7/benchmark/experiments/cadence-repeat/) improved from 36 to 48 of 48 originals. The 21 generated cases improved from 663 to 730 of 825. Four clean Crew and Akiyo encodes improved from 63 to 64 of 192. No incorrect or lost pairs on these checks. Earlier ticker errors remain open. Defaults and release tags are unchanged.
