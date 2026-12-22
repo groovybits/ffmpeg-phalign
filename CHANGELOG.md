@@ -4,6 +4,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 3 checking each neighbor separately
+
+* The [v50 research CLI](https://github.com/groovybits/framealign/tree/7b6207230ad2f6dbba203319c4c1b9da3780db54) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/913502fd7bfbdaa9c6b26c3ce926b6ca149d1ac2) test whether a suspected blend still shows up when each neighbor’s contribution is removed separately. The released suite remains Beta 2.
+* The [397-case replay](https://github.com/groovybits/ffmpeg-phalign/blob/90c3a7335a5c314655c08e73ec6e6d8185861632/benchmark/experiments/beta3/SIDES.md#fixed-benchmark) kept all 16,882 correct pairs and excluded two additional blends, News 63 and Crew 88. Of the original 83 evaluation blends, 54 are withheld and 29 remain. Precision reached 99.65% at 43.88% coverage.
+* [Changing the preceding edit](https://github.com/groovybits/ffmpeg-phalign/blob/90c3a7335a5c314655c08e73ec6e6d8185861632/benchmark/experiments/beta3/SIDES.md#changing-the-previous-frame) exposed a misleading signal at the next clean frame. [Swapping the preceding picture](https://github.com/groovybits/ffmpeg-phalign/blob/90c3a7335a5c314655c08e73ec6e6d8185861632/benchmark/experiments/beta3/SIDES.md#swapping-one-picture) let 41 of 44 missed targets through, but 21 of those trials also admitted other blends. No recovery was enabled. The [32 Crew trials](https://github.com/groovybits/ffmpeg-phalign/blob/90c3a7335a5c314655c08e73ec6e6d8185861632/benchmark/experiments/beta3/SIDES.md#separating-prediction-from-the-edit) found errors even with all-intra encoding at a fixed quantizer.
+
 ## December 22, 2026 · Beta 3 small areas of motion and distant decisions
 
 * The [v49 research CLI](https://github.com/groovybits/framealign/tree/9d56113c364a1c575b76cca98df92100c98666da) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/1f0607d084d40e1ef8a4e540ddf0f5fc8c01e367) check for agreement across at least three moving tiles within a confirmed blend sequence. The published suite remains Beta 2.
