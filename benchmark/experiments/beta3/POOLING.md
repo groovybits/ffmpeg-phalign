@@ -1,5 +1,7 @@
 # Beta 3 · Looking for a recurring blend at a second scale
 
+[v48 · Three more News blends excluded and 24 clean positions with indistinguishable AVC alternatives](RISING.md)
+
 Christi Kennedy · Ensomnia Labs · December 22, 2026 · v47 research
 
 [Shared Rust implementation](https://github.com/groovybits/framealign/blob/5ece1ac4f97e4f9c6c1a5eaf8075c0f040c4e980/regional/temporal_mix.rs) · [FFmpeg integration](https://github.com/groovybits/ffmpeg-phalign/blob/2447aed4c76a8f05c8dd993494ca50a412ea6fd2/BRIDGE.md) · [v46 baseline](CURVATURE.md) · [Benchmark instructions](README.md)

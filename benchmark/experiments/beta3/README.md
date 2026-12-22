@@ -1,5 +1,7 @@
 # Beta 3 · Testing exact matches before scoring
 
+[v48 · Three more News blends excluded and 24 clean positions with indistinguishable AVC alternatives](RISING.md)
+
 [v47 · Pooling four cells kept eight more Crew blends out of quality scoring](POOLING.md)
 
 [v46 · Prediction tests exposed 96 lost matches. The correction restored 78.](CURVATURE.md)
