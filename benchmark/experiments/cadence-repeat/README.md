@@ -49,3 +49,20 @@ PYTHONPATH="$PWD:$PWD/../.." python3 -B natural/natural.py --baseline "$BASELINE
 ```
 
 The last command fetches about 87 MiB from Xiph, verifies the benchmark hashes and checks a 13 GiB free-space floor. To work offline, replace `--download` with `--cache /path/to/verified/files`. See the [browser replay](browser/) for the separate experiment. No media is included.
+
+## Separating rate conversion from compression
+
+We held the 48 originals fixed and varied the delivery rate and x264 settings. The controls use the same files as the main test, so do not add these rows to the totals. Each cell shows v36 → v37 correct originals out of 48. Both orders and both interfaces agreed. All retained and new pairs were correct. The two lossless deliveries were verified byte for byte after decoding.
+
+| Source | Self | 24 fps lossless | 24 fps CRF 16 | 30 fps lossless | 30 fps CRF 16 |
+|---|---:|---:|---:|---:|---:|
+| Crew | 48 → 48 | 48 → 48 | 48 → 48 | 36 → 38 | 36 → 37 |
+| Akiyo | 48 → 48 | 48 → 48 | 38 → 38 | 33 → 33 | 0 → 0 |
+
+The Akiyo failure is most severe when repeats and compression occur together. With no first-pass pairs, the new recovery pass has no evidence for a repeating gap. The experiment isolates a condition to investigate. It cannot distinguish loss of motion detail from other causes of ambiguity. The next test should try several consecutive pictures as an anchor and challenge it with a static shot, an unrelated shot and the same shot displaced by one frame.
+
+[Recorded rows](natural/isolation.json) · [Test script](natural/isolate.py)
+
+```sh
+PYTHONPATH="$PWD:$PWD/../.." python3 -B natural/isolate.py --baseline "$BASELINE" --trial "$TRIAL" --download --out /tmp/cadence-isolation.json
+```

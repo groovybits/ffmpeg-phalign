@@ -1,0 +1,270 @@
+[
+  {
+    "case": "crew-self",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 48,
+    "deliveries": 48,
+    "forward": {
+      "before": 48,
+      "correct": 48,
+      "unique_correct": 48,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 48,
+      "correct": 48,
+      "unique_correct": 48,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "crew-24-lossless",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 48,
+    "deliveries": 48,
+    "forward": {
+      "before": 48,
+      "correct": 48,
+      "unique_correct": 48,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 48,
+      "correct": 48,
+      "unique_correct": 48,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "crew-24-lossy",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 48,
+    "deliveries": 48,
+    "forward": {
+      "before": 48,
+      "correct": 48,
+      "unique_correct": 48,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 48,
+      "correct": 48,
+      "unique_correct": 48,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "crew-30-lossless",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 38,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          21,
+          26
+        ]
+      ],
+      "missed": 10
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 38,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ],
+        [
+          21,
+          26
+        ]
+      ],
+      "missed": 10
+    },
+    "transposed": true
+  },
+  {
+    "case": "crew-30-lossy",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 36,
+      "correct": 37,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ]
+      ],
+      "missed": 11
+    },
+    "reverse": {
+      "before": 36,
+      "correct": 37,
+      "unique_correct": 36,
+      "wrong": [],
+      "added": [
+        [
+          1,
+          1
+        ]
+      ],
+      "missed": 11
+    },
+    "transposed": true
+  },
+  {
+    "case": "akiyo-self",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 48,
+    "deliveries": 48,
+    "forward": {
+      "before": 48,
+      "correct": 48,
+      "unique_correct": 48,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 48,
+      "correct": 48,
+      "unique_correct": 48,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "akiyo-24-lossless",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 48,
+    "deliveries": 48,
+    "forward": {
+      "before": 48,
+      "correct": 48,
+      "unique_correct": 48,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "reverse": {
+      "before": 48,
+      "correct": 48,
+      "unique_correct": 48,
+      "wrong": [],
+      "added": [],
+      "missed": 0
+    },
+    "transposed": true
+  },
+  {
+    "case": "akiyo-24-lossy",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 48,
+    "deliveries": 48,
+    "forward": {
+      "before": 38,
+      "correct": 38,
+      "unique_correct": 38,
+      "wrong": [],
+      "added": [],
+      "missed": 10
+    },
+    "reverse": {
+      "before": 38,
+      "correct": 38,
+      "unique_correct": 38,
+      "wrong": [],
+      "added": [],
+      "missed": 10
+    },
+    "transposed": true
+  },
+  {
+    "case": "akiyo-30-lossless",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 33,
+      "correct": 33,
+      "unique_correct": 33,
+      "wrong": [],
+      "added": [],
+      "missed": 15
+    },
+    "reverse": {
+      "before": 33,
+      "correct": 33,
+      "unique_correct": 33,
+      "wrong": [],
+      "added": [],
+      "missed": 15
+    },
+    "transposed": true
+  },
+  {
+    "case": "akiyo-30-lossy",
+    "profile": "file",
+    "eligible": 48,
+    "unique": 36,
+    "deliveries": 60,
+    "forward": {
+      "before": 0,
+      "correct": 0,
+      "unique_correct": 0,
+      "wrong": [],
+      "added": [],
+      "missed": 48
+    },
+    "reverse": {
+      "before": 0,
+      "correct": 0,
+      "unique_correct": 0,
+      "wrong": [],
+      "added": [],
+      "missed": 48
+    },
+    "transposed": true
+  }
+]

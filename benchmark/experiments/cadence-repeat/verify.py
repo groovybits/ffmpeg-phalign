@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def read(name):
-    return json.loads(Path(__file__).with_name(name.split('/')[0]).joinpath(*name.split('/')[1:]).read_text())
+    return json.loads((Path(__file__).parent / name).read_text())
 
 
 def check(rows, expected):
@@ -40,6 +40,12 @@ def main():
     real = read('natural/result.json')
     check([r for r in real if 'blend' not in r['case']], (4, 192, 63, 64))
     check([r for r in real if 'blend' in r['case']], (1, 36, 35, 35))
+    isolate = read('natural/isolation.json')
+    for name, scores in [('crew', [(48, 48), (48, 48), (48, 48), (36, 38), (36, 37)]),
+                         ('akiyo', [(48, 48), (48, 48), (38, 38), (33, 33), (0, 0)])]:
+        for label, (before, correct) in zip(
+                ['self', '24-lossless', '24-lossy', '30-lossless', '30-lossy'], scores):
+            check([r for r in isolate if r['case'] == name + '-' + label], (1, 48, before, correct))
     for name, n in [('base', 36), ('trial', 47)]:
         for side in ('forward', 'reverse'):
             r = read('browser/evidence.json')[name]['directions'][side]
