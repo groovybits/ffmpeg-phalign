@@ -4,6 +4,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 6 and same-clock recovery
+
+* [Five-project release](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.6) with [FrameAlign](https://github.com/groovybits/framealign/tree/26c4d359c6f228cec0539eafc472d73630e3e8db) and [its FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/2442306b5dff2970d1e633453662194e479d0568). The regional pass checks consecutive picture changes and rejects weak timing evidence.
+* The [native replay](https://github.com/groovybits/ffmpeg-phalign/blob/19363470a2092dee390c783d71be6defa2ca12b8/benchmark/experiments/beta6/RESULTS.md) kept 8,884 verified pairs and added 1,791 on the fixed evaluation set. Coverage reached 10,675/18,354 (58.16%). There were no incorrect, extra or lost pairs. [Separate tests](https://github.com/groovybits/ffmpeg-phalign/blob/19363470a2092dee390c783d71be6defa2ca12b8/benchmark/experiments/beta6/README.md) resolved four ticker boundary errors and retain two internal errors. Unknown crops and mattes remain open.
+* [VideoBench](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.6/RELEASE.md#what-to-try-in-the-player) now opens on Report, follows elapsed timestamps on slow refreshes and keeps offline commands on the [tools page](https://ensomnia.net/lab/videobench/tools.html).
+
 ## December 22, 2026 · Beta 5 and frame-rate changes
 
 * [Five-project release](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.5) with [FrameAlign](https://github.com/groovybits/framealign/tree/b261b170b2db47cb1d34d7b62c27ce4df12a5386) and its [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/c01ac501faa3f85bde788491c482490a512263cd). The regional pass uses three timing anchors and a 3×3 grid on the neighboring pictures. It can exclude consistent dark side margins from the grid while keeping whole-picture and color checks.
