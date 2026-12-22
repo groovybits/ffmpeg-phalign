@@ -1,5 +1,7 @@
 # Beta 3 · When encoder prediction looks like a blend
 
+[v47 · Pooling four cells kept eight more Crew blends out of quality scoring](POOLING.md)
+
 Christi Kennedy · Ensomnia Labs · December 22, 2026 · v46 research
 
 [Shared Rust code](https://github.com/groovybits/framealign/blob/8c1d0d9d139ffd75bd8d48ee2f9e8c681d6cbf37/regional/temporal_mix.rs) · [FFmpeg integration](https://github.com/groovybits/ffmpeg-phalign/blob/8974424e8b4e53ef5d4ece0bf34249e2715a6a88/BRIDGE.md) · [Earlier moving-tile result](TILES.md) · [Paired evidence](prediction.jsonl)

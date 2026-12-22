@@ -1,5 +1,7 @@
 # Beta 3 · Testing exact matches before scoring
 
+[v47 · Pooling four cells kept eight more Crew blends out of quality scoring](POOLING.md)
+
 [v46 · Prediction tests exposed 96 lost matches. The correction restored 78.](CURVATURE.md)
 
 [v45 · Motion in part of the picture and the seven clean frames it almost cost](TILES.md)
