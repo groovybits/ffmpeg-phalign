@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 21, 2026 · Prediction and GOP boundaries above moving tickers
+
+* The opt-in [Rust matcher](https://github.com/groovybits/framealign/tree/5dbcb70493ac5246220dc831799f144e89120154) and [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/89e104d7274f39ce4cc29f86a0fa8eb935f45a1a) rejected two of eight remaining extra blends. The 36 edited cases kept all 682 correct pairs and 752 misses. Wrong acceptances fell from 14 to 12 including six inherited errors. Beta 2 stays the default.
+* [Nine encoding settings and decoded picture exchanges](https://github.com/groovybits/ffmpeg-phalign/blob/a47eee51fa0f4a661578272ef30a8a2ddcdc9aae/benchmark/experiments/brackets/prediction/README.md) separate changes in the suspect picture from changes in its neighbors. The 90 comparisons retained all 2,413 correct observations as wrong acceptances fell from 83 to 78. Two target errors survived all nine settings. Separate GOP 10 and 20 tests still accepted 37 of 48 mixed pictures. All 136 earlier controls and 199 quality comparisons reproduced.
+
 ## December 21, 2026 · Rounding and stronger compression
 
 * [Rust](https://github.com/groovybits/framealign/tree/460c6b44b0d239fbbeaebc4dfe7bb8fef883d60f) and the [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/tree/4af50a2dc5f501e4888b2d4e63cd171c89bd9469) retain all 682 correct pairs in 36 ticker stress cases. A rounding check rejects one of nine extra blend errors. Eight remain alongside six inherited errors. Both versions still accepted eight of 16 altered centers in an additional test.
