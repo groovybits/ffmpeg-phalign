@@ -83,7 +83,7 @@ typedef struct FrameAlignContext {
     Input in[2];
     Match matches[LIMIT];
     int prepared, count, next;
-    int max_pairs, emit_count, gap_spans;
+    int max_pairs, emit_count, gap_spans, timeline_events;
     int64_t pixels;
 #ifdef HAVE_AVALIGN
     AudioState audio;
@@ -138,6 +138,11 @@ static const AVOption framealign_options[] = {
     { "max_pairs", "Emit at most N aligned pairs after analysis (0 means all)",
       offsetof(FrameAlignContext, max_pairs), AV_OPT_TYPE_INT, {.i64=0}, 0, 100000,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#ifdef FRAMEALIGN_EVENTS
+    { "timeline_events", "Log clock, quiet-run and two-sided gap evidence as JSON records",
+      offsetof(FrameAlignContext, timeline_events), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#endif
     { "gap_spans", "Log half-open unmatched ranges before applying the output limit",
       offsetof(FrameAlignContext, gap_spans), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
@@ -336,6 +341,17 @@ static void report_gap_spans(AVFilterContext *ctx)
     }
 }
 
+#ifdef FRAMEALIGN_EVENTS
+extern int32_t framealign_events_v1(const uint8_t *, size_t, const uint8_t *, size_t,
+                                    const int64_t *, const int64_t *, const Match *, size_t,
+                                    void *, void (*)(void *, const uint8_t *, int32_t));
+
+static void log_event(void *ctx, const uint8_t *row, int32_t length)
+{
+    av_log(ctx, AV_LOG_INFO, "timeline_event=%.*s\n", (int)length, (const char *)row);
+}
+#endif
+
 static int prepare(AVFilterContext *ctx)
 {
     FrameAlignContext *s = ctx->priv;
@@ -415,6 +431,12 @@ static int prepare(AVFilterContext *ctx)
             (n && (m->reference <= m[-1].reference || m->candidate <= m[-1].candidate)))
             return AVERROR_INVALIDDATA;
     }
+#ifdef FRAMEALIGN_EVENTS
+    if (s->timeline_events &&
+        framealign_events_v1(a->features, a->count, b->features, b->count,
+                             a->pts_us, b->pts_us, s->matches, s->count, ctx, log_event) < 0)
+        return AVERROR_EXTERNAL;
+#endif
     if (s->gap_spans)
         report_gap_spans(ctx);
     /* Limit only output. Keep the full validated map for timestamps and A/V analysis. */

@@ -47,6 +47,7 @@ mkdir -p build/check
 cp "${CARGO_TARGET_DIR:-../framealign/target}/release/framealign" build/check/
 cp build.*/ffmpeg-9.0.1/ffmpeg build/check/
 python3 verify_pair_output.py build/check
+python3 verify_timeline.py build/check
 ```
 
 Pass a second directory with the released Beta 7 pair to also compare the
@@ -54,6 +55,40 @@ default CLI reports, pair logs and frame hashes. Fixtures are generated
 inside a temporary directory. The check covers both input orders and video
 pads, original timestamps, pixel hashes, EOF, audio retention and invalid
 limits. This tests output behavior separately from matching accuracy.
+
+## Read the timeline
+
+Add `timeline_events=1` to this paired development build of `framealign` or
+`avalign` to receive one `timeline_event=` JSON record per observation at
+info log level. Old libraries without the optional Rust interface omit this
+switch. Run the commands above to reproduce the checks.
+
+```sh
+ffmpeg -i reference.mp4 -i encode.mp4 -filter_complex \
+  '[0:v][1:v]framealign=relock=1:timeline_events=1:gap_spans=1:max_pairs=7[a][b];[b][a]psnr[out]' \
+  -map '[out]' -f null -
+```
+
+The report covers the entire analyzed input before limiting the export.
+It uses zero-based picture indices and half-open ranges. Observations can
+overlap. They never add or remove pairs.
+
+* `same_thumbnail` means identical consecutive 8×8 samples on all three planes.
+  Fine detail can differ. `quiet_run` uses the existing low-change detector
+  over at least six pictures. Neither observation proves a frozen feed.
+* `both_unmatched` means both sides lack partners between two accepted
+  anchors. A substitution is possible. The report leaves the cause open.
+* `same_pts` and `backward_pts` identify repeated or decreasing presentation
+  times. `long_step` spans more than twice the upper median of at least three
+  positive intervals. A variable frame rate can produce this signal.
+  `at` indexes the second picture. The two observed times are in microseconds.
+  An incomplete time series produces `clock_unavailable` for the affected side.
+
+In a generated test, pictures 22 through 29 were replaced with a flat patch.
+Both input orders reported the interval `[22,30)` on both sides and a quiet
+run on the altered side, even when only seven pairs were exported. A separate
+timestamp change at picture 20 was still visible with the same limit. These
+checks cover report behavior on short inputs. They do not measure accuracy.
 
 ## Rust-backed filter experiment
 
