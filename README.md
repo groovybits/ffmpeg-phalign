@@ -10,6 +10,51 @@ By Christi Kennedy · FFmpeg candidate 0.2.0-beta.7
 
 This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot establish that two pictures are the same. A gap can mean a missing frame, an edit or insufficient evidence.
 
+## Video pair output controls
+
+This development branch adds `max_pairs` and `gap_spans` to the Rust-backed
+`framealign` and `avalign` filters. For example, send the first 37 aligned pairs
+to PSNR and log the unmatched ranges for the whole input.
+
+```sh
+ffmpeg -i reference.mp4 -i encode.mp4 -filter_complex \
+  '[0:v][1:v]framealign=max_pairs=37:gap_spans=1[ref][enc];[enc][ref]psnr[out]' \
+  -map '[out]' -f null -
+```
+
+The default limit is 0 (all). The output limit is applied **after** matching and
+map validation. It does not reduce input, pixel or buffering requirements.
+The `pair_output` line shows the available pairs, the amount selected for
+emission and the amount omitted by the limit. Downstream cancellation can
+stop delivery earlier. The `matched` summary counts selected pairs. Both
+video pads use the same prefix, and `avalign` keeps both audio outputs and
+the A/V clock estimate over the original interval.
+
+With `gap_spans=1`, the log includes half-open reference and candidate frame
+ranges for lead, interior, tail or wholly unresolved sections. In
+`left=[21,26) right=[21,21)`, five reference pictures have no counterpart.
+The observation alone does not establish the cause of an edit. Export limits
+do not create or hide gaps. Neither option changes the native `phalign` filter.
+
+Build the [paired Rust branch](https://github.com/groovybits/framealign/tree/research/beta8-output)
+alongside this branch. From this directory, with Rust sources in `../framealign`,
+run the following on a clean checkout.
+
+```sh
+cargo build --manifest-path ../framealign/Cargo.toml --locked --release --bin framealign
+sh build-bridge.sh ../framealign --enable-demuxer=yuv4mpegpipe
+mkdir -p build/check
+cp "${CARGO_TARGET_DIR:-../framealign/target}/release/framealign" build/check/
+cp build.*/ffmpeg-9.0.1/ffmpeg build/check/
+python3 verify_pair_output.py build/check
+```
+
+Pass a second directory with the released Beta 7 pair to also compare the
+default CLI reports, pair logs and frame hashes. Fixtures are generated
+inside a temporary directory. The check covers both input orders and video
+pads, original timestamps, pixel hashes, EOF, audio retention and invalid
+limits. This tests output behavior separately from matching accuracy.
+
 ## Rust-backed filter experiment
 
 [Review unscored timing hints](GAP-TRACE.md) · [Build the paired bridge.11 source](BRIDGE.md#reproduce-the-build) · [Recount the generated tests](verify_gap_trace.py)

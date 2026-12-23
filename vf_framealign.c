@@ -83,6 +83,7 @@ typedef struct FrameAlignContext {
     Input in[2];
     Match matches[LIMIT];
     int prepared, count, next;
+    int max_pairs, emit_count, gap_spans;
     int64_t pixels;
 #ifdef HAVE_AVALIGN
     AudioState audio;
@@ -133,6 +134,12 @@ static const AVOption framealign_options[] = {
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
     { "blend_guard", "Withhold additional possible blends using regional motion evidence",
       offsetof(FrameAlignContext, blend_guard), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+    { "max_pairs", "Emit at most N aligned pairs after analysis (0 means all)",
+      offsetof(FrameAlignContext, max_pairs), AV_OPT_TYPE_INT, {.i64=0}, 0, 100000,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+    { "gap_spans", "Log half-open unmatched ranges before applying the output limit",
+      offsetof(FrameAlignContext, gap_spans), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
     { NULL }
 };
@@ -310,6 +317,25 @@ end:
 }
 #endif
 
+/* Use the complete validated map so omitted pairs never appear as gaps. */
+static void report_gap_spans(AVFilterContext *ctx)
+{
+    const FrameAlignContext *s = ctx->priv;
+    int left = 0, right = 0;
+    for (int k = 0; k <= s->count; k++) {
+        const int end_left  = k < s->count ? (int)s->matches[k].reference : s->in[0].count;
+        const int end_right = k < s->count ? (int)s->matches[k].candidate : s->in[1].count;
+        if (left < end_left || right < end_right) {
+            const char *position = !s->count ? "unresolved" : !k ? "lead" :
+                                   k == s->count ? "tail" : "interior";
+            av_log(ctx, AV_LOG_INFO, "gap_span position=%s left=[%d,%d) right=[%d,%d)\n",
+                   position, left, end_left, right, end_right);
+        }
+        left = end_left + 1;
+        right = end_right + 1;
+    }
+}
+
 static int prepare(AVFilterContext *ctx)
 {
     FrameAlignContext *s = ctx->priv;
@@ -389,8 +415,15 @@ static int prepare(AVFilterContext *ctx)
             (n && (m->reference <= m[-1].reference || m->candidate <= m[-1].candidate)))
             return AVERROR_INVALIDDATA;
     }
+    if (s->gap_spans)
+        report_gap_spans(ctx);
+    /* Limit only output. Keep the full validated map for timestamps and A/V analysis. */
+    s->emit_count = s->max_pairs ? FFMIN(s->count, s->max_pairs) : s->count;
+    if (s->max_pairs)
+        av_log(ctx, AV_LOG_INFO, "pair_output limit=%d available=%d emitted=%d omitted=%d\n",
+               s->max_pairs, s->count, s->emit_count, s->count - s->emit_count);
     av_log(ctx, AV_LOG_INFO, "framealign reference_count=%d candidate_count=%d matched=%d\n",
-           a->count, b->count, s->count);
+           a->count, b->count, s->emit_count);
     for (int k = 0; k < 2; k++) {
         const Input *in = &s->in[k];
         for (int i = 0; in->marks && i < in->count; i++) {
@@ -526,7 +559,7 @@ static int activate(AVFilterContext *ctx)
     ret = read_video(ctx);
     if (ret <= 0)
         return ret;
-    if (s->next == s->count) {
+    if (s->next == s->emit_count) {
         for (int k = 0; k < 2; k++)
             ff_outlink_set_status(ctx->outputs[k], AVERROR_EOF, s->next);
         return 0;
@@ -639,7 +672,7 @@ static int activate_av(AVFilterContext *ctx)
     if (!s->reported)
         compare_clocks(ctx);
     if (video) {
-        if (s->next == s->count) {
+        if (s->next == s->emit_count) {
             for (int k = 0; k < 2; k++)
                 if (!ff_outlink_get_status(ctx->outputs[k]))
                     ff_outlink_set_status(ctx->outputs[k], AVERROR_EOF, s->next);
