@@ -6,17 +6,19 @@ By Christi Kennedy · Native filter and Rust integration
 
 [Full changelog](CHANGELOG.md) · [Reproduce the tests](CHANGELOG.md#reproduce-the-tests) · [All commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/)
 
-**Current suite · [Beta 8.1](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.8.1)** · [Native build and commands](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.8.1/RELEASE.md#recover-pairs-in-completed-files) · [386 fixed comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/19363470a2092dee390c783d71be6defa2ca12b8/benchmark/experiments/beta6/RESULTS.md) · [Broadcast format checks](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.8.1/tests/broadcast/BROADCAST.md) · [Audio on and off](https://github.com/groovybits/ffmpeg-phalign/blob/19363470a2092dee390c783d71be6defa2ca12b8/benchmark/experiments/audio-assist/RECOVERY.md) · [Beta 9 plan](https://ensomnia.net/lab/roadmap/#v0.2.0-beta.9)
+**Current suite · [Beta 9](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.9)** · [Native build and commands](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.9/RELEASE.md#recover-pairs-in-completed-files) · [386 fixed comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/19363470a2092dee390c783d71be6defa2ca12b8/benchmark/experiments/beta6/RESULTS.md) · [Broadcast format checks](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.9/tests/broadcast/BROADCAST.md) · [Audio on and off](https://github.com/groovybits/ffmpeg-phalign/blob/19363470a2092dee390c783d71be6defa2ca12b8/benchmark/experiments/audio-assist/RECOVERY.md) · [Beta 10 plan](https://ensomnia.net/lab/roadmap/#v0.2.0-beta.10)
 
-**Which filter calls Rust?** The patched executable is named `ffmpeg-phalign`. Choose `framealign` in the graph to run the shared Rust matcher. The [build script](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/build-bridge.sh#L26) links a static library. The [C adapter](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/vf_framealign.c#L460) passes picture evidence to the [Rust bridge](https://github.com/groovybits/framealign/blob/1102fe8d54f566ca561d9726872af10450d6786f/bridge.rs#L295) and returns paired video outputs. The `phalign` filter uses its own C matcher. The Cargo library helps construct graphs and read reports. Install the patched executable separately.
+**Which version am I reading?** This branch preserves the earlier research baseline. Use the [Beta 9 adapter](https://github.com/groovybits/ffmpeg-phalign/tree/b3ebbab47f0c412bb9d933e02752f2322a950082) with the [pinned Rust core](https://github.com/groovybits/framealign/tree/4e2121c8ce5e71eccfbe36e872fe5d29d77b09d6). See the [suite manifest](https://github.com/groovybits/videobench/blob/cfe8d4ce105ffa1635be0b8058c218bf35873baa/suite.json).
 
-Check `ffmpeg-phalign -hide_banner -h filter=framealign` before running a graph. The Rust filter expects 8-bit 4:2:0. Use `-noauto_conversion_filters` to catch implicit depth changes. See [picture preparation and format checks](https://github.com/groovybits/videobench/blob/main/PICTURE-QUALITY.md).
+**Which filter calls Rust?** The patched executable is named `ffmpeg-phalign`. Choose `framealign` in the graph to run the shared Rust matcher. The [build script](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/build-bridge.sh#L26) links a static library. The [C adapter](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/vf_framealign.c#L460) passes picture evidence to the [Rust bridge](https://github.com/groovybits/framealign/blob/4e2121c8ce5e71eccfbe36e872fe5d29d77b09d6/bridge.rs#L295) and returns paired video outputs. The `phalign` filter uses its own C matcher. The Cargo library helps construct graphs and read reports. Install the patched executable separately.
 
-[Beta 8 reports](https://github.com/groovybits/framealign/blob/1102fe8d54f566ca561d9726872af10450d6786f/README.md#export-a-limited-set-of-pairs) cover output limits, unmatched spans, clocks and field changes. [FFmpeg output tests](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/verify_drain.py) show how to trim one output without truncating the other. These releases preserve matching defaults. For native PHAlign use `phalign=sadd=1` to test color ties. The Rust-backed `framealign` filter already uses color differences.
+Check `ffmpeg-phalign -hide_banner -h filter=framealign` before running a graph. The Rust filter expects 8-bit 4:2:0. Use `-noauto_conversion_filters` to catch implicit depth changes. See [picture preparation and format checks](https://github.com/groovybits/videobench/blob/cfe8d4ce105ffa1635be0b8058c218bf35873baa/PICTURE-QUALITY.md).
 
-Use `file_recovery=1:regional_recovery=1` with the Rust-backed `framealign` filter for picture comparisons and `avalign` for sound support. Native `phalign` retains its existing search. The [release sources](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.2.0-beta.8) identify the Beta 8 packages. Leave file recovery off on live inputs. The regional path works in 8-bit 4:2:0. Keep original pictures for high-depth quality comparisons.
+[Pair reports](https://github.com/groovybits/framealign/blob/4e2121c8ce5e71eccfbe36e872fe5d29d77b09d6/README.md#export-a-limited-set-of-pairs) cover output limits, unmatched spans, clocks and field changes. [FFmpeg output tests](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/verify_drain.py) show how to trim one output without truncating the other. Beta 9 preserves the matching defaults.
 
-**AudioAlign and AVAlign source** · [Rust audio matcher](https://github.com/groovybits/framealign/blob/1102fe8d54f566ca561d9726872af10450d6786f/audio.rs) · [Fingerprints](https://github.com/groovybits/framealign/blob/1102fe8d54f566ca561d9726872af10450d6786f/fingerprints.rs) · [CLI](https://github.com/groovybits/framealign/blob/1102fe8d54f566ca561d9726872af10450d6786f/audio_cli.rs) · [FFmpeg AudioAlign](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/af_audioalign.c) · [FFmpeg AVAlign](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/vf_framealign.c#L459-L551) · [Build and run](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/AUDIO.md) · [Tests](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/test_audioalign.py)
+Use `file_recovery=1:regional_recovery=1` with the Rust-backed `framealign` filter for picture comparisons and `avalign` for sound support. Native `phalign` retains its existing search. The [release sources](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.2.0-beta.9) identify the Beta 9 packages. Leave file recovery off on live inputs. The regional path works in 8-bit 4:2:0. Keep original pictures for high-depth quality comparisons.
+
+**AudioAlign and AVAlign source** · [Rust audio matcher](https://github.com/groovybits/framealign/blob/4e2121c8ce5e71eccfbe36e872fe5d29d77b09d6/audio.rs) · [Fingerprints](https://github.com/groovybits/framealign/blob/4e2121c8ce5e71eccfbe36e872fe5d29d77b09d6/fingerprints.rs) · [CLI](https://github.com/groovybits/framealign/blob/4e2121c8ce5e71eccfbe36e872fe5d29d77b09d6/audio_cli.rs) · [FFmpeg AudioAlign](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/af_audioalign.c) · [FFmpeg AVAlign](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/vf_framealign.c#L770-L781) · [Build and run](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/AUDIO.md) · [Tests](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/test_audioalign.py)
 
 The source links above pin the audio and video code for the two Cargo packages. [Development roadmap](https://github.com/groovybits/videobench/blob/main/ROADMAP.md)
 
@@ -26,29 +28,35 @@ This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot est
 
 [Native baseline source](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.2) · [FrameAlign research log](https://github.com/groovybits/framealign/blob/main/RESEARCH.md)
 
-[ffmpeg-phalign 0.2.0-beta.8](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/CRATE.md) provides Rust helpers for video and audio filters and includes their source and patches. Cargo leaves FFmpeg unchanged. [Check the packages against a known edit](crate-test/).
+[ffmpeg-phalign 0.2.0-beta.9](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/CRATE.md) provides Rust helpers for video and audio filters and includes their source and patches. Cargo leaves FFmpeg unchanged. [Check the packages against a known edit](crate-test/).
+
+## Beta 9 delivery and matched quality
+
+The Rust-backed filter reports the planned pair count and when it dispatches a pair. A later filter can trim either output. Count the pictures at the end of the graph to see what reached the file. [Check output delivery](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/verify_delivery.py).
+
+For a matched quality report on supported short SDR MP4s, use the [Beta 9 CLI and paired FFmpeg build](https://github.com/groovybits/videobench/blob/cfe8d4ce105ffa1635be0b8058c218bf35873baa/NATIVE-VMAF.md). Open the result in [GroovyVideoBench](https://ensomnia.net/lab/videobench/) to inspect gaps and individual scores.
 
 ## Cargo and the VMAF demo
 
 The [audio-enabled release](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/AUDIO.md) pairs the standalone CLI with the custom FFmpeg build. Picture alignment still works without audio. Use `framealign --audio-align` for sound, `--audio-fingerprints` for acoustic landmarks or `--av-align` to measure how the sync changed between two copies. Audio inputs are limited to 12 seconds per side. The [tests](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/test_audioalign.py) check both input orders and the aligned samples.
 
-The [0.1.0-alpha.3 FFmpeg source preview](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) contains both filters and a runnable comparison. [ffmpeg-phalign 0.2.0-beta.8](https://crates.io/crates/ffmpeg-phalign/0.2.0-beta.8) is the separate Rust library for composing filter graphs and parsing matches. The graph needs a patched FFmpeg with libvmaf.
+The [0.1.0-alpha.3 FFmpeg source preview](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) contains both filters and a runnable comparison. [ffmpeg-phalign 0.2.0-beta.9](https://crates.io/crates/ffmpeg-phalign/0.2.0-beta.9) is the separate Rust library for composing filter graphs and parsing matches. The graph needs a patched FFmpeg with libvmaf.
 
 ```sh
-cargo install framealign --version '=0.3.0-beta.8' --locked --root ./demo-tools
+cargo install framealign --version '=0.3.0-beta.9' --locked --root ./demo-tools
 ```
 
 ```toml
 [dependencies]
-framealign = "=0.3.0-beta.8"
-ffmpeg-phalign = "=0.2.0-beta.8"
+framealign = "=0.3.0-beta.9"
+ffmpeg-phalign = "=0.2.0-beta.9"
 ```
 
-[framealign 0.3.0-beta.8](https://crates.io/crates/framealign/0.3.0-beta.8) provides the matching library and CLI. Cargo leaves your system FFmpeg unchanged. [Watch the demo and download both videos](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) or [run the comparison](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/VMAF-DEMO.md). The same 136 surviving delivery frames scored 44.80 by timestamp and 98.12 after matching. Eight source pictures were still missing.
+[framealign 0.3.0-beta.9](https://crates.io/crates/framealign/0.3.0-beta.9) provides the matching library and CLI. Cargo leaves your system FFmpeg unchanged. [Watch the demo and download both videos](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) or [run the comparison](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/VMAF-DEMO.md). The same 136 surviving delivery frames scored 44.80 by timestamp and 98.12 after matching. Eight source pictures were still missing.
 
 ## In-process Rust experiment
 
-The following links document earlier experiments. For the released implementation, use the [Beta 8.1 sources](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.2.0-beta.8.1).
+The following links document earlier experiments. For the released implementation, use the [Beta 9 sources](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.2.0-beta.9).
 
 The [research branch](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/BRIDGE.md) adds a two-output `framealign` filter that uses the [bridge.12 Rust matcher](https://github.com/groovybits/framealign/tree/7d5d48b832463943b547c349255408aec2ddcd09). An [early gap test](https://github.com/groovybits/ffmpeg-phalign/blob/9c47a7cf8af4c06c9484a9a818614590d0d3aa20/BRIDGE.md) recovered the full sequence after a 1,200-frame insertion. In [192 generated comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/a9029d655d65533cffab89d6cea2bc9bf91afb12/SEQUENCE.md), the tested CLI and filter agreed on their frame maps, including the remaining mistakes.
 

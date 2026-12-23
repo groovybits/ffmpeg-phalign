@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 23, 2026 · [Suite Beta 9](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.9)
+
+* The [Beta 9 adapter](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/vf_framealign.c) distinguishes the planned pair count from the pairs it dispatches. Check the downstream output to count pictures actually written. The [comparison helper](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/compare.py) publishes a map only after a successful write. [Delivery checks](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/verify_delivery.py) · [Interruption checks](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/verify_cancel.py).
+* Pair [ffmpeg-phalign 0.2.0-beta.9](https://crates.io/crates/ffmpeg-phalign/0.2.0-beta.9) with [framealign 0.3.0-beta.9](https://crates.io/crates/framealign/0.3.0-beta.9). The [native quality workflow](https://github.com/groovybits/videobench/blob/cfe8d4ce105ffa1635be0b8058c218bf35873baa/NATIVE-VMAF.md) requires a patched FFmpeg with libvmaf. Matching defaults are unchanged.
+
 ## Development · Beta 9.1
 
 * [Check final maps](https://github.com/groovybits/ffmpeg-phalign/blob/e4816163b2a0b3d00893fae4578358ee0384f6fd/verify_delivery.py) in both input orders. Interruptions, duplicate or incomplete metric rows, failed writes and late errors must leave no finished map. The [development helper](https://github.com/groovybits/ffmpeg-phalign/blob/e4816163b2a0b3d00893fae4578358ee0384f6fd/compare.py) publishes a complete file without replacing another writer’s result.
