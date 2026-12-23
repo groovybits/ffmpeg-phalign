@@ -50,6 +50,12 @@ output against a clean run with both input orders. The test interrupts
 its own FFmpeg children during input and output and checks the frame
 hashes and timestamps that reached each destination.
 
+Run `python3 -B verify_delivery.py build/check` to check the comparison
+report in both input orders. A clean run must publish a complete map.
+The test also interrupts the child process, simulates a late failure
+and supplies incomplete or duplicate PSNR and SSIM rows. No failed
+case may publish a final map. Intermediate files are diagnostic only.
+
 With `gap_spans=1`, the log includes half-open reference and candidate frame
 ranges for lead, interior, tail or wholly unresolved sections. In
 `left=[21,26) right=[21,21)`, five reference pictures have no counterpart.
