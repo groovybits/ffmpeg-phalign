@@ -18,7 +18,7 @@ def pts(path):
     return [f['best_effort_timestamp'] for f in frames]
 
 
-def check(build, a, b):
+def check(build, a, b, cadence=True, profile='regional'):
     # The existing harness checks indices, distances and every YUV byte on
     # both pads. Also verify the source PTS from the same filter invocation.
     decode = outputs._frames
@@ -35,12 +35,12 @@ def check(build, a, b):
             return frames, log
 
         with patch.object(outputs, '_frames', with_times):
-            pairs = run(build, left, right, True, 'regional')['pairs']
+            pairs = run(build, left, right, cadence, profile)['pairs']
         if stamps != [(clocks[left][i], clocks[right][j]) for i, j, _ in pairs]:
             raise ValueError('Source PTS mismatch')
         results.append([[j, i, d] if reverse else [i, j, d] for i, j, d in pairs])
-    print(json.dumps(results))
+    return results
 
 
 if __name__ == '__main__':
-    check(*(Path(s).resolve(strict=True) for s in sys.argv[1:]))
+    print(json.dumps(check(*(Path(s).resolve(strict=True) for s in sys.argv[1:]))))

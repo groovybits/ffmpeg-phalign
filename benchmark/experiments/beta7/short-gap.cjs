@@ -33,14 +33,18 @@ function patch(x,y,w,h) {
     return peak;
 }
 
-module.exports=function propose(a,b,rows,w,h) {
+module.exports=function propose(a,b,rows,w,h,timing=null) {
     const decks=[prepare(a,w,h),prepare(b,w,h)], out=[];
     for(let k=1;k<rows.length;k++){
         const [i,j]=rows[k-1], [endI,endJ]=rows[k], span=endI-i;
         if(span<2 || span>5 || endJ-j!==span)continue;
         const [x,y]=decks.map((d,t)=>d.slice(t?j:i,(t?endJ:endI)+1));
         const tick=x[1].t-x[0].t;
-        if(tick<=0 || [x,y].some(seq=>seq.some((f,n)=>n && Math.abs(f.t-seq[n-1].t-tick)>1)))continue;
+        // An offline caller may supply a separately verified set of timing
+        // proposals. Require the whole span. Default checks stay unchanged.
+        if(timing!==null){
+            if(!Array.from({length:span-1},(_,n)=>(i+n+1)+','+(j+n+1)).every(id=>timing.has(id)))continue;
+        }else if(tick<=0 || [x,y].some(seq=>seq.some((f,n)=>n && Math.abs(f.t-seq[n-1].t-tick)>1)))continue;
         const cache=new Map();
         const cost=(u,v)=>{
             const key=8*u+v;

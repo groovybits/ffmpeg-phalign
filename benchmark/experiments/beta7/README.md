@@ -8,6 +8,8 @@ A browser can miss a presentation callback even when the underlying file has all
 
 [New output and cancellation checks](OUTPUT.md) verify pending reads, actual decoded dimensions and independent controls around a cut.
 
+[Short gaps in the fixed benchmark](HOLES.md) show why the two phases of an interlaced sequence matter. [Gray-plane comparisons](PIXELS.md) explain the difference between native and browser maps and test changes at real gaps.
+
 [Actual first-pass maps](FIRST.md) separate missing pictures from ambiguous repeats and wrong edit boundaries. The short-gap proposals failed independent controls. Three altered inputs produced byte-identical encoded files.
 
 ## What passed

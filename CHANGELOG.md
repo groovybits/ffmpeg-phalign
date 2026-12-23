@@ -6,6 +6,8 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 ## December 22, 2026 · Beta 7 browser timing experiment
 
+* [Short gaps](benchmark/experiments/beta7/HOLES.md) tested a bounded clock and field-order check on all 386 existing maps. Picture tests retained only 15 of 677 evaluation proposals. [Changing the gray plane](benchmark/experiments/beta7/PIXELS.md) reproduced the browser difference. Independent changed-picture tests still exposed errors. No matcher or release change.
+
 * [First-pass edit maps](benchmark/experiments/beta7/FIRST.md) checked 38 generated cases in both orders. A wider comparison removed ten ambiguous proposals. Eight wrong proposals survived the temporal check, including three byte-identical deliveries. The matcher and release scores are unchanged.
 
 * [Pending reads and decoded picture checks](benchmark/experiments/beta7/OUTPUT.md) fixed a cancellation stall in the isolated reader. Three desktop engines passed seven retries each, with 90/90 pictures and times per seek. [Independent edit controls](benchmark/experiments/beta7/OUTPUT.md#independent-endpoint-controls) recovered four isolated endpoints per direction, including two with little motion. No release or native score change.
