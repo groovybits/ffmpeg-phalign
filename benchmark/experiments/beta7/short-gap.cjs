@@ -33,7 +33,7 @@ function patch(x,y,w,h) {
     return peak;
 }
 
-module.exports=function propose(a,b,rows,w,h,timing=null) {
+module.exports=function propose(a,b,rows,w,h,timing=null,observe=null) {
     const decks=[prepare(a,w,h),prepare(b,w,h)], out=[];
     for(let k=1;k<rows.length;k++){
         const [i,j]=rows[k-1], [endI,endJ]=rows[k], span=endI-i;
@@ -63,7 +63,11 @@ module.exports=function propose(a,b,rows,w,h,timing=null) {
                 if(alt>2*own[zone])wins++;
                 if(2*alt<own[zone])losses++;
             }
-            if(wins>=2 && !losses && patch(x[n],y[n],w,h)<=16)out.push([i+n,j+n]);
+            if(observe || (wins>=2 && !losses)){
+                const peak=patch(x[n],y[n],w,h);
+                if(observe)observe(i+n,j+n,wins,losses,peak);
+                if(wins>=2 && !losses && peak<=16)out.push([i+n,j+n]);
+            }
         }
     }
     return out;

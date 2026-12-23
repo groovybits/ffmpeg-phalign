@@ -52,7 +52,7 @@ function error(x,y,limit=Infinity){
     }
     return sum;
 }
-module.exports=function guard(a,b,proposals,w,h,rows) {
+module.exports=function guard(a,b,proposals,w,h,rows,observe=null) {
     const size=w*h*4;
     const decks=[a,b].map(d=>{
         const raw=Buffer.from(d.raw,'base64');
@@ -67,13 +67,18 @@ module.exports=function guard(a,b,proposals,w,h,rows) {
     const wider=[], guarded=[], temporal=[];
     for(const [i,j] of proposals){
         const x=decks[0][i],y=decks[1][j],limit=2*error(x,y);
-        if(competing(decks[0],i,y,limit) || competing(decks[1],j,x,limit))continue;
-        wider.push([i,j]);
-        if(!residual(x,y,w,h))guarded.push([i,j]);
+        const repeat=competing(decks[0],i,y,limit) || competing(decks[1],j,x,limit);
+        if(repeat && !observe)continue;
+        if(!repeat){
+            wider.push([i,j]);
+            if(!residual(x,y,w,h))guarded.push([i,j]);
+        }
         const n=rows.findIndex(r=>r[0]>i);
         assert(n>0 && rows[n][1]>j && rows[n-1][1]<j);
         const refs=rows.slice(n-1,n+1).map(([u,v])=>[decks[0][u],decks[1][v]]);
-        if(!residual(x,y,w,h,refs))temporal.push([i,j]);
+        const change=residual(x,y,w,h,refs);
+        if(observe)observe(i,j,repeat,change);
+        if(!repeat && !change)temporal.push([i,j]);
     }
     return {wider,guarded,temporal};
 };

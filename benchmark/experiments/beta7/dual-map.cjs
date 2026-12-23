@@ -27,7 +27,7 @@ function add(a,b,base,other){
     for(let i=1;i<ordered.length;i++)for(let s=0;s<2;s++)assert(ordered[i-1][s]<ordered[i][s]);
     return {wider,temporal,dual,strict};
 }
-function run(group,{name,a,b,ap,bp,src,edit},stored){
+function run(group,{name,a,b,ap,bp,src,edit},stored,observe){
     let native,web;
     if(stored){
         assert.deepEqual([a.times,b.times],[stored.at,stored.bt]);
@@ -46,6 +46,7 @@ function run(group,{name,a,b,ap,bp,src,edit},stored){
         for(const key in rev)assert.deepEqual(candidates[key],rev[key].map(([j,i])=>[i,j]));
         sets[label]={rows:rows[0],...candidates};
     }
+    if(observe)observe(native[0],web[0]);
     // Derive identities only after recording all candidate decisions.
     const pictures=[];
     const identity=f=>{

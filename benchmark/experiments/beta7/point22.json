@@ -1,0 +1,5 @@
+[
+  {"name":"left-22-shade","changed":240,"step":14,"planes":[{"frames":25,"center":143,"inside":72,"peak":10},{"frames":31,"center":3,"inside":0,"peak":0},{"frames":30,"center":97,"inside":48,"peak":18}]},
+  {"name":"left-22-tint","changed":288,"step":21,"planes":[{"frames":2,"center":0,"inside":0,"peak":0},{"frames":0,"center":0,"inside":0,"peak":0},{"frames":25,"center":45,"inside":29,"peak":18}]},
+  {"name":"left-22-bright","changed":528,"step":74,"planes":[{"frames":31,"center":5962,"inside":192,"peak":56},{"frames":31,"center":2014,"inside":46,"peak":32},{"frames":31,"center":2139,"inside":48,"peak":58}]}
+]

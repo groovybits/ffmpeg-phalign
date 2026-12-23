@@ -6,7 +6,10 @@ const assert=require('node:assert/strict');
 const {width,height,groups,sample,encode}=require('./first-media.cjs');
 const compare=require('./dual-map.cjs');
 const original=require('./dual-results.json');
-const expected=process.argv[6];
+const [expected,clock,rival]=process.argv.slice(6);
+const screen=rival?require('./rival-probe.cjs'):null;
+if(screen)assert(expected&&clock);
+const reviewed=[];
 const results=[];
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'counterfactual-'));
 const equal=(a,b)=>a.length===b.length&&a.equals(b);
@@ -40,8 +43,12 @@ try {
                 assert(!s.source.some(f=>f.equals(changed)));
                 edit[j]=changed;
                 const bp=fixture(name+'.mp4'),b=encode(bp,edit,31,false,gb);
-                const row=compare('altered',{name,a:s.a,ap:s.ap,src:s.source,b,bp,edit});
+                const pair={name,a:s.a,ap:s.ap,src:s.source,b,bp,edit};
+                const inspect=screen?(native,web)=>reviewed.push({name,
+                    ...screen(clock,rival,pair,width,height,native,web)}):null;
+                const row=compare('altered',pair,undefined,inspect);
                 const file=fs.readFileSync(bp);
+                fs.unlinkSync(bp); // Keep only the current delivery on disk.
                 const center=deck=>Buffer.from(deck.raw,'base64').subarray(j*width*height*4,(j+1)*width*height*4);
                 const sameFile=equal(unmodified,file);
                 const sameCenter=equal(center(s.b),center(b));
@@ -54,6 +61,7 @@ try {
     assert.equal(results.length,24);
     if(expected){
         assert.deepEqual(results,JSON.parse(fs.readFileSync(expected)));
-        console.log('Verified 24 changed deliveries at eight actual holes.');
+        if(screen)console.log(JSON.stringify(reviewed));
+        else console.log('Verified 24 changed deliveries at eight actual holes.');
     }else console.log(JSON.stringify(results));
 }finally {fs.rmSync(tmp,{recursive:true,force:true});}
