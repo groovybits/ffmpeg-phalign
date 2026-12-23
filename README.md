@@ -1,5 +1,11 @@
 # phash and phalign for FFmpeg
 
+**[GroovyVideoBench](https://ensomnia.net/lab/videobench/) · Your video lab. From signal to screen.**
+
+[Ensomnia Labs](https://ensomnia.net/lab/) · The lab that never sleeps.
+
+PHAlign brings picture matching into an FFmpeg filter graph. Pair a broadcast master with a streaming encode, then feed the matched pictures to SSIM or, for an offline experiment, libvmaf. The suite also includes the Rust-backed `framealign` filter.
+
 By Christi Kennedy · Native filter and Rust integration
 
 **[Alignment Benchmark 1.0](benchmark/README.md)** · [Initial results](benchmark/RESULTS.md) · [Per-case results](benchmark/evidence/cases.csv)
