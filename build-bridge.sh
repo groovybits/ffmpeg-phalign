@@ -41,6 +41,9 @@ elif ! grep -q 'guard_chroma' "$core/bridge.rs"; then
 elif grep -q 'fn framealign_batch_v3(' "$core/bridge.rs"; then
     if [ -f "$core/regional.rs" ] && grep -q 'fn framealign_regional_v1(' "$core/regional.rs"; then
         regional_flags="-DFRAMEALIGN_TRACE -DFRAMEALIGN_REGIONAL"
+        if grep -q 'fn framealign_clock_runs_v1(' "$core/bridge.rs"; then
+            regional_flags="$regional_flags -DFRAMEALIGN_CLOCK_RUNS"
+        fi
         if grep -q 'fn framealign_events_v1(' "$core/bridge.rs"; then
             regional_flags="$regional_flags -DFRAMEALIGN_EVENTS"
         fi

@@ -56,6 +56,23 @@ inside a temporary directory. The check covers both input orders and video
 pads, original timestamps, pixel hashes, EOF, audio retention and invalid
 limits. This tests output behavior separately from matching accuracy.
 
+## Read the clocks and field order
+
+Set `cadence_report=1` on `framealign` or `avalign` to log one JSON record per line at info level.
+The report reads the full map even when you limit the output. Picture indices
+start at zero. A field-order range [a,b) covers pictures a through b−1 and
+describes decoder flags. An interval range [a,b) spans b−a steps from the
+timestamp at a to the timestamp at b. A compatible rate needs at least three
+positive steps and a unique fit among eight common rates. A null rate leaves
+the interpretation open. Missing timing stays unknown.
+
+A `pair_step` lists the two accepted endpoints on each side when at least one
+deck advances by more than one picture. This alone cannot tell you whether
+the encoder inserted a picture or the matcher skipped one. See the timeline
+for separate evidence of repeated previews.
+
+Run `python3 verify_clock_runs.py build/check` with the paired build directory, FFprobe and a full FFmpeg on PATH. It generates fixed-rate, variable-rate, field-order and 24 to 30 fps controls and compares both outputs with reporting on and off.
+
 ## Read the timeline
 
 Add `timeline_events=1` to this paired development build of `framealign` or

@@ -83,7 +83,7 @@ typedef struct FrameAlignContext {
     Input in[2];
     Match matches[LIMIT];
     int prepared, count, next;
-    int max_pairs, emit_count, gap_spans, timeline_events;
+    int max_pairs, emit_count, gap_spans, timeline_events, cadence_report;
     int64_t pixels;
 #ifdef HAVE_AVALIGN
     AudioState audio;
@@ -138,6 +138,11 @@ static const AVOption framealign_options[] = {
     { "max_pairs", "Emit at most N aligned pairs after analysis (0 means all)",
       offsetof(FrameAlignContext, max_pairs), AV_OPT_TYPE_INT, {.i64=0}, 0, 100000,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#ifdef FRAMEALIGN_CLOCK_RUNS
+    { "cadence_report", "Log scan flags, clock intervals and non-unit pair steps",
+      offsetof(FrameAlignContext, cadence_report), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#endif
 #ifdef FRAMEALIGN_EVENTS
     { "timeline_events", "Log clock, quiet-run and two-sided gap evidence as JSON records",
       offsetof(FrameAlignContext, timeline_events), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
@@ -352,6 +357,35 @@ static void log_event(void *ctx, const uint8_t *row, int32_t length)
 }
 #endif
 
+#ifdef FRAMEALIGN_CLOCK_RUNS
+extern int32_t framealign_clock_runs_v1(const int64_t *, const uint8_t *, size_t,
+                                        const int64_t *, const uint8_t *, size_t,
+                                        const Match *, size_t, void *,
+                                        void (*)(void *, const uint8_t *, int32_t));
+
+static void log_clock_run(void *ctx, const uint8_t *row, int32_t length)
+{
+    av_log(ctx, AV_LOG_INFO, "cadence_report=%.*s\n", (int)length, (const char *)row);
+}
+
+static int report_cadence(AVFilterContext *ctx)
+{
+    const FrameAlignContext *s = ctx->priv;
+    uint8_t scan[2][LIMIT];
+    for (int k = 0; k < 2; k++) {
+        const Input *in = &s->in[k];
+        for (int i = 0; i < in->count; i++) {
+            int flags = in->frames[i]->flags;
+            scan[k][i] = !(flags & AV_FRAME_FLAG_INTERLACED) ? 'P' :
+                          (flags & AV_FRAME_FLAG_TOP_FIELD_FIRST) ? 'T' : 'B';
+        }
+    }
+    return framealign_clock_runs_v1(s->in[0].pts_us, scan[0], s->in[0].count,
+                                    s->in[1].pts_us, scan[1], s->in[1].count,
+                                    s->matches, s->count, ctx, log_clock_run);
+}
+#endif
+
 static int prepare(AVFilterContext *ctx)
 {
     FrameAlignContext *s = ctx->priv;
@@ -435,6 +469,10 @@ static int prepare(AVFilterContext *ctx)
     if (s->timeline_events &&
         framealign_events_v1(a->features, a->count, b->features, b->count,
                              a->pts_us, b->pts_us, s->matches, s->count, ctx, log_event) < 0)
+        return AVERROR_EXTERNAL;
+#endif
+#ifdef FRAMEALIGN_CLOCK_RUNS
+    if (s->cadence_report && report_cadence(ctx) < 0)
         return AVERROR_EXTERNAL;
 #endif
     if (s->gap_spans)
