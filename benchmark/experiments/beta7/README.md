@@ -8,6 +8,8 @@ A browser can miss a presentation callback even when the underlying file has all
 
 [New output and cancellation checks](OUTPUT.md) verify pending reads, actual decoded dimensions and independent controls around a cut.
 
+[Reversed field order](FIELD-ORDER.md) explains why 780 evaluation positions cannot fit even a perfect forward map. The new experiment tests exchanging neighboring pictures in memory and checking both orders in Rust.
+
 [Tracing 28 changed-source returns](IDENTITY.md) distinguishes correct timing, the edit surviving compression and whether a warning points at the right place.
 
 [Adjacent edits and same-clock recovery](FLANK.md) show why correct timestamps can coexist with changed pixels. [Local error history](HISTORY.md) tests whether several nearby matches can identify the difference.

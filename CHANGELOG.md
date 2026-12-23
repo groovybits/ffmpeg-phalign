@@ -6,6 +6,8 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 ## December 22, 2026 · Beta 7 browser timing experiment
 
+* [Reversed fields](benchmark/experiments/beta7/FIELD-ORDER.md) account for 780 unavoidable misses under the two-forward-output rule. A diagnostic found 229 possible additional evaluation pairs after Rust review. Local edits still fooled it, and the stricter check rejected every supported clean proposal. No matching or release change.
+
 * [Tracing 28 edited positions](benchmark/experiments/beta7/IDENTITY.md) separated same-clock recovery from 12 earlier admissions. A local warning located 11 of 18 surviving patch changes but would also discard 165 good pairs on the unmodified encodes. It stays diagnostic.
 
 * [Two adjacent edits](benchmark/experiments/beta7/FLANK.md) reproduced five exact-picture errors across ten new preview comparisons in both native interfaces. [Neighboring patch history](benchmark/experiments/beta7/HISTORY.md) caught large changes but missed small squares. The proposed checks lost clean pairs on new encodes and remain outside the release.
