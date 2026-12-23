@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 7 packages
+
+* [FrameAlign 0.3.0-beta.7](https://crates.io/crates/framealign/0.3.0-beta.7) and [FFmpeg PHAlign 0.2.0-beta.7](https://crates.io/crates/ffmpeg-phalign/0.2.0-beta.7) are on crates.io. Both downloaded archives match the reviewed packages. FrameAlign provides the library and CLI. The FFmpeg filters require a paired FFmpeg build. See the [five-project manifest](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.7/suite.json).
+
 ## December 22, 2026 · Beta 8 development · Output controls
 
 * The [development filters](https://github.com/groovybits/ffmpeg-phalign/blob/ad2510ca2a1d598869d9d87a70bd66dcb297f51c/README.md#video-pair-output-controls) now support `max_pairs` and `gap_spans`. Both video outputs follow the same limit. AVAlign keeps the audio and clock measurement intact. See the [corresponding CLI](https://github.com/groovybits/framealign/blob/b1406f5bd4be87f9b1a8d243a0355def526c5099/README.md#export-a-limited-set-of-pairs).
