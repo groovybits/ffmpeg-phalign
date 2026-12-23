@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Beta 7 native field-order experiment
+
+* The [opt-in research build](benchmark/experiments/beta7/SWAP-NATIVE.md) recovered 229 evaluation pairs in the Rust CLI and FFmpeg in both orders. All 10,675 prior pairs remained, with no wrong or extra pairs in the fixed replay. Four raw edit checks now pass. The equivalent clean H.264 positions were missing, so the safety check remains open. Released builds are unchanged.
+
 ## December 22, 2026 · Beta 7 browser timing experiment
 
 * [Reversed fields](benchmark/experiments/beta7/FIELD-ORDER.md) account for 780 unavoidable misses under the two-forward-output rule. A diagnostic found 229 possible additional evaluation pairs after Rust review. Local edits still fooled it, and the stricter check rejected every supported clean proposal. No matching or release change.
