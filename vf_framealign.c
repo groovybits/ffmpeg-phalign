@@ -484,9 +484,9 @@ static int prepare(AVFilterContext *ctx)
     /* Limit only output. Keep the full validated map for timestamps and A/V analysis. */
     s->emit_count = s->max_pairs ? FFMIN(s->count, s->max_pairs) : s->count;
     if (s->max_pairs)
-        av_log(ctx, AV_LOG_INFO, "pair_output limit=%d available=%d emitted=%d omitted=%d\n",
+        av_log(ctx, AV_LOG_INFO, "pair_output limit=%d available=%d planned=%d omitted=%d\n",
                s->max_pairs, s->count, s->emit_count, s->count - s->emit_count);
-    av_log(ctx, AV_LOG_INFO, "framealign reference_count=%d candidate_count=%d matched=%d\n",
+    av_log(ctx, AV_LOG_INFO, "framealign reference_count=%d candidate_count=%d matched=%d scope=plan\n",
            a->count, b->count, s->emit_count);
     for (int k = 0; k < 2; k++) {
         const Input *in = &s->in[k];
@@ -539,7 +539,8 @@ static int emit_pair(AVFilterContext *ctx)
         }
 #undef SET
     }
-    av_log(ctx, AV_LOG_INFO, "pair=%d reference=%u candidate=%u distance=%u reference_pts=%"PRId64" candidate_pts=%"PRId64" steps=%u,%u,%u\n",
+    /* Dispatch can precede a closed pad or cancellation. Only the sink knows delivery. */
+    av_log(ctx, AV_LOG_INFO, "pair=%d reference=%u candidate=%u distance=%u reference_pts=%"PRId64" candidate_pts=%"PRId64" steps=%u,%u,%u stage=dispatch\n",
            s->next, m.reference, m.candidate, m.distance, (*slot[0])->pts, (*slot[1])->pts,
            m.left_step, m.right_step, m.run);
     for (int k = 0; k < 2; k++) {

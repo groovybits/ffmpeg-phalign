@@ -31,11 +31,22 @@ ffmpeg -i reference.mp4 -i encode.mp4 -filter_complex \
 
 The default limit is 0 (all). The output limit is applied **after** matching and
 map validation. It does not reduce input, pixel or buffering requirements.
-The `pair_output` line shows the available pairs, the amount selected for
-emission and the amount omitted by the limit. Downstream cancellation can
-stop delivery earlier. The `matched` summary counts selected pairs. Both
-video pads use the same prefix, and `avalign` keeps both audio outputs and
-the A/V clock estimate over the original interval.
+With a positive limit, `pair_output` reports how many pairs were available,
+planned and omitted by the limit. The `matched` summary has `scope=plan`.
+A `pair=` line with `stage=dispatch` records an attempt to send the pair.
+A trim, error or cancellation can leave fewer frames at either destination.
+For completed exports, check the process status and count frames at each
+destination. Discard cancelled jobs even when a partial file looks valid.
+
+Beta 8 logs used `emitted` for the planned count. Readers of historical logs
+should accept either spelling. The separate Rust CLI continues to use
+`emitted` for entries written to its JSON report. The `avalign` audio
+outputs and A/V clock estimate still cover the original interval.
+
+Run `python3 -B verify_cancel.py build/check` on POSIX to compare each
+output against a clean run with both input orders. The test interrupts
+its own FFmpeg children during input and output and checks the frame
+hashes and timestamps that reached each destination.
 
 With `gap_spans=1`, the log includes half-open reference and candidate frame
 ranges for lead, interior, tail or wholly unresolved sections. In

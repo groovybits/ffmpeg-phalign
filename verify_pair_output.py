@@ -79,7 +79,8 @@ def ff(root, names, cap=None, spans=False, audio=False):
     gaps = [dict(position=p, left=[int(i), int(j)], right=[int(x), int(y)])
             for p, i, j, x, y in re.findall(
                 r"gap_span position=(\w+) left=\[(\d+),(\d+)\) right=\[(\d+),(\d+)\)", log)]
-    limits = re.findall(r"pair_output limit=(\d+) available=(\d+) emitted=(\d+) omitted=(\d+)", log)
+    # Beta 8 called the same pre-dispatch selection "emitted". Accept old captures.
+    limits = re.findall(r"pair_output limit=(\d+) available=(\d+) (?:planned|emitted)=(\d+) omitted=(\d+)", log)
     return pads, pairs, gaps, limits, re.findall(r"av_delta_us=[^\n]+", log)
 
 
