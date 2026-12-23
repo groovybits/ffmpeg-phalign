@@ -8,6 +8,8 @@ A browser can miss a presentation callback even when the underlying file has all
 
 [New output and cancellation checks](OUTPUT.md) verify pending reads, actual decoded dimensions and independent controls around a cut.
 
+[Actual first-pass maps](FIRST.md) separate missing pictures from ambiguous repeats and wrong edit boundaries. The short-gap proposals failed independent controls. Three altered inputs produced byte-identical encoded files.
+
 ## What passed
 
 Chrome 159, desktop WebKit 26.5 and Firefox 153 on the same Mac each decoded the following **1,680 numbered pictures** with the expected picture number and timestamp. The same files were used across engines. Excerpts overlap their parent files. Times use half-open intervals.

@@ -6,6 +6,8 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 ## December 22, 2026 · Beta 7 browser timing experiment
 
+* [First-pass edit maps](benchmark/experiments/beta7/FIRST.md) checked 38 generated cases in both orders. A wider comparison removed ten ambiguous proposals. Eight wrong proposals survived the temporal check, including three byte-identical deliveries. The matcher and release scores are unchanged.
+
 * [Pending reads and decoded picture checks](benchmark/experiments/beta7/OUTPUT.md) fixed a cancellation stall in the isolated reader. Three desktop engines passed seven retries each, with 90/90 pictures and times per seek. [Independent edit controls](benchmark/experiments/beta7/OUTPUT.md#independent-endpoint-controls) recovered four isolated endpoints per direction, including two with little motion. No release or native score change.
 
 * [Rechecking window boundaries](https://github.com/groovybits/ffmpeg-phalign/blob/bb73d5516e9288893340f9218b80f77234375d50/benchmark/experiments/beta7/BOUNDED.md) recovered 159 and 168 pairs by direction on one generated 59.94 fps example. Three desktop engines and a separate windowed Rust and FFmpeg test reached 1,438/1,438 unique pairs each way. WebKit's short replay warning remains open. Test code only.
