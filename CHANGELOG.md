@@ -6,6 +6,8 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 ## December 22, 2026 · Beta 7 browser timing experiment
 
+* [Tracing 28 edited positions](benchmark/experiments/beta7/IDENTITY.md) separated same-clock recovery from 12 earlier admissions. A local warning located 11 of 18 surviving patch changes but would also discard 165 good pairs on the unmodified encodes. It stays diagnostic.
+
 * [Two adjacent edits](benchmark/experiments/beta7/FLANK.md) reproduced five exact-picture errors across ten new preview comparisons in both native interfaces. [Neighboring patch history](benchmark/experiments/beta7/HISTORY.md) caught large changes but missed small squares. The proposed checks lost clean pairs on new encodes and remain outside the release.
 
 * [Neighboring motion and color checks](benchmark/experiments/beta7/STAGES.md) traced all 26 losses. A trial recovered 11 but accepted 27 altered pictures on a new set of 32 checks in both native tools. It remains outside the matcher. [Reproduce the comparison](benchmark/experiments/beta7/STAGES.md#reproduce).
