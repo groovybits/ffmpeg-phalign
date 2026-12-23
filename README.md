@@ -1,8 +1,8 @@
 # phash and phalign for FFmpeg
 
-By Christi Kennedy · Beta 9 · FFmpeg PHAlign 0.2.0-beta.9
+By Christi Kennedy · Beta 10 · FFmpeg PHAlign 0.2.0-beta.10
 
-For the previous [Beta 8.1 release](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.8.1), use the [tagged filters](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.2.0-beta.8.1). In Beta 9 the Rust-backed `framealign` filter labels planned output separately from dispatch. See the [picture and scoring guide](https://github.com/groovybits/videobench/blob/main/PICTURE-QUALITY.md) for formats and field handling.
+The Beta 10 [GroovyVideoBench experiments](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.10/EXPERIMENTS.md) runner offers saved runs, clip windows and H.264 or HEVC settings on Mac and the command line. The filters and matcher are unchanged from Beta 9. The Rust-backed `framealign` filter reports the planned pairs and the pairs it dispatches separately. Check the [native VMAF profile](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.10/NATIVE-VMAF.md) for scoring limits.
 
 ## Trim each aligned output independently
 
@@ -13,7 +13,7 @@ Build with `sh build-bridge.sh ../framealign --enable-demuxer=yuv4mpegpipe --ena
 
 [Conditional file recovery](BRIDGE.md#conditional-file-recovery)
 
-[Align before VMAF](VMAF-DEMO.md) · [Full changelog](https://github.com/groovybits/ffmpeg-phalign/blob/main/CHANGELOG.md) · [Rust helper 0.2.0-beta.9](https://crates.io/crates/ffmpeg-phalign/0.2.0-beta.9) · [FrameAlign CLI and library](https://crates.io/crates/framealign/0.3.0-beta.9)
+[Align before VMAF](VMAF-DEMO.md) · [Full changelog](https://github.com/groovybits/ffmpeg-phalign/blob/main/CHANGELOG.md) · [Rust helper 0.2.0-beta.10](https://crates.io/crates/ffmpeg-phalign/0.2.0-beta.10) · [FrameAlign CLI and library](https://crates.io/crates/framealign/0.3.0-beta.10)
 
 `phash` adds a 64-bit perceptual hash to each picture. `phalign` takes a reference and a candidate video, looks for corresponding pictures and emits each accepted pair on the same timestamp. You can send the outputs to PSNR, SSIM, libvmaf or a side-by-side preview. Both filters run without OpenCV.
 

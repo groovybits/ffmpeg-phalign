@@ -4,4 +4,4 @@ version = 3
 
 [[package]]
 name = "ffmpeg-phalign"
-version = "0.2.0-beta.9"
+version = "0.2.0-beta.10"
