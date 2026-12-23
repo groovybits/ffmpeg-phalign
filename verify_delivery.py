@@ -93,12 +93,38 @@ def check(build, inputs, rust, fault):
                    for n, row in enumerate(data["pairs"]))
 
 
+def check_publication():
+    with TemporaryDirectory() as name:
+        dest = Path(name)
+        original = {"matched": 0, "pairs": []}
+        for point in ("fsync", "link"):
+            with patch.object(compare.os, point, side_effect=OSError("simulated output failure")):
+                try:
+                    compare.publish_map(dest, original)
+                except OSError as exc:
+                    assert str(exc) == "simulated output failure"
+                else:
+                    raise AssertionError(point)
+            assert not list(dest.iterdir())
+        compare.publish_map(dest, original)
+        try:
+            compare.publish_map(dest, {"matched": 1})
+        except FileExistsError:
+            pass
+        else:
+            raise AssertionError("Overwrote an existing map")
+        final = dest / "map.json"
+        assert list(dest.iterdir()) == [final]
+        assert json.loads(final.read_bytes()) == original
+
+
 def main():
     if not __debug__ or os.name != "posix" or len(sys.argv) != 2:
         raise SystemExit("Run python3 -B verify_delivery.py PAIR_DIRECTORY on POSIX")
     build = Path(sys.argv[1]).resolve(strict=True)
     faults = ("clean", "interrupt", "late-error", "truncate-psnr", "truncate-ssim",
               "duplicate-psnr", "duplicate-ssim")
+    check_publication()
     before = Path.cwd()
     with TemporaryDirectory() as tmp, patch.dict(os.environ, FRAMEALIGN_FFMPEG=str(build / "ffmpeg")):
         try:
@@ -110,7 +136,7 @@ def main():
                         check(build, inputs, rust, fault)
         finally:
             os.chdir(before)
-    print(json.dumps({"clean_maps": 4, "cancelled_without_map": 4,
+    print(json.dumps({"publication_controls": 4, "clean_maps": 4, "cancelled_without_map": 4,
                       "late_failure_without_map": 4, "invalid_metrics_without_map": 16}))
 
 

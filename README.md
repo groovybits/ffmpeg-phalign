@@ -55,6 +55,10 @@ report in both input orders. A clean run must publish a complete map.
 The test also interrupts the child process, simulates a late failure
 and supplies incomplete or duplicate PSNR and SSIM rows. No failed
 case may publish a final map. Intermediate files are diagnostic only.
+The final file is synced and linked into place without overwriting another
+result. Choose an output directory on a filesystem that supports hard links.
+A forced kill can leave a hidden temporary file. Use the exit status and
+completed map together.
 
 With `gap_spans=1`, the log includes half-open reference and candidate frame
 ranges for lead, interior, tail or wholly unresolved sections. In

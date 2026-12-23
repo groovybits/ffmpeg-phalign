@@ -1,9 +1,23 @@
 """Compare two same-size local SDR videos using a patched FFmpeg."""
 import argparse
 import json
+import os
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import re
 import subprocess
+
+
+def publish_map(out, result):
+    """Expose only a complete result. Keep any existing map intact."""
+    data = (json.dumps(result, indent=2, allow_nan=False) + '\n').encode()
+    with TemporaryDirectory(dir=out, prefix='.map-') as folder:
+        staged = Path(folder) / 'result'
+        with staged.open('xb') as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.link(staged, out / 'map.json')
 
 
 def rust_graph(binary, ref, test, out, sadd, *, phash=None, check_mixes=False, recover_overlays=False):
@@ -115,7 +129,7 @@ def main():
             if not info:
                 raise SystemExit('No accepted pairs. See framealign.json.')
             result = dict(matcher='framealign', matched=0, gaps=gaps, sections=[], pairs=[], **info)
-            (out/'map.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+            publish_map(out, result)
             print('No accepted pairs. See map.json.')
             return 2
     for key in 'rc':
@@ -179,7 +193,7 @@ def main():
                   gaps=gaps, sections=sections, pairs=pairs, **info)
     if observed:
         result['observed'] = observed
-    (out/'map.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+    publish_map(out, result)
     print(f'{len(pairs)} pairs, {len(gaps)} skipped pictures, {len(sections)} sections')
     return 0 if pairs else 2
 
