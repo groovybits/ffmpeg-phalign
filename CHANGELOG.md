@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## [Suite Beta 12](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.12)
+
+* The [Beta 12 manifest](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.12/suite.json) keeps the native packages at [framealign 0.3.0-beta.10](https://github.com/groovybits/framealign/tree/bfa78219eb820e68fef1f4b5ddecbab8479fb59f) and [ffmpeg-phalign 0.2.0-beta.10](https://github.com/groovybits/ffmpeg-phalign/tree/719721a35173b426fb98b5aae87970b044f40fe0). The matching defaults are unchanged.
+* Open [Alpine Light in TapeDeck](https://ensomnia.net/hls-video-gallery/bench.html#tape-alpine) and choose **Load both → VMAF → Run VMAF**. GroovyVideoBench fits the 180p encode to the 360p reference for offline scoring. Check how many pairs matched before interpreting the score.
+
 ## [Suite Beta 10](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.10)
 
 * Keep the original size and clock or choose [scaling, frame rate and optional AAC](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.10/EXPERIMENTS.md#scale-change-frame-rate-and-add-audio) per output in GroovyVideoBench.
