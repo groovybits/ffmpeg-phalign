@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 23, 2026 · Beta 8 development · Timeline observations
+
+* The [CLI](https://github.com/groovybits/framealign/blob/438325e3879635ddb51c8fd87959b46bc339173d/README.md#read-the-timeline) and [Rust-backed filters](https://github.com/groovybits/ffmpeg-phalign/blob/98c30c93313a3710777e675a153ecb08040bf8e7/README.md#read-the-timeline) can report quiet intervals, equal thumbnails, clock changes and gaps on both sides. A gap can have multiple causes. No observation changes the pair map.
+* [Generated checks](https://github.com/groovybits/ffmpeg-phalign/blob/98c30c93313a3710777e675a153ecb08040bf8e7/verify_timeline.py) passed 16 CLI cases, 20 filter cases and a delayed clock. With seven pairs exported, both orders still reported the eight changed pictures at indices 22 through 29. Turning the report on preserved the original rows, timestamps and output hashes. The released Beta 7 tools are unchanged.
+
 ## December 22, 2026 · Beta 7 packages
 
 * [FrameAlign 0.3.0-beta.7](https://crates.io/crates/framealign/0.3.0-beta.7) and [FFmpeg PHAlign 0.2.0-beta.7](https://crates.io/crates/ffmpeg-phalign/0.2.0-beta.7) are on crates.io. Both downloaded archives match the reviewed packages. FrameAlign provides the library and CLI. The FFmpeg filters require a paired FFmpeg build. See the [five-project manifest](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.7/suite.json).
