@@ -6,6 +6,8 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 ## December 22, 2026 · Beta 7 browser timing experiment
 
+* [Neighboring motion and color checks](benchmark/experiments/beta7/STAGES.md) traced all 26 losses. A trial recovered 11 but accepted 27 altered pictures on a new set of 32 checks in both native tools. It remains outside the matcher. [Reproduce the comparison](benchmark/experiments/beta7/STAGES.md#reproduce).
+
 * [Single-frame interventions](benchmark/experiments/beta7/RIVALS.md#did-the-missing-picture-itself-change) reproduced 26 lost matches at unchanged neighboring frames across 16 trials in both native tools. The proposed retry failed direct edit controls and remains disabled. No change to the engine or release scores.
 
 * [Short gaps](benchmark/experiments/beta7/HOLES.md) tested a bounded clock and field-order check on all 386 existing maps. Picture tests retained only 15 of 677 evaluation proposals. [Changing the gray plane](benchmark/experiments/beta7/PIXELS.md) reproduced the browser difference. Independent changed-picture tests still exposed errors. No matcher or release change.
