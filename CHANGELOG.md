@@ -6,6 +6,8 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 ## Development · Beta 9.1
 
+* [Check final maps](https://github.com/groovybits/ffmpeg-phalign/blob/e4816163b2a0b3d00893fae4578358ee0384f6fd/verify_delivery.py) in both input orders. Interruptions, duplicate or incomplete metric rows, failed writes and late errors must leave no finished map. The [development helper](https://github.com/groovybits/ffmpeg-phalign/blob/e4816163b2a0b3d00893fae4578358ee0384f6fd/compare.py) publishes a complete file without replacing another writer’s result.
+
 * The [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/blob/aae379d96d532479c72ea9aa95434331ac8c242c/vf_framealign.c#L484) labels the output plan and per-pair dispatch. A delivered count must come from the consumer. [Replay the interruption check](https://github.com/groovybits/ffmpeg-phalign/blob/aae379d96d532479c72ea9aa95434331ac8c242c/verify_cancel.py) in both orders. [The reader](https://github.com/groovybits/ffmpeg-phalign/blob/aae379d96d532479c72ea9aa95434331ac8c242c/verify_pair_output.py) also accepts Beta 8 logs. These labels have not shipped.
 
 ## December 23, 2026 · [Suite 8.1](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.8.1)
