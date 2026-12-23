@@ -8,10 +8,17 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tomllib
 from tempfile import TemporaryDirectory
 
-CORE = 'framealign-0.3.0-alpha.9-bridge.16'
-FILTER = 'ffmpeg-phalign-0.1.0-alpha.6'
+def archive_name(repo, expected):
+    package = tomllib.loads((repo / 'Cargo.toml').read_text())['package']
+    assert package['name'] == expected
+    stem = expected + '-' + package['version']
+    assert Path(stem).name == stem
+    return stem
+
+
 SCALE = ('split=2[a][b];[a]scale=32:32:flags=area,format=gray[y];'
          '[b]scale=32:32:flags=area,format=yuv444p,extractplanes=u+v[u][v];'
          '[y][u][v]vstack=inputs=3')
@@ -59,11 +66,13 @@ def verify(cli, patched):
 
 
 def check(args):
+    core = archive_name(args.core, 'framealign')
+    helper = archive_name(args.filter, 'ffmpeg-phalign')
     os.environ['CARGO_TARGET_DIR'] = str(Path.cwd() / 'target')
     for repo in [args.core, args.filter]:
         run('cargo', 'package', '--offline', '--locked', '--manifest-path', repo / 'Cargo.toml')
     # cargo package verifies by extracting and building each archive.
-    run('cargo', 'install', '--offline', '--locked', '--path', Path('target/package') / CORE,
+    run('cargo', 'install', '--offline', '--locked', '--path', Path('target/package') / core,
         '--root', Path.cwd() / 'install')
     cli = Path('install/bin/framealign')
     run(sys.executable, args.core / 'motion.py', cli, '--generate', 'demo')
@@ -76,8 +85,8 @@ edition = "2021"
 publish = false
 
 [dependencies]
-framealign = {{path = "target/package/{CORE}"}}
-ffmpeg-phalign = {{path = "target/package/{FILTER}"}}
+framealign = {{path = "target/package/{core}"}}
+ffmpeg-phalign = {{path = "target/package/{helper}"}}
 """)
     run('cargo', 'generate-lockfile', '--offline')
     verify(cli, args.patched)

@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 23, 2026 · [Beta 8](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.8)
+
+* [FrameAlign 0.3.0-beta.8](https://github.com/groovybits/framealign/tree/1102fe8d54f566ca561d9726872af10450d6786f) adds optional pair limits, timeline events, gap spans and [clock reports](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/verify_clock_runs.py). The generated checks cover 583 timestamps on 11 sources.
+* [FFmpeg PHAlign 0.2.0-beta.8](https://github.com/groovybits/ffmpeg-phalign/tree/5207c1717d9a778e74d006c3a26dbacbbceddac9) keeps the second consumer running after a one-sided trim. [Reproduce 74 checks](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/verify_drain.py). The test harness now derives both archive names from Cargo manifests.
+
 ## December 23, 2026 · Beta 8 development · Read the clocks
 
 * The [CLI](https://github.com/groovybits/framealign/blob/5816f2bd74d3eddcce1a1fab304abea67dfb65cb/README.md#read-the-clocks-and-field-order) and both Rust-backed filters can report observed cadence, field order and non-unit steps through the full map. A compatible rate alone cannot prove a conversion.
