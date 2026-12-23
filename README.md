@@ -1,8 +1,8 @@
 # phash and phalign for FFmpeg
 
-By Christi Kennedy · Beta 9.1 development on FFmpeg PHAlign 0.2.0-beta.8
+By Christi Kennedy · Beta 9 · FFmpeg PHAlign 0.2.0-beta.9
 
-For the current [Beta 8.1 release](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.8.1), use the [tagged filters](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.2.0-beta.8.1). Here the Rust-backed `framealign` filter labels planned output separately from dispatch. See the [picture and scoring guide](https://github.com/groovybits/videobench/blob/main/PICTURE-QUALITY.md) for formats and field handling.
+For the previous [Beta 8.1 release](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.8.1), use the [tagged filters](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.2.0-beta.8.1). In Beta 9 the Rust-backed `framealign` filter labels planned output separately from dispatch. See the [picture and scoring guide](https://github.com/groovybits/videobench/blob/main/PICTURE-QUALITY.md) for formats and field handling.
 
 ## Trim each aligned output independently
 
@@ -13,7 +13,7 @@ Build with `sh build-bridge.sh ../framealign --enable-demuxer=yuv4mpegpipe --ena
 
 [Conditional file recovery](BRIDGE.md#conditional-file-recovery)
 
-[Align before VMAF](VMAF-DEMO.md) · [Full changelog](https://github.com/groovybits/ffmpeg-phalign/blob/main/CHANGELOG.md) · [Rust helper 0.2.0-beta.8](https://crates.io/crates/ffmpeg-phalign/0.2.0-beta.8) · [FrameAlign CLI and library](https://crates.io/crates/framealign/0.3.0-beta.8)
+[Align before VMAF](VMAF-DEMO.md) · [Full changelog](https://github.com/groovybits/ffmpeg-phalign/blob/main/CHANGELOG.md) · [Rust helper 0.2.0-beta.9](https://crates.io/crates/ffmpeg-phalign/0.2.0-beta.9) · [FrameAlign CLI and library](https://crates.io/crates/framealign/0.3.0-beta.9)
 
 `phash` adds a 64-bit perceptual hash to each picture. `phalign` takes a reference and a candidate video, looks for corresponding pictures and emits each accepted pair on the same timestamp. You can send the outputs to PSNR, SSIM, libvmaf or a side-by-side preview. Both filters run without OpenCV.
 
@@ -105,7 +105,7 @@ Run `python3 verify_clock_runs.py build/check` with the paired build directory, 
 
 ## Read the timeline
 
-Add `timeline_events=1` to this paired development build of `framealign` or
+Add `timeline_events=1` to the paired build of `framealign` or
 `avalign` to receive one `timeline_event=` JSON record per observation at
 info log level. Old libraries without the optional Rust interface omit this
 switch. Run the commands above to reproduce the checks.
