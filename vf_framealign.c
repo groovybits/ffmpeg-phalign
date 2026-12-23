@@ -205,7 +205,11 @@ static int collect(AVFilterContext *ctx, int k, AVFrame *f)
     int ret;
     int strides[4] = {32, 32, 32, 0};
     if (in->count >= LIMIT || pixels > PIXEL_BUDGET - s->pixels) {
-        av_log(ctx, AV_LOG_ERROR, "Batch limit exceeded. Trim both clips or use the file matcher.\n");
+        av_log(ctx, AV_LOG_ERROR,
+               "Batch limit exceeded on %s at picture %d (%s). "
+               "Trim before alignment or use the file matcher.\n",
+               k ? "candidate" : "reference", in->count + 1,
+               in->count >= LIMIT ? "2048 pictures per input" : "268435456 combined pixels");
         return AVERROR(E2BIG);
     }
     if (f->width != ctx->inputs[k]->w || f->height != ctx->inputs[k]->h ||
@@ -606,7 +610,9 @@ static int activate(AVFilterContext *ctx)
     int ret;
     for (int k = 0; k < 2; k++) {
         int status = ff_outlink_get_status(ctx->outputs[k]);
-        if (status) {
+        /* A downstream trim can finish just one consumer. Keep the other
+         * branch alive and release the unused pictures in emit_pair(). */
+        if (status && (status != AVERROR_EOF || ff_outlink_get_status(ctx->outputs[1-k]))) {
             for (int j = 0; j < 2; j++)
                 ff_inlink_set_status(ctx->inputs[j], status);
             if (!ff_outlink_get_status(ctx->outputs[1-k]))
@@ -621,7 +627,8 @@ static int activate(AVFilterContext *ctx)
         return ret;
     if (s->next == s->emit_count) {
         for (int k = 0; k < 2; k++)
-            ff_outlink_set_status(ctx->outputs[k], AVERROR_EOF, s->next);
+            if (!ff_outlink_get_status(ctx->outputs[k]))
+                ff_outlink_set_status(ctx->outputs[k], AVERROR_EOF, s->next);
         return 0;
     }
     ff_filter_set_ready(ctx, 100);

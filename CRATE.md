@@ -2,13 +2,13 @@
 
 Christi Kennedy · [Ensomnia Labs](https://ensomnia.net/lab/)
 
-Build FFmpeg filter graphs from Rust and read the frame pairs returned by native PHAlign or the Rust-backed FrameAlign filter. This preliminary release includes the C filter sources and registration patches for FFmpeg 9.0.1. You supply a [patched FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/research/beta7-suite/BRIDGE.md#reproduce-the-build). Cargo does not install filters into FFmpeg.
+Build FFmpeg filter graphs from Rust and read the frame pairs returned by native PHAlign or the Rust-backed FrameAlign filter. This preliminary release includes the C filter sources and registration patches for FFmpeg 9.0.1. You supply a [patched FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.2.0-beta.8/BRIDGE.md#reproduce-the-build). Cargo does not install filters into FFmpeg.
 
-This Beta 7 candidate pairs with [FrameAlign 0.3.0-beta.7](https://github.com/groovybits/framealign/tree/6117138ec8f0f28098c8e4709f9ea8c7b0402038). The `FILE_PROFILE` graph selects `file_recovery=1` for completed files. Leave file recovery and relock off for local tracking. To try the graph helper before registry publication, point Cargo to a local copy of this checkout.
+This Beta 8 pairs with [FrameAlign 0.3.0-beta.8](https://github.com/groovybits/framealign/tree/1102fe8d54f566ca561d9726872af10450d6786f). The `FILE_PROFILE` graph selects `file_recovery=1` for completed files. Leave file recovery and relock off for local tracking. To try the graph helper before registry publication, point Cargo to a local copy of this checkout.
 
 ```toml
 [dependencies]
-ffmpeg-phalign = { path = "../ffmpeg-phalign", version = "=0.2.0-beta.7" }
+ffmpeg-phalign = { path = "../ffmpeg-phalign", version = "=0.2.0-beta.8" }
 ```
 
 ```rust
@@ -36,8 +36,8 @@ The video adapter buffers both inputs to EOF, up to 2,048 pictures per side and 
 
 `ffmpeg_phalign::AUDIO_GRAPH` produces two aligned mono outputs. `ffmpeg_phalign::av_graph()` gives two independent video and audio pairs on four outputs. The A/V timing log measures how sync changed relative to a reference. The audio filters accept up to 12 seconds per side, converted to 48 kHz mono, and require a reliable constant lag within two seconds. Use `-loglevel verbose` to see acoustic timing anchors.
 
-Apply `AUDIO_PATCH` after `BRIDGE_PATCH` when adding these filters. The equivalent [build script](https://github.com/groovybits/ffmpeg-phalign/blob/research/beta7-suite/build-bridge.sh) supplies the source files and builds the Rust static library. The video-only path works without audio.
+Apply `AUDIO_PATCH` after `BRIDGE_PATCH` when adding these filters. The equivalent [build script](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.2.0-beta.8/build-bridge.sh) supplies the source files and builds the Rust static library. The video-only path works without audio.
 
-[Audio graphs and tests](https://github.com/groovybits/ffmpeg-phalign/blob/research/beta7-suite/AUDIO.md) · [Source and build notes](https://github.com/groovybits/ffmpeg-phalign) · [Quality comparison](https://github.com/groovybits/ffmpeg-phalign/blob/research/beta7-suite/BLEND-METRICS.md)
+[Audio graphs and tests](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.2.0-beta.8/AUDIO.md) · [Source and build notes](https://github.com/groovybits/ffmpeg-phalign) · [Quality comparison](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.2.0-beta.8/BLEND-METRICS.md)
 
 Copyright (c) 2026 Christi Kennedy. LGPL-2.1-or-later. See LICENSE and NOTICE for third-party terms.

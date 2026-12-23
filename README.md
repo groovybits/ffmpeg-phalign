@@ -1,10 +1,17 @@
 # phash and phalign for FFmpeg
 
-By Christi Kennedy · FFmpeg candidate 0.2.0-beta.7
+By Christi Kennedy · FFmpeg PHAlign 0.2.0-beta.8
+
+## Trim each aligned output independently
+
+A downstream trim on one video branch now allows the other branch to finish. For a 60-pair input, trimming one side to seven frames yields 7 and 60 in either order. To limit both outputs together, set `max_pairs` on the filter. The matcher still reads the full bounded input.
+
+Build with `sh build-bridge.sh ../framealign --enable-demuxer=yuv4mpegpipe --enable-filter=setfield,testsrc2 --enable-muxer=framecrc`. Put the resulting ffmpeg and matched framealign CLI in the same directory. Run `python3 -B verify_drain.py /path/to/pair` to check independent consumers, empty inputs and frame limits. This check does not measure cancellation or peak memory.
+
 
 [Conditional file recovery](BRIDGE.md#conditional-file-recovery)
 
-[Align before VMAF](VMAF-DEMO.md) · [Full changelog](https://github.com/groovybits/ffmpeg-phalign/blob/main/CHANGELOG.md) · [Rust helper 0.1.0-alpha.2](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.2) · [FrameAlign CLI and library](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.10)
+[Align before VMAF](VMAF-DEMO.md) · [Full changelog](https://github.com/groovybits/ffmpeg-phalign/blob/main/CHANGELOG.md) · [Rust helper 0.2.0-beta.8](https://crates.io/crates/ffmpeg-phalign/0.1.0-alpha.2) · [FrameAlign CLI and library](https://crates.io/crates/framealign/0.3.0-alpha.9-bridge.10)
 
 `phash` adds a 64-bit perceptual hash to each picture. `phalign` takes a reference and a candidate video, looks for corresponding pictures and emits each accepted pair on the same timestamp. You can send the outputs to PSNR, SSIM, libvmaf or a side-by-side preview. Both filters run without OpenCV.
 
@@ -12,7 +19,7 @@ This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot est
 
 ## Video pair output controls
 
-This development branch adds `max_pairs` and `gap_spans` to the Rust-backed
+Beta 8 adds `max_pairs` and `gap_spans` to the Rust-backed
 `framealign` and `avalign` filters. For example, send the first 37 aligned pairs
 to PSNR and log the unmatched ranges for the whole input.
 
