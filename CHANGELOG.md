@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## December 22, 2026 · Capture phase controls
+
+* [46 generated comparisons](benchmark/experiments/beta8/README.md) test whether equal-rate copies share the same camera exposures. The Beta 7 CLI and Rust-backed filter agreed in both input orders. The first group found every shared exposure but also emitted 43 false pairs. The second group had nine false pairs and 43 misses. Includes the generator, recorded maps and a replay command. The fixed regression suite is unchanged.
+
 ## December 22, 2026 · Beta 7 native field-order experiment
 
 * The [opt-in research build](benchmark/experiments/beta7/SWAP-NATIVE.md) recovered 229 evaluation pairs in the Rust CLI and FFmpeg in both orders. All 10,675 prior pairs remained, with no wrong or extra pairs in the fixed replay. Four raw edit checks now pass. The equivalent clean H.264 positions were missing, so the safety check remains open. Released builds are unchanged.
