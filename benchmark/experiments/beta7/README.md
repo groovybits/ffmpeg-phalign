@@ -8,6 +8,8 @@ A browser can miss a presentation callback even when the underlying file has all
 
 [New output and cancellation checks](OUTPUT.md) verify pending reads, actual decoded dimensions and independent controls around a cut.
 
+[Adjacent edits and same-clock recovery](FLANK.md) show why correct timestamps can coexist with changed pixels. [Local error history](HISTORY.md) tests whether several nearby matches can identify the difference.
+
 [Tracing the lost neighbors](STAGES.md) separated 13 failed motion checks from seven losses of window support and six same-clock failures. [Alternating colors](STAGES.md#when-opposite-changes-cancel) exposed false matches missed by flat-patch tests.
 
 [Changing one picture](RIVALS.md#did-the-missing-picture-itself-change) reproduced 26 missing matches on neighbors with identical pixels and timestamps. [Targeted safety checks](RIVALS.md#challenge-the-survivors) exposed six wrong additions in an experimental retry.
