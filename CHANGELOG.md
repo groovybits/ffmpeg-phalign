@@ -4,6 +4,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## [Suite Beta 10](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.10)
+
+* Keep the original size and clock or choose [scaling, frame rate and optional AAC](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.10/EXPERIMENTS.md#scale-change-frame-rate-and-add-audio) per output in GroovyVideoBench.
+* [ffmpeg-phalign 0.2.0-beta.10](https://crates.io/crates/ffmpeg-phalign/0.2.0-beta.10) pairs with [framealign 0.3.0-beta.10](https://crates.io/crates/framealign/0.3.0-beta.10). The [FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.2.0-beta.10/BRIDGE.md#reproduce-the-build) uses the same Rust matcher and filter behavior as Beta 9. The Cargo helper constructs graphs and reads reports. The patched FFmpeg executable is a separate build.
+* [Run an encoding experiment](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.10/EXPERIMENTS.md) with the separate GroovyVideoBench runner. Choose a clip or a whole master, compare H.264 or HEVC at a target bitrate or constant quality, and repeat saved runs on Mac or from the command line.
+
 ## December 23, 2026 · [Suite Beta 9](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.9)
 
 * The [Beta 9 adapter](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/vf_framealign.c) distinguishes the planned pair count from the pairs it dispatches. Check the downstream output to count pictures actually written. The [comparison helper](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/compare.py) publishes a map only after a successful write. [Delivery checks](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/verify_delivery.py) · [Interruption checks](https://github.com/groovybits/ffmpeg-phalign/blob/b3ebbab47f0c412bb9d933e02752f2322a950082/verify_cancel.py).
