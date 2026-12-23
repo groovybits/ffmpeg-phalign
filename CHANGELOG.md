@@ -4,6 +4,14 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## Development · Beta 9.1
+
+* The [FFmpeg adapter](https://github.com/groovybits/ffmpeg-phalign/blob/aae379d96d532479c72ea9aa95434331ac8c242c/vf_framealign.c#L484) labels the output plan and per-pair dispatch. A delivered count must come from the consumer. [Replay the interruption check](https://github.com/groovybits/ffmpeg-phalign/blob/aae379d96d532479c72ea9aa95434331ac8c242c/verify_cancel.py) in both orders. [The reader](https://github.com/groovybits/ffmpeg-phalign/blob/aae379d96d532479c72ea9aa95434331ac8c242c/verify_pair_output.py) also accepts Beta 8 logs. These labels have not shipped.
+
+## December 23, 2026 · [Suite 8.1](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.8.1)
+
+* The player update keeps the Beta 8 native pair. Clarified the [working formats and checks](https://github.com/groovybits/videobench/blob/main/PICTURE-QUALITY.md) for scaling, field handling, range and depth. No change to matching or released packages.
+
 ## December 23, 2026 · [Beta 8](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.8)
 
 * [FrameAlign 0.3.0-beta.8](https://github.com/groovybits/framealign/tree/1102fe8d54f566ca561d9726872af10450d6786f) adds optional pair limits, timeline events, gap spans and [clock reports](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/verify_clock_runs.py). The generated checks cover 583 timestamps on 11 sources.

@@ -6,7 +6,11 @@ By Christi Kennedy · Native filter and Rust integration
 
 [Full changelog](CHANGELOG.md) · [Reproduce the tests](CHANGELOG.md#reproduce-the-tests) · [All commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/)
 
-**Current suite · [Beta 8](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.8)** · [Native build and commands](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.8/RELEASE.md#recover-pairs-in-completed-files) · [386 fixed comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/19363470a2092dee390c783d71be6defa2ca12b8/benchmark/experiments/beta6/RESULTS.md) · [Broadcast format checks](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.8/tests/broadcast/BROADCAST.md) · [Audio on and off](https://github.com/groovybits/ffmpeg-phalign/blob/19363470a2092dee390c783d71be6defa2ca12b8/benchmark/experiments/audio-assist/RECOVERY.md) · [Beta 9 plan](https://ensomnia.net/lab/roadmap/#v0.2.0-beta.9)
+**Current suite · [Beta 8.1](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.8.1)** · [Native build and commands](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.8.1/RELEASE.md#recover-pairs-in-completed-files) · [386 fixed comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/19363470a2092dee390c783d71be6defa2ca12b8/benchmark/experiments/beta6/RESULTS.md) · [Broadcast format checks](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.8.1/tests/broadcast/BROADCAST.md) · [Audio on and off](https://github.com/groovybits/ffmpeg-phalign/blob/19363470a2092dee390c783d71be6defa2ca12b8/benchmark/experiments/audio-assist/RECOVERY.md) · [Beta 9 plan](https://ensomnia.net/lab/roadmap/#v0.2.0-beta.9)
+
+**Which filter calls Rust?** The patched executable is named `ffmpeg-phalign`. Choose `framealign` in the graph to run the shared Rust matcher. The [build script](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/build-bridge.sh#L26) links a static library. The [C adapter](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/vf_framealign.c#L460) passes picture evidence to the [Rust bridge](https://github.com/groovybits/framealign/blob/1102fe8d54f566ca561d9726872af10450d6786f/bridge.rs#L295) and returns paired video outputs. The `phalign` filter uses its own C matcher. The Cargo library helps construct graphs and read reports. Install the patched executable separately.
+
+Check `ffmpeg-phalign -hide_banner -h filter=framealign` before running a graph. The Rust filter expects 8-bit 4:2:0. Use `-noauto_conversion_filters` to catch implicit depth changes. See [picture preparation and format checks](https://github.com/groovybits/videobench/blob/main/PICTURE-QUALITY.md).
 
 [Beta 8 reports](https://github.com/groovybits/framealign/blob/1102fe8d54f566ca561d9726872af10450d6786f/README.md#export-a-limited-set-of-pairs) cover output limits, unmatched spans, clocks and field changes. [FFmpeg output tests](https://github.com/groovybits/ffmpeg-phalign/blob/5207c1717d9a778e74d006c3a26dbacbbceddac9/verify_drain.py) show how to trim one output without truncating the other. These releases preserve matching defaults. For native PHAlign use `phalign=sadd=1` to test color ties. The Rust-backed `framealign` filter already uses color differences.
 
@@ -44,13 +48,15 @@ ffmpeg-phalign = "=0.2.0-beta.8"
 
 ## In-process Rust experiment
 
+The following links document earlier experiments. For the released implementation, use the [Beta 8.1 sources](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.2.0-beta.8.1).
+
 The [research branch](https://github.com/groovybits/ffmpeg-phalign/blob/0981b6b36eb3594bfc217462cfe1cc549d4d50e1/BRIDGE.md) adds a two-output `framealign` filter that uses the [bridge.12 Rust matcher](https://github.com/groovybits/framealign/tree/7d5d48b832463943b547c349255408aec2ddcd09). An [early gap test](https://github.com/groovybits/ffmpeg-phalign/blob/9c47a7cf8af4c06c9484a9a818614590d0d3aa20/BRIDGE.md) recovered the full sequence after a 1,200-frame insertion. In [192 generated comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/a9029d655d65533cffab89d6cea2bc9bf91afb12/SEQUENCE.md), the tested CLI and filter agreed on their frame maps, including the remaining mistakes.
 
 [Color timing study and test commands](https://github.com/groovybits/ffmpeg-phalign/blob/88b55af576725161e899a1862fdd13e76a4a2f57/CHROMA-GUARD.md) · The optional guard withheld 831 wrong pairs while keeping all 3,707 correct pairs on 198 generated stress comparisons.
 
 [Replay test and results](https://github.com/groovybits/ffmpeg-phalign/blob/73609130235376b47df770274174287d3da5871e/REPLAYS.md) · The optional replay check withholds ambiguous occurrences before quality scoring.
 
-The Rust filter waits for both inputs to end. Follow the linked research build instructions to try it. The commands below build native PHAlign.
+The Rust filter waits for both inputs to end. Use the released build above for both filters. The commands below build native PHAlign.
 
 ## Build
 
