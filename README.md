@@ -50,6 +50,24 @@ This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot est
 
 [ffmpeg-phalign 0.6.0](https://github.com/groovybits/ffmpeg-phalign/blob/main/CRATE.md) provides Rust helpers for video and audio filters and includes their source and patches. Cargo leaves FFmpeg unchanged. [Check the packages against a known edit](crate-test/).
 
+## Compare by position
+
+**In development.** Use this control when you already know that one decoded picture went into each output picture in the same order. Check that `ffmpeg-phalign -hide_banner -h filter=framealign` lists `alignment`. The default is `on`.
+
+```sh
+ffmpeg-phalign -hide_banner -i reference.mkv -i encode.mkv \
+  -filter_complex '[0:v:0][1:v:0]framealign=alignment=off:gap_spans=1[ref][enc];[enc][ref]psnr[quality]' \
+  -map '[quality]' -f null -
+```
+
+Position 0 goes with position 0, then 1 with 1, until one input ends. Both outputs use the reference clock. Original timestamps stay on both frames. Use matching geometry and picture formats for PSNR. A dropped picture, insertion or rate conversion can shift every later comparison. Switch back to recognition to investigate.
+
+The filter skips the Rust matcher and keeps one pending picture per input. At EOF it reports the longer input’s remaining pictures as a tail. `gap_spans=1` adds half-open tail ranges. `max_pairs` limits the number sent downstream and reports those omissions separately. Let both inputs finish to obtain the totals. A consumer stopping early can prevent a final count.
+
+Both outputs carry `lavfi.phalign.source=index`, `lavfi.phalign.alignment=off` and `lavfi.phalign.measured=0`. There is no hash distance. A PSNR or VMAF score describes the supplied positions and cannot confirm a match. Rust callers can use `ffmpeg_phalign::INDEX_PROFILE`. The `parse_pair` helper ignores position records. This mode applies only to `framealign`. Combining it with recognition or analysis options stops the graph with an error.
+
+Run `python3 test_alignment_off.py /path/to/ffmpeg` to check order, timestamps, unequal lengths, output limits and metadata.
+
 ## Standalone tracking profile
 
 **Standalone tracking** · Build both projects from the same 0.6.0 release with `sh build-bridge.sh /path/to/framealign`. The [FrameAlign core](https://github.com/groovybits/framealign) and adapter must both support the profile. Check for `cli_defaults` with `ffmpeg-phalign -hide_banner -h filter=framealign`. The build script prints the path to the executable. Use that path in place of `ffmpeg-phalign` if you have yet to install it.

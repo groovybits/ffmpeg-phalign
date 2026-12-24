@@ -39,6 +39,11 @@ pub fn av_graph() -> String {
 /// decoded pictures. Requires the Rust adapter with cli_defaults support.
 pub const CLI_PROFILE: &str = "framealign=cli_defaults=1";
 
+/// Pair inputs by position without recognizing a picture. Index records carry
+/// no distance and are excluded from [`parse_pair`]. Requires an adapter
+/// advertising `alignment` in `-h filter=framealign`.
+pub const INDEX_PROFILE: &str = "framealign=alignment=off";
+
 /// Conditional matching for two completed local files. The adapter has
 /// no demuxer access, so the caller is responsible for the file declaration.
 pub const FILE_PROFILE: &str =
@@ -111,6 +116,12 @@ pub fn parse_pair(line: &str) -> Option<Pair> {
     if line.trim_end().contains(['\r', '\n']) {
         return None;
     }
+    if line
+        .split_ascii_whitespace()
+        .any(|v| matches!(v, "alignment=off" | "source=index" | "measured=0"))
+    {
+        return None;
+    }
     let mut parts = line
         .split_ascii_whitespace()
         .skip_while(|x| !x.starts_with("pair="));
@@ -151,6 +162,20 @@ mod tests {
         assert_eq!(parse_pair(&line.replace("distance=3", "distance=65")), None);
         assert_eq!(parse_pair(&line.replace("candidate=13 ", "")), None);
         assert_eq!(parse_pair(&format!("{line}\n{line}")), None);
+    }
+
+    #[test]
+    fn positional_records_are_never_recognition_matches() {
+        assert_eq!(INDEX_PROFILE, "framealign=alignment=off");
+        let line = "pair=0 reference=0 candidate=0 distance=0 reference_pts=0 candidate_pts=0";
+        assert!(parse_pair(line).is_some());
+        for token in ["source=index", "measured=0", "alignment=off"] {
+            assert_eq!(parse_pair(&format!("{line} {token}")), None);
+        }
+        assert_eq!(
+            parse_pair("position=0 reference=0 candidate=0 source=index alignment=off measured=0"),
+            None
+        );
     }
 
     #[test]

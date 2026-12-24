@@ -2,8 +2,8 @@
  * Copyright (c) 2026 Christi Kennedy
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Bounded FFmpeg adapter for a separately built Rust matcher. This experiment
- * produces output only after EOF on both inputs. See BRIDGE.md for limitations.
+ * The bounded Rust matcher emits after both inputs end. Explicit index mode
+ * streams corresponding positions without invoking the matcher.
  */
 #include <inttypes.h>
 #include <stdint.h>
@@ -85,6 +85,9 @@ typedef struct FrameAlignContext {
     int prepared, count, next;
     int max_pairs, emit_count, gap_spans, timeline_events, cadence_report;
     int64_t pixels;
+    int alignment;
+    AVFrame *pending[2];
+    int64_t positions[2], dispatched;
 #ifdef HAVE_AVALIGN
     AudioState audio;
     int reported;
@@ -156,6 +159,9 @@ static const AVOption framealign_options[] = {
     { "gap_spans", "Log half-open unmatched ranges before applying the output limit",
       offsetof(FrameAlignContext, gap_spans), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+    { "alignment", "Recognize pictures (on) or pair by position without measuring a match (off)",
+      offsetof(FrameAlignContext, alignment), AV_OPT_TYPE_BOOL, {.i64=1}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
     { NULL }
 };
 AVFILTER_DEFINE_CLASS(framealign);
@@ -163,8 +169,20 @@ AVFILTER_DEFINE_CLASS(framealign);
 static int output_props(AVFilterLink *out)
 {
     AVFilterContext *ctx = out->src;
+    const FrameAlignContext *s = ctx->priv;
     AVFilterLink *in = ctx->inputs[out == ctx->outputs[1]];
     AVRational rate = ff_filter_link(ctx->inputs[0])->frame_rate;
+    if (!s->alignment && (ctx->nb_inputs != 2 || s->relock || s->file_recovery ||
+        s->texture || s->context || s->blend_guard || s->scenes || s->guard_replays ||
+        s->guard_chroma || s->timeline_events || s->cadence_report
+#ifdef FRAMEALIGN_TRACE
+        || s->trace_gaps || s->regional || s->cadence || s->cli_defaults
+#endif
+        )) {
+        av_log(ctx, AV_LOG_ERROR, "alignment=off requires framealign without recognition or analysis options. "
+               "Only max_pairs and gap_spans may be combined with it.\n");
+        return AVERROR(EINVAL);
+    }
     if (rate.num <= 0 || rate.den <= 0)
         rate = (AVRational){25, 1};
     ff_filter_link(out)->frame_rate = rate;
@@ -517,6 +535,116 @@ static int prepare(AVFilterContext *ctx)
     return 0;
 }
 
+static int send_pair(AVFilterContext *ctx, AVFrame **slot[2], int64_t index)
+{
+    int ret;
+    for (int k = 0; k < 2; k++) {
+        AVFrame *f = *slot[k];
+        *slot[k] = NULL;
+        if (ff_outlink_get_status(ctx->outputs[k])) {
+            av_frame_free(&f);
+            continue;
+        }
+        f->pts = index;
+        f->duration = 1;
+        f->time_base = ctx->outputs[k]->time_base;
+        ret = ff_filter_frame(ctx->outputs[k], f);
+        if (ret < 0)
+            return ret;
+    }
+    return 0;
+}
+
+/* A preceding alignment filter may have attached a distance, scene or color
+ * decision. It belongs to that earlier comparison, never to this index pair. */
+static int index_pair(AVFilterContext *ctx)
+{
+    FrameAlignContext *s = ctx->priv;
+    AVFrame **slot[2] = { &s->pending[0], &s->pending[1] };
+    const int64_t n = s->dispatched;
+    int64_t us[2];
+    int ret;
+    for (int k = 0; k < 2; k++) {
+        int64_t pts = s->pending[k]->pts;
+        us[k] = pts == AV_NOPTS_VALUE ? pts : av_rescale_q(pts, ctx->inputs[k]->time_base, AV_TIME_BASE_Q);
+    }
+    for (int k = 0; k < 2; k++) {
+        AVDictionary **meta = &s->pending[k]->metadata;
+        const AVDictionaryEntry *entry;
+        while ((entry = av_dict_get(*meta, "lavfi.phalign.", NULL, AV_DICT_IGNORE_SUFFIX))) {
+            ret = av_dict_set(meta, entry->key, NULL, 0);
+            if (ret < 0)
+                return ret;
+        }
+        if ((ret = av_dict_set(meta, "lavfi.phalign.source", "index", 0)) < 0 ||
+            (ret = av_dict_set(meta, "lavfi.phalign.alignment", "off", 0)) < 0)
+            return ret;
+#define SET(name, val) do { ret = av_dict_set_int(meta, "lavfi.phalign." name, val, 0); if (ret < 0) return ret; } while (0)
+        SET("measured", 0);
+        SET("pair", n);
+        SET("reference", n);
+        SET("candidate", n);
+        SET("reference_pts", s->pending[0]->pts);
+        SET("candidate_pts", s->pending[1]->pts);
+        SET("reference_us", us[0]);
+        SET("candidate_us", us[1]);
+#undef SET
+    }
+    av_log(ctx, AV_LOG_INFO, "position=%"PRId64" reference=%"PRId64" candidate=%"PRId64
+           " source=index alignment=off measured=0 reference_pts=%"PRId64" candidate_pts=%"PRId64" stage=dispatch\n",
+           n, n, n, s->pending[0]->pts, s->pending[1]->pts);
+    ret = send_pair(ctx, slot, n);
+    if (ret >= 0)
+        s->dispatched++;
+    return ret;
+}
+
+/* Keep at most one picture per deck. Drain the longer input to report its
+ * actual tail without filling it with fabricated partners. */
+static int activate_index(AVFilterContext *ctx)
+{
+    FrameAlignContext *s = ctx->priv;
+    for (int k = 0; k < 2; k++) {
+        AVFilterLink *link = ctx->inputs[k];
+        int ret, status;
+        int64_t pts;
+        if (s->pending[k] || s->in[k].eof)
+            continue;
+        ret = ff_inlink_consume_frame(link, &s->pending[k]);
+        if (ret < 0)
+            return ret;
+        if (ret > 0) {
+            s->positions[k]++;
+        } else if (ff_inlink_acknowledge_status(link, &status, &pts)) {
+            if (status != AVERROR_EOF)
+                return status;
+            s->in[k].eof = 1;
+        } else {
+            ff_inlink_request_frame(link);
+        }
+    }
+    if (s->in[0].eof && s->in[1].eof) {
+        int64_t a = s->positions[0], b = s->positions[1], paired = FFMIN(a, b);
+        if (s->gap_spans && a != b)
+            av_log(ctx, AV_LOG_INFO, "gap_span position=tail left=[%"PRId64",%"PRId64") right=[%"PRId64",%"PRId64")\n",
+                   paired, a, paired, b);
+        av_log(ctx, AV_LOG_INFO, "framealign alignment=off source=index measured=0 reference_count=%"PRId64
+               " candidate_count=%"PRId64" paired=%"PRId64" dispatched=%"PRId64" omitted=%"PRId64
+               " reference_tail=%"PRId64" candidate_tail=%"PRId64"\n",
+               a, b, paired, s->dispatched, paired - s->dispatched, a - paired, b - paired);
+        for (int k = 0; k < 2; k++)
+            if (!ff_outlink_get_status(ctx->outputs[k]))
+                ff_outlink_set_status(ctx->outputs[k], AVERROR_EOF, s->dispatched);
+    } else if ((s->pending[0] || s->in[0].eof) && (s->pending[1] || s->in[1].eof)) {
+        ff_filter_set_ready(ctx, 100);
+        if (s->pending[0] && s->pending[1] && (!s->max_pairs || s->dispatched < s->max_pairs))
+            return index_pair(ctx);
+        av_frame_free(&s->pending[0]);
+        av_frame_free(&s->pending[1]);
+    }
+    return 0;
+}
+
 static int emit_pair(AVFilterContext *ctx)
 {
     FrameAlignContext *s = ctx->priv;
@@ -526,6 +654,12 @@ static int emit_pair(AVFilterContext *ctx)
     for (int k = 0; k < 2; k++) {
         AVDictionary **meta = &(*slot[k])->metadata;
 #define SET(name, val) do { ret = av_dict_set_int(meta, "lavfi.phalign." name, val, 0); if (ret < 0) return ret; } while (0)
+        if (av_dict_get(*meta, "lavfi.phalign.alignment", NULL, 0)) {
+            if ((ret = av_dict_set(meta, "lavfi.phalign.source", "recognition", 0)) < 0 ||
+                (ret = av_dict_set(meta, "lavfi.phalign.alignment", "on", 0)) < 0)
+                return ret;
+            SET("measured", 1);
+        }
         SET("pair", s->next);
         SET("reference", m.reference);
         SET("candidate", m.candidate);
@@ -557,20 +691,9 @@ static int emit_pair(AVFilterContext *ctx)
     av_log(ctx, AV_LOG_INFO, "pair=%d reference=%u candidate=%u distance=%u reference_pts=%"PRId64" candidate_pts=%"PRId64" steps=%u,%u,%u stage=dispatch\n",
            s->next, m.reference, m.candidate, m.distance, (*slot[0])->pts, (*slot[1])->pts,
            m.left_step, m.right_step, m.run);
-    for (int k = 0; k < 2; k++) {
-        AVFrame *f = *slot[k];
-        *slot[k] = NULL;
-        if (ff_outlink_get_status(ctx->outputs[k])) {
-            av_frame_free(&f);
-            continue;
-        }
-        f->pts = s->next;
-        f->duration = 1;
-        f->time_base = ctx->outputs[k]->time_base;
-        ret = ff_filter_frame(ctx->outputs[k], f);
-        if (ret < 0)
-            return ret;
-    }
+    ret = send_pair(ctx, slot, s->next);
+    if (ret < 0)
+        return ret;
     s->next++;
     return 0;
 }
@@ -631,12 +754,14 @@ static int activate(AVFilterContext *ctx)
             for (int j = 0; j < 2; j++)
                 ff_inlink_set_status(ctx->inputs[j], status);
             if (!ff_outlink_get_status(ctx->outputs[1-k]))
-                ff_outlink_set_status(ctx->outputs[1-k], status, s->next);
+                ff_outlink_set_status(ctx->outputs[1-k], status, s->alignment ? s->next : s->dispatched);
             return 0;
         }
     }
     if (!ff_outlink_frame_wanted(ctx->outputs[0]) && !ff_outlink_frame_wanted(ctx->outputs[1]))
         return FFERROR_NOT_READY;
+    if (!s->alignment)
+        return activate_index(ctx);
     ret = read_video(ctx);
     if (ret <= 0)
         return ret;
@@ -658,6 +783,7 @@ static av_cold void uninit(AVFilterContext *ctx)
 #endif
     for (int k = 0; k < 2; k++) {
         Input *in = &s->in[k];
+        av_frame_free(&s->pending[k]);
         for (int n = 0; n < in->count; n++)
             av_frame_free(&in->frames[n]);
         av_freep(&in->marks);
