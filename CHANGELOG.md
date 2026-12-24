@@ -4,6 +4,11 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## Unreleased · Native PHAlign
+
+* The native `phalign` filter can recover a short run of identical decoded pictures between accepted pairs. The gap must be the same length on both sides. Every visible plane of each pair through the next anchor must match byte for byte. A flat picture or a competing identical sample grid blocks this recovery.
+* Run [the six-picture test](test_exact_gap.py) against a build from this source. It checks both input orders for a trim, a missing frame, repeats, missing anchors and single-byte differences in luma and chroma. The Rust-backed `framealign` filter is unchanged.
+
 ## 0.4.0 · Frame matching in completed files
 
 * Five [variable timestamp cases](https://github.com/groovybits/ffmpeg-phalign/tree/main/benchmark/experiments/studio04#variable-timestamps) rose from 220/450 to 424/450 correct pairs. The shorter recording can skip clock ticks. Each new match still requires a unique reciprocal picture match and movement in at least two regions. The FFmpeg Rust bridge now applies interior matches before checking timing, in the same order as the CLI.

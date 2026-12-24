@@ -172,6 +172,7 @@ Measurements use the top eight bits of YUV samples, neutral chroma for grayscale
 
 ```sh
 python3 test_sadd.py ./ffmpeg-phalign
+python3 test_exact_gap.py ./ffmpeg-phalign
 python3 test_formats.py ./ffmpeg-phalign
 ```
 

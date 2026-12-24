@@ -29,6 +29,7 @@
 #include "libavutil/attributes.h"
 #include "libavutil/common.h"
 #include "libavutil/dict.h"
+#include "libavutil/imgutils.h"
 #include "libavutil/intreadwrite.h"
 #include "libavutil/mathematics.h"
 #include "libavutil/opt.h"
@@ -85,6 +86,7 @@ typedef struct Lane {
 typedef struct PHAlignContext {
     const AVClass *class;
     int window, distance, log, streak, sadd;
+    int exact_pending; // Remaining exact pairs through the already selected anchor.
     int64_t pairs;
     Lane lane[2];
 } PHAlignContext;
@@ -618,6 +620,61 @@ static int send_pair(AVFilterContext *ctx, int color)
     return 0;
 }
 
+// Compare visible bytes only. Line padding and the two strides may differ.
+static int same_picture(const AVFrame *a, const AVFrame *b)
+{
+    int width[4];
+    size_t bytes[4];
+    ptrdiff_t stride[4];
+    if (a->format != b->format || a->width != b->width || a->height != b->height ||
+        av_image_fill_linesizes(width, a->format, a->width) < 0)
+        return 0;
+    for (int k = 0; k < 4; k++)
+        stride[k] = width[k];
+    if (av_image_fill_plane_sizes(bytes, a->format, a->height, stride) < 0)
+        return 0;
+    for (int k = 0; k < 4; k++) {
+        if (!bytes[k])
+            continue;
+        if (width[k] <= 0 || !a->data[k] || !b->data[k])
+            return 0;
+        for (ptrdiff_t y = 0; y < (ptrdiff_t)(bytes[k] / width[k]); y++)
+            if (memcmp(a->data[k] + y * a->linesize[k],
+                       b->data[k] + y * b->linesize[k], width[k]))
+                return 0;
+    }
+    return 1;
+}
+
+// Only fill an equal skip between accepted pairs on the same diagonal.
+// All intervening pictures and the next anchor must agree byte for byte.
+// Any competing zero-cost grid in either queue or history vetoes recovery.
+static int exact_gap(const PHAlignContext *s, int n)
+{
+    const Lane *a = &s->lane[0], *b = &s->lane[1];
+    if (!s->streak || (!a->eof && a->count < n + s->window) ||
+                      (!b->eof && b->count < n + s->window))
+        return 0;
+    for (int i = 0; i <= n; i++) {
+        const Sample *q = &a->queue[i].sample;
+        if (!q->usable || !b->queue[i].sample.usable ||
+            difference(q, &b->queue[i].sample))
+            return 0;
+        for (int k = 0; k < 2; k++) {
+            const Lane *lane = &s->lane[k];
+            for (int j = 0; j < lane->count; j++)
+                if (j != i && !difference(q, &lane->queue[j].sample))
+                    return 0;
+            for (int j = 0; j < lane->past; j++)
+                if (!difference(q, &lane->previous[j]))
+                    return 0;
+        }
+        if (!same_picture(a->queue[i].frame, b->queue[i].frame))
+            return 0;
+    }
+    return 1;
+}
+
 static int activate(AVFilterContext *ctx)
 {
     PHAlignContext *s = ctx->priv;
@@ -635,6 +692,14 @@ static int activate(AVFilterContext *ctx)
     }
     if (!ff_outlink_frame_wanted(ctx->outputs[0]) && !ff_outlink_frame_wanted(ctx->outputs[1]))
         return FFERROR_NOT_READY;
+    // Drain the verified prefix before refilling, then restore the same
+    // streak the original skip followed by its anchor would have produced.
+    if (s->exact_pending) {
+        ff_filter_set_ready(ctx, 100);
+        if (--s->exact_pending == 0)
+            s->streak = 0;
+        return send_pair(ctx, 0);
+    }
     for (int k = 0; k < 2; k++) {
         AVFilterLink *in = ctx->inputs[k];
         Lane *lane = &s->lane[k];
@@ -698,6 +763,10 @@ static int activate(AVFilterContext *ctx)
         skip(ctx, 0);
         skip(ctx, 1);
         return 0;
+    }
+    if (ai > 0 && ai == bj && !color && exact_gap(s, ai)) {
+        s->exact_pending = ai;
+        return send_pair(ctx, 0);
     }
     for (int i = 0; i < ai; i++)
         skip(ctx, 0);
