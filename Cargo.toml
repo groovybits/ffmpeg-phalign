@@ -1,0 +1,31 @@
+[package]
+name = "ffmpeg-phalign"
+version = "0.2.0-beta.10"
+edition = "2021"
+rust-version = "1.75"
+description = "Build FFmpeg filter graphs for PHAlign, FrameAlign, AudioAlign and AVAlign and read matched picture records"
+authors = ["Christi Kennedy"]
+license = "LGPL-2.1-or-later"
+repository = "https://github.com/groovybits/ffmpeg-phalign"
+homepage = "https://ensomnia.net/lab/"
+readme = "CRATE.md"
+keywords = ["video", "ffmpeg", "alignment", "phash", "broadcast"]
+categories = ["multimedia::audio", "multimedia::video"]
+include = [
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/audio.patch",
+    "/af_audioalign.c",
+    "/audioalign.h",
+    "/CRATE.md",
+    "/LICENSE",
+    "/NOTICE",
+    "/lib.rs",
+    "/vf_phalign.c",
+    "/vf_framealign.c",
+    "/register.patch",
+    "/bridge.patch",
+]
+
+[lib]
+path = "lib.rs"
