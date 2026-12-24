@@ -12,7 +12,7 @@ By Christi Kennedy · Native filter and Rust integration
 
 [Full changelog](CHANGELOG.md) · [Reproduce the tests](CHANGELOG.md#reproduce-the-tests) · [All commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/)
 
-**Development · 0.4.0-dev.1** · On [36 selected development cases](benchmark/experiments/studio04/), the Rust CLI and FFmpeg `framealign` filter recovered 1,829 of 3,311 eligible pairs, up from 1,229. Both kept all previous pairs and returned zero wrong pairs in these checks. This tests optional recovery on short, completed files. The browser preview and the separate C `phalign` filter were outside this test.
+**Development · 0.4.0-dev.1** · Across [386 fixed comparisons](benchmark/experiments/studio04/RESULTS.md), the Rust CLI and FFmpeg `framealign` filter matched 22,840 of 33,719 eligible pairs (67.74%), up from 20,412 (60.54%). They retained all previous pairs and added 2,428 with no new wrong or duplicate pairs. These checks used regional recovery on short, completed files. They excluded the browser preview and the C `phalign` filter.
 
 **Current suite · [0.3.0](https://github.com/groovybits/videobench/releases/tag/suite-v0.3.0)** · [Native build and commands](https://github.com/groovybits/videobench/blob/suite-v0.3.0/RELEASE.md#recover-pairs-in-completed-files) · [Reproduce the frame matching checks](https://github.com/groovybits/videobench/blob/suite-v0.3.0/tests/suite/RC1.md)
 

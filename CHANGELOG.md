@@ -6,11 +6,13 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 ## 0.4.0-dev.1 · Native development
 
+* Five [variable timestamp cases](https://github.com/groovybits/ffmpeg-phalign/tree/main/benchmark/experiments/studio04#variable-timestamps) rose from 220/450 to 424/450 correct pairs. The shorter recording can skip clock ticks. Each new match still requires a unique reciprocal picture match and movement in at least two regions. The FFmpeg Rust bridge now applies interior matches before checking timing, in the same order as the CLI.
+
 * Five separate [30 to 25 fps development cases](https://github.com/groovybits/ffmpeg-phalign/tree/main/benchmark/experiments/studio04#frame-rate-conversion) rose from 232 to 452 correct pairs out of 500. The timing pattern must agree with mutual picture matches and neighboring motion. Both input orders retained all 232 pairs with no wrong additions.
 
 * Rebuild the FFmpeg `framealign` filter with the development Rust library for stronger regional recovery on compressed pictures and reversed field timing. The C `phalign` matcher and Cargo graph helpers are unchanged.
 * Add [an offline comparison runner](benchmark/experiments/studio04/check.py) that checks picture identities, retained distances, input reversal and both FFmpeg outputs.
-* On [36 fixed development cases](benchmark/experiments/studio04/), the CLI and Rust-backed filter recovered 600 additional pairs, keeping all 1,229 prior pairs with their original distances. No wrong pairs were observed. The full evaluation is pending.
+* On [36 fixed development cases](benchmark/experiments/studio04/), the CLI and Rust-backed filter recovered 600 additional pairs, keeping all 1,229 prior pairs with their original distances. No wrong pairs were observed. The [full fixed comparison](benchmark/experiments/studio04/RESULTS.md) now covers 386 cases. The CLI and Rust-backed filter recovered 22,840 of 33,719 eligible pairs, up from 20,412. On the 210 evaluation cases alone, coverage rose from 58.16% to 63.77%. Both input orders kept every previous match with zero new wrong or duplicate pairs in this suite.
 
 ## [Perception Studio 0.3.0](https://github.com/groovybits/videobench/releases/tag/suite-v0.3.0)
 

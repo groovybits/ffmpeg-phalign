@@ -1,5 +1,7 @@
 # Native picture recovery on 36 development cases
 
+See [results for all 386 fixed comparisons](RESULTS.md), including 176 development cases and 210 evaluation cases.
+
 FrameAlign 0.4.0-dev.1 found **600 additional exact pairs** on this selected subset of the [fixed comparisons](../beta3/release-scope.json). It retained all 1,229 earlier pairs with the same distances. Both the Rust CLI and the Rust-backed FFmpeg `framealign` filter returned zero wrong or extra pairs in both input orders.
 
 The measurements cover short, completed files with regional recovery enabled. We used these cases during development. They do not estimate accuracy on unseen footage, live feeds, browser previews or the separate C `phalign` filter. The [released suite results](https://github.com/groovybits/videobench/blob/suite-v0.3.0/tests/suite/RC1.md) have a different scope.
@@ -90,3 +92,28 @@ python3 -IB check.py --baseline "$BASE" --trial "$TRIAL" --cache "$CACHE" \
 ```
 
 Without `--with-crowd`, only the three core cases run (164/300 to 273/300).
+
+## Variable timestamps
+
+Some files keep the original timestamps when pictures are skipped. On short recordings, [the Rust matcher](https://github.com/groovybits/framealign/tree/dafd1d954afe02e0ea36bc1f96efbc04d309e056) now checks whether the shorter file advances by one or two periods of the longer file. Both the step sizes and the full timeline must agree within 1.5 ms. At least 60% of the shorter file must support one offset through reciprocal picture matches, including neighbors across each kind of step. Each new pair needs its own visual evidence and corroborating motion in at least two regions. The code leaves skipped ticks empty. A conflicting existing pair rules out the proposed offset.
+
+On five separate variable-timestamp development cases, correct pairs rose from **220/450 (48.89%) to 424/450 (94.22%)**. This recovered 204 of 230 previous misses. There were no new wrong pairs, lost matches or changes to retained distances. Twenty-six pairs remain unresolved. Both input orders, the CLI and both output pads of the Rust-backed FFmpeg filter passed the checks. The filter now includes already accepted interior pairs when evaluating timing, just as the CLI does.
+
+Build TRIAL from the linked Rust revision using the same adapter as above. The three core cases alone rose from 125/270 to 247/270. Omit `--with-crowd` to run just those.
+
+```sh
+python3 -IB check.py --baseline "$BASE" --trial "$TRIAL" --cache "$CACHE" \
+  --variable --with-crowd --out "$out/variable"
+```
+
+### Review the fixed comparisons
+
+Use the same local sources, encoder build and Python environment for the two runs. The complete check requires the permitted research cache. Each run has a separate output directory. Resume an interrupted run with the same arguments. The check enforces the existing 386-comparison list and verifies the decoded inputs against its hashes.
+
+```sh
+python3 -IB ../beta3/release_replay.py --cache "$CACHE" --build "$BASE" --out "$out/baseline"
+python3 -IB ../beta3/release_replay.py --cache "$CACHE" --build "$TRIAL" --out "$out/candidate"
+python3 -IB review_release.py --baseline "$out/baseline" --trial "$out/candidate" > "$out/review.json"
+```
+
+The review counts targets once. It reports cases with no eligible targets separately, requires an unchanged distance for each existing pair and checks both directions. CPU microseconds include both input orders. A missed target that fits between existing pairs is only a possibility. There may be too little picture evidence to identify it. The JSON excludes failed cases from the verified totals and the command fails on regressions. Keep raw results local.

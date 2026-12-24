@@ -21,24 +21,40 @@ CONTROLS = (
 )
 
 
-def assignments(rate=False):
+def frozen_scope():
     path = BETA / "release-scope.json"
     ensure(m.sha(path) == "9e8416512500aeca1afc578e7d40e3f1a84d8ed33d222ad64ec352eeddde6ba0",
            "The frozen comparison list changed")
-    scope = {key: row for key, row in json.loads(path.read_text()).items()
-             if row["split"] == "development" and
-             (key.endswith(".30_to_25") if rate else key.split(".")[1] in GROUPS or key in CONTROLS)}
-    ensure(len(scope) == (5 if rate else 36), "Unexpected number of development cases")
+    return json.loads(path.read_text())
+
+
+def assignments(rate=False, variable=False):
+    scope = {}
+    for key, row in frozen_scope().items():
+        if row["split"] != "development":
+            continue
+        recipe = key.split(".")[1]
+        if rate or variable:
+            if recipe != ("variable_pts" if variable else "30_to_25"):
+                continue
+        elif recipe not in GROUPS and key not in CONTROLS:
+            continue
+        scope[key] = row
+    ensure(len(scope) == (5 if rate or variable else 36), "Unexpected number of development cases")
     return scope
 
 
-def check(key, spec, result):
+def fixture(key, spec, result):
     # The fixture digest covers decoded pictures, clocks and the edit list.
     truth = {name: result[name] for name in (*FIELDS, "unique")}
     packed = json.dumps(truth, sort_keys=True, separators=(",", ":")).encode()
     ensure(hashlib.sha256(packed).hexdigest() == spec["sha256"], key + " changed inputs")
     ensure(len(truth["unique"]) == spec["targets"], key + " changed denominator")
-    valid = set(map(tuple, truth["unique"]))
+    return set(map(tuple, truth["unique"]))
+
+
+def check(key, spec, result):
+    valid = fixture(key, spec, result)
     maps = result["maps"]
     ensure(maps["forward"] == maps["reverse"], key + " pair map changed on reversal")
     pairs = [tuple(p) for p in maps["forward"]["regional"]]
@@ -80,17 +96,22 @@ def run(args, cases, label):
 def main():
     scope = assignments()
     rates = assignments(True)
+    variable = assignments(variable=True)
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("cache", "out", "baseline", "trial"):
         parser.add_argument("--" + flag, type=Path, required=True)
-    parser.add_argument("--case", action="append", choices=sorted(scope.keys() | rates.keys()))
-    parser.add_argument("--rate", action="store_true", help="Run the five separate 30 to 25 fps cases")
+    parser.add_argument("--case", action="append", choices=sorted(scope.keys() | rates.keys() | variable.keys()))
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--rate", action="store_true", help="Run the five separate 30 to 25 fps cases")
+    group.add_argument("--variable", action="store_true", help="Run the five variable timestamp cases")
     parser.add_argument("--with-crowd", action="store_true",
                         help="Include locally authorized research material")
     parser.add_argument("--floor-gib", type=int, default=16)
     args = parser.parse_args()
     if args.rate:
         scope = rates
+    elif args.variable:
+        scope = variable
     args.source = None
     ensure(args.floor_gib >= 0, "Invalid storage floor")
     cases = {key: spec for key, spec in scope.items()
