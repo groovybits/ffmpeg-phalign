@@ -1,10 +1,10 @@
 # phash and phalign for FFmpeg
 
-**[Perception Lab](https://github.com/groovybits/videobench/tree/suite-v0.2.0) · Light, sound, context.**
+**[Perception Studio](https://github.com/groovybits/videobench/tree/suite-v0.2.0) · Light, sound, context.**
 
 [Ensomnia Labs](https://ensomnia.net/lab/) · The lab that never sleeps.
 
-PHAlign pairs corresponding pictures in an FFmpeg filter graph. The Perception Lab build offers two matchers. `phalign` uses C and `framealign` calls the shared Rust matcher. Send the paired outputs to SSIM or, for a completed recording, libvmaf.
+PHAlign pairs corresponding pictures in an FFmpeg filter graph. The Perception Studio build offers two matchers. `phalign` uses C and `framealign` calls the shared Rust matcher. Send the paired outputs to SSIM or, for a completed recording, libvmaf.
 
 By Christi Kennedy · Native filter and Rust integration
 
@@ -46,7 +46,7 @@ This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot est
 
 [ffmpeg-phalign 0.2.0-beta.10](https://github.com/groovybits/ffmpeg-phalign/blob/719721a35173b426fb98b5aae87970b044f40fe0/CRATE.md) provides Rust helpers for video and audio filters and includes their source and patches. Cargo leaves FFmpeg unchanged. [Check the packages against a known edit](crate-test/).
 
-## Delivery and matched quality in Perception Lab 0.2.0
+## Delivery and matched quality in Perception Studio 0.2.0
 
 The Rust-backed filter reports the planned pair count and when it dispatches a pair. A later filter can trim either output. Count the pictures at the end of the graph to see what reached the file. [Check output delivery](https://github.com/groovybits/ffmpeg-phalign/blob/719721a35173b426fb98b5aae87970b044f40fe0/verify_delivery.py).
 
