@@ -4,9 +4,9 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
-## Unreleased · GroovyVideoBench
+## [Perception Lab 0.2.0](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0)
 
-* The guide connects PHAlign to GroovyVideoBench experiments and distinguishes the native filter from the Rust-backed framealign filter. Package versions and matching behavior are unchanged.
+* The guide distinguishes the C `phalign` filter from the Rust-backed `framealign` filter and shows how to compare measured scores with the pictures in VideoBench. [Reproduce the native frame matching checks](https://github.com/groovybits/videobench/blob/suite-v0.2.0/tests/suite/RC1.md). Package versions and matching behavior are unchanged.
 
 ## [Suite Beta 12](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0-beta.12)
 
