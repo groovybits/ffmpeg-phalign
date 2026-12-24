@@ -4,6 +4,18 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## 0.4.0-dev.1 · Native development
+
+* Five separate [30 to 25 fps development cases](https://github.com/groovybits/ffmpeg-phalign/tree/main/benchmark/experiments/studio04#frame-rate-conversion) rose from 232 to 452 correct pairs out of 500. The timing pattern must agree with mutual picture matches and neighboring motion. Both input orders retained all 232 pairs with no wrong additions.
+
+* Rebuild the FFmpeg `framealign` filter with the development Rust library for stronger regional recovery on compressed pictures and reversed field timing. The C `phalign` matcher and Cargo graph helpers are unchanged.
+* Add [an offline comparison runner](benchmark/experiments/studio04/check.py) that checks picture identities, retained distances, input reversal and both FFmpeg outputs.
+* On [36 fixed development cases](benchmark/experiments/studio04/), the CLI and Rust-backed filter recovered 600 additional pairs, keeping all 1,229 prior pairs with their original distances. No wrong pairs were observed. The full evaluation is pending.
+
+## [Perception Studio 0.3.0](https://github.com/groovybits/videobench/releases/tag/suite-v0.3.0)
+
+* The [suite manifest](https://github.com/groovybits/videobench/blob/suite-v0.3.0/suite.json) pins `framealign 0.3.0-beta.10` and `ffmpeg-phalign 0.2.0-beta.10`. Native matching behavior stayed the same. [Released matching checks](https://github.com/groovybits/videobench/blob/suite-v0.3.0/tests/suite/RC1.md).
+
 ## [Perception Studio 0.2.0](https://github.com/groovybits/videobench/releases/tag/suite-v0.2.0)
 
 * The guide distinguishes the C `phalign` filter from the Rust-backed `framealign` filter and shows how to compare measured scores with the pictures in VideoBench. [Reproduce the native frame matching checks](https://github.com/groovybits/videobench/blob/suite-v0.2.0/tests/suite/RC1.md). Package versions and matching behavior are unchanged.

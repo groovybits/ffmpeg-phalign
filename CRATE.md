@@ -4,13 +4,15 @@ Christi Kennedy · [Ensomnia Labs](https://ensomnia.net/lab/)
 
 Build FFmpeg filter graphs from Rust and read the frame pairs returned by native PHAlign or the Rust-backed FrameAlign filter. This preliminary release includes the C filter sources and registration patches for FFmpeg 9.0.1. You supply a [patched FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.2.0-beta.10/BRIDGE.md#reproduce-the-build). Cargo does not install filters into FFmpeg.
 
-Beta 10 pairs with [FrameAlign 0.3.0-beta.10](https://github.com/groovybits/framealign/tree/suite-v0.2.0-beta.10). The filters and graph helpers are unchanged from Beta 9. Choose codec and rate settings in the separate [GroovyVideoBench experiments](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.10/EXPERIMENTS.md) runner.
+**0.4.0-dev.1 · Native development.** The FFmpeg `framealign` filter can recover more pairs in compressed recordings and in pictures with reversed field timing when linked with [the development Rust core](https://github.com/groovybits/framealign/tree/main). Rebuild the patched executable to use that matcher. The separate C `phalign` filter is unchanged. [Reproduce the focused comparisons](https://github.com/groovybits/ffmpeg-phalign/tree/main/benchmark/experiments/studio04).
 
-The Rust-backed `framealign` filter distinguishes planned pairs from dispatch. Check downstream output for the frames actually written. The `FILE_PROFILE` graph selects `file_recovery=1` for completed files. Leave file recovery and relock off for local tracking. For a local build, point Cargo to this checkout.
+The [Perception Studio 0.3.0 manifest](https://github.com/groovybits/videobench/blob/suite-v0.3.0/suite.json) pins the published ffmpeg-phalign 0.2.0-beta.10. Beta 10 pairs with [FrameAlign 0.3.0-beta.10](https://github.com/groovybits/framealign/tree/suite-v0.2.0-beta.10). The filters and graph helpers are unchanged from Beta 9. Choose codec and rate settings in the separate [VideoBench experiments](https://github.com/groovybits/videobench/blob/suite-v0.2.0-beta.10/EXPERIMENTS.md) runner.
+
+The Rust-backed `framealign` filter distinguishes planned pairs from dispatch. Check downstream output for the frames actually written. The `FILE_PROFILE` graph selects `file_recovery=1` for completed files. Leave file recovery and relock off for local tracking. For a local development build, point Cargo to this checkout. For the released helper, use `ffmpeg-phalign = "=0.2.0-beta.10"` instead.
 
 ```toml
 [dependencies]
-ffmpeg-phalign = { path = "../ffmpeg-phalign", version = "=0.2.0-beta.10" }
+ffmpeg-phalign = { path = "../ffmpeg-phalign", version = "=0.4.0-dev.1" }
 ```
 
 ```rust
