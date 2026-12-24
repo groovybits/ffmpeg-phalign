@@ -4,12 +4,12 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
-## Unreleased · Rust-backed FrameAlign
+## 0.6.0 · Rust-backed FrameAlign
 
 * Use [the standalone profile](README.md#standalone-tracking-profile) for the same matching settings as the ordinary Rust CLI. The filter rejects conflicting options. Check both orders with `python3 test_cli_defaults.py /path/to/ffmpeg /path/to/framealign`.
 * The bridge build includes MPEG-TS input and MPEG-2 video decoding. The paired Rust core can recover a continuous program beneath independently moving lower graphics with regional recovery enabled.
 
-## Unreleased · Native PHAlign
+## 0.6.0 · Native PHAlign
 
 * The native `phalign` filter can recover a short run of identical decoded pictures between accepted pairs. The gap must be the same length on both sides. Every visible plane of each pair through the next anchor must match byte for byte. A flat picture or a competing identical sample grid blocks this recovery.
 * Run [the six-picture test](test_exact_gap.py) against a build from this source. It checks both input orders for a trim, a missing frame, repeats, missing anchors and single-byte differences in luma and chroma.
