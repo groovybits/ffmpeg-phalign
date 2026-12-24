@@ -78,7 +78,7 @@ typedef struct FrameAlignContext {
     const AVClass *class;
     int relock, file_recovery, texture, blend_guard, context, scenes, guard_replays, guard_chroma;
 #ifdef FRAMEALIGN_TRACE
-    int trace_gaps, regional, cadence;
+    int trace_gaps, regional, cadence, cli_defaults;
 #endif
     Input in[2];
     Match matches[LIMIT];
@@ -104,6 +104,11 @@ static const AVOption framealign_options[] = {
       offsetof(FrameAlignContext, cadence), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
 #endif
+#endif
+#ifdef FRAMEALIGN_CLI_DEFAULTS
+    { "cli_defaults", "Use standalone FrameAlign median63 scoring without optional recovery or scene analysis",
+      offsetof(FrameAlignContext, cli_defaults), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
 #endif
     { "trace_gaps", "Log unscored timing candidates for review without changing either output",
       offsetof(FrameAlignContext, trace_gaps), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
@@ -414,6 +419,15 @@ static int prepare(AVFilterContext *ctx)
             return AVERROR(ENOMEM);
     }
 #ifdef FRAMEALIGN_TRACE
+#ifdef FRAMEALIGN_CLI_DEFAULTS
+    if (s->cli_defaults) {
+        if (flags || s->regional || s->cadence || s->scenes || s->trace_gaps) {
+            av_log(ctx, AV_LOG_ERROR, "cli_defaults requires standalone settings without recovery, scenes or trace_gaps.\n");
+            return AVERROR(EINVAL);
+        }
+        flags = 1U << 8;
+    }
+#endif
     if (s->cadence)
         flags |= 128U;
     if (s->regional || s->cadence)

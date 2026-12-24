@@ -41,6 +41,9 @@ elif ! grep -q 'guard_chroma' "$core/bridge.rs"; then
 elif grep -q 'fn framealign_batch_v3(' "$core/bridge.rs"; then
     if [ -f "$core/regional.rs" ] && grep -q 'fn framealign_regional_v1(' "$core/regional.rs"; then
         regional_flags="-DFRAMEALIGN_TRACE -DFRAMEALIGN_REGIONAL"
+        if grep -q '^const CLI_DEFAULTS: u32 =' "$core/bridge.rs"; then
+            regional_flags="$regional_flags -DFRAMEALIGN_CLI_DEFAULTS"
+        fi
         if grep -q 'fn framealign_clock_runs_v1(' "$core/bridge.rs"; then
             regional_flags="$regional_flags -DFRAMEALIGN_CLOCK_RUNS"
         fi
@@ -68,9 +71,9 @@ fi
     --disable-shared --enable-static --disable-ffprobe --disable-ffplay \
     --disable-autodetect --disable-avdevice --disable-everything --enable-ffmpeg \
     --enable-protocol=file,pipe --enable-muxer=null,matroska,rawvideo,framehash \
-    --enable-demuxer=matroska,mov,rawvideo --enable-parser=h264 \
+    --enable-demuxer=matroska,mov,rawvideo,mpegts --enable-parser=h264,mpegvideo \
     --enable-encoder=wrapped_avframe,rawvideo,ffv1 \
-    --enable-decoder=h264,ffv1,rawvideo,wrapped_avframe \
+    --enable-decoder=h264,ffv1,rawvideo,wrapped_avframe,mpeg2video \
     --enable-filter=framealign,phash,phalign,psnr,ssim,split,scale,format,showinfo,metadata,setpts,trim,select,null,nullsink,hstack,fps,aresample,anull "$@"
 make -j"${JOBS:-4}" ffmpeg EXTRALIBS-ffmpeg=libframealign.a
 ./ffmpeg -hide_banner -filters | grep ' framealign '

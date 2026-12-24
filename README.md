@@ -48,6 +48,30 @@ This is an experimental patch for FFmpeg 9.0.1. A matching hash alone cannot est
 
 [ffmpeg-phalign 0.4.0](https://github.com/groovybits/ffmpeg-phalign/blob/main/CRATE.md) provides Rust helpers for video and audio filters and includes their source and patches. Cargo leaves FFmpeg unchanged. [Check the packages against a known edit](crate-test/).
 
+## Standalone tracking profile
+
+**Source preview** · Build both projects from main with `sh build-bridge.sh /path/to/framealign`. The [FrameAlign core](https://github.com/groovybits/framealign) and adapter must both support the profile. Check for `cli_defaults` with `ffmpeg-phalign -hide_banner -h filter=framealign`. The build script prints the path to the executable. Use that path in place of `ffmpeg-phalign` if you have yet to install it.
+
+To reproduce the default tracking settings of `framealign reference.mkv encode.mkv` inside FFmpeg, run
+
+```sh
+ffmpeg-phalign -hide_banner -i reference.mkv -i encode.mkv \
+  -filter_complex '[0:v:0][1:v:0]framealign=cli_defaults=1[a][b]' \
+  -map '[a]' -map '[b]' -f null -
+```
+
+This profile uses the CLI’s median63 hash and grayscale refinement. Plain `framealign` in FFmpeg keeps its mean64 profile with additional color and temporal checks. Choose one profile per comparison. The standalone option rejects recovery, scene and gap-trace options. Rust applications can use `ffmpeg_phalign::CLI_PROFILE` in their own graphs.
+
+Compare identical decoded inputs. Select the same programs and tracks, and apply any deinterlacing before matching. The filter buffers both inputs until EOF and accepts limited-range 8-bit 4:2:0 with up to 2,048 pictures per input and 268,435,456 combined pixels. Format conversion can change the pictures. A gap means the matcher did not verify a partner. Check the source before attributing a gap to a lost picture.
+
+For high-depth sources, FFmpeg may insert a format conversion before the filter while the standalone CLI builds thumbnails directly from the higher precision source. Use `-noauto_conversion_filters` to catch a hidden conversion. For matching only, create each working copy once and feed those same copies to both tools. For example, for a progressive, limited-range input use
+
+```sh
+ffmpeg -n -i source.mov -map 0:v:0 -an -vf format=yuv420p -c:v ffv1 -fps_mode passthrough working.mkv
+```
+
+Keep the original depth and transfer characteristics for quality assessment. A working copy made this way still has its original transfer function. This step does not tone-map HDR to SDR.
+
 ## Delivery and matched quality in Perception Studio 0.4.0
 
 The Rust-backed filter reports the planned pair count and when it dispatches a pair. A later filter can trim either output. Count the pictures at the end of the graph to see what reached the file. [Check output delivery](https://github.com/groovybits/ffmpeg-phalign/blob/719721a35173b426fb98b5aae87970b044f40fe0/verify_delivery.py).

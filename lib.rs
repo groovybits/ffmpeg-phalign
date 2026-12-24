@@ -35,6 +35,10 @@ pub fn av_graph() -> String {
     format!("[0:v:0][1:v:0][0:a:0][1:a:0]avalign={profile}[vr][vc][ar][ac]")
 }
 
+/// Match the standalone CLI's default median63 profile on equivalent
+/// decoded pictures. Requires the Rust adapter with cli_defaults support.
+pub const CLI_PROFILE: &str = "framealign=cli_defaults=1";
+
 /// Conditional matching for two completed local files. The adapter has
 /// no demuxer access, so the caller is responsible for the file declaration.
 pub const FILE_PROFILE: &str =
