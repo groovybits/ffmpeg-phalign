@@ -1,0 +1,24 @@
+name: Rust checks
+
+on:
+  pull_request:
+    branches: [main, 'release/*']
+  push:
+    branches: [main, 'release/*']
+    tags: ['suite-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Test graph helpers, log parsing and Rust examples
+        run: cargo test --locked --offline
