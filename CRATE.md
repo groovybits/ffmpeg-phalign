@@ -2,11 +2,11 @@
 
 Christi Kennedy · [Ensomnia Labs](https://ensomnia.net/lab/)
 
-Build FFmpeg filter graphs from Rust and read the frame pairs returned by native PHAlign or the Rust-backed FrameAlign filter. This crate includes the C filter sources and registration patches for FFmpeg 9.0.1. You supply a [patched FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.6.0/README.md#standalone-tracking-profile). Cargo does not install filters into FFmpeg.
+Build FFmpeg filter graphs from Rust and read the frame pairs returned by native PHAlign or the Rust-backed FrameAlign filter. This crate includes the C filter sources and registration patches for FFmpeg 9.0.1. You supply a [patched FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.7.0/README.md#rust-and-c-filters-together). Cargo does not install filters into FFmpeg.
 
-**Position-only comparisons in development** · Use `INDEX_PROFILE` for a known one-to-one encode when `ffmpeg-phalign -hide_banner -h filter=framealign` lists `alignment`. The filter pairs by decoded index and reports any excess frames at the end. It skips recognition, so `parse_pair` excludes these records. A downstream quality score alone cannot establish frame identity.
+**0.7.0 · Compare by position** · Recognition stays on by default. Use `INDEX_PROFILE` only for an independently verified one-to-one encode when `ffmpeg-phalign -hide_banner -h filter=framealign` lists `alignment`. The filter pairs by decoded index and reports any excess frames at the end. It skips recognition, so `parse_pair` excludes these records. A downstream quality score alone cannot establish frame identity.
 
-**0.6.0 · Standalone tracking** · Build the filter against [FrameAlign 0.6.0](https://github.com/groovybits/framealign/tree/suite-v0.6.0). Choose `CLI_PROFILE` to use the standalone matcher settings on identical limited-range 8-bit 4:2:0 working pictures. Check for `cli_defaults` with `ffmpeg-phalign -hide_banner -h filter=framealign`. The ordinary filter and C PHAlign keep their separate profiles.
+**Standalone tracking** · Build the filter against [FrameAlign 0.7.0](https://github.com/groovybits/framealign/tree/suite-v0.7.0). The bridge script links the matching Rust core into FFmpeg. The Cargo graph helpers have no dependencies. Choose `CLI_PROFILE` to use the standalone matcher settings on identical limited-range 8-bit 4:2:0 working pictures. Check for `cli_defaults` with `ffmpeg-phalign -hide_banner -h filter=framealign`. The ordinary filter and C PHAlign keep their separate profiles.
 
 **0.4.0 · Previous native benchmark** · Across [386 fixed comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/1cf06802838c06a83dd5d06029620431906cd1d7/benchmark/experiments/studio04/RESULTS.md), the CLI and the Rust-backed FFmpeg filter recovered 22,840 of 33,719 eligible pairs (67.74%), up from 20,412 (60.54%). They kept every previously correct pair with no wrong or duplicate pairs observed in either input order. On the 210 evaluation cases alone, coverage rose from 58.16% to 63.77%. These results cover optional regional recovery on short files. Browser previews, live inputs and the C `phalign` filter have separate behavior.
 
@@ -14,7 +14,7 @@ The Rust-backed `framealign` filter distinguishes planned pairs from dispatch. C
 
 ```toml
 [dependencies]
-ffmpeg-phalign = "=0.6.0"
+ffmpeg-phalign = "=0.7.0"
 ```
 
 ```rust
@@ -42,8 +42,8 @@ The video adapter buffers both inputs to EOF, up to 2,048 pictures per side and 
 
 `ffmpeg_phalign::AUDIO_GRAPH` produces two aligned mono outputs. `ffmpeg_phalign::av_graph()` gives two independent video and audio pairs on four outputs. The A/V timing log measures how sync changed relative to a reference. The audio filters accept up to 12 seconds per side, converted to 48 kHz mono, and require a reliable constant lag within two seconds. Use `-loglevel verbose` to see acoustic timing anchors.
 
-Apply `AUDIO_PATCH` after `BRIDGE_PATCH` when adding these filters. The equivalent [build script](https://github.com/groovybits/ffmpeg-phalign/blob/main/build-bridge.sh) supplies the source files and builds the Rust static library. The video-only path works without audio.
+Apply `AUDIO_PATCH` after `BRIDGE_PATCH` when adding these filters. The equivalent [build script](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.7.0/build-bridge.sh) supplies the source files and builds the Rust static library. The video-only path works without audio.
 
-[Audio graphs and tests](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.6.0/AUDIO.md) · [Source and build notes](https://github.com/groovybits/ffmpeg-phalign) · [Quality comparison](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.2.0-beta.10/BLEND-METRICS.md)
+[Audio tests](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.7.0/test_audioalign.py) · [Source and build notes](https://github.com/groovybits/ffmpeg-phalign) · [Quality comparison](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v0.2.0-beta.10/BLEND-METRICS.md)
 
 Copyright (c) 2026 Christi Kennedy. LGPL-2.1-or-later. See LICENSE and NOTICE for third-party terms.

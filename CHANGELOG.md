@@ -4,9 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
-## Unreleased · Compare by position
+## 0.7.0 · Compare by position
 
 * Use `framealign=alignment=off` or the Rust `INDEX_PROFILE` for known one-to-one inputs. Index records have no match distance. The filter reports extra frames on either input separately from `max_pairs` omissions. Ordinary recognition remains on.
+* Pair this adapter with FrameAlign 0.7.0. [Check the position control](README.md#compare-by-position) on a patched build with `python3 test_alignment_off.py /path/to/ffmpeg`.
 
 ## 0.6.0 · Rust-backed FrameAlign
 

@@ -20,7 +20,8 @@ patch -p1 < "$here/register.patch"
 cp "$here/vf_phalign.c" libavfilter/
 echo "Source directory: $PWD"
 if [ "${1:-}" = --prepare-only ]; then exit 0; fi
-version=0.1.0-alpha.2
+version=$(sed -n 's/^version = "\([a-zA-Z0-9.+-]*\)"$/\1/p' "$here/Cargo.toml" | head -n 1)
+test -n "$version" || { echo 'Missing package version in Cargo.toml' >&2; exit 1; }
 ./configure --extra-version="phalign-$version" --disable-doc --disable-debug --disable-ffprobe --disable-ffplay "$@"
 make -j"${JOBS:-4}" ffmpeg
 cp ffmpeg "$here/ffmpeg-phalign-$version"

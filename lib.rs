@@ -20,7 +20,7 @@ pub const NATIVE_PATCH: &str = include_str!("register.patch");
 /// Register native filters and the Rust adapter together, against FFmpeg 9.0.1.
 pub const BRIDGE_PATCH: &str = include_str!("bridge.patch");
 
-/// Sources for the optional audio and mixed media filters, built with bridge.12.
+/// Sources for the optional audio and mixed media filters, built with the matching FrameAlign core.
 pub const AUDIOALIGN_C: &str = include_str!("af_audioalign.c");
 pub const AUDIOALIGN_H: &str = include_str!("audioalign.h");
 /// Apply after BRIDGE_PATCH.
@@ -54,7 +54,7 @@ pub const FILE_PROFILE: &str =
 pub enum Filter {
     /// Native PHAlign with a 32-picture window and YUV differences.
     PhAlign,
-    /// Rust-backed bridge.12 with all six experimental checks.
+    /// Rust-backed FrameAlign with all six experimental checks.
     FrameAlign,
 }
 
