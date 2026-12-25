@@ -4,6 +4,14 @@
 
 Each entry below points to an existing source tag. A suite release can reuse the same component. Older entries also cover source tags without standalone packages.
 
+## suite-v1.0.0
+
+**Compare recordings with the coordinated FrameAlign core**
+
+Use FrameAlign 1.0.0 with FFmpeg to check corresponding pictures in completed recordings. Review gaps and original timestamps before measuring quality. The independent PHAlign filter retains its existing behavior.
+
+[Suite release](https://github.com/groovybits/videobench/releases/tag/suite-v1.0.0) · [Source versions](https://github.com/groovybits/videobench/blob/suite-v1.0.0/suite.json) · [Tagged source](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v1.0.0)
+
 ## suite-v0.9.0
 
 **Review frame timing in the recording workflow**

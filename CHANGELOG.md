@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## 1.0.0 · Compare recordings with the coordinated FrameAlign core
+
+Use FrameAlign 1.0.0 with FFmpeg to check corresponding pictures in completed recordings. Review gaps and original timestamps before measuring quality. The independent PHAlign filter retains its existing behavior.
+
 ## 0.9.0 · Review frame timing in the recording workflow
 
 Use the Rust-backed FrameAlign filter with the matching 0.9.0 core for completed files. Compare reported frame positions before scoring an export. The standalone PHAlign implementation is unchanged.
