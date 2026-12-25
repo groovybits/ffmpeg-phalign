@@ -1,5 +1,7 @@
 # phash and phalign for FFmpeg
 
+[Perceptual Studio manuals](https://ensomnia.net/lab/manuals/) · [Architecture, runbooks and documentation source](https://github.com/groovybits/videobench/tree/main/docs/studio)
+
 PHAlign pairs corresponding pictures inside FFmpeg when an edit shifts their timestamps. The patched `ffmpeg-phalign` executable sends matched pairs to SSIM, PSNR, libvmaf or a side-by-side preview.
 
 [Try the live bench](https://ensomnia.net/lab/videobench/) without your own footage. Choose **Test Signals → Quick test card → Run reel** to step through 23 matched pairs and one missing picture in the browser.
