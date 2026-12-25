@@ -4,7 +4,7 @@ PHAlign pairs corresponding pictures inside FFmpeg when an edit shifts their tim
 
 [Try the live bench](https://ensomnia.net/lab/videobench/) without your own footage. Choose **Test Signals → Quick test card → Run reel** to step through 23 matched pairs and one missing picture in the browser.
 
-[Build the filters](#build) · [Choose a matcher](#choose-a-matcher) · [Run the five-second demo](#reproduce-a-dropped-picture-and-a-black-insert)
+[Build the filters](#build) · [Choose a matcher](#choose-a-matcher) · [Run the five-second demo](#reproduce-a-dropped-picture-and-a-black-insert) · [Credits & contributions](https://ensomnia.net/lab/credits/)
 
 **Measure the shared program after a break.** Use the Rust-backed filter on two short, same-size, limited-range 8-bit 4:2:0 clips. This graph prints SSIM to the log and leaves the files unchanged.
 
