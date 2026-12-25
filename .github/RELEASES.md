@@ -4,6 +4,14 @@
 
 Each entry below points to an existing source tag. A suite release can reuse the same component. Older entries also cover source tags without standalone packages.
 
+## suite-v0.8.0
+
+**Follow picture timing through frame rate changes**
+
+On completed recordings, enable file recovery and the optional rate map in the Rust-backed FrameAlign filter to review repeated pictures across different input rates. Keep unpaired positions visible when interpreting scores. The native PHAlign filter remains available separately.
+
+[Suite release](https://github.com/groovybits/videobench/releases/tag/suite-v0.8.0) · [Source versions](https://github.com/groovybits/videobench/blob/suite-v0.8.0/suite.json) · [Tagged source](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.8.0)
+
 ## suite-v0.7.0
 
 Perception Studio 0.7.0 pairs FFmpeg PHAlign 0.7.0 with VideoBench 0.7.0.
