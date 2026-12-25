@@ -1,0 +1,28 @@
+name: Report a FFmpeg PHAlign bug
+description: Tell us what happened so we can reproduce it.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping us improve FFmpeg PHAlign. This report is public. Use generated examples and remove private footage, credentials, hostnames, personal paths and stream URLs. Contact the maintainer privately for security concerns.
+  - type: input
+    id: environment
+    attributes:
+      label: FFmpeg build, filter names, OS and architecture
+      description: If you are unsure, tell us how you started the tool.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: "Which inputs and filter chain did you use? A short filter graph using generated inputs is ideal. Include the first unexpected pair or error."
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened, and what did you expect instead?
+      description: Include a short, sanitized message or the first unexpected measurement if relevant.
+    validations:
+      required: true
