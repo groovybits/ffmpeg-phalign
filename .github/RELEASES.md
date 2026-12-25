@@ -4,6 +4,14 @@
 
 Each entry below points to an existing source tag. A suite release can reuse the same component. Older entries also cover source tags without standalone packages.
 
+## suite-v0.9.0
+
+**Review frame timing in the recording workflow**
+
+Use the Rust-backed FrameAlign filter with the matching 0.9.0 core for completed files. Compare reported frame positions before scoring an export. The standalone PHAlign implementation is unchanged.
+
+[Suite release](https://github.com/groovybits/videobench/releases/tag/suite-v0.9.0) · [Source versions](https://github.com/groovybits/videobench/blob/suite-v0.9.0/suite.json) · [Tagged source](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v0.9.0)
+
 ## suite-v0.8.0
 
 **Follow picture timing through frame rate changes**
