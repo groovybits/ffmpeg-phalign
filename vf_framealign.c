@@ -85,7 +85,7 @@ typedef struct FrameAlignContext {
     int prepared, count, next;
     int max_pairs, emit_count, gap_spans, timeline_events, cadence_report;
     int64_t pixels;
-    int alignment;
+    int alignment, rate_map;
     AVFrame *pending[2];
     int64_t positions[2], dispatched;
 #ifdef HAVE_AVALIGN
@@ -162,6 +162,11 @@ static const AVOption framealign_options[] = {
     { "alignment", "Recognize pictures (on) or pair by position without measuring a match (off)",
       offsetof(FrameAlignContext, alignment), AV_OPT_TYPE_BOOL, {.i64=1}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#ifdef FRAMEALIGN_TRACE
+    { "rate_map", "Allow verified frame reuse across rates with file_recovery",
+      offsetof(FrameAlignContext, rate_map), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
+#endif
     { NULL }
 };
 AVFILTER_DEFINE_CLASS(framealign);
@@ -172,7 +177,7 @@ static int output_props(AVFilterLink *out)
     const FrameAlignContext *s = ctx->priv;
     AVFilterLink *in = ctx->inputs[out == ctx->outputs[1]];
     AVRational rate = ff_filter_link(ctx->inputs[0])->frame_rate;
-    if (!s->alignment && (ctx->nb_inputs != 2 || s->relock || s->file_recovery ||
+    if (!s->alignment && (ctx->nb_inputs != 2 || s->relock || s->file_recovery || s->rate_map ||
         s->texture || s->context || s->blend_guard || s->scenes || s->guard_replays ||
         s->guard_chroma || s->timeline_events || s->cadence_report
 #ifdef FRAMEALIGN_TRACE
@@ -366,7 +371,7 @@ static void report_gap_spans(AVFilterContext *ctx)
             const char *position = !s->count ? "unresolved" : !k ? "lead" :
                                    k == s->count ? "tail" : "interior";
             av_log(ctx, AV_LOG_INFO, "gap_span position=%s left=[%d,%d) right=[%d,%d)\n",
-                   position, left, end_left, right, end_right);
+                   position, left, FFMAX(left, end_left), right, FFMAX(right, end_right));
         }
         left = end_left + 1;
         right = end_right + 1;
@@ -419,7 +424,7 @@ static int prepare(AVFilterContext *ctx)
     Input *a = &s->in[0], *b = &s->in[1];
     uint32_t flags = s->relock | (s->texture << 1) | (s->blend_guard << 2) |
                            (s->context << 3) | (s->guard_replays << 4) | (s->guard_chroma << 5) |
-                           (s->file_recovery << 6);
+                           (s->file_recovery << 6) | (s->rate_map << 9);
     if (s->relock && s->file_recovery) {
         av_log(ctx, AV_LOG_ERROR, "Choose file_recovery or relock, not both.\n");
         return AVERROR(EINVAL);
@@ -437,6 +442,10 @@ static int prepare(AVFilterContext *ctx)
             return AVERROR(ENOMEM);
     }
 #ifdef FRAMEALIGN_TRACE
+    if (s->rate_map && (!s->file_recovery || s->regional || s->cadence || s->cli_defaults)) {
+        av_log(ctx, AV_LOG_ERROR, "rate_map requires file_recovery without regional_recovery, cadence_recovery or cli_defaults.\n");
+        return AVERROR(EINVAL);
+    }
 #ifdef FRAMEALIGN_CLI_DEFAULTS
     if (s->cli_defaults) {
         if (flags || s->regional || s->cadence || s->scenes || s->trace_gaps) {
@@ -451,7 +460,7 @@ static int prepare(AVFilterContext *ctx)
     if (s->regional || s->cadence)
         flags |= 62U | (s->file_recovery ? 0U : 1U);
     if ((s->trace_gaps || s->regional || s->cadence) && a->count && b->count) {
-        const int capacity = FFMIN(a->count, b->count);
+        const int capacity = s->rate_map ? FFMAX(a->count, b->count) : FFMIN(a->count, b->count);
         GapHint *hints = av_calloc(capacity, sizeof(*hints));
         int n = 0;
         if (!hints)
@@ -493,13 +502,19 @@ static int prepare(AVFilterContext *ctx)
                                        b->count, a->pts_us, b->pts_us,
                                        flags, s->matches, LIMIT, a->marks, b->marks);
 #endif
-    if (s->count < 0 || s->count > FFMIN(a->count, b->count))
+    if (s->count < 0 || s->count > (s->rate_map ? FFMAX(a->count, b->count) : FFMIN(a->count, b->count)))
         return AVERROR_EXTERNAL;
     for (int n = 0; n < s->count; n++) {
         const Match *m = &s->matches[n];
-        if (m->reference >= a->count || m->candidate >= b->count || m->distance > 64 ||
-            (n && (m->reference <= m[-1].reference || m->candidate <= m[-1].candidate)))
+        if (m->reference >= a->count || m->candidate >= b->count || m->distance > 64)
             return AVERROR_INVALIDDATA;
+        if (n) {
+            const int same_left  = m->reference == m[-1].reference;
+            const int same_right = m->candidate == m[-1].candidate;
+            if (m->reference < m[-1].reference || m->candidate < m[-1].candidate ||
+                (same_left && same_right) || (!s->rate_map && (same_left || same_right)))
+                return AVERROR_INVALIDDATA;
+        }
     }
 #ifdef FRAMEALIGN_EVENTS
     if (s->timeline_events &&
@@ -645,11 +660,10 @@ static int activate_index(AVFilterContext *ctx)
     return 0;
 }
 
-static int emit_pair(AVFilterContext *ctx)
+static int dispatch_match(AVFilterContext *ctx, AVFrame **slot[2])
 {
     FrameAlignContext *s = ctx->priv;
     Match m = s->matches[s->next];
-    AVFrame **slot[2] = { &s->in[0].frames[m.reference], &s->in[1].frames[m.candidate] };
     int ret;
     for (int k = 0; k < 2; k++) {
         AVDictionary **meta = &(*slot[k])->metadata;
@@ -696,6 +710,33 @@ static int emit_pair(AVFilterContext *ctx)
         return ret;
     s->next++;
     return 0;
+}
+
+static int emit_pair(AVFilterContext *ctx)
+{
+    FrameAlignContext *s = ctx->priv;
+    const Match *m = &s->matches[s->next];
+    AVFrame **slot[2] = { &s->in[0].frames[m->reference], &s->in[1].frames[m->candidate] };
+    AVFrame *copy = NULL;
+    int ret;
+
+    /* At most one index repeats, always contiguously. Clone before setting
+     * metadata or output PTS. The final use sends the untouched original. */
+    if (s->rate_map && s->next + 1 < s->emit_count) {
+        const int reuse = m->reference == m[1].reference ? 0 :
+                          m->candidate == m[1].candidate ? 1 : -1;
+        if (reuse >= 0) {
+            copy = av_frame_clone(*slot[reuse]);
+            if (!copy)
+                return AVERROR(ENOMEM);
+            slot[reuse] = &copy;
+        }
+    }
+    ret = dispatch_match(ctx, slot);
+    /* send_pair clears consumed slots, including closed outputs. On failure
+     * free any unsent clone here. uninit owns all remaining input slots. */
+    av_frame_free(&copy);
+    return ret;
 }
 
 static int read_video(AVFilterContext *ctx)
