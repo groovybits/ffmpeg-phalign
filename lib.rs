@@ -49,6 +49,10 @@ pub const INDEX_PROFILE: &str = "framealign=alignment=off";
 pub const FILE_PROFILE: &str =
     "framealign=file_recovery=1:texture=1:blend_guard=1:context=1:guard_replays=1:guard_chroma=1";
 
+/// Completed files with verified frame reuse. Consecutive pairs may share
+/// the slower input index. Use a build that lists the rate_map option.
+pub const RATE_PROFILE: &str = "framealign=file_recovery=1:rate_map=1";
+
 /// Tested filter profiles. Both take reference video first and candidate second.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Filter {
@@ -188,6 +192,8 @@ mod tests {
         assert!(av_graph().ends_with("[vr][vc][ar][ac]"));
         assert!(PHALIGN_C.contains("ff_vf_phalign"));
         assert!(FRAMEALIGN_C.contains("ff_vf_framealign"));
+        assert!(FRAMEALIGN_C.contains("\"rate_map\""));
+        assert_eq!(RATE_PROFILE, "framealign=file_recovery=1:rate_map=1");
         assert_eq!(
             FILE_PROFILE,
             Filter::FrameAlign

@@ -10,6 +10,8 @@ Build FFmpeg filter graphs from Rust and read the frame pairs returned by native
 
 **0.4.0 · Previous native benchmark** · Across [386 fixed comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/1cf06802838c06a83dd5d06029620431906cd1d7/benchmark/experiments/studio04/RESULTS.md), the CLI and the Rust-backed FFmpeg filter recovered 22,840 of 33,719 eligible pairs (67.74%), up from 20,412 (60.54%). They kept every previously correct pair with no wrong or duplicate pairs observed in either input order. On the 210 evaluation cases alone, coverage rose from 58.16% to 63.77%. These results cover optional regional recovery on short files. Browser previews, live inputs and the C `phalign` filter have separate behavior.
 
+**Different frame rates** · Build the current filter and FrameAlign sources together. For two completed files, `RATE_PROFILE` selects `framealign=file_recovery=1:rate_map=1`. Check the filter help for `rate_map` first. The optional pass can reuse a slower picture for consecutive verified matches. Output pads retain the original picture indices and timestamps in frame metadata. Use `gap_spans=1` to see unmatched ranges. Repeated pictures contribute once per emitted pair to downstream quality filters. Leave this option off for one-to-one comparisons and live input.
+
 The Rust-backed `framealign` filter distinguishes planned pairs from dispatch. Check downstream output for the frames actually written. The `FILE_PROFILE` graph selects `file_recovery=1` for completed files. Leave file recovery and relock off for local tracking.
 
 ```toml
