@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## 0.8.0 · Follow picture timing through frame rate changes
+
+On completed recordings, enable file recovery and the optional rate map in the Rust-backed FrameAlign filter to review repeated pictures across different input rates. Keep unpaired positions visible when interpreting scores. The native PHAlign filter remains available separately.
+
 ## 0.7.0 · Compare by position
 
 * Use `framealign=alignment=off` or the Rust `INDEX_PROFILE` for known one-to-one inputs. Index records have no match distance. The filter reports extra frames on either input separately from `max_pairs` omissions. Ordinary recognition remains on.
