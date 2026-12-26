@@ -4,6 +4,14 @@
 
 Each entry below points to an existing source tag. A suite release can reuse the same component. Older entries also cover source tags without standalone packages.
 
+## suite-v1.1.0
+
+**Review repeated scenes in completed recordings**
+
+Build the combined filter with FrameAlign 1.1.0. For two complete recordings, `framealign=file_recovery=1:guard_replays=1` can withhold repeated passages after long edits. Check the gaps and original positions before scoring. Short repeats can still pass. The ordinary filter settings and independent PHAlign filter are unchanged.
+
+[Suite release](https://github.com/groovybits/videobench/releases/tag/suite-v1.1.0) · [Source versions](https://github.com/groovybits/videobench/blob/suite-v1.1.0/suite.json) · [Tagged source](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v1.1.0)
+
 ## suite-v1.0.0
 
 **Compare recordings with the coordinated FrameAlign core**
