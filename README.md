@@ -1,12 +1,24 @@
 # FFmpeg PHAlign
 
-[Perception Studio](https://ensomnia.net/lab/) · [Install](https://ensomnia.net/lab/#install) · [Manuals](https://ensomnia.net/lab/manuals/) · [Support](https://ensomnia.net/lab/support/) · [Architecture and runbooks](https://github.com/groovybits/videobench/tree/main/docs/studio)
+[Perception Studio](https://ensomnia.net/lab/) · [Downloads](https://ensomnia.net/lab/#downloads) · [Devices](https://ensomnia.net/lab/#devices) · [Use cases](https://ensomnia.net/lab/features/#use-cases) · [Manuals](https://ensomnia.net/lab/manuals/) · [Support](https://ensomnia.net/lab/support/)
 
-Match pictures across an edit and pass the pairs to SSIM, PSNR, libvmaf or a side-by-side preview. The combined `ffmpeg-phalign` executable includes the Rust-backed `framealign` filter for completed recordings and the C `phalign` filter for short lookahead.
+FFmpeg PHAlign sends matching pictures to SSIM, PSNR, libvmaf or a side-by-side preview. When an edit shifts one recording, the filters can skip unpaired pictures and resume at the next match. The combined `ffmpeg-phalign` executable includes the Rust-backed `framealign` filter for completed recordings and the C `phalign` filter for short lookahead.
 
-[Try VideoBench in your browser](https://ensomnia.net/lab/videobench/). Choose **Test Signals → Quick test card → Run reel** for 23 matched pairs and one gap. The browser samples pictures. The commands below work with decoded frames.
+**See which pictures count.** [Open VideoBench](https://ensomnia.net/lab/videobench/) and choose **Test Signals → Quick test card → Run reel**. The preview shows 23 matched pairs and one gap. Choose **Report → Save CSV**. The CSV has 23 data rows, one for each matched pair of samples. To score decoded frames in FFmpeg, [install or build the filters](#build).
 
-[Install or build](#build) · [Choose a matcher](#choose-a-matcher) · [Optional filter prototype](upstream/README.md) · [Run the five-second demo](#reproduce-a-dropped-picture-and-a-black-insert) · [Credits & contributions](https://ensomnia.net/lab/credits/)
+[Choose a matcher](#choose-a-matcher) · [Optional filter prototype](upstream/README.md) · [Run the five-second demo](#reproduce-a-dropped-picture-and-a-black-insert) · [Credits & contributions](https://ensomnia.net/lab/credits/)
+
+<details>
+<summary>Run VideoBench on Windows, Android, Mac, iPhone or iPad</summary>
+
+- **Windows** · Open the [web player](https://ensomnia.net/lab/videobench/) in Chrome or Edge. Install it from the browser menu if offered, or bookmark it.
+- **Android** · Open the [web player](https://ensomnia.net/lab/videobench/) in Chrome. Choose **Add to Home screen** from the menu if available, or bookmark the page.
+- **Mac** · For the full Mac app on Intel or Apple silicon with macOS 14 or later, open the [signed and notarized VideoBench 1.1.0 DMG](https://ensomnia.net/lab/downloads/VideoBench-macOS-1.1.0-96d8903f.dmg) and drag **VideoBench** to **Applications**.
+- **iPhone and iPad** · Use the [web player](https://ensomnia.net/lab/videobench/). The native app requires a TestFlight invitation and iOS or iPadOS 18 or later.
+
+The U.S. App Store listing is pending. The planned listing covers iPhone, iPad and compatible Apple silicon Macs running macOS 15 or later. [Check App Store availability](https://ensomnia.net/lab/#apple-store) or [get setup help for your device](https://ensomnia.net/lab/support/#devices).
+
+</details>
 
 **Measure the shared program after a break.** Use the [combined build](#build) and two short, same-size, limited-range 8-bit 4:2:0 clips. Give FrameAlign the reference first. SSIM receives the encode first. This graph prints the score to the log and leaves the files unchanged.
 
@@ -132,7 +144,7 @@ The [native `phalign` filter](https://github.com/groovybits/ffmpeg-phalign/blob/
 <details>
 <summary>Check pictures in VideoBench and repeat an encoding experiment</summary>
 
-In VideoBench, open [TapeDeck](https://github.com/groovybits/tapedeck/tree/suite-v1.1.0) or choose a reference and an encode from your files. Select **Compare clips**, drag the wipe across an edge and step through nearby pairs. Turn on **Show gaps** to inspect unmatched pictures.
+In VideoBench, open [TapeDeck](https://github.com/groovybits/tapedeck/tree/suite-v1.1.0) or load the reference in **A** and the encode in **B**. If automatic analysis is off, choose **Analyze**. Drag the wipe across an edge and step through nearby pairs. Turn on **Gaps** and choose **Next gap** to inspect unmatched pictures.
 
 For a separate measurement on supported recordings, choose **VMAF → Run VMAF**. Check how many pictures contributed to the score, then select **Worst pair**. The browser preview and VMAF use different capture paths. Their pair counts can differ.
 
@@ -356,7 +368,7 @@ By Christi Kennedy · [Perception Studio](https://github.com/groovybits/videoben
 
 Reports are public. Use [generated clips](CONTRIBUTING.md) and remove private paths, URLs and credentials. For a browser-only problem, use [VideoBench support](https://ensomnia.net/lab/support/).
 
-[Contributor guide](CONTRIBUTING.md) · [Project wiki](https://github.com/groovybits/ffmpeg-phalign/wiki)
+[Architecture and runbooks](https://github.com/groovybits/videobench/tree/main/docs/studio) · [Contributor guide](CONTRIBUTING.md) · [Project wiki](https://github.com/groovybits/ffmpeg-phalign/wiki)
 
 ## License
 
