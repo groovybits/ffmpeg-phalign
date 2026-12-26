@@ -1,14 +1,14 @@
-# phash and phalign for FFmpeg
+# FFmpeg PHAlign
 
-[Perceptual Studio manuals](https://ensomnia.net/lab/manuals/) · [Architecture, runbooks and documentation source](https://github.com/groovybits/videobench/tree/main/docs/studio)
+[Perception Studio](https://ensomnia.net/lab/) · [Install](https://ensomnia.net/lab/#install) · [Manuals](https://ensomnia.net/lab/manuals/) · [Support](https://ensomnia.net/lab/support/) · [Architecture and runbooks](https://github.com/groovybits/videobench/tree/main/docs/studio)
 
-PHAlign pairs corresponding pictures inside FFmpeg when an edit shifts their timestamps. The patched `ffmpeg-phalign` executable sends matched pairs to SSIM, PSNR, libvmaf or a side-by-side preview.
+Match pictures across an edit and pass the pairs to SSIM, PSNR, libvmaf or a side-by-side preview. The combined `ffmpeg-phalign` executable includes the Rust-backed `framealign` filter for completed recordings and the C `phalign` filter for short lookahead.
 
-[Try the live bench](https://ensomnia.net/lab/videobench/) without your own footage. Choose **Test Signals → Quick test card → Run reel** to step through 23 matched pairs and one missing picture in the browser.
+[Try VideoBench in your browser](https://ensomnia.net/lab/videobench/). Choose **Test Signals → Quick test card → Run reel** for 23 matched pairs and one gap. The browser samples pictures. The commands below work with decoded frames.
 
-[Build the filters](#build) · [Choose a matcher](#choose-a-matcher) · [Run the five-second demo](#reproduce-a-dropped-picture-and-a-black-insert) · [Credits & contributions](https://ensomnia.net/lab/credits/)
+[Install or build](#build) · [Choose a matcher](#choose-a-matcher) · [Run the five-second demo](#reproduce-a-dropped-picture-and-a-black-insert) · [Credits & contributions](https://ensomnia.net/lab/credits/)
 
-**Measure the shared program after a break.** Use the Rust-backed filter on two short, same-size, limited-range 8-bit 4:2:0 clips. This graph prints SSIM to the log and leaves the files unchanged.
+**Measure the shared program after a break.** Use the [combined build](#build) and two short, same-size, limited-range 8-bit 4:2:0 clips. Give FrameAlign the reference first. SSIM receives the encode first. This graph prints the score to the log and leaves the files unchanged.
 
 ```sh
 ffmpeg-phalign -hide_banner -nostats -i program.mp4 -i airing.mp4 \
@@ -35,7 +35,18 @@ Both Rust matching profiles wait for the two inputs to end. They accept up to 2,
 
 ## Build
 
-These experimental patches target FFmpeg 9.0.1. Use a C compiler, Make, curl, patch and tar with XZ support. The scripts verify the source archive and leave system FFmpeg unchanged. Set `FFMPEG_ARCHIVE` to a local FFmpeg 9.0.1 tar.xz file for an offline build.
+On macOS, the [Ensomnia Homebrew tap](https://github.com/groovybits/homebrew-ensomnia) builds both the patched FFmpeg with libvmaf and the matching FrameAlign CLI.
+
+```sh
+brew tap groovybits/ensomnia
+brew install groovybits/ensomnia/framealign groovybits/ensomnia/ffmpeg-phalign
+ffmpeg-phalign -version | head -1
+ffmpeg-phalign -hide_banner -h filter=framealign
+```
+
+For suite 1.0.0, look for `9.0.1-framealign-1.0.0`, `cli_defaults` and `alignment`. If FFmpeg reports an unknown filter, check which executable you ran. Stock FFmpeg and the C-only build lack `framealign`. The [Rust crate](CRATE.md) builds graphs and parses logs. Running those graphs requires the patched executable.
+
+To build from source on macOS or Linux, use a C compiler, Make, curl, patch and tar with XZ support. Install NASM for x86 assembly. Both scripts verify the FFmpeg 9.0.1 archive and leave system FFmpeg unchanged. Set `FFMPEG_ARCHIVE` to a local tar.xz file for an offline build.
 
 ### Rust and C filters together
 
@@ -45,7 +56,7 @@ Use matching [FFmpeg-PHAlign](https://github.com/groovybits/ffmpeg-phalign/tree/
 sh build-bridge.sh ../framealign
 ```
 
-[The build script](build-bridge.sh) prints the path to the new `ffmpeg` executable. Substitute that path for `ffmpeg-phalign` in the examples. Check `ffmpeg-phalign -version` for `framealign-1.0.0` and `ffmpeg-phalign -hide_banner -h filter=framealign` for `cli_defaults` and `alignment`. The script links the Rust library statically. Rebuild when you change the core. The [Cargo library](CRATE.md) helps construct graphs and parse results. It leaves the system FFmpeg installation unchanged.
+[The script](build-bridge.sh) prints the path to the new `ffmpeg` executable. Use that path in place of `ffmpeg-phalign` or `./ffmpeg-phalign` in the examples. Rebuild after changing the statically linked core. This build enables a limited set of codecs and includes SSIM and PSNR. To add VMAF, install libvmaf and pkg-config and append `--enable-libvmaf` to the build command.
 
 ### C filters only
 
@@ -61,7 +72,7 @@ Omit `--enable-libvmaf` for a build without VMAF. On Apple silicon, `sh mac-buil
 
 ## Reproduce a dropped picture and a black insert
 
-Use Python 3.10+ and a separate FFmpeg on `PATH` with `testsrc2`, FFV1 and libx264. Give [demo.py](demo.py) a new directory. Omit `--vmaf` if your patched build lacks libvmaf.
+From this checkout, run [demo.py](demo.py) with Python 3.10+ and a separate FFmpeg on `PATH` with `testsrc2`, FFV1 and libx264. This demo exercises the C filters. With Homebrew, run `python3 demo.py "$(command -v ffmpeg-phalign)" demo --vmaf`. For the C-only build, use the command below. Choose a new directory and omit `--vmaf` if your build lacks libvmaf.
 
 ```sh
 python3 demo.py ./ffmpeg-phalign demo --vmaf
@@ -339,9 +350,11 @@ By Christi Kennedy · [Perception Studio](https://github.com/groovybits/videoben
 
 ## Get involved
 
-Have a short filter graph that exposes a timing or output problem? The [contributor guide](CONTRIBUTING.md) shows how to reproduce it with generated pictures and run the local checks.
+[Ask a setup question](https://github.com/groovybits/videobench/discussions/categories/q-a) or [report a filter bug](https://github.com/groovybits/ffmpeg-phalign/issues/new/choose). Include the first line of `ffmpeg-phalign -version`, your OS and architecture, the filter graph, the first unexpected pair and how many frames reached each output.
 
-[Report a problem](https://github.com/groovybits/ffmpeg-phalign/issues/new/choose) · [Project wiki](https://github.com/groovybits/ffmpeg-phalign/wiki) · [Perception Studio discussions](https://github.com/groovybits/videobench/discussions)
+Reports are public. Use [generated clips](CONTRIBUTING.md) and remove private paths, URLs and credentials. For a browser-only problem, use [VideoBench support](https://ensomnia.net/lab/support/).
+
+[Contributor guide](CONTRIBUTING.md) · [Project wiki](https://github.com/groovybits/ffmpeg-phalign/wiki)
 
 ## License
 

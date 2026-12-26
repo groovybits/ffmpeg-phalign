@@ -1,5 +1,6 @@
-name: Report a FFmpeg PHAlign bug
+name: Report an FFmpeg PHAlign bug
 description: Tell us what happened so we can reproduce it.
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
@@ -8,8 +9,9 @@ body:
   - type: input
     id: environment
     attributes:
-      label: FFmpeg build, filter names, OS and architecture
-      description: If you are unsure, tell us how you started the tool.
+      label: FFmpeg build, filter names, OS and CPU architecture
+      description: >-
+        Copy the first line of `ffmpeg-phalign -version` or use the exact executable from your build. Mention Homebrew, the combined build or the C-only build, and which filter you used.
     validations:
       required: true
   - type: textarea
