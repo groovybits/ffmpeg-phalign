@@ -6,7 +6,7 @@ Match pictures across an edit and pass the pairs to SSIM, PSNR, libvmaf or a sid
 
 [Try VideoBench in your browser](https://ensomnia.net/lab/videobench/). Choose **Test Signals → Quick test card → Run reel** for 23 matched pairs and one gap. The browser samples pictures. The commands below work with decoded frames.
 
-[Install or build](#build) · [Choose a matcher](#choose-a-matcher) · [Run the five-second demo](#reproduce-a-dropped-picture-and-a-black-insert) · [Credits & contributions](https://ensomnia.net/lab/credits/)
+[Install or build](#build) · [Choose a matcher](#choose-a-matcher) · [Optional filter prototype](upstream/README.md) · [Run the five-second demo](#reproduce-a-dropped-picture-and-a-black-insert) · [Credits & contributions](https://ensomnia.net/lab/credits/)
 
 **Measure the shared program after a break.** Use the [combined build](#build) and two short, same-size, limited-range 8-bit 4:2:0 clips. Give FrameAlign the reference first. SSIM receives the encode first. This graph prints the score to the log and leaves the files unchanged.
 

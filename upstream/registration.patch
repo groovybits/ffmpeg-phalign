@@ -1,0 +1,182 @@
+diff --git a/Changelog b/Changelog
+index 3015cb7..a9a0242 100644
+--- a/Changelog
++++ b/Changelog
+@@ -23,6 +23,7 @@ version <next>:
+ - Faster seeking with the H.264 QSV decoder
+ - FLAC muxing in MOV
+ - FLAC configuration support in CAF
++- framealign video filter using libframealign
+
+ version 9.1:
+ - ASTC image encoding and decoding via libastcenc, with .astc and KTX 1.0 muxers and demuxers
+diff --git a/configure b/configure
+index 9178b9d..70079a7 100755
+--- a/configure
++++ b/configure
+@@ -236,6 +236,7 @@ External library support:
+   --enable-libfdk-xhe-aac  enable xHE-AAC encoding via libfdk-xhe-aac [no]
+   --enable-libflite        enable flite (voice synthesis) support via libflite [no]
+   --enable-libfontconfig   enable libfontconfig, useful for drawtext filter [no]
++  --enable-libframealign   enable video correspondence via libframealign [no]
+   --enable-libfreetype     enable libfreetype, needed for drawtext filter [no]
+   --enable-libfribidi      enable libfribidi, improves drawtext filter [no]
+   --enable-libharfbuzz     enable libharfbuzz, needed for drawtext filter [no]
+@@ -2076,6 +2077,7 @@ EXTERNAL_LIBRARY_LIST="
+     libdc1394
+     libflite
+     libfontconfig
++    libframealign
+     libfreetype
+     libfribidi
+     libharfbuzz
+@@ -4208,6 +4210,7 @@ erosion_opencl_filter_deps="opencl"
+ find_rect_filter_deps="avcodec avformat gpl"
+ flip_vulkan_filter_deps="vulkan spirv_compiler"
+ flite_filter_deps="libflite threads"
++framealign_filter_deps="libframealign swscale"
+ framerate_filter_select="scene_sad"
+ freezedetect_filter_select="scene_sad"
+ frei0r_deps_any="libdl LoadLibrary"
+@@ -7336,6 +7339,7 @@ flite_extralibs="-lflite_cmu_time_awb -lflite_cmu_us_awb -lflite_cmu_us_kal -lfl
+ enabled libflite          && require libflite "flite/flite.h" flite_init $flite_extralibs
+ enabled fontconfig        && enable libfontconfig
+ enabled libfontconfig     && require_pkg_config libfontconfig fontconfig "fontconfig/fontconfig.h" FcInit
++enabled libframealign     && require_pkg_config libframealign "libframealign >= 1.0.0" framealign/framealign.h "framealign_abi_version framealign_batch_v1"
+ enabled libfreetype       && require_pkg_config libfreetype freetype2 "ft2build.h FT_FREETYPE_H" FT_Init_FreeType
+ enabled libfribidi        && require_pkg_config libfribidi fribidi fribidi.h fribidi_version_info
+ enabled libharfbuzz       && require_pkg_config libharfbuzz harfbuzz hb.h hb_buffer_create
+diff --git a/doc/filters.texi b/doc/filters.texi
+index ff18c3e..56d9f53 100644
+--- a/doc/filters.texi
++++ b/doc/filters.texi
+@@ -14953,6 +14953,55 @@ fps=fps=film:round=near
+ @end example
+ @end itemize
+
++@section framealign
++
++Find corresponding pictures in two short video sequences after edits or
++dropped frames. This filter requires libframealign and libswscale. Enable it
++with @code{--enable-libframealign} at configure time.
++
++The first input is the reference and the second is the candidate. Both
++outputs return the corresponding original pictures in the same order as the
++inputs. Each input index is used at most once. The matcher may reject valid
++pairs or accept incorrect ones, especially for repeated or ambiguous content.
++Unmatched pictures are omitted. An empty map produces no output pictures.
++
++Use fixed dimensions and limited-range @code{yuv420p} for each input.
++Unspecified range is treated as limited. Full-range input is rejected.
++The filter buffers both inputs until EOF. Limit each to 2048 frames and
++both together to 268435456 pixels, for example 64 frames per input at
++1920x1080. Exceeding either limit fails the comparison. A downstream
++@ref{trim} cannot reduce the input memory requirement.
++
++The output PTS is the zero-based pair index, with duration one tick at the
++reference frame rate or 25 fps if unavailable. This analysis timeline
++excludes gaps. Each output picture carries the following metadata under
++@code{lavfi.framealign.}, replacing previous values in this namespace.
++
++@table @option
++@item pair, pairs
++Current pair index and total number of proposed pairs before output trimming.
++@item reference, candidate, reference_count, candidate_count
++Zero-based input indexes and original input lengths. Skipped indexes are
++unmatched. Coverage on either side is the pair count divided by its length.
++@item distance
++Matching cost. A zero value does not establish pixel equality.
++@item reference_pts, candidate_pts, reference_duration, candidate_duration
++Original timestamps and durations in their respective input time bases.
++A zero duration denotes an unknown duration.
++@item reference_time_base, candidate_time_base
++Input time bases as rational numbers.
++@item reference_us, candidate_us
++Input timestamps in microseconds. Missing timestamps retain the signed
++64-bit minimum value in both timestamp representations.
++@end table
++
++For example, compare the selected pictures of two short clips with PSNR.
++The clips must meet the input limits and have matching dimensions.
++@example
++ffmpeg -i reference.mkv -i candidate.mkv -filter_complex \
++  "[0:v][1:v]framealign[r][c];[c][r]psnr" -f null -
++@end example
++
+ @section framepack
+
+ Pack two different video streams into a stereoscopic video, setting proper
+diff --git a/libavfilter/Makefile b/libavfilter/Makefile
+index 6b16963..2835524 100644
+--- a/libavfilter/Makefile
++++ b/libavfilter/Makefile
+@@ -326,6 +326,7 @@ OBJS-$(CONFIG_FLIP_VULKAN_FILTER)            += vf_flip_vulkan.o vulkan.o vulkan
+ OBJS-$(CONFIG_FLOODFILL_FILTER)              += vf_floodfill.o
+ OBJS-$(CONFIG_FORMAT_FILTER)                 += vf_format.o
+ OBJS-$(CONFIG_FPS_FILTER)                    += vf_fps.o
++OBJS-$(CONFIG_FRAMEALIGN_FILTER)             += vf_framealign.o
+ OBJS-$(CONFIG_FRAMEPACK_FILTER)              += vf_framepack.o
+ OBJS-$(CONFIG_FRAMERATE_FILTER)              += vf_framerate.o
+ OBJS-$(CONFIG_FRAMESTEP_FILTER)              += vf_framestep.o
+diff --git a/libavfilter/allfilters.c b/libavfilter/allfilters.c
+index 2258958..946ef7b 100644
+--- a/libavfilter/allfilters.c
++++ b/libavfilter/allfilters.c
+@@ -298,6 +298,7 @@ extern const FFFilter ff_vf_flip_vulkan;
+ extern const FFFilter ff_vf_floodfill;
+ extern const FFFilter ff_vf_format;
+ extern const FFFilter ff_vf_fps;
++extern const FFFilter ff_vf_framealign;
+ extern const FFFilter ff_vf_framepack;
+ extern const FFFilter ff_vf_framerate;
+ extern const FFFilter ff_vf_framestep;
+diff --git a/tests/fate/filter-video.mak b/tests/fate/filter-video.mak
+index 107c4a8..de3ea87 100644
+--- a/tests/fate/filter-video.mak
++++ b/tests/fate/filter-video.mak
+@@ -219,6 +219,12 @@ fate-filter-scale-fast-bilinear-wide-wrap: CMD = framecrc -flags bitexact -lavfi
+ FATE_FILTER-$(call FILTERFRAMECRC, TESTSRC2 FEEDBACK HFLIP, LAVFI_INDEV) += fate-filter-feedback-hflip
+ fate-filter-feedback-hflip: CMD = framecrc -f lavfi -i testsrc2=d=1 -vf "[in][hflipin]feedback=x=0:y=0:w=100:h=100[out][hflipout];[hflipout]hflip[hflipin]"
+
++FATE_FILTER-$(call FILTERFRAMECRC, FRAMEALIGN TESTSRC2 SPLIT SELECT SETPTS HSTACK) += fate-filter-framealign-drop
++fate-filter-framealign-drop: CMD = framecrc -lavfi "testsrc2=s=128x96:r=4:d=3,split[a][b];[b]select=not(eq(n\,5)),setpts=N[c];[a][c]framealign[x][y];[x][y]hstack"
++
++FATE_FILTER-$(call FILTERFRAMECRC, FRAMEALIGN COLOR SPLIT HSTACK) += fate-filter-framealign-flat
++fate-filter-framealign-flat: CMD = framecrc -lavfi "color=s=128x96:r=4:d=3,split[a][b];[a][b]framealign[x][y];[x][y]hstack"
++
+ FATE_FILTER-$(call FILTERFRAMECRC, FRAMERATE TESTSRC2) += fate-filter-framerate-up fate-filter-framerate-down
+ fate-filter-framerate-up: CMD = framecrc -lavfi testsrc2=r=2:d=10,framerate=fps=10 -t 1
+ fate-filter-framerate-down: CMD = framecrc -lavfi testsrc2=r=2:d=10,framerate=fps=1 -t 1
+diff --git a/tests/ref/fate/filter-framealign-drop b/tests/ref/fate/filter-framealign-drop
+new file mode 100644
+index 0000000..b631ec8
+--- /dev/null
++++ b/tests/ref/fate/filter-framealign-drop
+@@ -0,0 +1,16 @@
++#tb 0: 1/4
++#media_type 0: video
++#codec_id 0: rawvideo
++#dimensions 0: 256x96
++#sar 0: 1/1
++0,          0,          0,        1,    36864, 0xb38953df
++0,          1,          1,        1,    36864, 0x9bad55c5
++0,          2,          2,        1,    36864, 0xadd65287
++0,          3,          3,        1,    36864, 0x500cbafd
++0,          4,          4,        1,    36864, 0xd6b4a48b
++0,          5,          5,        1,    36864, 0x538ed935
++0,          6,          6,        1,    36864, 0x326078d3
++0,          7,          7,        1,    36864, 0x82feae85
++0,          8,          8,        1,    36864, 0x1fcee563
++0,          9,          9,        1,    36864, 0xb524e635
++0,         10,         10,        1,    36864, 0xd0c52d76
+diff --git a/tests/ref/fate/filter-framealign-flat b/tests/ref/fate/filter-framealign-flat
+new file mode 100644
+index 0000000..8980387
+--- /dev/null
++++ b/tests/ref/fate/filter-framealign-flat
+@@ -0,0 +1,5 @@
++#tb 0: 1/4
++#media_type 0: video
++#codec_id 0: rawvideo
++#dimensions 0: 256x96
++#sar 0: 1/1
