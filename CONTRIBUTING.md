@@ -1,5 +1,7 @@
 # Contributing to FFmpeg-PHAlign
 
+Maintaining a release? Follow the [branch, verification and handoff steps](RELEASING.md).
+
 Start with a graph or log line you can explain in a few frames. For example, after trimming the first frame from the candidate, which reference frame should reach the metric first?
 
 ## Run a local check
