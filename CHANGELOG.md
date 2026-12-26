@@ -4,6 +4,10 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
+## 1.1.0 · Review repeated scenes in completed recordings
+
+Build the combined filter with FrameAlign 1.1.0. For two complete recordings, `framealign=file_recovery=1:guard_replays=1` can withhold repeated passages after long edits. Check the gaps and original positions before scoring. Short repeats can still pass. The ordinary filter settings and independent PHAlign filter are unchanged.
+
 ## 1.0.0 · Compare recordings with the coordinated FrameAlign core
 
 Use FrameAlign 1.0.0 with FFmpeg to check corresponding pictures in completed recordings. Review gaps and original timestamps before measuring quality. The independent PHAlign filter retains its existing behavior.
