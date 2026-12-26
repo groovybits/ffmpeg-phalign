@@ -1,0 +1,84 @@
+diff --git a/libavfilter/vf_framealign.c b/libavfilter/vf_framealign.c
+index 8eecc98..c946469 100644
+--- a/libavfilter/vf_framealign.c
++++ b/libavfilter/vf_framealign.c
+@@ -26,6 +26,7 @@
+ #include "libavutil/dict.h"
+ #include "libavutil/mathematics.h"
+ #include "libavutil/mem.h"
++#include "libavutil/opt.h"
+ #include "libswscale/swscale.h"
+ #include "avfilter.h"
+ #include "filters.h"
+@@ -43,14 +44,35 @@ typedef struct Input {
+ } Input;
+
+ typedef struct FrameAlignContext {
++    const AVClass *class;
++    int relock, file_recovery;
+     Input in[2];
+     FrameAlignPair pairs[FRAMEALIGN_MAX_FRAMES];
+     int64_t pixels;
+     int prepared, count;
+ } FrameAlignContext;
+
++#define OFFSET(x) offsetof(FrameAlignContext, x)
++#define FLAGS (AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM)
++
++static const AVOption framealign_options[] = {
++    { "relock", "seek corresponding sequences across distant gaps",
++      OFFSET(relock), AV_OPT_TYPE_BOOL, { .i64 = 0 }, 0, 1, FLAGS },
++    { "file_recovery", "declare both inputs complete and retry unresolved gaps",
++      OFFSET(file_recovery), AV_OPT_TYPE_BOOL, { .i64 = 0 }, 0, 1, FLAGS },
++    { NULL }
++};
++
++AVFILTER_DEFINE_CLASS(framealign);
++
+ static av_cold int init(AVFilterContext *ctx)
+ {
++    const FrameAlignContext *s = ctx->priv;
++
++    if (s->relock && s->file_recovery) {
++        av_log(ctx, AV_LOG_ERROR, "relock and file_recovery are mutually exclusive.\n");
++        return AVERROR(EINVAL);
++    }
+     if ((framealign_abi_version() >> 16) != 1) {
+         av_log(ctx, AV_LOG_ERROR, "Expected libframealign ABI 1.\n");
+         return AVERROR_EXTERNAL;
+@@ -169,6 +191,11 @@ static int tag_pair(AVFilterContext *ctx, int row)
+             if (ret < 0)
+                 return ret;
+         }
++        if (s->relock || s->file_recovery) {
++            ret = av_dict_set(md, KEY "recovery_mode", s->relock ? "relock" : "file_recovery", 0);
++            if (ret < 0)
++                return ret;
++        }
+         if ((ret = av_dict_set_int(md, KEY "pair", row, 0)) < 0 ||
+             (ret = av_dict_set_int(md, KEY "pairs", s->count, 0)) < 0 ||
+             (ret = av_dict_set_int(md, KEY "reference", p->reference, 0)) < 0 ||
+@@ -193,12 +220,14 @@ static int prepare(AVFilterContext *ctx)
+ {
+     FrameAlignContext *s = ctx->priv;
+     Input *a = &s->in[0], *b = &s->in[1];
++    const uint32_t flags = s->relock ? FRAMEALIGN_RELOCK :
++                           s->file_recovery ? FRAMEALIGN_FILE_RECOVERY : 0;
+     int capacity = FFMIN(a->count, b->count);
+     int n = 0;
+
+     if (capacity)
+         n = framealign_batch_v1(a->features, a->count, b->features, b->count,
+-                                a->us, b->us, 0, s->pairs, capacity);
++                                a->us, b->us, flags, s->pairs, capacity);
+     if (n < 0 || n > capacity) {
+         av_log(ctx, AV_LOG_ERROR, "libframealign returned %d for capacity %d.\n", n, capacity);
+         return n == FRAMEALIGN_INVALID ? AVERROR(EINVAL) : AVERROR_EXTERNAL;
+@@ -339,6 +368,7 @@ static const AVFilterPad outputs[] = {
+ const FFFilter ff_vf_framealign = {
+     .p.name        = "framealign",
+     .p.description = NULL_IF_CONFIG_SMALL("Match two bounded video sequences by picture content."),
++    .p.priv_class  = &framealign_class,
+     .priv_size     = sizeof(FrameAlignContext),
+     .init          = init,
+     .uninit        = uninit,
