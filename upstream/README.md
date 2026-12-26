@@ -4,6 +4,8 @@ This local prototype targets [FFmpeg 5545e6c](https://github.com/FFmpeg/FFmpeg/c
 
 The [C filter](vf_framealign.c) takes reference and candidate inputs. It uses the ordinary one-to-one library profile and returns the corresponding decoded pictures on two outputs. Either output can finish first. A caller can score those pictures independently. Scores say nothing about omitted frames, so inspect coverage too. No audio, recovery options, alternate matchers, CLI calls or Rust sources are added to FFmpeg.
 
+The separate [recovery experiment](optional/ACCURACY.md) requires an explicit build option. Its broader trials found ambiguous replay pairs even when the selected pictures had the same content. Keep the first proposal small and decide the recovery interface after review.
+
 ## Reproduce locally
 
 Use dedicated source trees at the two revisions above. Start in this repository with an unused working directory and absolute source paths without whitespace. The standalone library uses Rust. Once installed, the FFmpeg build needs a C toolchain, Make and pkg-config. The supplemental checks use Python 3.10 or newer. The scripts do not fetch sources.

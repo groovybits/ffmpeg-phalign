@@ -1,0 +1,86 @@
+diff --git a/doc/filters.texi b/doc/filters.texi
+index 56d9f53..35508db 100644
+--- a/doc/filters.texi
++++ b/doc/filters.texi
+@@ -14972,6 +14972,19 @@ both together to 268435456 pixels, for example 64 frames per input at
+ 1920x1080. Exceeding either limit fails the comparison. A downstream
+ @ref{trim} cannot reduce the input memory requirement.
+
++The following options are disabled by default. Use at most one recovery
++mode. All modes retain both inputs until EOF.
++@table @option
++@item relock
++Search for corresponding runs across long edits.
++@item file_recovery
++Declare both inputs complete and retry unresolved gaps. Set this only
++when the entire sequences are available.
++@item guard_replays
++Withhold suspected repeated runs in either input. This can omit valid
++pairs and cannot establish that the remaining matches are unique.
++@end table
++
+ The output PTS is the zero-based pair index, with duration one tick at the
+ reference frame rate or 25 fps if unavailable. This analysis timeline
+ excludes gaps. Each output picture carries the following metadata under
+@@ -14980,6 +14993,11 @@ excludes gaps. Each output picture carries the following metadata under
+ @table @option
+ @item pair, pairs
+ Current pair index and total number of proposed pairs before output trimming.
++@item recovery_mode
++Set to @code{relock} or @code{file_recovery} when enabled. This identifies
++the requested mode, regardless of which pairs needed recovery.
++@item guard_replays
++Set to one when the replay check was requested.
+ @item reference, candidate, reference_count, candidate_count
+ Zero-based input indexes and original input lengths. Skipped indexes are
+ unmatched. Coverage on either side is the pair count divided by its length.
+diff --git a/libavfilter/vf_framealign.c b/libavfilter/vf_framealign.c
+index c946469..2408c6c 100644
+--- a/libavfilter/vf_framealign.c
++++ b/libavfilter/vf_framealign.c
+@@ -45,7 +45,7 @@ typedef struct Input {
+
+ typedef struct FrameAlignContext {
+     const AVClass *class;
+-    int relock, file_recovery;
++    int relock, file_recovery, guard_replays;
+     Input in[2];
+     FrameAlignPair pairs[FRAMEALIGN_MAX_FRAMES];
+     int64_t pixels;
+@@ -60,6 +60,8 @@ static const AVOption framealign_options[] = {
+       OFFSET(relock), AV_OPT_TYPE_BOOL, { .i64 = 0 }, 0, 1, FLAGS },
+     { "file_recovery", "declare both inputs complete and retry unresolved gaps",
+       OFFSET(file_recovery), AV_OPT_TYPE_BOOL, { .i64 = 0 }, 0, 1, FLAGS },
++    { "guard_replays", "withhold pairs in suspected repeated runs",
++      OFFSET(guard_replays), AV_OPT_TYPE_BOOL, { .i64 = 0 }, 0, 1, FLAGS },
+     { NULL }
+ };
+
+@@ -191,6 +193,11 @@ static int tag_pair(AVFilterContext *ctx, int row)
+             if (ret < 0)
+                 return ret;
+         }
++        if (s->guard_replays) {
++            ret = av_dict_set_int(md, KEY "guard_replays", 1, 0);
++            if (ret < 0)
++                return ret;
++        }
+         if (s->relock || s->file_recovery) {
+             ret = av_dict_set(md, KEY "recovery_mode", s->relock ? "relock" : "file_recovery", 0);
+             if (ret < 0)
+@@ -220,11 +227,13 @@ static int prepare(AVFilterContext *ctx)
+ {
+     FrameAlignContext *s = ctx->priv;
+     Input *a = &s->in[0], *b = &s->in[1];
+-    const uint32_t flags = s->relock ? FRAMEALIGN_RELOCK :
+-                           s->file_recovery ? FRAMEALIGN_FILE_RECOVERY : 0;
++    uint32_t flags = s->relock ? FRAMEALIGN_RELOCK :
++                     s->file_recovery ? FRAMEALIGN_FILE_RECOVERY : 0;
+     int capacity = FFMIN(a->count, b->count);
+     int n = 0;
+
++    if (s->guard_replays)
++        flags |= FRAMEALIGN_GUARD_REPLAYS;
+     if (capacity)
+         n = framealign_batch_v1(a->features, a->count, b->features, b->count,
+                                 a->us, b->us, flags, s->pairs, capacity);

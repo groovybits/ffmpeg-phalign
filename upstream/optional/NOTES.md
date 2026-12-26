@@ -1,10 +1,12 @@
 # Local follow-up experiment for long gaps
 
-**Recommendation for a later RFC discussion.** Ask whether reviewers would want a separate, default-off `relock` option after reviewing the bounded filter. It recovered the distant runs here without requiring the caller to declare completed inputs. Keep `file_recovery` available for comparison in this experiment. It had the same result on this set, and a filter cannot establish that its caller supplied complete files. Neither option solves the batch memory or EOF requirement. More tests on ambiguous content are needed before recommending either as a default.
+**Follow-up.** The [expanded study](ACCURACY.md) found additional misses for relock and ambiguous replay pairs in both modes. It documents the opt-in build and replay check. Results below refer to the first, smaller experiment.
+
+**Recommendation from the initial study.** Ask whether reviewers would want a separate, default-off `relock` option after reviewing the bounded filter. It recovered the distant runs here without requiring the caller to declare completed inputs. Keep `file_recovery` available for comparison in this experiment. It had the same result on this set, and a filter cannot establish that its caller supplied complete files. Neither option solves the batch memory or EOF requirement. More tests on ambiguous content are needed before recommending either as a default.
 
 ## Scope
 
-[recovery.patch](recovery.patch) is a separate change to the prepared FFmpeg C source. No build or preparation script applies it. The [minimal proposal](../vf_framealign.c), its tests and the matching library are unchanged.
+[recovery.patch](recovery.patch) is a separate change to the prepared FFmpeg C source. The ordinary preparation command leaves this patch out. The later `--with-recovery` switch also applies the replay option. The [minimal proposal](../vf_framealign.c), its tests and the matching library are unchanged.
 
 - Both Boolean options default to false. The filter rejects enabling both, in either option order, at initialization.
 - `relock=1` selects `FRAMEALIGN_RELOCK`. `file_recovery=1` declares both inputs complete and selects `FRAMEALIGN_FILE_RECOVERY`. The user is responsible for this declaration. Both paths operate on the retained inputs only after both reach EOF.

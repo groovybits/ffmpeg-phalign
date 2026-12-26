@@ -2,6 +2,10 @@
 
 **Status** Local engineering prototype. No RFC or patches submitted. The architectural questions below are open. Product releases remain independent of upstream review.
 
+## Further local checks
+
+The [extended generated trials](optional/ACCURACY.md) compare recovery profiles against known source identities, including repeated occurrences. A separate external-library revision improves replay screening when explicitly enabled. The filter defaults, ABI, and historical baseline below remain unchanged. The new [libavfilter queue test](queue.c) covers stalled inputs, cancellation during collection and failure to allocate the first feature buffer. Cancellation within a running match and other allocation failures still need review.
+
 ## Reproducible baseline
 
 | Component | Identity |

@@ -22,8 +22,10 @@ def check_conflicts(binary):
         assert p.returncode and "mutually exclusive" in p.stderr, p.stderr
 
 
-def prototype(binary, left, right, mode):
+def prototype(binary, left, right, mode, clocks=None, guard=False):
     options = f"{mode}=1" if mode else "relock=0:file_recovery=0"
+    if guard:
+        options += ":guard_replays=1"
     graph = (f"[0:v][1:v]framealign={options}[r][c];"
              "[r]metadata=print:file=ref.txt[x];[c]metadata=print:file=cand.txt[y]")
     with tempfile.TemporaryDirectory() as folder:
@@ -40,10 +42,16 @@ def prototype(binary, left, right, mode):
         fields = dict(line.removeprefix("lavfi.framealign.").split("=", 1)
                       for line in block.splitlines()[1:] if line.startswith("lavfi.framealign."))
         assert fields.get("recovery_mode") == mode
+        assert fields.get("guard_replays") == ("1" if guard else None)
         assert int(fields["pair"]) == index and int(fields["pairs"]) == len(blocks)
         row = [int(fields[key]) for key in ("reference", "candidate", "distance")]
         assert not rows or (rows[-1][0] < row[0] and rows[-1][1] < row[1])
-        assert row[0] < int(fields["reference_count"]) and row[1] < int(fields["candidate_count"])
+        assert 0 <= row[0] < int(fields["reference_count"])
+        assert 0 <= row[1] < int(fields["candidate_count"])
+        if clocks is not None:
+            for pos, side, times in zip(row[:2], ("reference", "candidate"), clocks):
+                assert int(fields[side + "_count"]) == len(times)
+                assert int(fields[side + "_us"]) == times[pos], (left, right, side, pos)
         rows.append(row)
     return rows
 
