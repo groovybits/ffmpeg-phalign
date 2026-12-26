@@ -1,6 +1,6 @@
 # Optional FrameAlign filter for FFmpeg
 
-This local prototype targets [FFmpeg 5545e6c](https://github.com/FFmpeg/FFmpeg/commit/5545e6cd2054927c0e8d2c91860907c42902fac8) and [FrameAlign 270c98f](https://github.com/groovybits/framealign) with C ABI 1.0. The [review checklist](REVIEW.md) records the measured limits and remaining work. Upstream review and acceptance are pending. The [combined build](../build-bridge.sh) remains separate.
+This local prototype targets [FFmpeg 5545e6c](https://github.com/FFmpeg/FFmpeg/commit/5545e6cd2054927c0e8d2c91860907c42902fac8) and [FrameAlign 270c98f](https://github.com/groovybits/framealign) with C ABI 1.0. The [review checklist](REVIEW.md) records the measured limits and remaining work. See the [sanitizer and parity results](VALIDATION.md) for missed matches and coverage. This work has not been submitted upstream. The [combined build](../build-bridge.sh) remains separate.
 
 The [C filter](vf_framealign.c) takes reference and candidate inputs. It uses the ordinary one-to-one library profile and returns the corresponding decoded pictures on two outputs. Either output can finish first. A caller can score those pictures independently. Scores say nothing about omitted frames, so inspect coverage too. No audio, recovery options, alternate matchers, CLI calls or Rust sources are added to FFmpeg.
 

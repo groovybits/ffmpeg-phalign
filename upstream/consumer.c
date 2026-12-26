@@ -4,11 +4,14 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <libavfilter/avfilter.h>
 #include <libavfilter/buffersink.h>
 #include <libavutil/dict.h>
 #include <libavutil/frame.h>
+
+#ifdef NDEBUG
+#error "Tests require assertions"
+#endif
 
 static long value(const AVFrame *frame, const char *key)
 {
@@ -22,7 +25,7 @@ static long value(const AVFrame *frame, const char *key)
     return result;
 }
 
-int main(void)
+static void consume(int cancel)
 {
     const char *graph =
         "testsrc2=s=128x96:r=4:d=3,split[a][src];"
@@ -46,12 +49,25 @@ int main(void)
             assert(value(frame, "lavfi.framealign.candidate") == i);
             assert(value(frame, "lavfi.framealign.reference_us") == ref * 250000);
             assert(value(frame, "lavfi.framealign.candidate_us") == i * 250000);
+            if (cancel) {
+                /* Release a graph with the other output still unrequested. */
+                avfilter_graph_free(&g);
+                assert(value(frame, "lavfi.framealign.reference") == ref);
+                av_frame_free(&frame);
+                return;
+            }
             av_frame_unref(frame);
         }
         assert(av_buffersink_get_frame(sink, frame) == AVERROR_EOF);
     }
     av_frame_free(&frame);
     avfilter_graph_free(&g);
-    puts("Both sinks independently delivered the 11 expected pairs");
+}
+
+int main(void)
+{
+    consume(1);
+    consume(0);
+    puts("Early graph teardown and independent delivery of 11 pairs passed");
     return 0;
 }
