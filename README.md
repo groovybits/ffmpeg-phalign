@@ -8,6 +8,10 @@ FFmpeg PHAlign sends matching pictures to SSIM, PSNR, libvmaf or a side-by-side 
 
 [Choose a matcher](#choose-a-matcher) · [Optional filter prototype](upstream/README.md) · [Run the five-second demo](#reproduce-a-dropped-picture-and-a-black-insert) · [Credits & contributions](https://ensomnia.net/lab/credits/)
 
+![VideoBench shows pair 10 of 23 on the A/B monitor, with the two sample times, waveform and vectorscope in Scopes.](docs/videobench-quick-card.png)
+
+*The VideoBench 1.8.3 browser preview shows pair 10. The tenth data row in the CSV gives both times in microseconds (`a_time_us` and `b_time_us`).*
+
 <details>
 <summary>Run VideoBench on Windows, Android, Mac, iPhone or iPad</summary>
 
