@@ -29,7 +29,9 @@
 #define LIMIT 2048
 #define PLANE (32 * 32)
 #define STRIDE (3 * PLANE)
-#define PIXEL_BUDGET (256LL * 1024 * 1024)
+#define MIB (1024LL * 1024)
+/* Separate limit in the Rust regional API, in pixels per deck. */
+#define REGIONAL_PIXELS (128LL * MIB)
 
 typedef struct Match {
     uint32_t reference, candidate, distance;
@@ -84,7 +86,8 @@ typedef struct FrameAlignContext {
     Match matches[LIMIT];
     int prepared, count, next;
     int max_pairs, emit_count, gap_spans, timeline_events, cadence_report;
-    int64_t pixels;
+    int buffer_mib;
+    int64_t picture_bytes;
     int alignment, rate_map;
     AVFrame *pending[2];
     int64_t positions[2], dispatched;
@@ -167,6 +170,9 @@ static const AVOption framealign_options[] = {
       offsetof(FrameAlignContext, rate_map), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
 #endif
+    { "buffer_mib", "Combined packed picture budget in MiB for both inputs (excludes overhead)",
+      offsetof(FrameAlignContext, buffer_mib), AV_OPT_TYPE_INT, {.i64=384}, 1, 65536,
+      AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
     { NULL }
 };
 AVFILTER_DEFINE_CLASS(framealign);
@@ -228,16 +234,15 @@ static int collect(AVFilterContext *ctx, int k, AVFrame *f)
 {
     FrameAlignContext *s = ctx->priv;
     Input *in = &s->in[k];
-    int64_t pixels = (int64_t)f->width * f->height;
+    int64_t bytes;
     uint8_t *dst, *planes[4];
     int ret;
     int strides[4] = {32, 32, 32, 0};
-    if (in->count >= LIMIT || pixels > PIXEL_BUDGET - s->pixels) {
+    if (in->count >= LIMIT) {
         av_log(ctx, AV_LOG_ERROR,
-               "Batch limit exceeded on %s at picture %d (%s). "
+               "Batch limit exceeded on %s at picture %d (%d pictures per input). "
                "Trim before alignment or use the file matcher.\n",
-               k ? "candidate" : "reference", in->count + 1,
-               in->count >= LIMIT ? "2048 pictures per input" : "268435456 combined pixels");
+               k ? "candidate" : "reference", in->count + 1, LIMIT);
         return AVERROR(E2BIG);
     }
     if (f->width != ctx->inputs[k]->w || f->height != ctx->inputs[k]->h ||
@@ -245,6 +250,25 @@ static int collect(AVFilterContext *ctx, int k, AVFrame *f)
         av_log(ctx, AV_LOG_ERROR, "Use fixed-size limited-range yuv420p for this prototype.\n");
         return AVERROR(EINVAL);
     }
+    /* Count visible Y, U and V samples. Chroma rounds up on odd edges.
+     * Retained buffers may also contain padding and cropped-out pixels. */
+    bytes = (int64_t)f->width * f->height +
+            2 * ((f->width + 1LL) / 2) * ((f->height + 1LL) / 2);
+    if (bytes > s->buffer_mib * MIB - s->picture_bytes) {
+        av_log(ctx, AV_LOG_ERROR,
+               "Batch limit exceeded on %s at picture %d (buffer_mib=%d shared by both inputs). "
+               "Increase buffer_mib if memory permits, trim both inputs or use the file matcher.\n",
+               k ? "candidate" : "reference", in->count + 1, s->buffer_mib);
+        return AVERROR(E2BIG);
+    }
+#ifdef FRAMEALIGN_REGIONAL
+    if (s->regional && (int64_t)f->width * f->height > REGIONAL_PIXELS / (in->count + 1)) {
+        av_log(ctx, AV_LOG_ERROR,
+               "Regional recovery exceeds 134217728 pixels per input. "
+               "Trim the inputs or disable regional_recovery.\n");
+        return AVERROR(E2BIG);
+    }
+#endif
     if (!in->features) {
         in->features = av_mallocz(LIMIT * STRIDE + 64);
         in->gray = sws_alloc_context();
@@ -269,7 +293,7 @@ static int collect(AVFilterContext *ctx, int k, AVFrame *f)
         return AVERROR_EXTERNAL;
     if ((ret = gray_plane(in, f, dst)) < 0)
         return ret;
-    s->pixels += pixels;
+    s->picture_bytes += bytes;
     in->pts_us[in->count] = f->pts == AV_NOPTS_VALUE ? AV_NOPTS_VALUE :
         av_rescale_q(f->pts, ctx->inputs[k]->time_base, AV_TIME_BASE_Q);
     in->frames[in->count++] = f;
@@ -306,7 +330,7 @@ static int regional(AVFilterContext *ctx, GapHint *hints, uint32_t flags, int ca
     uint32_t stats[8] = { 0 };
     int count, ret = 0;
     if (w < 32 || h < 32 || (w | h) & 1 || w != ctx->inputs[1]->w || h != ctx->inputs[1]->h ||
-        pixels > PIXEL_BUDGET / 2 / FFMAX(s->in[0].count, s->in[1].count)) {
+        pixels > REGIONAL_PIXELS / FFMAX(s->in[0].count, s->in[1].count)) {
         av_log(ctx, AV_LOG_ERROR, "Regional recovery needs equal even sizes and at most 134217728 pixels per input.\n");
         return AVERROR(EINVAL);
     }
