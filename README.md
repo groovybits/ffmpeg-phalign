@@ -51,7 +51,21 @@ For two completed recordings, try `framealign=file_recovery=1:guard_replays=1` t
 | `phalign` | Use the C matcher with a short lookahead. A long offset can exceed its search window. |
 | `phash` | Read a 64-bit fingerprint from each frame of a single video. A shared hash alone cannot establish a match. |
 
-Both Rust matching profiles wait for the two inputs to end. They accept up to 2,048 pictures per input and 268,435,456 pixels combined. Leave file recovery off for live inputs. For sound, use `audioalign` or add audio support to picture matching with `avalign`.
+Both Rust matching profiles wait for the two inputs to end. They compute matches from thumbnails and timing, retaining decoded pictures to send the chosen pairs downstream. For live inputs, use `phalign` with its rolling window. With `phalign=window=8` the search looks up to eight pictures ahead. The range is 1 to 32. Use `audioalign` for sound or `avalign` for a combined comparison.
+
+### Choose a buffer for completed clips
+
+`framealign` and the video side of `avalign` accept `buffer_mib` from 1 to 65536. The default 384 MiB is shared by both inputs. It holds 64 pictures per side for two equal 1920×1080 inputs. For two ten-second 1080p30 clips, allow 2 GiB of picture storage on a machine with additional memory available.
+
+```sh
+ffmpeg-phalign -i reference.mp4 -i candidate.mp4 \
+  -filter_complex '[0:v][1:v]framealign=buffer_mib=2048[r][c];[c][r]psnr[out]' \
+  -map '[out]' -f null -
+```
+
+The budget counts packed 8-bit 4:2:0 picture data, about 1.5 bytes per pixel for even dimensions. The filter retains pictures as they arrive. Actual memory use can be higher due to decoder buffers, strides, cropped backing storage, features and downstream filters. An oversized setting can exhaust memory. Start with the smallest budget that covers the two clips and leave room for the rest of the graph.
+
+Each input still has a 2,048-picture maximum. Optional regional recovery also has a separate 134,217,728-pixel limit per input. Increasing `buffer_mib` does not change either limit or the comparisons. Trim both inputs before the filter to reduce storage. Use the standalone FrameAlign file matcher for longer comparisons.
 
 ## Build
 
@@ -120,7 +134,7 @@ ffmpeg-phalign -hide_banner -i reference.mkv -i encode.mkv \
 
 This profile uses the CLI’s median63 hash and grayscale refinement. Plain `framealign` in FFmpeg keeps its mean64 profile with additional color and temporal checks. Choose one profile per comparison. The standalone option rejects recovery, scene and gap-trace options. Rust applications can use `ffmpeg_phalign::CLI_PROFILE` in their own graphs.
 
-Compare identical decoded inputs. Select the same programs and tracks, and apply any deinterlacing before matching. The filter buffers both inputs until EOF and accepts limited-range 8-bit 4:2:0 with up to 2,048 pictures per input and 268,435,456 combined pixels. Format conversion can change the pictures. A gap means the matcher did not verify a partner. Check the source before attributing a gap to a lost picture.
+Compare identical decoded inputs. Select the same programs and tracks, and apply any deinterlacing before matching. The filter buffers both inputs until EOF and accepts limited-range 8-bit 4:2:0 with up to 2,048 pictures per input and a [shared picture budget](#choose-a-buffer-for-completed-clips). Format conversion can change the pictures. A gap means the matcher did not verify a partner. Check the source before attributing a gap to a lost picture.
 
 For high-depth sources, FFmpeg may insert a format conversion before the filter while the standalone CLI builds thumbnails directly from the higher precision source. Use `-noauto_conversion_filters` to catch a hidden conversion. For matching only, create each working copy once and feed those same copies to both tools. For example, for a progressive, limited-range input use
 
