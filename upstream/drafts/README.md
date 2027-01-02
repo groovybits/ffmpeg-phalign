@@ -63,3 +63,10 @@ A score over those pairs alone cannot describe omitted frames.
 Review still includes asymmetric output consumption, end-of-stream
 handling and the scope of the heuristic on ambiguous material. Neither
 the diagnostic nor the comparison filter establishes the cause of loss.
+
+For the end-of-stream check, run `python3 "$here/phalign/flow.py" "$PWD/ffmpeg"`.
+Twelve graphs alternate the shorter input and the trimmed output. They
+include an empty input, an unbounded source and unequal finite durations.
+All twelve exited with the expected picture counts on macOS arm64.
+The other output drains to a sink. This does not test an indefinitely
+stalled consumer.
