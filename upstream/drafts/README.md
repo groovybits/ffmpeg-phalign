@@ -107,7 +107,11 @@ A clean minimal build on Debian arm64 with GCC 14.2.0 passed all 432
 enabled FATE tests. The 12 end-of-stream cases exited with the expected
 counts. The dropped-picture matrix returned all 299 expected pairs per
 case, in order with equal pixels, including 1080p 10-bit 4:2:2 in both
-directions. These are generated inputs on the pinned revision above.
+directions. A second Linux build with the wider built-in selection
+also passed both targeted FATE tests, the end-of-stream checks and the
+12 dropped-picture cases. Both wider builds used the same configuration
+flags, with automatic dependency detection and networking disabled.
+These are generated inputs on the pinned revision above.
 
 ## Resident memory and coverage
 
