@@ -73,7 +73,9 @@ typedef struct Picture {
     Sample sample;
 } Picture;
 
-#define MAX_QUEUE 35
+// exact_gap needs the search window plus up to four intervening pictures.
+#define EXTRA_FRAMES 4
+#define MAX_QUEUE (32 + EXTRA_FRAMES)
 typedef struct Lane {
     Sampler sampler;
     Picture queue[MAX_QUEUE];
@@ -393,7 +395,7 @@ const FFFilter ff_vf_phash = {
 #define OFFSET(x) offsetof(PHAlignContext, x)
 #define FLAGS (AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM)
 static const AVOption phalign_options[] = {
-    { "window", "future frames per input", OFFSET(window), AV_OPT_TYPE_INT, {.i64=8}, 1, MAX_QUEUE-3, FLAGS },
+    { "window", "future frames per input", OFFSET(window), AV_OPT_TYPE_INT, {.i64=8}, 1, MAX_QUEUE - EXTRA_FRAMES, FLAGS },
     { "distance", "maximum different hash bits", OFFSET(distance), AV_OPT_TYPE_INT, {.i64=10}, 0, 64, FLAGS },
     { "log", "log each pair and skipped frame", OFFSET(log), AV_OPT_TYPE_BOOL, {.i64=1}, 0, 1, FLAGS },
     { "sadd", "measure Y/Cb/Cr differences and break luma ties with chroma", OFFSET(sadd), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1, FLAGS },
@@ -703,7 +705,7 @@ static int activate(AVFilterContext *ctx)
     for (int k = 0; k < 2; k++) {
         AVFilterLink *in = ctx->inputs[k];
         Lane *lane = &s->lane[k];
-        while (!lane->eof && lane->count < s->window + 3) {
+        while (!lane->eof && lane->count < s->window + EXTRA_FRAMES) {
             AVFrame *frame;
             int status, ret = ff_inlink_consume_frame(in, &frame);
             int64_t pts;

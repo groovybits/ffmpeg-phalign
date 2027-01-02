@@ -26,7 +26,7 @@ Compare the CLI and filter maps in both directions. The [two-crate test](crate-t
 
 ## Release a filter change independently
 
-For a user-facing filter change, update the package, changelog and release entry in the same change. Check the default invocation on representative clips before tagging. Run `python3 -B test_buffer.py "$FF" --hd` for the shared picture budget. After the merge, publish the component tag, GitHub release, crate and Homebrew update as each is ready. Verify the tag, release page, installed filter help and a real comparison. Track any channel still pending explicitly.
+For a user-facing filter change, update the package, changelog and release entry in the same change. Check the default invocation on representative clips before tagging. Run `python3 -B test_buffer.py "$FF" --hd` for the shared picture budget and `python3 -B test_rolling_hd.py "$FF"` for rolling comparisons. After the merge, publish the component tag, GitHub release, crate and Homebrew update as each is ready. Verify the tag, release page, installed filter help and a real comparison. Track any channel still pending explicitly.
 
 Use the exact released revision when the next suite adopts the filter. Leave existing suite manifests and tags intact. Change `.github/published-suite` only for the coordinated workflow.
 

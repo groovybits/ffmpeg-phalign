@@ -4,9 +4,7 @@
 
 FFmpeg PHAlign sends matching pictures to SSIM, PSNR, libvmaf or a side-by-side preview. When an edit shifts one recording, the filters can skip unpaired pictures and resume at the next match. The combined `ffmpeg-phalign` executable includes the Rust-backed `framealign` filter for completed recordings and the C `phalign` filter for short lookahead.
 
-**[FFmpeg PHAlign 1.2.0](https://github.com/groovybits/ffmpeg-phalign/releases/tag/suite-v1.2.0)** works with **FrameAlign 1.1.0**. [Choose a buffer for completed clips](#choose-a-buffer-for-completed-clips).
-
-[Perception Studio 2.1.0](https://github.com/groovybits/videobench/releases/tag/suite-v2.1.0) pairs **FFmpeg PHAlign 1.1.0** with **FrameAlign 1.1.0**. [Check the component versions](https://github.com/groovybits/videobench/blob/suite-v2.1.0/suite.json).
+**[FFmpeg PHAlign 1.2.0](https://github.com/groovybits/ffmpeg-phalign/releases/tag/suite-v1.2.0)** works with **FrameAlign 1.2.0**. [Choose a buffer for completed clips](#choose-a-buffer-for-completed-clips). The rolling C filter also retains one extra picture per input for four-picture gap checks.
 
 **See which pictures count.** [Open VideoBench](https://ensomnia.net/lab/videobench/) and choose **Test Tapes → Quick test card → Run reel**. The preview shows 23 matched pairs and one gap. Choose **Report → Save CSV**. The CSV has 23 data rows, one for each matched pair of samples. To score decoded frames in FFmpeg, [install or build the filters](#build).
 
@@ -80,13 +78,13 @@ ffmpeg-phalign -version | head -1
 ffmpeg-phalign -hide_banner -h filter=framealign
 ```
 
-To confirm the new filter, look for `buffer_mib` with `default 2048` in the filter help. The version string `9.0.1-framealign-1.1.0` identifies the linked core. To update an existing Homebrew install, run `brew update` followed by `brew upgrade groovybits/ensomnia/ffmpeg-phalign`. If FFmpeg reports an unknown filter, check which executable you ran. Stock FFmpeg and the C-only build lack `framealign`. The [Rust crate](CRATE.md) builds graphs and parses logs. Running those graphs requires the patched executable.
+To confirm the new filter, look for `buffer_mib` with `default 2048` in the filter help. The version string `9.0.1-framealign-1.2.0` identifies the linked core. To update an existing Homebrew install, run `brew update` followed by `brew upgrade groovybits/ensomnia/ffmpeg-phalign`. If FFmpeg reports an unknown filter, check which executable you ran. Stock FFmpeg and the C-only build lack `framealign`. The [Rust crate](CRATE.md) builds graphs and parses logs. Running those graphs requires the patched executable.
 
 To build from source on macOS or Linux, use a C compiler, Make, curl, patch and tar with XZ support. Install NASM for x86 assembly. Both scripts verify the FFmpeg 9.0.1 archive and leave system FFmpeg unchanged. Set `FFMPEG_ARCHIVE` to a local tar.xz file for an offline build.
 
 ### Rust and C filters together
 
-Use matching [FFmpeg-PHAlign](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v1.2.0) and [FrameAlign](https://github.com/groovybits/framealign/tree/suite-v1.1.0) sources and a Rust compiler. From this repository, with the FrameAlign checkout next to it, run
+Use matching [FFmpeg-PHAlign](https://github.com/groovybits/ffmpeg-phalign/tree/suite-v1.2.0) and [FrameAlign](https://github.com/groovybits/framealign/tree/suite-v1.2.0) sources and a Rust compiler. From this repository, with the FrameAlign checkout next to it, run
 
 ```sh
 sh build-bridge.sh ../framealign
@@ -155,7 +153,7 @@ See [picture preparation and format checks](https://github.com/groovybits/videob
 
 The Rust-backed filter reports the planned pair count and when it dispatches a pair. A later filter can trim either output. Count the pictures at the end of the graph to see what reached the file. [Check output delivery](https://github.com/groovybits/ffmpeg-phalign/blob/719721a35173b426fb98b5aae87970b044f40fe0/verify_delivery.py).
 
-For standalone `framealign --vmaf`, use two tagged, progressive 1080p BT.709 SDR MP4s with 1–64 frames each. Follow the [paired FFmpeg build and CLI instructions](https://github.com/groovybits/videobench/blob/suite-v2.1.0/NATIVE-VMAF.md). Open the result in VideoBench to inspect gaps and individual scores.
+For standalone `framealign --vmaf`, use two tagged, progressive 1080p BT.709 SDR MP4s with 1–345 frames each. Follow the [paired FFmpeg build and CLI instructions](https://github.com/groovybits/videobench/blob/suite-v2.1.0/NATIVE-VMAF.md). Open the result in VideoBench to inspect gaps and individual scores.
 
 The [native `phalign` filter](https://github.com/groovybits/ffmpeg-phalign/blob/719721a35173b426fb98b5aae87970b044f40fe0/vf_phalign.c#L583-L601) and the [Rust-backed `framealign` filter](https://github.com/groovybits/ffmpeg-phalign/blob/719721a35173b426fb98b5aae87970b044f40fe0/vf_framealign.c#L506-L539) attach `lavfi.phalign.*` metadata to both pictures of each emitted pair. Use `reference` and `candidate` for source indices. With `framealign=scenes=1`, the metadata also identifies scenes and recurring shots. For skipped pictures, inspect the input stream or the gap report.
 
@@ -200,7 +198,7 @@ Replace the last filter with `ssim=stats_file=ssim.txt` or `libvmaf=log_fmt=json
 python3 compare.py ./ffmpeg-phalign source.mov encoded.mp4 review --preview --vmaf
 ```
 
-The native filter retains the current picture, `window` future positions and two confirmation pictures per input. The window defaults to 8 and ranges from 1 to 32. Larger values use more decoded frame memory. It ranks pooled luma thumbnails, checks both directions and applies the hash limit. A new inexact alignment needs three consecutive matching pictures. The two queues advance together if no pair qualifies. A long offset can remain unresolved.
+The native filter retains the current picture, `window` future positions and three additional pictures per input. The window defaults to 8 and ranges from 1 to 32. Larger values use more decoded frame memory. It ranks pooled luma thumbnails, checks both directions and applies the hash limit. A new inexact alignment needs three consecutive matching pictures. The two queues advance together if no pair qualifies. A long offset can remain unresolved.
 
 The default log lists each accepted pair and each skipped picture examined. Set `log=0` to silence the per-picture log when using the filter directly. Both outputs carry `lavfi.phalign.` metadata with suffixes `pair`, `reference`, `candidate`, `distance`, `reference_pts` and `candidate_pts`. Original PTS values use each input link's own time base. Output PTS counts pairs at the reference rate, falling back to 25 fps. Playback timing and audio synchronization are outside this analysis timeline. Processing ends at the shorter input after accounting for buffered frames. An unread tail is outside the map.
 
@@ -296,16 +294,16 @@ The [audio-enabled release](https://github.com/groovybits/ffmpeg-phalign/blob/09
 The [0.1.0-alpha.3 FFmpeg source preview](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) contains both filters and a runnable comparison. [ffmpeg-phalign 1.2.0](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v1.2.0/CRATE.md) is the separate Rust library for composing filter graphs and parsing matches. The graph needs a patched FFmpeg with libvmaf.
 
 ```sh
-cargo install framealign --version '=1.1.0' --locked --root ./demo-tools
+cargo install --git https://github.com/groovybits/framealign.git --tag suite-v1.2.0 --locked --root ./demo-tools framealign
 ```
 
 ```toml
 [dependencies]
-framealign = "=1.1.0"
-ffmpeg-phalign = "=1.2.0"
+framealign = { git = "https://github.com/groovybits/framealign.git", tag = "suite-v1.2.0" }
+ffmpeg-phalign = { git = "https://github.com/groovybits/ffmpeg-phalign.git", tag = "suite-v1.2.0" }
 ```
 
-[framealign 1.1.0](https://crates.io/crates/framealign/1.1.0) provides the matching library and CLI. Cargo leaves your system FFmpeg unchanged. [Watch the demo and download both videos](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) or [run the comparison](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/VMAF-DEMO.md). The same 136 surviving delivery frames scored 44.80 by timestamp and 98.12 after matching. Eight source pictures were still missing.
+[framealign 1.2.0](https://github.com/groovybits/framealign/tree/suite-v1.2.0) provides the matching library and CLI. Cargo leaves your system FFmpeg unchanged. [Watch the demo and download both videos](https://github.com/groovybits/ffmpeg-phalign/releases/tag/v0.1.0-alpha.3) or [run the comparison](https://github.com/groovybits/ffmpeg-phalign/blob/d27498a12d40538e8653872e1af95dcb637e0ba8/VMAF-DEMO.md). The same 136 surviving delivery frames scored 44.80 by timestamp and 98.12 after matching. Eight source pictures were still missing.
 
 **AudioAlign and AVAlign source**
 

@@ -14,9 +14,9 @@ Use `framealign=buffer_mib=384` to restore the previous budget or `framealign=bu
 
 On a generated 1080p30 test with one picture removed, the default recovered all 299 expected pairs. After the gap, reference picture 101 matched candidate 100. All 299 reached libvmaf.
 
-Build with FrameAlign 1.1.0 and FFmpeg 9.0.1. For continuous input, use the separate rolling `phalign` filter. Its lookahead is unchanged.
+Build with FrameAlign 1.2.0 and FFmpeg 9.0.1. For continuous input, use the separate rolling `phalign` filter. It now holds one additional picture per input to verify four-picture gaps. The search window remains 1–32 pictures.
 
-[Build and usage](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v1.2.0/README.md#choose-a-buffer-for-completed-clips) · [Test the default](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v1.2.0/test_buffer.py) · [FrameAlign core](https://github.com/groovybits/framealign/tree/suite-v1.1.0)
+[Build and usage](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v1.2.0/README.md#choose-a-buffer-for-completed-clips) · [Test the default](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v1.2.0/test_buffer.py) · [FrameAlign core](https://github.com/groovybits/framealign/tree/suite-v1.2.0)
 
 ## suite-v1.1.0
 

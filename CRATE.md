@@ -8,13 +8,13 @@ The combined build now gives `framealign` and the video side of `avalign` a shar
 
 Use `framealign=buffer_mib=384` to restore the previous budget or `framealign=buffer_mib=4096` for more room. The range is 1–65,536 MiB. The separate limits of 2,048 frames per input and 134,217,728 pixels per input for optional regional recovery still apply.
 
-Build with FrameAlign 1.1.0 and FFmpeg 9.0.1. For continuous input, use the separate rolling `phalign` filter. Its lookahead is unchanged.
+Build with FrameAlign 1.2.0 and FFmpeg 9.0.1. For continuous input, use the separate rolling `phalign` filter. It now holds one additional picture per input to verify four-picture gaps. The search window remains 1–32 pictures.
 
 Build FFmpeg filter graphs from Rust and read the frame pairs returned by native PHAlign or the Rust-backed FrameAlign filter. This crate includes the C filter sources and registration patches for FFmpeg 9.0.1. You supply a [patched FFmpeg build](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v1.2.0/README.md#rust-and-c-filters-together). Cargo does not install filters into FFmpeg.
 
 **Compare by position** · Recognition stays on by default. Use `INDEX_PROFILE` only for an independently verified one-to-one encode when `ffmpeg-phalign -hide_banner -h filter=framealign` lists `alignment`. The filter pairs by decoded index and reports any excess frames at the end. It skips recognition, so `parse_pair` excludes these records. A downstream quality score alone cannot establish frame identity.
 
-**Standalone tracking** · Build the filter against [FrameAlign 1.1.0](https://github.com/groovybits/framealign/tree/suite-v1.1.0). The bridge script links the matching Rust core into FFmpeg. The Cargo graph helpers have no dependencies. Choose `CLI_PROFILE` to use the standalone matcher settings on identical limited-range 8-bit 4:2:0 working pictures. Check for `cli_defaults` with `ffmpeg-phalign -hide_banner -h filter=framealign`. The ordinary filter and C PHAlign keep their separate profiles.
+**Standalone tracking** · Build the filter against [FrameAlign 1.2.0](https://github.com/groovybits/framealign/tree/suite-v1.2.0). The bridge script links the matching Rust core into FFmpeg. The Cargo graph helpers have no dependencies. Choose `CLI_PROFILE` to use the standalone matcher settings on identical limited-range 8-bit 4:2:0 working pictures. Check for `cli_defaults` with `ffmpeg-phalign -hide_banner -h filter=framealign`. The ordinary filter and C PHAlign keep their separate profiles.
 
 **0.4.0 · Previous native benchmark** · Across [386 fixed comparisons](https://github.com/groovybits/ffmpeg-phalign/blob/1cf06802838c06a83dd5d06029620431906cd1d7/benchmark/experiments/studio04/RESULTS.md), the CLI and the Rust-backed FFmpeg filter recovered 22,840 of 33,719 eligible pairs (67.74%), up from 20,412 (60.54%). They kept every previously correct pair with no wrong or duplicate pairs observed in either input order. On the 210 evaluation cases alone, coverage rose from 58.16% to 63.77%. These results cover optional regional recovery on short files. Browser previews, live inputs and the C `phalign` filter have separate behavior.
 
@@ -24,7 +24,7 @@ The Rust-backed `framealign` filter distinguishes planned pairs from dispatch. C
 
 ```toml
 [dependencies]
-ffmpeg-phalign = "=1.2.0"
+ffmpeg-phalign = { git = "https://github.com/groovybits/ffmpeg-phalign.git", tag = "suite-v1.2.0" }
 ```
 
 ```rust
