@@ -4,7 +4,7 @@
 
 FFmpeg PHAlign sends matching pictures to SSIM, PSNR, libvmaf or a side-by-side preview. When an edit shifts one recording, the filters can skip unpaired pictures and resume at the next match. The combined `ffmpeg-phalign` executable includes the Rust-backed `framealign` filter for completed recordings and the C `phalign` filter for short lookahead.
 
-[Perception Studio 2.0.0](https://github.com/groovybits/videobench/releases/tag/suite-v2.0.0) pairs **FFmpeg PHAlign 1.1.0** with **FrameAlign 1.1.0**. [Check the component versions](https://github.com/groovybits/videobench/blob/suite-v2.0.0/suite.json).
+[Perception Studio 2.1.0](https://github.com/groovybits/videobench/releases/tag/suite-v2.1.0) pairs **FFmpeg PHAlign 1.1.0** with **FrameAlign 1.1.0**. [Check the component versions](https://github.com/groovybits/videobench/blob/suite-v2.1.0/suite.json).
 
 **See which pictures count.** [Open VideoBench](https://ensomnia.net/lab/videobench/) and choose **Test Tapes → Quick test card → Run reel**. The preview shows 23 matched pairs and one gap. Choose **Report → Save CSV**. The CSV has 23 data rows, one for each matched pair of samples. To score decoded frames in FFmpeg, [install or build the filters](#build).
 
@@ -19,10 +19,10 @@ FFmpeg PHAlign sends matching pictures to SSIM, PSNR, libvmaf or a side-by-side 
 
 - **Windows** · Open the [web player](https://ensomnia.net/lab/videobench/) in Chrome or Edge. Install it from the browser menu if offered, or bookmark it.
 - **Android** · Open the [web player](https://ensomnia.net/lab/videobench/) in Chrome. Choose **Add to Home screen** from the menu if available, or bookmark the page.
-- **Mac** · For the full Mac app on Intel or Apple silicon with macOS 14 or later, open the [signed and notarized VideoBench 2.0.0 disk image](https://ensomnia.net/lab/downloads/#mac-download) and drag **VideoBench** to **Applications**.
+- **Mac** · For the full Mac app on Intel or Apple silicon with macOS 14 or later, open the [signed and notarized VideoBench 2.1.0 disk image](https://ensomnia.net/lab/downloads/#mac-download) and drag **VideoBench** to **Applications**.
 - **iPhone and iPad** · Use the [web player](https://ensomnia.net/lab/videobench/). The native app requires iOS or iPadOS 18 or later.
 
-[TestFlight 2.0.0 (73)](https://ensomnia.net/lab/downloads/#apple-store) is available to internal testers on iPhone, iPad and Mac Catalyst.
+[TestFlight 2.1.0 (74)](https://ensomnia.net/lab/downloads/#apple-store) is available to internal testers on iPhone, iPad and Mac Catalyst.
 
 </details>
 
@@ -36,7 +36,7 @@ ffmpeg-phalign -hide_banner -nostats -i program.mp4 -i airing.mp4 \
 
 ![The framealign filter sends pairs 95 and 95, then 96 and 144 to SSIM. The 48 inserted pictures have no partner. All 240 program frames reach SSIM.](filter-graph.svg)
 
-[Generate the two recordings](https://github.com/groovybits/videobench/blob/suite-v2.0.0/EXPERIMENTS.md#find-a-break-in-a-program) to try it. In this 24 fps example, the airing has a two-second insert. The log jumps from `reference=95 candidate=95` to `reference=96 candidate=144`. **240 pairs** reach SSIM. Check how many frames contributed to a score before comparing averages.
+[Generate the two recordings](https://github.com/groovybits/videobench/blob/suite-v2.1.0/EXPERIMENTS.md#find-a-break-in-a-program) to try it. In this 24 fps example, the airing has a two-second insert. The log jumps from `reference=95 candidate=95` to `reference=96 candidate=144`. **240 pairs** reach SSIM. Check how many frames contributed to a score before comparing averages.
 
 The `framealign` filter matches pictures by content by default. For an encode with independently verified one-to-one picture order, you can [compare by position](#compare-by-position).
 
@@ -130,16 +130,16 @@ ffmpeg -n -i source.mov -map 0:v:0 -an -vf format=yuv420p -c:v ffv1 -fps_mode pa
 
 Keep the original depth and transfer characteristics for quality assessment. A working copy made this way still has its original transfer function. This step does not tone-map HDR to SDR.
 
-See [picture preparation and format checks](https://github.com/groovybits/videobench/blob/suite-v2.0.0/PICTURE-QUALITY.md).
+See [picture preparation and format checks](https://github.com/groovybits/videobench/blob/suite-v2.1.0/PICTURE-QUALITY.md).
 
 <details>
 <summary>Check output counts, pair metadata and matched quality</summary>
 
-## Delivery and matched quality in Perception Studio 2.0.0
+## Delivery and matched quality in Perception Studio 2.1.0
 
 The Rust-backed filter reports the planned pair count and when it dispatches a pair. A later filter can trim either output. Count the pictures at the end of the graph to see what reached the file. [Check output delivery](https://github.com/groovybits/ffmpeg-phalign/blob/719721a35173b426fb98b5aae87970b044f40fe0/verify_delivery.py).
 
-For standalone `framealign --vmaf`, use two tagged, progressive 1080p BT.709 SDR MP4s with 1–64 frames each. Follow the [paired FFmpeg build and CLI instructions](https://github.com/groovybits/videobench/blob/suite-v2.0.0/NATIVE-VMAF.md). Open the result in VideoBench to inspect gaps and individual scores.
+For standalone `framealign --vmaf`, use two tagged, progressive 1080p BT.709 SDR MP4s with 1–64 frames each. Follow the [paired FFmpeg build and CLI instructions](https://github.com/groovybits/videobench/blob/suite-v2.1.0/NATIVE-VMAF.md). Open the result in VideoBench to inspect gaps and individual scores.
 
 The [native `phalign` filter](https://github.com/groovybits/ffmpeg-phalign/blob/719721a35173b426fb98b5aae87970b044f40fe0/vf_phalign.c#L583-L601) and the [Rust-backed `framealign` filter](https://github.com/groovybits/ffmpeg-phalign/blob/719721a35173b426fb98b5aae87970b044f40fe0/vf_framealign.c#L506-L539) attach `lavfi.phalign.*` metadata to both pictures of each emitted pair. Use `reference` and `candidate` for source indices. With `framealign=scenes=1`, the metadata also identifies scenes and recurring shots. For skipped pictures, inspect the input stream or the gap report.
 
@@ -154,7 +154,7 @@ In VideoBench, open [TapeDeck](https://github.com/groovybits/tapedeck/tree/suite
 
 For a separate measurement on supported recordings, choose **VMAF → Run VMAF**. Check how many pictures contributed to the score, then select **Worst pair**. The browser preview and VMAF use different capture paths. Their pair counts can differ.
 
-[Run an encoding experiment](https://github.com/groovybits/videobench/blob/suite-v2.0.0/EXPERIMENTS.md) on Mac or from the command line. Choose a clip or a full master, compare H.264 or HEVC settings and repeat a saved run. Each encode can have its own size, frame rate and AAC bitrate.
+[Run an encoding experiment](https://github.com/groovybits/videobench/blob/suite-v2.1.0/EXPERIMENTS.md) on Mac or from the command line. Choose a clip or a full master, compare H.264 or HEVC settings and repeat a saved run. Each encode can have its own size, frame rate and AAC bitrate.
 
 </details>
 
