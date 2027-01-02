@@ -1,0 +1,38 @@
+diff --git a/tests/fate/filter-video.mak b/tests/fate/filter-video.mak
+index 01865f8..d2f859d 100644
+--- a/tests/fate/filter-video.mak
++++ b/tests/fate/filter-video.mak
+@@ -1989,0 +1990,15 @@ FILTER_METADATA_COMMAND = probe -of compact=p=0 -show_entries frame=pts:frame_ta
++PHALIGN_DEPS = FFPROBE LAVFI_INDEV WRAPPED_AVFRAME_DECODER PHALIGN_FILTER FORMAT_FILTER SPLIT_FILTER
++FATE_FILTER_FFPROBE-$(call ALLYES, $(PHALIGN_DEPS) TESTSRC2_FILTER SELECT_FILTER SETPTS_FILTER) += fate-filter-phalign-missing
++# Drop picture 2 and close the timestamp gap on the candidate input.
++fate-filter-phalign-missing: CMD = probe -of compact=p=0 -select_streams v:0 \
++    -show_entries frame=pts:frame_tags=lavfi.phalign.pair,lavfi.phalign.reference,lavfi.phalign.candidate -f lavfi \
++    "testsrc2=s=64x48:r=1:d=5,format=yuv420p,split[ref][src]; \
++     [src]select=not(eq(n\,2)),setpts=N[cand]; \
++     [ref][cand]phalign=log=0[out0][out1]"
++
++FATE_FILTER_FFPROBE-$(call ALLYES, $(PHALIGN_DEPS) COLOR_FILTER) += fate-filter-phalign-flat
++# Both output streams must reach EOF without emitting any frames.
++fate-filter-phalign-flat: CMD = probe -of compact=p=0 -show_entries stream=index:frame=pts -f lavfi \
++    "color=black:s=32x32:r=1:d=3,format=yuv420p,split[ref][cand]; \
++     [ref][cand]phalign=log=0[out0][out1]"
++
+diff --git a/tests/ref/fate/filter-phalign-flat b/tests/ref/fate/filter-phalign-flat
+new file mode 100644
+index 0000000..e892482
+--- /dev/null
++++ b/tests/ref/fate/filter-phalign-flat
+@@ -0,0 +1,2 @@
++index=0
++index=1
+diff --git a/tests/ref/fate/filter-phalign-missing b/tests/ref/fate/filter-phalign-missing
+new file mode 100644
+index 0000000..e5feb07
+--- /dev/null
++++ b/tests/ref/fate/filter-phalign-missing
+@@ -0,0 +1,4 @@
++pts=0|tag:lavfi.phalign.pair=0|tag:lavfi.phalign.reference=0|tag:lavfi.phalign.candidate=0
++pts=1|tag:lavfi.phalign.pair=1|tag:lavfi.phalign.reference=1|tag:lavfi.phalign.candidate=1
++pts=2|tag:lavfi.phalign.pair=2|tag:lavfi.phalign.reference=3|tag:lavfi.phalign.candidate=2
++pts=3|tag:lavfi.phalign.pair=3|tag:lavfi.phalign.reference=4|tag:lavfi.phalign.candidate=3

@@ -1,0 +1,44 @@
+diff --git a/tests/fate/filter-video.mak b/tests/fate/filter-video.mak
+index 01865f8..c01696a 100644
+--- a/tests/fate/filter-video.mak
++++ b/tests/fate/filter-video.mak
+@@ -231,0 +232,6 @@ fate-filter-feedback-hflip: CMD = framecrc -f lavfi -i testsrc2=d=1 -vf "[in][hf
++FATE_FILTER-$(call FILTERFRAMECRC, FRAMEALIGN TESTSRC2 SPLIT SELECT SETPTS HSTACK) += fate-filter-framealign-drop
++fate-filter-framealign-drop: CMD = framecrc -lavfi "testsrc2=s=128x96:r=4:d=3,split[a][b];[b]select=not(eq(n\,5)),setpts=N[c];[a][c]framealign[x][y];[x][y]hstack"
++
++FATE_FILTER-$(call FILTERFRAMECRC, FRAMEALIGN COLOR SPLIT HSTACK) += fate-filter-framealign-flat
++fate-filter-framealign-flat: CMD = framecrc -lavfi "color=s=128x96:r=4:d=3,split[a][b];[a][b]framealign[x][y];[x][y]hstack"
++
+diff --git a/tests/ref/fate/filter-framealign-drop b/tests/ref/fate/filter-framealign-drop
+new file mode 100644
+index 0000000..b631ec8
+--- /dev/null
++++ b/tests/ref/fate/filter-framealign-drop
+@@ -0,0 +1,16 @@
++#tb 0: 1/4
++#media_type 0: video
++#codec_id 0: rawvideo
++#dimensions 0: 256x96
++#sar 0: 1/1
++0,          0,          0,        1,    36864, 0xb38953df
++0,          1,          1,        1,    36864, 0x9bad55c5
++0,          2,          2,        1,    36864, 0xadd65287
++0,          3,          3,        1,    36864, 0x500cbafd
++0,          4,          4,        1,    36864, 0xd6b4a48b
++0,          5,          5,        1,    36864, 0x538ed935
++0,          6,          6,        1,    36864, 0x326078d3
++0,          7,          7,        1,    36864, 0x82feae85
++0,          8,          8,        1,    36864, 0x1fcee563
++0,          9,          9,        1,    36864, 0xb524e635
++0,         10,         10,        1,    36864, 0xd0c52d76
+diff --git a/tests/ref/fate/filter-framealign-flat b/tests/ref/fate/filter-framealign-flat
+new file mode 100644
+index 0000000..8980387
+--- /dev/null
++++ b/tests/ref/fate/filter-framealign-flat
+@@ -0,0 +1,5 @@
++#tb 0: 1/4
++#media_type 0: video
++#codec_id 0: rawvideo
++#dimensions 0: 256x96
++#sar 0: 1/1

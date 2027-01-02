@@ -1,0 +1,487 @@
+diff --git a/Changelog b/Changelog
+index 90e2bb9..3449197 100644
+--- a/Changelog
++++ b/Changelog
+@@ -30,0 +31 @@ version <next>:
++- framealign video filter using libframealign
+diff --git a/configure b/configure
+index 6e6590f..5e1a6ad 100755
+--- a/configure
++++ b/configure
+@@ -238,0 +239 @@ External library support:
++  --enable-libframealign   enable video correspondence via libframealign [no]
+@@ -2078,0 +2080 @@ EXTERNAL_LIBRARY_LIST="
++    libframealign
+@@ -4212,0 +4215 @@ flite_filter_deps="libflite threads"
++framealign_filter_deps="libframealign swscale"
+@@ -7344,0 +7348 @@ enabled libfontconfig     && require_pkg_config libfontconfig fontconfig "fontco
++enabled libframealign     && require_pkg_config libframealign "libframealign >= 1.1.0" framealign/framealign.h "framealign_abi_version framealign_batch_v1"
+diff --git a/doc/filters.texi b/doc/filters.texi
+index e509e38..9f9896c 100644
+--- a/doc/filters.texi
++++ b/doc/filters.texi
+@@ -15020,0 +15021,55 @@ fps=fps=film:round=near
++@section framealign
++
++Find corresponding pictures in two short video sequences after edits or
++dropped frames. This filter requires libframealign and libswscale. Enable it
++with @code{--enable-libframealign} at configure time.
++
++The first input is the reference and the second is the candidate. Each
++output returns the selected pictures as received on the corresponding
++input. Each input index is used at most once. The matcher may reject valid
++pairs or accept incorrect ones, especially for repeated or ambiguous content.
++Unmatched pictures are omitted. An empty map produces no output pictures.
++
++Use fixed dimensions and limited-range @code{yuv420p} for each filter input.
++Unspecified range is treated as limited. Full-range input is rejected.
++FFmpeg may insert conversion filters before @code{framealign}. For example,
++a 10-bit source may be reduced to 8 bits before matching, which can change
++the score reported by a downstream metric.
++
++The filter buffers both inputs until EOF. Limit each to 2048 frames and
++both together to 268435456 pixels, for example 64 frames per input at
++1920x1080. Exceeding either limit fails the comparison. A downstream
++@ref{trim} cannot reduce the input memory requirement.
++
++The output PTS is the zero-based pair index, with duration one tick at the
++reference frame rate or 25 fps if unavailable. This analysis timeline
++excludes gaps. Each output picture carries the following metadata under
++@code{lavfi.framealign.}, replacing previous values in this namespace.
++
++@table @option
++@item pair, pairs
++Current pair index and total number of proposed pairs before output trimming.
++@item reference, candidate, reference_count, candidate_count
++Zero-based input indexes and original input lengths. Skipped indexes are
++unmatched. Coverage on either side is the pair count divided by its length.
++@item distance
++Matching cost. A zero value does not establish pixel equality.
++@item reference_pts, candidate_pts, reference_duration, candidate_duration
++Original timestamps and durations in their respective input time bases.
++A zero duration denotes an unknown duration.
++@item reference_time_base, candidate_time_base
++Input time bases as rational numbers.
++@item reference_us, candidate_us
++Input timestamps in microseconds. Missing timestamps retain the signed
++64-bit minimum value in both timestamp representations.
++@end table
++
++For example, compare two short clips with PSNR. Both must have equal
++dimensions and use limited-range 8-bit @code{yuv420p}. Use
++@code{-noauto_conversion_filters} to fail if the graph would require
++automatic conversion.
++@example
++ffmpeg -noauto_conversion_filters -i reference.mkv -i candidate.mkv \
++  -filter_complex "[0:v][1:v]framealign[r][c];[c][r]psnr" -f null -
++@end example
++
+diff --git a/libavfilter/Makefile b/libavfilter/Makefile
+index 42ffdec..4546aae 100644
+--- a/libavfilter/Makefile
++++ b/libavfilter/Makefile
+@@ -329,0 +330 @@ OBJS-$(CONFIG_FPS_FILTER)                    += vf_fps.o
++OBJS-$(CONFIG_FRAMEALIGN_FILTER)             += vf_framealign.o
+diff --git a/libavfilter/allfilters.c b/libavfilter/allfilters.c
+index ea2aecd..73e2f20 100644
+--- a/libavfilter/allfilters.c
++++ b/libavfilter/allfilters.c
+@@ -301,0 +302 @@ extern const FFFilter ff_vf_fps;
++extern const FFFilter ff_vf_framealign;
+diff --git a/libavfilter/vf_framealign.c b/libavfilter/vf_framealign.c
+new file mode 100644
+index 0000000..435eb67
+--- /dev/null
++++ b/libavfilter/vf_framealign.c
+@@ -0,0 +1,391 @@
++/*
++ * Copyright (c) 2026 Christi Kennedy
++ *
++ * This file is part of FFmpeg.
++ *
++ * FFmpeg is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * FFmpeg is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with FFmpeg; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
++ */
++
++#include <stdio.h>
++#include <string.h>
++#include <framealign/framealign.h>
++
++#include "libavutil/attributes.h"
++#include "libavutil/dict.h"
++#include "libavutil/mathematics.h"
++#include "libavutil/mem.h"
++#include "libswscale/swscale.h"
++#include "avfilter.h"
++#include "filters.h"
++#include "formats.h"
++
++#define PIXEL_BUDGET (256LL * 1024 * 1024)
++#define KEY "lavfi.framealign."
++
++typedef struct Input {
++    AVFrame *frames[FRAMEALIGN_MAX_FRAMES];
++    int64_t us[FRAMEALIGN_MAX_FRAMES];
++    uint8_t *features;
++    SwsContext *gray, *color;
++    AVFrame *thumbnail;
++    int count, eof, next;
++} Input;
++
++typedef struct FrameAlignContext {
++    Input in[2];
++    FrameAlignPair pairs[FRAMEALIGN_MAX_FRAMES];
++    int64_t pixels;
++    int prepared, count;
++} FrameAlignContext;
++
++static av_cold int init(AVFilterContext *ctx)
++{
++    if ((framealign_abi_version() >> 16) != 1) {
++        av_log(ctx, AV_LOG_ERROR, "Expected libframealign ABI 1.\n");
++        return AVERROR_EXTERNAL;
++    }
++    return 0;
++}
++
++/** Keep each output's color properties tied to its own input. */
++static int query_formats(const AVFilterContext *ctx,
++                         AVFilterFormatsConfig **cfg_in,
++                         AVFilterFormatsConfig **cfg_out)
++{
++    static const enum AVPixelFormat fmts[] = { AV_PIX_FMT_YUV420P, AV_PIX_FMT_NONE };
++    int ret;
++
++    for (int i = 0; i < 2; i++) {
++        AVFilterFormatsConfig *in = cfg_in[i], *out = cfg_out[i];
++
++        if ((ret = ff_formats_ref(ff_all_color_spaces(), &in->color_spaces)) < 0 ||
++            (ret = ff_formats_ref(in->color_spaces, &out->color_spaces)) < 0 ||
++            (ret = ff_formats_ref(ff_all_color_ranges(), &in->color_ranges)) < 0 ||
++            (ret = ff_formats_ref(in->color_ranges, &out->color_ranges)) < 0 ||
++            (ret = ff_formats_ref(ff_all_chroma_locations(), &in->chroma_locations)) < 0 ||
++            (ret = ff_formats_ref(in->chroma_locations, &out->chroma_locations)) < 0)
++            return ret;
++    }
++    return ff_set_pixel_formats_from_list2(ctx, cfg_in, cfg_out, fmts);
++}
++
++static int config_output(AVFilterLink *out)
++{
++    AVFilterContext *ctx = out->src;
++    AVFilterLink *in = ctx->inputs[out == ctx->outputs[1]];
++    AVRational rate = ff_filter_link(ctx->inputs[0])->frame_rate;
++
++    if (rate.num <= 0 || rate.den <= 0)
++        rate = (AVRational){ 25, 1 };
++    ff_filter_link(out)->frame_rate = rate;
++    out->time_base = av_inv_q(rate);
++    out->w = in->w;
++    out->h = in->h;
++    out->sample_aspect_ratio = in->sample_aspect_ratio;
++    return 0;
++}
++
++/** Allocate scratch space for this input on its first frame. */
++static av_cold int init_scalers(Input *in, const AVFrame *frame)
++{
++    in->features = av_calloc(FRAMEALIGN_MAX_FRAMES, FRAMEALIGN_FRAME_BYTES);
++    in->gray = sws_alloc_context();
++    in->thumbnail = av_frame_alloc();
++    in->color = sws_getContext(frame->width, frame->height, frame->format, 32, 32,
++                               AV_PIX_FMT_YUV444P, SWS_AREA, NULL, NULL, NULL);
++    if (!in->features || !in->gray || !in->color || !in->thumbnail)
++        return AVERROR(ENOMEM);
++
++    in->gray->flags = SWS_AREA;
++    in->thumbnail->format = AV_PIX_FMT_GRAY8;
++    in->thumbnail->width = in->thumbnail->height = 32;
++    in->thumbnail->color_range = AVCOL_RANGE_JPEG;
++    return av_frame_get_buffer(in->thumbnail, 32);
++}
++
++/** Keep the original frame and prepare a separate matching record. */
++static int collect(AVFilterContext *ctx, int side, AVFrame *frame)
++{
++    FrameAlignContext *s = ctx->priv;
++    Input *in = &s->in[side];
++    AVFilterLink *link = ctx->inputs[side];
++    int64_t pixels = (int64_t)frame->width * frame->height;
++    AVFrame *src, *gray;
++    uint8_t *dst, *planes[4] = { NULL };
++    int strides[4] = { 32, 32, 32, 0 };
++    int ret;
++
++    if (frame->width != link->w || frame->height != link->h ||
++        frame->format != AV_PIX_FMT_YUV420P || frame->color_range == AVCOL_RANGE_JPEG) {
++        av_log(ctx, AV_LOG_ERROR, "Expected fixed-size limited-range yuv420p.\n");
++        return AVERROR(EINVAL);
++    }
++    if (in->count >= FRAMEALIGN_MAX_FRAMES || pixels > PIXEL_BUDGET - s->pixels) {
++        av_log(ctx, AV_LOG_ERROR, "Batch limit exceeded at %s frame %d. "
++               "Trim inputs to %d frames each and %lld total pixels.\n",
++               link->dstpad->name, in->count, FRAMEALIGN_MAX_FRAMES, PIXEL_BUDGET);
++        return AVERROR(E2BIG);
++    }
++    if (!in->count && (ret = init_scalers(in, frame)) < 0)
++        return ret;
++
++    dst = in->features + in->count * FRAMEALIGN_FRAME_BYTES;
++    for (int i = 0; i < 3; i++)
++        planes[i] = dst + i * 32 * 32;
++    ret = sws_scale(in->color, (const uint8_t *const *)frame->data, frame->linesize,
++                    0, frame->height, planes, strides);
++    if (ret != 32)
++        return ret < 0 ? ret : AVERROR_EXTERNAL;
++
++    /* Match the library client's progressive area sampling and full-range gray.
++     * Change only the temporary reference, never the retained source picture. */
++    src = av_frame_clone(frame);
++    if (!src)
++        return AVERROR(ENOMEM);
++    src->flags &= ~AV_FRAME_FLAG_INTERLACED;
++    src->chroma_location = AVCHROMA_LOC_UNSPECIFIED;
++    gray = in->thumbnail;
++    gray->color_primaries = src->color_primaries;
++    gray->color_trc = src->color_trc;
++    ret = sws_scale_frame(in->gray, gray, src);
++    av_frame_free(&src);
++    if (ret < 0)
++        return ret;
++    for (int y = 0; y < 32; y++)
++        memcpy(dst + y * 32, gray->data[0] + y * gray->linesize[0], 32);
++
++    s->pixels += pixels;
++    in->us[in->count] = frame->pts == AV_NOPTS_VALUE ? FRAMEALIGN_UNKNOWN_TIME :
++                        av_rescale_q(frame->pts, link->time_base, AV_TIME_BASE_Q);
++    in->frames[in->count++] = frame;
++    return 0;
++}
++
++/** Attach the original indices and clocks to both output frames. */
++static int tag_pair(AVFilterContext *ctx, int row)
++{
++    FrameAlignContext *s = ctx->priv;
++    const FrameAlignPair *p = &s->pairs[row];
++    AVFrame *a = s->in[0].frames[p->reference];
++    AVFrame *b = s->in[1].frames[p->candidate];
++    AVRational ta = ctx->inputs[0]->time_base, tb = ctx->inputs[1]->time_base;
++    char atime[32], btime[32];
++    int ret;
++
++    snprintf(atime, sizeof(atime), "%d/%d", ta.num, ta.den);
++    snprintf(btime, sizeof(btime), "%d/%d", tb.num, tb.den);
++    for (int side = 0; side < 2; side++) {
++        AVDictionary **md = side ? &b->metadata : &a->metadata;
++        const AVDictionaryEntry *old;
++
++        while ((old = av_dict_get(*md, KEY, NULL, AV_DICT_IGNORE_SUFFIX))) {
++            ret = av_dict_set(md, old->key, NULL, 0);
++            if (ret < 0)
++                return ret;
++        }
++        if ((ret = av_dict_set_int(md, KEY "pair", row, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "pairs", s->count, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "reference", p->reference, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "candidate", p->candidate, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "distance", p->distance, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "reference_count", s->in[0].count, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "candidate_count", s->in[1].count, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "reference_pts", a->pts, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "candidate_pts", b->pts, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "reference_duration", a->duration, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "candidate_duration", b->duration, 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "reference_us", s->in[0].us[p->reference], 0)) < 0 ||
++            (ret = av_dict_set_int(md, KEY "candidate_us", s->in[1].us[p->candidate], 0)) < 0 ||
++            (ret = av_dict_set(md, KEY "reference_time_base", atime, 0)) < 0 ||
++            (ret = av_dict_set(md, KEY "candidate_time_base", btime, 0)) < 0)
++            return ret;
++    }
++    return 0;
++}
++
++/** Validate the map before publishing either side of a correspondence. */
++static int prepare(AVFilterContext *ctx)
++{
++    FrameAlignContext *s = ctx->priv;
++    Input *a = &s->in[0], *b = &s->in[1];
++    int capacity = FFMIN(a->count, b->count);
++    int n = 0;
++
++    if (capacity)
++        n = framealign_batch_v1(a->features, a->count, b->features, b->count,
++                                a->us, b->us, 0, s->pairs, capacity);
++    if (n < 0 || n > capacity) {
++        av_log(ctx, AV_LOG_ERROR, "libframealign returned %d for capacity %d.\n", n, capacity);
++        return n == FRAMEALIGN_INVALID ? AVERROR(EINVAL) : AVERROR_EXTERNAL;
++    }
++    s->count = n;
++    for (int i = 0; i < n; i++) {
++        const FrameAlignPair *p = &s->pairs[i];
++        int ret;
++
++        if (p->reference >= (uint32_t)a->count ||
++            p->candidate >= (uint32_t)b->count ||
++            (i && (p->reference <= p[-1].reference || p->candidate <= p[-1].candidate)))
++            return AVERROR_INVALIDDATA;
++        if ((ret = tag_pair(ctx, i)) < 0)
++            return ret;
++    }
++
++    /* Compact the monotone map in place and release unmatched frames. */
++    for (int side = 0; side < 2; side++) {
++        Input *in = &s->in[side];
++        int next = 0;
++
++        av_freep(&in->features);
++        for (int i = 0; i < n; i++) {
++            int index = side ? s->pairs[i].candidate : s->pairs[i].reference;
++            while (next < index)
++                av_frame_free(&in->frames[next++]);
++            in->frames[i] = in->frames[next++];
++        }
++        while (next < in->count)
++            av_frame_free(&in->frames[next++]);
++        in->count = n;
++    }
++    av_log(ctx, AV_LOG_VERBOSE, "Matched %d pairs.\n", n);
++    s->prepared = 1;
++    return 0;
++}
++
++/** Release only the pictures still owned by this input, including on cancellation. */
++static void release_input(Input *in)
++{
++    while (in->next < in->count)
++        av_frame_free(&in->frames[in->next++]);
++    av_freep(&in->features);
++    av_frame_free(&in->thumbnail);
++    sws_free_context(&in->gray);
++    sws_free_context(&in->color);
++}
++
++/** Collect both finite inputs, then service each output independently. */
++static int activate(AVFilterContext *ctx)
++{
++    FrameAlignContext *s = ctx->priv;
++    int ret;
++
++    if (ff_outlinks_forward_status_back(ctx->outputs, 2, ctx->inputs[0])) {
++        ff_outlinks_forward_status_back(ctx->outputs, 2, ctx->inputs[1]);
++        for (int side = 0; side < 2; side++)
++            release_input(&s->in[side]);
++        return 0;
++    }
++
++    if (!s->prepared) {
++        if (!ff_outlink_frame_wanted(ctx->outputs[0]) &&
++            !ff_outlink_frame_wanted(ctx->outputs[1]))
++            return FFERROR_NOT_READY;
++
++        for (int side = 0; side < 2; side++) {
++            Input *in = &s->in[side];
++            AVFilterLink *link = ctx->inputs[side];
++            AVFrame *frame;
++            int status;
++            int64_t pts;
++
++            if (in->eof)
++                continue;
++            ret = ff_inlink_consume_frame(link, &frame);
++            if (ret < 0)
++                return ret;
++            if (ret > 0) {
++                ret = collect(ctx, side, frame);
++                if (ret < 0) {
++                    av_frame_free(&frame);
++                    return ret;
++                }
++                ff_filter_set_ready(ctx, 100);
++            } else if (ff_inlink_acknowledge_status(link, &status, &pts)) {
++                if (status != AVERROR_EOF)
++                    return status;
++                in->eof = 1;
++                if (!in->count) {
++                    /* No pair can be formed. Do not wait for a live peer. */
++                    ff_inlink_set_status(ctx->inputs[1 - side], AVERROR_EOF);
++                    s->in[1 - side].eof = 1;
++                    break;
++                }
++            } else {
++                ff_inlink_request_frame(link);
++            }
++        }
++        if (!s->in[0].eof || !s->in[1].eof)
++            return 0;
++        if ((ret = prepare(ctx)) < 0)
++            return ret;
++    }
++
++    /* Each consumer can request or stop independently. */
++    for (int side = 0; side < 2; side++) {
++        Input *in = &s->in[side];
++        AVFilterLink *out = ctx->outputs[side];
++        AVFrame *frame;
++
++        if (ff_outlink_get_status(out)) {
++            release_input(in);
++            continue;
++        }
++        if (in->next == in->count) {
++            release_input(in);
++            ff_outlink_set_status(out, AVERROR_EOF, in->next);
++            continue;
++        }
++        if (!ff_outlink_frame_wanted(out))
++            continue;
++        frame = in->frames[in->next];
++        in->frames[in->next] = NULL;
++        frame->pts = in->next++;
++        frame->duration = 1;
++        frame->time_base = out->time_base;
++        if ((ret = ff_filter_frame(out, frame)) < 0)
++            return ret;
++    }
++    return 0;
++}
++
++static av_cold void uninit(AVFilterContext *ctx)
++{
++    FrameAlignContext *s = ctx->priv;
++
++    for (int side = 0; side < 2; side++)
++        release_input(&s->in[side]);
++}
++
++static const AVFilterPad inputs[] = {
++    { .name = "reference", .type = AVMEDIA_TYPE_VIDEO },
++    { .name = "candidate", .type = AVMEDIA_TYPE_VIDEO },
++};
++
++static const AVFilterPad outputs[] = {
++    { .name = "reference", .type = AVMEDIA_TYPE_VIDEO, .config_props = config_output },
++    { .name = "candidate", .type = AVMEDIA_TYPE_VIDEO, .config_props = config_output },
++};
++
++const FFFilter ff_vf_framealign = {
++    .p.name        = "framealign",
++    .p.description = NULL_IF_CONFIG_SMALL("Match two bounded video sequences by picture content."),
++    .priv_size     = sizeof(FrameAlignContext),
++    .init          = init,
++    .uninit        = uninit,
++    .activate      = activate,
++    FILTER_INPUTS(inputs),
++    FILTER_OUTPUTS(outputs),
++    FILTER_QUERY_FUNC2(query_formats),
++};
