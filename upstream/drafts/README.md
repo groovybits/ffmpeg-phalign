@@ -70,3 +70,32 @@ include an empty input, an unbounded source and unequal finite durations.
 All twelve exited with the expected picture counts on macOS arm64.
 The other output drains to a sink. This does not test an indefinitely
 stalled consumer.
+
+## Output queue check
+
+After the static build, run the following command from the build directory.
+
+```sh
+sh "$here/phalign/phalign_pull.sh" "$tmp/src" "$PWD"
+```
+
+Use this probe with the pinned FFmpeg source. It uses the public libavfilter
+API and two independent sinks. It reads just one side, then checks the
+unread queue without requesting any new pictures. Finally it drains both
+outputs and verifies the timestamps and pair labels. It repeats with the
+roles reversed. Each direction has a 15 second timeout.
+
+With 48 pictures per side on macOS arm64, leaving a sink open but unread
+queued all 48 pictures there. Both sinks drained in order. This backlog
+is separate from the filter's search window. Applications should read
+both outputs as the graph advances.
+
+With a graph limit of 12 buffered video frames, alternating reads completed
+all 48 pairs. Pulling only one output triggered the graph limit after 11
+pictures. FFmpeg reported a queue capacity error. This is an expected
+failure of the deliberately unbalanced test. The graph limit counts frames
+across links. It cannot bound total process memory or resume an aborted job.
+
+A second macOS build with the wider built-in codec and filter selection,
+network disabled and automatic dependency detection disabled passed both
+filter-specific FATE tests and the 12 generated end-of-stream cases.
