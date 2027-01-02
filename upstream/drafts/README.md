@@ -98,9 +98,16 @@ pictures. FFmpeg reported a queue capacity error. This is an expected
 failure of the deliberately unbalanced test. The graph limit counts frames
 across links. It cannot bound total process memory or resume an aborted job.
 
-Before the queue adjustment, a second macOS build with wider filter selection,
-network disabled and automatic dependency detection disabled passed both
-filter-specific FATE tests and the 12 generated end-of-stream cases.
+On the revised filter, a second arm64 macOS build with wider filter
+selection, network disabled and automatic dependency detection disabled
+passed both filter-specific FATE tests, the 12 end-of-stream cases and
+all 12 dropped-picture cases.
+
+A clean minimal build on Debian arm64 with GCC 14.2.0 passed all 432
+enabled FATE tests. The 12 end-of-stream cases exited with the expected
+counts. The dropped-picture matrix returned all 299 expected pairs per
+case, in order with equal pixels, including 1080p 10-bit 4:2:2 in both
+directions. These are generated inputs on the pinned revision above.
 
 ## Resident memory and coverage
 
