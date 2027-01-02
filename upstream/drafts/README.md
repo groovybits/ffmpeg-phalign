@@ -99,3 +99,25 @@ across links. It cannot bound total process memory or resume an aborted job.
 A second macOS build with the wider built-in codec and filter selection,
 network disabled and automatic dependency detection disabled passed both
 filter-specific FATE tests and the 12 generated end-of-stream cases.
+
+## Resident memory and coverage
+
+On macOS, run `python3 "$here/phalign/memory.py" "$PWD/ffmpeg"` to check
+12 balanced graphs in parallel. This uses the BSD time utility. The columns
+are size, pixel format, window, emitted pairs and process peak RSS in MiB.
+The inputs split one generated source and may share underlying buffers.
+These figures include the entire process. The test verifies that all pairs
+it sees use the same source index and have equal pixels. Inspect the pair
+count separately for omissions.
+
+At 1080p, 10-bit 4:2:2, the wider macOS build reported 57.48, 105.67 and
+297.48 MiB with windows 2, 8 and 32. The default window emitted 296 of
+300 even with identical inputs. At picture 45 the next anchor was four
+pictures ahead on both sides. The exact recovery check needed 12 pictures
+per input, while the queues held 11. Increasing the window alone to 32
+still left four pictures out. This observation leaves the acceptance rules
+unchanged.
+
+On arm64 macOS the two focused FATE cases, the 12 end-of-stream graphs
+and the output queue probe also passed a separate AddressSanitizer and
+UndefinedBehaviorSanitizer build with leak detection disabled.
