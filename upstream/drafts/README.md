@@ -52,17 +52,19 @@ Each case drops picture 100 from one of two 300-picture inputs. The columns
 show dimensions, pixel format, drop side, number of pairs, unexpected pairs,
 up to six missing pairs, unequal pairs and full success.
 
-On macOS arm64 the C build passed both targeted tests and 432 enabled
-FATE tests in total. This was a minimal configuration without an external
-sample corpus. Ten diagnostic cases recovered all 299 expected pairs.
-Both 1080p 10-bit 4:2:2 directions omitted indices 45 through 48 and
-returned 295 pairs. All emitted pairs had the expected correspondence
-and equal pixels. The diagnostic deliberately exits nonzero for this gap.
-A score over those pairs alone cannot describe omitted frames.
+The revised macOS arm64 C build passed 432 enabled FATE tests in the
+minimal configuration, including both new tests. All 12 generated cases
+recovered all 299 expected pairs in order with equal pixels. These are
+controlled tests of the specified content and drop, without external samples.
+They do not establish the cause of missing pictures in a recording.
 
-Review still includes asymmetric output consumption, end-of-stream
-handling and the scope of the heuristic on ambiguous material. Neither
-the diagnostic nor the comparison filter establishes the cause of loss.
+Earlier builds held three pictures in addition to the requested window.
+The 1080p 10-bit 4:2:2 cases each omitted pictures 45 through 48. At picture
+45 the next accepted anchor was four pictures ahead on both inputs. The
+byte-for-byte recovery check needed 12 pictures and the queues held 11.
+This revision reserves one additional decoded picture per input. It keeps
+the 1–32 search window, default of 8 and acceptance checks unchanged.
+Allow for an extra frame of startup latency and storage on each input.
 
 For the end-of-stream check, run `python3 "$here/phalign/flow.py" "$PWD/ffmpeg"`.
 Twelve graphs alternate the shorter input and the trimmed output. They
@@ -96,7 +98,7 @@ pictures. FFmpeg reported a queue capacity error. This is an expected
 failure of the deliberately unbalanced test. The graph limit counts frames
 across links. It cannot bound total process memory or resume an aborted job.
 
-A second macOS build with the wider built-in codec and filter selection,
+Before the queue adjustment, a second macOS build with wider filter selection,
 network disabled and automatic dependency detection disabled passed both
 filter-specific FATE tests and the 12 generated end-of-stream cases.
 
@@ -110,13 +112,11 @@ These figures include the entire process. The test verifies that all pairs
 it sees use the same source index and have equal pixels. Inspect the pair
 count separately for omissions.
 
-At 1080p, 10-bit 4:2:2, the wider macOS build reported 57.48, 105.67 and
-297.48 MiB with windows 2, 8 and 32. The default window emitted 296 of
-300 even with identical inputs. At picture 45 the next anchor was four
-pictures ahead on both sides. The exact recovery check needed 12 pictures
-per input, while the queues held 11. Increasing the window alone to 32
-still left four pictures out. This observation leaves the acceptance rules
-unchanged.
+At 1080p, 10-bit 4:2:2, the revised minimal macOS build reported 62.75,
+111.14 and 302.45 MiB with windows of 2, 8 and 32. The default and largest
+windows returned 300/300 pairs with identical generated inputs. The small
+window of 2 returned only 287/300. Window size is a tradeoff. Check coverage
+before interpreting a score.
 
 On arm64 macOS the two focused FATE cases, the 12 end-of-stream graphs
 and the output queue probe also passed a separate AddressSanitizer and

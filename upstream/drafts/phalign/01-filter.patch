@@ -5,10 +5,10 @@ index 90e2bb9..976131f 100644
 @@ -30,0 +31 @@ version <next>:
 +- phalign video filter
 diff --git a/doc/filters.texi b/doc/filters.texi
-index e509e38..cff5782 100644
+index e509e38..06cff80 100644
 --- a/doc/filters.texi
 +++ b/doc/filters.texi
-@@ -20797,0 +20798,46 @@ Default value is @samp{init}.
+@@ -20797,0 +20798,48 @@ Default value is @samp{init}.
 +@section phalign
 +
 +Pair corresponding pictures in two video streams by content. The first
@@ -34,8 +34,10 @@ index e509e38..cff5782 100644
 +@table @option
 +@item window
 +Set the maximum lookahead in frames on each input, from 1 to 32.
-+The default is 8. The filter can retain up to @var{window} + 3 decoded
-+frames per input while checking a match.
++The default is 8. The filter can retain up to @var{window} + 4 decoded
++frames per input while checking a match. Read both outputs as the graph
++advances. An unread output can accumulate additional frames outside this
++window.
 +
 +@item distance
 +Set the maximum number of differing hash bits, from 0 to 64.
@@ -69,10 +71,10 @@ index ea2aecd..6efe94c 100644
 +extern const FFFilter ff_vf_phalign;
 diff --git a/libavfilter/vf_phalign.c b/libavfilter/vf_phalign.c
 new file mode 100644
-index 0000000..31fb43c
+index 0000000..1e275b4
 --- /dev/null
 +++ b/libavfilter/vf_phalign.c
-@@ -0,0 +1,801 @@
+@@ -0,0 +1,803 @@
 +/*
 + * Copyright (c) 2026 Christi Kennedy
 + * SPDX-License-Identifier: LGPL-2.1-or-later
@@ -148,7 +150,9 @@ index 0000000..31fb43c
 +    Sample sample;
 +} Picture;
 +
-+#define MAX_QUEUE 35
++// Keep four intervening pictures in addition to the requested search window.
++#define EXTRA_FRAMES 4
++#define MAX_QUEUE (32 + EXTRA_FRAMES)
 +typedef struct Lane {
 +    Sampler sampler;
 +    Picture queue[MAX_QUEUE];
@@ -440,7 +444,7 @@ index 0000000..31fb43c
 +#define OFFSET(x) offsetof(PHAlignContext, x)
 +#define FLAGS (AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM)
 +static const AVOption phalign_options[] = {
-+    { "window", "future frames per input", OFFSET(window), AV_OPT_TYPE_INT, {.i64=8}, 1, MAX_QUEUE-3, FLAGS },
++    { "window", "future frames per input", OFFSET(window), AV_OPT_TYPE_INT, {.i64=8}, 1, MAX_QUEUE - EXTRA_FRAMES, FLAGS },
 +    { "distance", "maximum different hash bits", OFFSET(distance), AV_OPT_TYPE_INT, {.i64=10}, 0, 64, FLAGS },
 +    { "log", "log each pair and skipped frame", OFFSET(log), AV_OPT_TYPE_BOOL, {.i64=1}, 0, 1, FLAGS },
 +    { "sadd", "measure Y/Cb/Cr differences and break luma ties with chroma", OFFSET(sadd), AV_OPT_TYPE_BOOL, {.i64=0}, 0, 1, FLAGS },
@@ -759,7 +763,7 @@ index 0000000..31fb43c
 +    for (int k = 0; k < 2; k++) {
 +        AVFilterLink *in = ctx->inputs[k];
 +        Lane *lane = &s->lane[k];
-+        while (!lane->eof && lane->count < s->window + 3) {
++        while (!lane->eof && lane->count < s->window + EXTRA_FRAMES) {
 +            AVFrame *frame;
 +            Picture *pic = &lane->queue[lane->count];
 +            int status, ret;
@@ -791,7 +795,7 @@ index 0000000..31fb43c
 +    for (int k = 0; k < 2; k++) {
 +        Lane *lane = &s->lane[k];
 +
-+        if (!lane->eof && lane->count < s->window + 3) {
++        if (!lane->eof && lane->count < s->window + EXTRA_FRAMES) {
 +            ff_inlink_request_frame(ctx->inputs[k]);
 +            waiting = 1;
 +        }

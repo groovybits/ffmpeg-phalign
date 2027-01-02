@@ -5,7 +5,7 @@ set -eu
 base=483ff23a6e4ae20cea450994f62a01dbb05790c9
 here=$(cd "$(dirname "$0")" && pwd)
 case "${1:-}" in
-    phalign) tree=34da596d15a8d81bb32c19223d78c18542f6efb0 ;;
+    phalign) tree=8d8350ae487032f33e1133343643b718ffa1d3d9 ;;
     framealign) tree=f1b80a7a837ae2e11ee743108c2fe6a10d57ac11 ;;
     *) echo "Usage: sh prepare.sh phalign|framealign FFmpeg-worktree" >&2; exit 2 ;;
 esac
