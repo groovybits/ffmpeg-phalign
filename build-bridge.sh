@@ -74,7 +74,7 @@ fi
     --enable-demuxer=matroska,mov,rawvideo,mpegts --enable-parser=h264,mpegvideo \
     --enable-encoder=wrapped_avframe,rawvideo,ffv1 \
     --enable-decoder=h264,ffv1,rawvideo,wrapped_avframe,mpeg2video \
-    --enable-filter=framealign,phash,phalign,psnr,ssim,split,scale,format,showinfo,metadata,setpts,trim,select,null,nullsink,hstack,fps,aresample,anull "$@"
+    --enable-filter=framealign,phash,phalign,testsrc2,psnr,ssim,split,scale,format,showinfo,metadata,setpts,trim,select,null,nullsink,hstack,fps,aresample,anull "$@"
 make -j"${JOBS:-4}" ffmpeg EXTRALIBS-ffmpeg=libframealign.a
 ./ffmpeg -hide_banner -filters | grep ' framealign '
 echo "Research executable: $PWD/ffmpeg"

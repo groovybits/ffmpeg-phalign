@@ -4,6 +4,20 @@
 
 Each entry below points to an existing source tag. A suite release can reuse the same component. Older entries also cover source tags without standalone packages.
 
+## suite-v1.2.0
+
+**Compare ten seconds of 1080p30 with the default buffer**
+
+The combined build now gives `framealign` and the video side of `avalign` a shared **2,048 MiB** picture budget across both inputs. Two ten-second 1920×1080 clips at 30 fps fit at 8-bit 4:2:0. Memory grows as frames arrive. Leave room for decoder and filter overhead.
+
+Use `framealign=buffer_mib=384` to restore the previous budget or `framealign=buffer_mib=4096` for more room. The range is 1–65,536 MiB. The separate limits of 2,048 frames per input and 134,217,728 pixels per input for optional regional recovery still apply.
+
+On a generated 1080p30 test with one picture removed, the default recovered all 299 expected pairs. After the gap, reference picture 101 matched candidate 100. All 299 reached libvmaf.
+
+Build with FrameAlign 1.2.0 and FFmpeg 9.0.1. For continuous input, use the separate rolling `phalign` filter. It now holds one additional picture per input to verify four-picture gaps. The search window remains 1–32 pictures.
+
+[Build and usage](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v1.2.0/README.md#choose-a-buffer-for-completed-clips) · [Test the default](https://github.com/groovybits/ffmpeg-phalign/blob/suite-v1.2.0/test_buffer.py) · [FrameAlign core](https://github.com/groovybits/framealign/tree/suite-v1.2.0)
+
 ## suite-v1.1.0
 
 **Review repeated scenes in completed recordings**

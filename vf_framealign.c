@@ -171,7 +171,7 @@ static const AVOption framealign_options[] = {
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
 #endif
     { "buffer_mib", "Combined packed picture budget in MiB for both inputs (excludes overhead)",
-      offsetof(FrameAlignContext, buffer_mib), AV_OPT_TYPE_INT, {.i64=384}, 1, 65536,
+      offsetof(FrameAlignContext, buffer_mib), AV_OPT_TYPE_INT, {.i64=2048}, 1, 65536,
       AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_FILTERING_PARAM },
     { NULL }
 };
