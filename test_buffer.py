@@ -28,6 +28,12 @@ def small(ff, root):
         return ["-f", "rawvideo", "-pixel_format", "yuv420p", "-video_size",
                 f"{w}x{h}", "-i", str(path)]
 
+    for name in ("framealign", "avalign"):
+        help_text = subprocess.check_output(
+            [ff, "-hide_banner", "-h", f"filter={name}"], stderr=subprocess.STDOUT, text=True)
+        if not re.search(r"buffer_mib.*default 2048\)", help_text):
+            raise RuntimeError(f"{name} missing shared 2048 MiB default")
+
     four = raw(512, 512, 4)
     another = raw(512, 512, 5)
     odd = raw(511, 513, 4)
@@ -56,13 +62,13 @@ def hd(ff, root):
                     "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
                     "-color_trc", "bt709", "-video_track_timescale", "30000", side+".mp4"]
     subprocess.run(command, cwd=root, check=True, timeout=90)
-    run(ff, root, inputs, "", "buffer_mib=384 shared")
+    run(ff, root, inputs, "buffer_mib=384", "buffer_mib=384 shared")
     run(ff, root, inputs, "regional_recovery=1:buffer_mib=2048", "Regional recovery exceeds")
-    log = run(ff, root, inputs, "buffer_mib=2048")
+    log = run(ff, root, inputs, "")
     rows = [tuple(map(int, r)) for r in re.findall(r"pair=(\d+) reference=(\d+) candidate=(\d+) ", log)]
     if rows != [(i, i+(i>=100), i) for i in range(299)]:
         raise RuntimeError((len(rows), rows[:1], rows[99:102], log[-420:]))
-    print("PASS default stopped, regional limit preserved, 2048 MiB returned 299 correct 1080p30 pairs")
+    print("PASS 384 MiB override stopped, regional limit preserved, default returned 299 correct 1080p30 pairs")
 
 
 if __name__ == "__main__":

@@ -24,6 +24,12 @@ python3 -B crate-test/check.py ../framealign . "$FF"
 
 Compare the CLI and filter maps in both directions. The [two-crate test](crate-test/check.py) expects 119 pairs with original timestamps for each filter, metric and order. The [optional FFmpeg prototype](upstream/README.md) remains local. It has not been submitted upstream. Rolling comparisons for long recordings remain exploratory.
 
+## Release a filter change independently
+
+For a user-facing filter change, update the package, changelog and release entry in the same change. Check the default invocation on representative clips before tagging. Run `python3 -B test_buffer.py "$FF" --hd` for the shared picture budget. After the merge, publish the component tag, GitHub release, crate and Homebrew update as each is ready. Verify the tag, release page, installed filter help and a real comparison. Track any channel still pending explicitly.
+
+Use the exact released revision when the next suite adopts the filter. Leave existing suite manifests and tags intact. Change `.github/published-suite` only for the coordinated workflow.
+
 ## Coordinate a stable release
 
 1. For a changed filter pin, choose an unused `ffmpeg-phalign` version. Update `Cargo.toml`, `Cargo.lock`, README, [crate guide](CRATE.md), [changelog](CHANGELOG.md) and [release entry](.github/RELEASES.md).

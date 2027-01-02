@@ -4,9 +4,15 @@ By [Christi Kennedy](https://github.com/groovybits) · [Interactive frame map](h
 
 [Run the tests](#reproduce-the-tests) · [Latest commits](https://github.com/groovybits/ffmpeg-phalign/commits/main/) · [Releases](https://github.com/groovybits/ffmpeg-phalign/releases) · [Latest research commits](https://github.com/groovybits/ffmpeg-phalign/commits/research/rust-bridge)
 
-## Unreleased
+## 1.2.0 · Compare ten seconds of 1080p30 with the default buffer
 
-- Set `buffer_mib` to choose how much packed video the Rust-backed FFmpeg filters retain across both inputs. The default is 384 MiB. The frame count and regional recovery limits remain separate.
+The combined build now gives `framealign` and the video side of `avalign` a shared **2,048 MiB** picture budget across both inputs. Two ten-second 1920×1080 clips at 30 fps fit at 8-bit 4:2:0. Memory grows as frames arrive. Leave room for decoder and filter overhead.
+
+Use `framealign=buffer_mib=384` to restore the previous budget or `framealign=buffer_mib=4096` for more room. The range is 1–65,536 MiB. The separate limits of 2,048 frames per input and 134,217,728 pixels per input for optional regional recovery still apply.
+
+On a generated 1080p30 test with one picture removed, the default recovered all 299 expected pairs. After the gap, reference picture 101 matched candidate 100. All 299 reached libvmaf.
+
+Build with FrameAlign 1.1.0 and FFmpeg 9.0.1. For continuous input, use the separate rolling `phalign` filter. Its lookahead is unchanged.
 
 ## 1.1.0 · Review repeated scenes in completed recordings
 
